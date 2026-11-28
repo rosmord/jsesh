@@ -173,6 +173,10 @@ public class ModelElementAdapter implements ModelElementVisitor {
 	public void visitZoneContent(ZoneContent content) {
 		visitDefault(content);
 	}
+
+	public void visitPicture(Picture picture) {
+		visitDefault(picture);
+	}
 	
 
 }

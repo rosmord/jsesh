@@ -320,5 +320,16 @@ final class ParserCases {
         "A1-%zone[scale=50,width=300,frame,separator=10](A1-A1-A1-A1-A1-A1-A1-A1)-A1",
         "%zone[scale=200,layout=columns,dir=rl,separator=5](A1-!-B1-G17)",
         "%zone[scale=50](A1-%zone[scale=50](A1)-%zone[signheight=200](A1))",
+        // Free zones and pictures (the pictures are not in a header here: they are missing, and
+        // take one quadrat, or the size of their parameters; see also pictures.json).
+        "%zone[layout=free](%picture[ref=pic1,x=0,y=0,width=2000]-%zone[x=150,y=300](i-w-!-A1)-%zone[x=900,y=100,layout=columns](ra:Z1))",
+        "%zone[layout=free,width=2000,height=1200,frame](%zone[x=100,y=50](A1-B1))",
+        "%zone[layout=free,dir=rl,width=2000](%zone[x=100,y=0](A1)-%picture[ref=pic1,x=500,y=200,height=300])",
+        "%zone[layout=free](A1-B1-%picture[ref=pic1]-C1-!-D1)",
+        "%zone[layout=free](%zone[layout=free,x=10,y=20](%picture[ref=pic2,x=5,y=5,width=400,height=300]-%zone[x=50,y=50](A1)))",
+        "%zone[layout=columns](A1-%zone[layout=free,x=10](%zone[x=200,y=100](B1)))",
+        "%zone[x=100,y=200](A1)-%picture[ref=pic1,x=10,y=20,width=300]-A2",
+        "A1-%picture-%picture[ref=pic9,width=250,height=100]-A2",
+        "%zone[layout=free]()",
     };
 }

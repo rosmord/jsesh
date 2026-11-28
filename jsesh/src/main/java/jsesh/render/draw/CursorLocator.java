@@ -94,6 +94,14 @@ final class CursorLocator {
         boolean hasBefore = gap > 0;
         boolean hasAfter = gap < n;
 
+        if (text.model().placesChildrenFreely()) {
+            // A free zone: the two items around the gap may be far apart, or
+            // overlap. The cursor is drawn at the end of the item before it
+            // (or at the start of the first one).
+            Line2D line = hasBefore ? lineNextToView(text, before, true) : lineNextToView(text, after, false);
+            return Optional.of(new CursorShape(List.of(line), true));
+        }
+
         // A cursor stands between two views: draw it at the end of the previous
         // one, or at the start of the next one.
         // We draw cursors next to regular elements, not breaks. Between two

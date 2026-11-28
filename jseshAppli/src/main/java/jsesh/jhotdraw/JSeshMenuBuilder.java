@@ -93,6 +93,11 @@ import jsesh.jhotdraw.actions.text.EditZoneAction;
 import jsesh.jhotdraw.actions.text.ToggleCartoucheFillAction;
 import jsesh.jhotdraw.actions.text.InsertRunningAnnotationAction;
 import jsesh.jhotdraw.actions.text.InsertZoneWithOptionsAction;
+import jsesh.jhotdraw.actions.text.InsertFreeZoneAction;
+import jsesh.jhotdraw.actions.text.InsertPictureAction;
+import jsesh.jhotdraw.actions.text.EditPictureAction;
+import jsesh.jhotdraw.actions.text.PicturesAction;
+import jsesh.jhotdraw.actions.file.ExportPicturesAction;
 import jsesh.jhotdraw.actions.view.ToggleKerningMarksAction;
 import jsesh.jhotdraw.actions.view.ToggleLineBreakMarksAction;
 import jsesh.jhotdraw.actions.view.TogglePageLimitsAction;
@@ -193,6 +198,7 @@ public class JSeshMenuBuilder extends DefaultMenuBuilder {
                 addToMenu(textMenu, app, view, CenterGroupAction.ID);
                 textMenu.addSeparator();
                 textMenu.add(buildZoneMenu(app, view));
+                textMenu.add(buildPictureMenu(app, view));
                 addToMenu(textMenu, app, view, EditGroupAction.ID);
                 textMenu.addSeparator();
                 addToMenu(textMenu, app, view, ActionsID.SHADE_ZONE);
@@ -304,6 +310,7 @@ public class JSeshMenuBuilder extends DefaultMenuBuilder {
                 addToMenu(exportMenu, app, jSeshView, ExportAsRTFAction.ID);
                 addToMenu(exportMenu, app, jSeshView, ExportAsHTMLAction.ID);
                 addToMenu(exportMenu, app, jSeshView, ExportEmbeddedSignsAction.ID);
+                addToMenu(exportMenu, app, jSeshView, ExportPicturesAction.ID);
                 addToMenu(exportMenu, app, jSeshView, QuickPDFExportAction.ID);
                 addToMenu(exportMenu, app, jSeshView,
                                 QuickPDFSelectExportFolderAction.ID);
@@ -486,11 +493,23 @@ public class JSeshMenuBuilder extends DefaultMenuBuilder {
                 return tabMenu;
         }
 
+        /// Builds the submenu for the pictures (`%picture`): inserting one,
+        /// editing the one at the cursor, listing those of the document.
+        private JMenu buildPictureMenu(Application a, JSeshView v) {
+                JMenu pictureMenu = BundleHelper.getInstance().configure(new JMenu(),
+                                "text.pictureMenu");
+                addToMenu(pictureMenu, a, v, InsertPictureAction.ID);
+                addToMenu(pictureMenu, a, v, EditPictureAction.ID);
+                addToMenu(pictureMenu, a, v, PicturesAction.ID);
+                return pictureMenu;
+        }
+
         /// Builds the submenu for creating zones and changing their settings.
         private JMenu buildZoneMenu(Application a, JSeshView v) {
                 JMenu zoneMenu = BundleHelper.getInstance().configure(new JMenu(),
                                 "text.zoneMenu");
                 addToMenu(zoneMenu, a, v, InsertZoneWithOptionsAction.ID);
+                addToMenu(zoneMenu, a, v, InsertFreeZoneAction.ID);
                 //addToMenu(zoneMenu, a, v, ActionsID.INSERT_ZONE); the full zone is better.
                 addToMenu(zoneMenu, a, v, ActionsID.UNWRAP_ZONE);
                 addToMenu(zoneMenu, a, v, EditZoneAction.ID);

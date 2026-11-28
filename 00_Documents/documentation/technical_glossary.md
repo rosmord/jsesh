@@ -28,10 +28,10 @@ is *not* when there is a trap. Entries are alphabetical inside each section.
   wrap in zone
 - [Text and model](#text-and-model): quadrat, hbox, inner group, ligature, insert,
   overwrite (overlay), stack, Unicode export, absolute group, philology, kerning, absolute tab, tab (tab stop, tab cell, tab
-  column), running annotation, retrograde writing, quadrat direction, zone, layout settings, unit, document header, scope, position, range,
+  column), running annotation, retrograde writing, quadrat direction, zone, free zone, picture, layout settings, unit, document header, scope, position, range,
   mark, caret granularity, alphabetic text, superscript, sign id
 - [Parsing and writing MdC](#parsing-and-writing-mdc): MdC, literal AST, model builder, lexer
-- [Signs and fonts](#signs-and-fonts): embedded sign, Gardiner code, phonetic code, shape
+- [Signs and fonts](#signs-and-fonts): embedded sign, embedded picture, Gardiner code, phonetic code, shape
   repository, sign icon, hieroglyph database, glossary, hieroglyph resources, possibility list
 - [Rendering](#rendering): style, render context, layout unit, view, layout, lone sign
   fitting, text geometry, device
@@ -424,6 +424,17 @@ Cartouches > *Fill the tab cell* (`JMDCEditorWorkflow.setCartoucheFillAtCaret`).
 page break, a zone, an absolute tab, a tab, a running annotation, a superscript, a rule, a
 comment.
 
+### Picture
+
+`Picture` (`%picture[ref=pic1,x=..,y=..,width=..,height=..]`, `PictureParameters`): a top item
+which draws an SVG [embedded picture](#embedded-picture) of the document. In a [free
+zone](#free-zone), placed at its position and drawn behind the zones; elsewhere, in its line like a
+large quadrat. The model only knows the code (`ref`); the layout and the drawing find the
+picture through `JSeshRenderContext.pictureSource()`. In the editor, the *picture at the cursor*
+(Text ▸ Picture ▸ *Edit Picture...*) is the selection if it is one picture, else the item just
+before the cursor, else the one just after (`JMDCEditorWorkflow.getPictureParametersAtCaret`). Not a *sign picture* (exported bitmap or
+vector picture of a text, `ExportPictures`), nor a sign icon.
+
 ### Zone
 
 `Zone` (`%zone[options](content)`): an area of the text with its own layout (lines or
@@ -460,6 +471,18 @@ parent in columns), not of the zone's own text. Rules in
 - A running annotation with `size=fill` is a filling view too ([running annotation](#running-annotation-haplography-lacuna)): `FillLayout` just makes it longer (no content to build again).
 - Not to be confused with *fitting* ([lone sign fitting](#lone-sign-fitting)), nor with
   the `.f`/`.h`/`.v` fillers of MacScribe (todo 0160).
+
+### Free zone
+
+A zone with `%zone[layout=free]` (`ZoneParameters.free`, `ZoneContent.isFree()`): its content
+is not laid out in lines or columns, but holds zones and [pictures](#picture), each placed at
+its own `x`, `y` (`ZoneParameters.x/y`, `PictureParameters.x/y`; read only in a free zone).
+`Layout.layoutFreeItems`; the pictures are drawn first, behind the zones
+(`ViewDrawer.drawSubViews`). Other items are wrapped in a zone when reading
+(`AstModelBuilder.wrapForFreeZone`). `free` is **not** a [layout setting](#layout-settings):
+`layout=free` is read apart, and a free zone has no orientation of its own. In the editor, a
+picture is moved by dragging it, any item by Alt+drag (`FreeItemLocator`,
+`JMDCEditorWorkflow.moveFreeItem`). Rules in [manuel-de-codage.md](manuel-de-codage.md) §10.5.
 
 ### Layout settings
 
@@ -553,6 +576,16 @@ Numbers are never reused (`JSesh_max_embedded_sign_id`). A sign may be a *varian
 Gardiner code, and is then proposed in that code's possibility list
 (`EmbeddedSignPossibilityRepository`). Not a *user sign* (`US1A1`...), which belongs to
 the user's sign folder and is shared by all documents.
+
+### Embedded picture
+
+An SVG drawing stored **in one document**, drawn by `%picture[ref=pic1]`: `pic1`, `pic2`...
+(*document*). `EmbeddedPictureList` (`jsesh.document.pictures`), owned by `MDCDocument`; saved in
+the header (`PicturesHeaderCodec`, format in [manuel-de-codage.md](manuel-de-codage.md) §12) as the
+user's file, base64-encoded, with its size for the JS port. Numbers are never reused; only the
+pictures used are written. The SVG is untrusted: `SvgSanitizer` cleans it, then `SvgPicture` draws
+it with JSVG. Not an [embedded sign](#embedded-sign-text-specific-sign): a picture is not a sign
+(no code in the possibility lists, no ligature zones, colours kept).
 
 ### Gardiner code and phonetic code
 
@@ -664,8 +697,8 @@ of `%insert` or with `honourMaxQuadratWidthInLines` (which scales quadrats *down
 
 ### Render context
 
-Two objects, to be told apart: `JSeshRenderContext` says *what* to draw with (the style and
-the shape repository); `JSeshTechRenderContext` says *where* (the `Graphics2D` font context
+Two objects, to be told apart: `JSeshRenderContext` says *what* to draw with (the style,
+the shape repository and the pictures of the document, `PictureSource`); `JSeshTechRenderContext` says *where* (the `Graphics2D` font context
 and the device scale).
 
 ### Style

@@ -30,6 +30,7 @@ enum TokenType {
   HRULE_WIDE,
   ALPHABETIC_TEXT,
   ZONE,
+  PICTURE,
   QUADRAT,
   INSERT,
   STACK,
@@ -197,6 +198,7 @@ const INITIAL_RULES: Rule[] = [
   { type: TokenType.HRULE_WIDE, match: re("\\{L[0-9]+,[0-9]+\\}") },
   { type: TokenType.ALPHABETIC_TEXT, match: alphabeticText },
   { type: TokenType.ZONE, match: lit("%zone") },
+  { type: TokenType.PICTURE, match: lit("%picture") },
   { type: TokenType.TAB, match: lit("%tab") },
   { type: TokenType.QUADRAT, match: lit("%quadrat") },
   { type: TokenType.INSERT, match: lit("%insert") },
@@ -394,6 +396,8 @@ export class MdcLexer {
         return emit(MdcSymbolCode.TEXT, parseAlphabeticText(text));
       case TokenType.ZONE:
         return emit(MdcSymbolCode.ZONE);
+      case TokenType.PICTURE:
+        return emit(MdcSymbolCode.PICTURE);
       case TokenType.TAB:
         return emit(MdcSymbolCode.TAB);
       case TokenType.QUADRAT:

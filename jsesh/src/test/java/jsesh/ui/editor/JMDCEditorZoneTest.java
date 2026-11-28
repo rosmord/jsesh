@@ -302,6 +302,30 @@ class JMDCEditorZoneTest {
         }
     }
 
+    /// A point just after the cursor at a position: on the item which
+    /// follows it.
+    private static Point2D justAfterCursor(TextGeometry geometry, MDCPosition position) {
+        Line2D line = geometry.cursorAt(position).get().lines().get(0);
+        return new Point2D.Double((line.getX1() + line.getX2()) / 2 + 1, (line.getY1() + line.getY2()) / 2);
+    }
+
+    @Test
+    void aClickReachesAZoneOfAFreeZonePlacedAboveAnEarlierItem() {
+        // The first zone is lower than the second one: the order of the
+        // items of a free zone says nothing about their place.
+        TextGeometry geometry = geometry("%zone[layout=free](%zone[x=0,y=500](A1)-%zone[x=500,y=0](B1-C1))");
+        MDCPosition inSecond = pos(0, 0, 1, 0, 0);
+        assertEquals(inSecond, geometry.positionAt(justAfterCursor(geometry, inSecond)));
+    }
+
+    @Test
+    void aClickOnOverlappingZonesGoesToTheOneOnTop() {
+        // The second zone is drawn over the first one.
+        TextGeometry geometry = geometry("%zone[layout=free](%zone[x=0,y=0](A1-A1)-%zone[x=0,y=0](B1))");
+        MDCPosition inSecond = pos(0, 0, 1, 0, 0);
+        assertEquals(inSecond, geometry.positionAt(justAfterCursor(geometry, inSecond)));
+    }
+
     @Test
     void theViewFollowsEditsInsideAZone() {
         editor.setMDCText("A1-%zone(B1)");

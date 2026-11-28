@@ -35,6 +35,8 @@ enum MdcTokenType {
     ALPHABETIC_TEXT,
     /// `"%zone"`
     ZONE,
+    /// `"%picture"`
+    PICTURE,
     /// `"%tab"`
     TAB,
     /// `"%quadrat"`

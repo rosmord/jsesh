@@ -601,11 +601,12 @@ differences and decisions:
    orientation of its parent by default?~~ Decided, see G.0: yes, it inherits.
 2. Can zones appear inside cartouches (making `Zone` a `BasicItem`)? Not for
    now.
-3. Free placement: where do coordinates live? On each item of a `FREE`
-   zone (new item options?), or does a free zone only accept absolute
-   groups?
-4. Pictures: what is the model element and syntax? How are files embedded or
-   referenced? This also affects `jsesh.io`.
+3. ~~Free placement: where do coordinates live?~~ Decided (2026-11-27), on the
+   current pipeline: `%zone[layout=free]`, whose items (zones and pictures only)
+   carry `x=`, `y=` options. See manuel-de-codage.md §10.5.
+4. ~~Pictures: what is the model element and syntax?~~ Decided (2026-11-27):
+   `%picture[ref=pic1,...]` (`jsesh.model.Picture`), the SVG embedded in the
+   header (`jsesh.document.pictures`, `PicturesHeaderCodec`), drawn with JSVG.
 5. Paged mode: should the page split be a `PageBox` over line ranges (as
    proposed), or stay a separate pass for printing only?
 6. Should the old `org.qenherkhopeshef.viewtoolkit.drawing.*` classes be

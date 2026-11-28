@@ -16,6 +16,7 @@ import java.util.Optional;
 import java.util.TreeMap;
 import java.util.stream.Stream;
 
+import jsesh.document.pictures.PictureRepository;
 import jsesh.document.MDCDocument;
 import jsesh.document.embeddedsigns.EmbeddedSignShapeRepository;
 import jsesh.glyphs.fonts.CompositeHieroglyphShapeRepository;
@@ -129,6 +130,8 @@ public final class ExportFixtures {
                 StandardCharsets.UTF_8);
         Files.writeString(outputDir.resolve("embedded-signs.json"), Json.toJson(exportEmbeddedSigns()),
                 StandardCharsets.UTF_8);
+        Files.writeString(outputDir.resolve("pictures.json"), Json.toJson(exportPictures()),
+                StandardCharsets.UTF_8);
         System.out.println("Exported " + cases.size() + " cases and " + names.size() + " corpus files to " + outputDir);
     }
 
@@ -215,6 +218,48 @@ public final class ExportFixtures {
         for (String name : List.of("default", "columnsRtl", "retrograde")) {
             JSeshStyle variant = name.equals("default") ? style : LAYOUT_VARIANTS.get(name);
             variants.put(name, new LayoutExporter(variant, fonts).export(document.getHieroglyphicText()));
+        }
+        result.put("variants", variants);
+        return result;
+    }
+
+    /// The text of the pictures fixture: a free zone with pictures behind
+    /// zones, a picture in a line, and a missing picture.
+    private static final String PICTURES_TEXT = "%zone[layout=free,frame](%zone[x=150,y=300](i-w-!-A1)"
+            + "-%picture[ref=pic1,x=0,y=0,width=2000]-%zone[x=900,y=100,layout=columns](ra:Z1)"
+            + "-%picture[ref=pic2,x=1200,y=600])-!-A1-%picture[ref=pic2,height=200]-%picture[ref=pic1]-%picture[ref=pic9]";
+
+    /// Two pictures: one with a size in pixels, one with a viewBox only.
+    private static final String[] PICTURES_SVG = {
+            "<svg xmlns='http://www.w3.org/2000/svg' width='400' height='200'>"
+                    + "<rect width='400' height='200' fill='#e0c090'/><circle cx='200' cy='100' r='80' fill='#a05030'/></svg>",
+            "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 60'>"
+                    + "<path d='M 0 60 L 15 0 L 30 60 Z' fill='green'/></svg>" };
+
+    /// A document with pictures, laid out by Java with the pictures of its
+    /// header.
+    private static Map<String, Object> exportPictures() throws IOException {
+        MDCDocument document = new MDCDocument();
+        for (String svg : PICTURES_SVG) {
+            document.getPictures().add(svg.getBytes(StandardCharsets.UTF_8), "Fixture picture");
+        }
+        try {
+            document.setHieroglyphicText(new MDCParserModelGenerator().parse(PICTURES_TEXT));
+        } catch (Exception e) {
+            throw new IOException(e);
+        }
+        String source = new MDCDocumentWriter().toMdC(document);
+        JSeshStyle style = DocumentPreferencesStyleConverter.applyDocumentPreferences(
+                document.getDocumentPreferences(), JSeshStyle.DEFAULT);
+        PictureRepository pictures = new PictureRepository(document.getPictures());
+
+        Map<String, Object> result = new LinkedHashMap<>();
+        result.put("source", source);
+        Map<String, Object> variants = new LinkedHashMap<>();
+        for (String name : List.of("default", "columnsRtl")) {
+            JSeshStyle variant = name.equals("default") ? style : LAYOUT_VARIANTS.get(name);
+            variants.put(name, new LayoutExporter(variant, LayoutExporter.standardFonts(), pictures)
+                    .export(document.getHieroglyphicText()));
         }
         result.put("variants", variants);
         return result;

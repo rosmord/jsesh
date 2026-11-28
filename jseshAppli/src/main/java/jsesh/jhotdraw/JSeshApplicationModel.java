@@ -110,6 +110,11 @@ import jsesh.jhotdraw.actions.text.EditZoneAction;
 import jsesh.jhotdraw.actions.text.ToggleCartoucheFillAction;
 import jsesh.jhotdraw.actions.text.InsertRunningAnnotationAction;
 import jsesh.jhotdraw.actions.text.InsertZoneWithOptionsAction;
+import jsesh.jhotdraw.actions.text.InsertFreeZoneAction;
+import jsesh.jhotdraw.actions.text.InsertPictureAction;
+import jsesh.jhotdraw.actions.text.EditPictureAction;
+import jsesh.jhotdraw.actions.text.PicturesAction;
+import jsesh.jhotdraw.actions.file.ExportPicturesAction;
 import jsesh.jhotdraw.actions.text.InsertElementAction;
 import jsesh.jhotdraw.actions.windows.ToggleGlossaryEditorAction;
 import jsesh.jhotdraw.actions.windows.ToggleGlyphPaletteAction;
@@ -350,6 +355,11 @@ public class JSeshApplicationModel extends DefaultApplicationModel implements JS
             map.put(AddEmbeddedSignAction.ID, new AddEmbeddedSignAction(a, v));
             map.put(ExportEmbeddedSignsAction.ID, new ExportEmbeddedSignsAction(a, v));
             map.put(InsertZoneWithOptionsAction.ID, new InsertZoneWithOptionsAction(a, v));
+            map.put(InsertFreeZoneAction.ID, new InsertFreeZoneAction(a, v));
+            map.put(InsertPictureAction.ID, new InsertPictureAction(a, v));
+            map.put(EditPictureAction.ID, new EditPictureAction(a, v));
+            map.put(PicturesAction.ID, new PicturesAction(a, v));
+            map.put(ExportPicturesAction.ID, new ExportPicturesAction(a, v));
             map.put(InsertRunningAnnotationAction.HAPLOGRAPHY_ID,
                     InsertRunningAnnotationAction.haplography(a, v));
             map.put(InsertRunningAnnotationAction.LACUNA_ID, InsertRunningAnnotationAction.lacuna(a, v));

@@ -45,6 +45,8 @@ import jsesh.model.OptionsMap;
 import jsesh.model.Insert;
 import jsesh.model.Kerning;
 import jsesh.model.Overwrite;
+import jsesh.model.Picture;
+import jsesh.model.PictureParameters;
 import jsesh.model.Stack;
 import jsesh.model.PageBreak;
 import jsesh.model.Philology;
@@ -649,6 +651,9 @@ public class MdCModelWriter {
 		public void visitZone(Zone zone) {
 			ZoneParameters p = zone.getParameters();
 			List<String> options = new ArrayList<>();
+			if (p.free()) {
+				options.add("layout=free");
+			}
 			for (Map.Entry<LayoutSetting, Object> e : p.settings().asMap().entrySet()) {
 				LayoutSetting setting = e.getKey();
 				// The lexer only reads integer option values.
@@ -668,6 +673,10 @@ public class MdCModelWriter {
 			if (p.fill()) {
 				options.add("fill=yes");
 			}
+			if (isInFreeZone(zone)) {
+				addLengthOption(options, "x", p.x());
+				addLengthOption(options, "y", p.y());
+			}
 			write("%zone");
 			if (!options.isEmpty()) {
 				write("[" + String.join(",", options) + "]");
@@ -681,6 +690,34 @@ public class MdCModelWriter {
 		private void addLengthOption(List<String> options, String name, int value) {
 			if (value != ZoneParameters.UNSET) {
 				options.add(name + "=" + value);
+			}
+		}
+
+		/// Is an item placed directly in a free zone (where it has a
+		/// position)?
+		private boolean isInFreeZone(TopItem item) {
+			return item.getParent() instanceof ZoneContent c && c.isFree();
+		}
+
+		/// Writes `%picture[ref=pic1,x=..,y=..,width=..,height=..]`. The
+		/// position is only written in a free zone, and the lengths only when
+		/// they are set.
+		@Override
+		public void visitPicture(Picture picture) {
+			PictureParameters p = picture.getParameters();
+			List<String> options = new ArrayList<>();
+			if (!p.ref().isEmpty()) {
+				options.add("ref=" + p.ref());
+			}
+			if (isInFreeZone(picture)) {
+				addLengthOption(options, "x", p.x());
+				addLengthOption(options, "y", p.y());
+			}
+			addLengthOption(options, "width", p.width());
+			addLengthOption(options, "height", p.height());
+			write("%picture");
+			if (!options.isEmpty()) {
+				write("[" + String.join(",", options) + "]");
 			}
 		}
 

@@ -515,6 +515,36 @@ Both cartouches end up as wide as the larger one, and the signs of the shorter a
 - The cartouche must be the only thing in its quadrat: `<-ra->*A1` is never stretched. In lines whose alignment is ignored (main text when the editor wraps lines to its window), it keeps its natural width.
 - The option exists in the modern and in the old form of the cartouche (`<-...->`, `<1-...-0>`...), not in the other places where `[...]` already means something (philology brackets `[[`, `[{`...).
 
+### 10.5. Free zones and pictures
+
+A *free zone*, `%zone[layout=free]`, doesn't lay out its content in lines or columns. It holds zones and pictures, each one placed at its own position, `x` and `y`. Pictures are SVG drawings stored in the header of the document (see §12), and named by their `ref`:
+
+```
+%zone[layout=free,width=2000,height=1200,frame](
+  %picture[ref=pic1,x=0,y=0,width=2000]
+  -%zone[x=150,y=300](i-w-!-A1)
+  -%zone[x=900,y=100,layout=columns](ra:Z1)
+)
+```
+
+- `x` is the distance from the start edge of the free zone (the left edge, or the right edge in a `dir=rl` free zone), `y` from its top edge. Both are lengths, in percent of a quadrat; an unset one is 0. As the lexer only reads integers, positions can't be negative.
+- `x` and `y` are read on the zones and pictures of a free zone only. Elsewhere, they are ignored and not written.
+- Without `width` or `height`, the free zone is as large as the bounding box of its items (from the origin).
+- The **pictures are drawn behind the zones** of the free zone, whatever their order in the text. Two pictures are drawn in the order of the text. A free zone inside a free zone does the same for its own items.
+- A free zone has no orientation of its own: `layout=free` replaces `lines`/`columns`. Its zones inherit the orientation of its parent, unless they set one. `fill` is ignored on a free zone, and inside it.
+- A free zone only holds zones and pictures. When reading, any other run of items is wrapped in a zone at (0, 0), written back explicitly: `%zone[layout=free](A1-B1-%picture[ref=pic1])` is read as `%zone[layout=free](%zone(A1-B1)-%picture[ref=pic1])`.
+
+`%picture[ref=picN,...]` is a top-level item. Outside a free zone, it sits in its line like a large quadrat.
+
+| Option | Value | Meaning |
+|---|---|---|
+| `ref` | `pic1`, `pic2`... | the picture, in the header |
+| `x`, `y` | length | position, in a free zone |
+| `width` | length | width of the picture |
+| `height` | length | height of the picture |
+
+With `width` and `height`, the picture is scaled to fit in this box, keeping its proportions, and centred in it. With one of them, the other follows from the proportions of the picture. With neither, the picture has its own size (one SVG unit is one point). A picture which isn't in the header is drawn as a crossed grey frame, one quadrat wide and high unless its options give a size.
+
 ## 11. Forms accepted without effect
 
 These forms are not legacy, but they do nothing yet.
@@ -540,6 +570,20 @@ A1-B1-!
 Each header line is `++`, a property name starting with `JSesh_`, a value, and ` +s`. Property names are in `jsesh.model.constants.JSeshInfoConstants`. They hold the document preferences: page direction and orientation, maximum quadrat size, line and column skip, and so on.
 
 The header can also hold signs drawn by the user, used in the text as `sign1`, `sign2`... ("embedded signs"). The appendix [embedded_signs.md](embedded_signs.md) describes how to read them.
+
+It can also hold SVG pictures, used in the text as `%picture[ref=pic1]` (see §10.5):
+
+```
+++JSesh_max_picture_id 2 +s
+++JSesh_picture_pic1 v0 <description> <svg> <rendering> +s
+```
+
+- `v0` is the version of the storage format of the picture; a picture in another version is skipped;
+- `description` is a free description, in UTF-8, base64-encoded, or `-`;
+- `svg` is the user's SVG file, byte for byte, base64-encoded (not compressed);
+- `rendering` is `{"w":...,"h":...}`, base64-encoded: the own size of the picture, in SVG units, as JSesh reads it. It is written for the JavaScript port, which doesn't read the SVG itself. JSesh recomputes it at each writing, and ignores it when reading.
+
+Picture numbers are never reused (`JSesh_max_picture_id`). Only the pictures the text uses are written. As with embedded signs, the SVG is untrusted data: JSesh cleans it before drawing it (`jsesh.document.pictures.SvgSanitizer`: no script, no external resource, no XML external entity).
 
 `00_Documents/formats/jseshHeader.txt` describes a JSON header starting with `++JSESH_FILE`. That format was never implemented.
 
@@ -792,6 +836,7 @@ Initial state, by function. The name on the right is the symbol given to the par
 -- Keywords
 "%zone"  "%quadrat"  "%insert"             ZONE  QUADRAT  INSERT
 "%tab"                                     TAB
+"%picture"                                 PICTURE
 "%haplography"  "%lacuna"                  HAPLOGRAPHY  LACUNA
 "%hkern" "%vkern"                          HKERN  VKERN
 
@@ -920,6 +965,7 @@ topitem  ::= shadedCadrat
            | TOGGLE
            | LINE_END [optionList] | PAGE_END [optionList]
            | ABSOLUTE_TAB | TAB [optionList] | HRULE
+           | PICTURE [optionList]
            | (HAPLOGRAPHY | LACUNA) [optionList] ;
 ```
 

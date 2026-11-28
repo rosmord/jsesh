@@ -45,6 +45,8 @@ import {
   Zone,
   ZoneContent,
   ZONE_UNSET,
+  Picture,
+  pictureSize,
   zoneFills,
   zoneScaleFactor,
   type ZoneParameters,
@@ -83,6 +85,7 @@ import {
 import { hasKerning, kerningOf, KerningPacker } from "./kerning-packer.js";
 import { displayString, TextRun, type TextMeasurer } from "./text.js";
 import { MDCView, Rect, type Point } from "./view.js";
+import { NO_PICTURES, type PictureProvider } from "./pictures.js";
 
 
 /// Everything the layout needs.
@@ -90,6 +93,8 @@ export interface LayoutContext {
   style: JSeshStyle;
   drawer: HieroglyphDrawer;
   measurer: TextMeasurer;
+  /// The pictures of the text (`%picture`); none by default.
+  pictures?: PictureProvider;
 }
 
 /// Builds the view tree of a model element (port of `ViewBuilder`). With
@@ -216,6 +221,7 @@ class Layout {
   private readonly savedZoneStyles: JSeshStyle[] = [];
   private readonly hieroglyphsDrawer: HieroglyphDrawer;
   private readonly measurer: TextMeasurer;
+  readonly pictures: PictureProvider;
   private readonly aux = new LayoutAux(this);
   /// The lengths given by their parents to the zones which fill their line, while they are laid
   /// out again (see [fillZone]): the outer length (frame included) along the lines of the parent.
@@ -228,6 +234,7 @@ class Layout {
     this.style = context.style;
     this.hieroglyphsDrawer = context.drawer;
     this.measurer = context.measurer;
+    this.pictures = context.pictures ?? NO_PICTURES;
     this.currentTextOrientation = this.style.options.textOrientation;
     this.currentTextDirection = this.style.options.textDirection;
     this.centerSigns = this.style.options.smallSignCentered;
@@ -1009,8 +1016,55 @@ class LayoutAux extends ModelElementAdapter {
 
   /// The content of a zone is laid out as a text, in the zone's style (see
   /// [Layout.preLayoutHook]).
-  override visitZoneContent(_content: ZoneContent): void {
-    this.layoutTopItems();
+  override visitZoneContent(content: ZoneContent): void {
+    if (content.isFree) this.layoutFreeItems(content);
+    else this.layoutTopItems();
+  }
+
+  /// Places the items of a free zone (zones and pictures) at their own position, `x` and `y`, in
+  /// percent of a quadrat. The content is as large as the bounding box of the items, from the
+  /// origin. The drawing mirrors right-to-left free zones, so that `x` is the distance from the
+  /// right edge (port of `Layout.layoutFreeItems`).
+  private layoutFreeItems(content: ZoneContent): void {
+    const v = this.l.v;
+    const unit = zoneLengthUnit(this.l.s);
+    let width = 0;
+    let height = 0;
+    for (let i = 0; i < v.numberOfSubviews; i++) {
+      const sub = v.getSubView(i);
+      const item = content.getTopItemAt(i);
+      let x = 0;
+      let y = 0;
+      if (item instanceof Zone || item instanceof Picture) {
+        const p = item.parameters;
+        x = (p.x === ZONE_UNSET ? 0 : p.x) * unit;
+        y = (p.y === ZONE_UNSET ? 0 : p.y) * unit;
+      }
+      sub.resetPos();
+      sub.position = { x, y };
+      width = Math.max(width, x + sub.width);
+      height = Math.max(height, y + sub.height);
+    }
+    v.width = width;
+    v.height = height;
+  }
+
+  /// A picture has the size given by its parameters, or its own size (one SVG unit is one
+  /// point). A picture which can't be found is one quadrat wide and high, unless its parameters
+  /// give a size.
+  override visitPicture(picture: Picture): void {
+    const style = this.l.s;
+    const quadrat = style.geometry.maxCadratHeight;
+    const data = this.l.pictures.picture(picture.ref);
+    const [w, h] = pictureSize(
+      picture.parameters,
+      data?.width ?? quadrat,
+      data?.height ?? quadrat,
+      1,
+      zoneLengthUnit(style),
+    );
+    this.l.v.width = w;
+    this.l.v.height = h;
   }
 
   /// A zone is its content, of natural or fixed size, plus the frame's

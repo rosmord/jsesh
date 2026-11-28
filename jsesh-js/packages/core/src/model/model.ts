@@ -78,6 +78,7 @@ export interface ModelElementVisitor<R = void> {
   visitRunningAnnotation(e: RunningAnnotation): R;
   visitZone(e: Zone): R;
   visitZoneContent(e: ZoneContent): R;
+  visitPicture(e: Picture): R;
 }
 
 /// A visitor whose methods all call [ModelElementAdapter.visitDefault]
@@ -166,6 +167,9 @@ export class ModelElementAdapter implements ModelElementVisitor<void> {
     this.visitDefault(e);
   }
   visitZoneContent(e: ZoneContent): void {
+    this.visitDefault(e);
+  }
+  visitPicture(e: Picture): void {
     this.visitDefault(e);
   }
 }
@@ -1755,6 +1759,14 @@ export interface ZoneParameters {
   /// Does the zone stretch to fill the free space of its line, in its parent
   /// (`fill=yes`)? See [zoneFills].
   readonly fill: boolean;
+  /// Is it a free zone (`layout=free`)? Its content holds zones and pictures,
+  /// each placed at its own `x`, `y`; the pictures are drawn behind the zones.
+  readonly free: boolean;
+  /// The position of the zone in its parent free zone, from the start edge
+  /// (the right edge in right-to-left text), or unset for 0. Ignored elsewhere.
+  readonly x: number;
+  /// The position of the zone in its parent free zone, from the top edge.
+  readonly y: number;
 }
 
 /// Builds zone parameters, normalising the lengths: a scale, a size or a
@@ -1771,6 +1783,9 @@ export function zoneParameters(p: Partial<ZoneParameters> = {}): ZoneParameters 
     separator: positive(p.separator),
     frame: p.frame ?? false,
     fill: p.fill ?? false,
+    free: p.free ?? false,
+    x: nonNegative(p.x),
+    y: nonNegative(p.y),
   };
 }
 
@@ -1779,7 +1794,7 @@ export function zoneParameters(p: Partial<ZoneParameters> = {}): ZoneParameters 
 /// (its width if the parent is in lines, its height if it is in columns)
 /// (port of `ZoneParameters.fills`).
 export function zoneFills(p: ZoneParameters, parentHorizontal: boolean): boolean {
-  return p.fill && (parentHorizontal ? p.width : p.height) === ZONE_UNSET;
+  return p.fill && !p.free && (parentHorizontal ? p.width : p.height) === ZONE_UNSET;
 }
 
 /// The scale of the content of a zone, as a factor (1 for none).
@@ -1830,10 +1845,22 @@ export class Zone extends TopItem {
 
 /// The content of a [Zone]: a text of its own, laid out in lines or columns.
 /// Like [HieroglyphicText], it accepts every [TopItem], other zones included.
+/// The content of a free zone only holds zones and pictures.
 export class ZoneContent extends ModelElement {
   constructor(items: Iterable<TopItem> = []) {
     super();
     for (const item of items) this.addChild(item);
+  }
+
+  /// Is this the content of a free zone (`%zone[layout=free]`)?
+  get isFree(): boolean {
+    const parent = this.parent;
+    return parent instanceof Zone && parent.parameters.free;
+  }
+
+  /// Can an item be placed directly in a free zone? Zones and pictures only.
+  static acceptedInFreeZone(item: TopItem): boolean {
+    return item instanceof Zone || item instanceof Picture;
   }
 
   accept<R>(v: ModelElementVisitor<R>): R {
@@ -1863,6 +1890,100 @@ export class ZoneContent extends ModelElement {
   deepCopy(): ZoneContent {
     const copy = new ZoneContent();
     this.copyChildrenTo(copy);
+    return copy;
+  }
+
+  override followsQuadratDirection(): boolean {
+    return false;
+  }
+}
+
+/// The value of an unset length in [PictureParameters].
+export const PICTURE_UNSET = -1;
+
+/// The settings of a [Picture], `%picture[ref=pic1,x=..,y=..,width=..,height=..]`
+/// (port of `jsesh.model.PictureParameters`). Lengths in percent of a quadrat.
+export interface PictureParameters {
+  /// The code of the picture in the document (`pic1`...).
+  readonly ref: string;
+  /// The position in the parent free zone (ignored elsewhere), or unset for 0.
+  readonly x: number;
+  readonly y: number;
+  /// The size; with one of them only, the other follows the proportions of the
+  /// picture; with neither, the picture has its own size (one SVG unit is one point).
+  readonly width: number;
+  readonly height: number;
+}
+
+/// Builds picture parameters, normalising them: a negative position, or a size
+/// of 0 or less, is [PICTURE_UNSET].
+export function pictureParameters(p: Partial<PictureParameters> = {}): PictureParameters {
+  const positive = (n: number | undefined) => (n !== undefined && n > 0 ? n : PICTURE_UNSET);
+  const nonNegative = (n: number | undefined) => (n !== undefined && n >= 0 ? n : PICTURE_UNSET);
+  return {
+    ref: p.ref ?? "",
+    x: nonNegative(p.x),
+    y: nonNegative(p.y),
+    width: positive(p.width),
+    height: positive(p.height),
+  };
+}
+
+/// The size of a picture (port of `PictureParameters.size`).
+///
+/// @param naturalWidth the own width of the picture.
+/// @param naturalHeight its own height.
+/// @param naturalScale the length of one unit of the natural size.
+/// @param percentUnit the length of one percent of a quadrat.
+/// @returns [width, height].
+export function pictureSize(
+  p: PictureParameters,
+  naturalWidth: number,
+  naturalHeight: number,
+  naturalScale: number,
+  percentUnit: number,
+): [number, number] {
+  if (naturalWidth <= 0 || naturalHeight <= 0) {
+    naturalWidth = 1;
+    naturalHeight = 1;
+  }
+  const ratio = naturalHeight / naturalWidth;
+  if (p.width !== PICTURE_UNSET && p.height !== PICTURE_UNSET) {
+    return [p.width * percentUnit, p.height * percentUnit];
+  } else if (p.width !== PICTURE_UNSET) {
+    const w = p.width * percentUnit;
+    return [w, w * ratio];
+  } else if (p.height !== PICTURE_UNSET) {
+    const h = p.height * percentUnit;
+    return [h / ratio, h];
+  }
+  return [naturalWidth * naturalScale, naturalHeight * naturalScale];
+}
+
+/// A picture, `%picture[ref=pic1,...]`: an SVG drawing stored in the header
+/// of the document (port of `jsesh.model.Picture`). In a free zone, it is
+/// placed at its position and drawn behind the zones; elsewhere, it sits in
+/// its line like a large quadrat.
+export class Picture extends TopItem {
+  constructor(readonly parameters: PictureParameters = pictureParameters()) {
+    super();
+  }
+
+  get ref(): string {
+    return this.parameters.ref;
+  }
+
+  accept<R>(v: ModelElementVisitor<R>): R {
+    return v.visitPicture(this);
+  }
+
+  override containsOnlyOneSign(): boolean {
+    return false;
+  }
+
+  deepCopy(): Picture {
+    const copy = new Picture(this.parameters);
+    this.copyStateTo(copy);
     return copy;
   }
 

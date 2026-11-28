@@ -66,6 +66,10 @@ import {
   ZONE_UNSET,
   TAB_AUTO,
   zoneParameters,
+  DEFAULT_ZONE_PARAMETERS,
+  Picture,
+  PICTURE_UNSET,
+  pictureParameters,
   type BasicItem,
   type ZoneParameters,
 } from "../model/model.js";
@@ -170,8 +174,24 @@ class AstModelBuilder {
             ? RunningAnnotation.filling(item.kind)
             : new RunningAnnotation(item.kind, optionInt(item.options, "size", RunningAnnotation.DEFAULT_PERCENT)),
         ];
-      case "Zone":
-        return [new Zone(zoneParametersOf(item.options), new ZoneContent(this.buildTopItems(item.list)))];
+      case "Zone": {
+        const parameters = zoneParametersOf(item.options);
+        const items = this.buildTopItems(item.list);
+        return [new Zone(parameters, new ZoneContent(parameters.free ? wrapForFreeZone(items) : items))];
+      }
+      case "Picture":
+        // `ref` (the code of the picture), `x`, `y`, `width` and `height`.
+        return [
+          new Picture(
+            pictureParameters({
+              ref: optionString(item.options, "ref", ""),
+              x: optionInt(item.options, "x", PICTURE_UNSET),
+              y: optionInt(item.options, "y", PICTURE_UNSET),
+              width: optionInt(item.options, "width", PICTURE_UNSET),
+              height: optionInt(item.options, "height", PICTURE_UNSET),
+            }),
+          ),
+        ];
       default:
         return this.buildBasicItem(item);
     }
@@ -320,10 +340,38 @@ function lineAlignmentOf(options: AstOptionList): LineAlignment {
 /// see `layout-settings.ts`) and the settings proper to zones: `scale`, `width`,
 /// `height`, `tabgap`, `separator`, `frame` and `fill` (`yes`/`no`). Unknown options and
 /// values are ignored.
+/// The items of a free zone: zones and pictures are kept as they are, and each
+/// run of other items is wrapped in a zone at (0, 0) (port of
+/// `AstModelBuilder.wrapForFreeZone`).
+function wrapForFreeZone(items: TopItem[]): TopItem[] {
+  const result: TopItem[] = [];
+  let run: TopItem[] = [];
+  const flush = () => {
+    if (run.length > 0) result.push(new Zone(DEFAULT_ZONE_PARAMETERS, new ZoneContent(run)));
+    run = [];
+  };
+  for (const item of items) {
+    if (ZoneContent.acceptedInFreeZone(item)) {
+      flush();
+      result.push(item);
+    } else {
+      run.push(item);
+    }
+  }
+  flush();
+  return result;
+}
+
+/// The settings of a zone; `layout=free` makes a free zone, and `x`, `y` are
+/// its position in a parent free zone.
 function zoneParametersOf(options: AstOptionList): ZoneParameters {
   const settings: Record<string, unknown> = {};
   let fill = false;
+  let free = false;
   for (const option of options.options) {
+    if (option.name === "layout" && option.value.nodeType !== "Flag" && option.value.value === "free") {
+      free = true;
+    }
     if (option.name === "fill") {
       // A bare `fill` is read as `fill=yes`.
       fill = option.value.nodeType === "Flag" || (parseFlag(String(option.value.value)) ?? false);
@@ -342,6 +390,9 @@ function zoneParametersOf(options: AstOptionList): ZoneParameters {
     separator: length("separator"),
     frame: hasOption(options, "frame"),
     fill,
+    free,
+    x: length("x"),
+    y: length("y"),
   });
 }
 

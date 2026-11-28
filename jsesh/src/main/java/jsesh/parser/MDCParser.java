@@ -69,6 +69,7 @@ import jsesh.parser.ast.AstDocument;
 import jsesh.parser.ast.AstHBox;
 import jsesh.parser.ast.AstHRule;
 import jsesh.parser.ast.AstHieroglyph;
+import jsesh.parser.ast.AstPicture;
 import jsesh.parser.ast.AstHorizontalListElement;
 import jsesh.parser.ast.AstInnerGroup;
 import jsesh.parser.ast.AstInsert;
@@ -267,7 +268,7 @@ public class MDCParser {
      * topitems ::= ε | topitems optSeparator topitem
      * topitem ::= cadrat optShading | TOGGLE | STARTHIEROGLYPHS | TEXT | TEXTSUPER
      *           | LINEEND optionList? | PAGEEND optionList? | TABSTOP
-     *           | HRULE | zone | TAB optionList?
+     *           | HRULE | zone | TAB optionList? | PICTURE optionList?
      *           | (HAPLOGRAPHY | LACUNA) optionList?
      * </pre>
      * 
@@ -326,6 +327,10 @@ public class MDCParser {
                 }
                 case ZONE:
                     item = parseZone();
+                    break;
+                case PICTURE:
+                    advance();
+                    item = new AstPicture(parseOptOptionList());
                     break;
                 case TAB:
                     advance();

@@ -565,3 +565,10 @@ outlives it and keeps the edge alive. Both are now fully cleaned up.
 **`jsesh.sharedvocabulary`** (added 2026-10-30) is a pure leaf like `signcodes`: the constants that
 the parser's AST and the model both need (insert direction, kerning axis, cartouche part/type, word ending).
 It has no outgoing edge. Its edges in the diagram count import lines; the older edges are unchanged.
+
+**`jsesh.document.pictures`** (added 2026-11-27, SVG pictures and free zones): the pictures of a
+document, their cleaning and their drawing (with the external library JSVG, `com.github.weisj:jsvg`).
+New edges, all downwards and not yet in the diagrams: `doc -> utils` (`jsesh.utils.io.SecureXml`,
+the hardened XML reader, factored out of `SVGSignSource`, which uses it too) and `render -> doc`
+(`JSeshRenderContext.pictureSource()`, the layout and the drawing; that edge already existed).
+`jsesh.model.Picture` only knows the code of its picture, so `model` gains no edge.

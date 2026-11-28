@@ -34,6 +34,7 @@ import jsesh.model.RunningAnnotation;
 import jsesh.model.Tab;
 import jsesh.model.HieroglyphicText;
 import jsesh.model.TopItemState;
+import jsesh.model.Picture;
 import jsesh.model.Zone;
 import jsesh.model.ZoneContent;
 import jsesh.render.context.JSeshRenderContext;
@@ -398,6 +399,10 @@ public abstract class ElementDrawer implements ModelElementVisitor {
 	}
 
 	public void visitZoneContent(ZoneContent content) {
+		// This method intentionnaly left blank.
+	}
+
+	public void visitPicture(Picture picture) {
 		// This method intentionnaly left blank.
 	}
 

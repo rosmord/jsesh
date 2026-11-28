@@ -20,6 +20,8 @@ import org.qenherkhopeshef.graphics.vectorClipboard.EMFTransferable;
 
 import jsesh.document.embeddedsigns.EmbeddedSign;
 import jsesh.document.embeddedsigns.EmbeddedSignShapeRepository;
+import jsesh.document.pictures.EmbeddedPicture;
+import jsesh.document.pictures.EmbeddedPictureList;
 import jsesh.render.style.JSeshStyle;
 import jsesh.ui.export.emf.EmbeddableEMFSimpleDrawer;
 import jsesh.ui.export.pdfExport.PDFDataSaver;
@@ -63,6 +65,9 @@ public class MDCModelTransferable implements Transferable {
     /// The embedded signs the text uses (`sign1`...).
     private final List<EmbeddedSign> embeddedSigns;
 
+    /// The pictures the text uses (`%picture[ref=pic1]`).
+    private final List<EmbeddedPicture> pictures;
+
     private boolean unicodeText = false;
     private boolean unicodeFormatControls = false;
 
@@ -78,7 +83,8 @@ public class MDCModelTransferable implements Transferable {
      * @param renderContext
      *
      * If the text uses signs embedded in its document (found through the
-     * shape repository of the render context), {@link JSeshPasteFlavors#JSeshFragmentFlavor}
+     * shape repository of the render context), or pictures (found through its
+     * picture source), {@link JSeshPasteFlavors#JSeshFragmentFlavor}
      * replaces {@link JSeshPasteFlavors#ListOfTopItemsFlavor} in the flavors.
      */
     public MDCModelTransferable(DataFlavor[] dataFlavors, HieroglyphicText list,
@@ -91,7 +97,10 @@ public class MDCModelTransferable implements Transferable {
         this.jseshRenderContext = renderContext;
         this.embeddedSigns = EmbeddedSignShapeRepository
                 .usedIn(list, renderContext.hieroglyphShapeRepository()).asList();
-        this.dataFlavors = embeddedSigns.isEmpty() ? dataFlavors
+        this.pictures = renderContext.pictureSource().getPictureList()
+                .map(l -> l.restrictedTo(EmbeddedPictureList.usedIn(list)).asList())
+                .orElse(List.of());
+        this.dataFlavors = !needsFragment() ? dataFlavors
                 : Arrays.stream(dataFlavors)
                         .map(f -> JSeshPasteFlavors.ListOfTopItemsFlavor.equals(f)
                                 ? JSeshPasteFlavors.JSeshFragmentFlavor : f)
@@ -127,6 +136,11 @@ public class MDCModelTransferable implements Transferable {
         this.jseshRenderContext = this.jseshRenderContext.copy().jseshStyle(style).build();                
     }
 
+    /// Does the text need the signs or pictures of its document?
+    private boolean needsFragment() {
+        return !embeddedSigns.isEmpty() || !pictures.isEmpty();
+    }
+
     @Override
     public DataFlavor[] getTransferDataFlavors() {
         return dataFlavors;
@@ -147,10 +161,10 @@ public class MDCModelTransferable implements Transferable {
             result = getRtfData();
         } else if (DataFlavor.stringFlavor.equals(flavor)) {
             return getStringData();
-        } else if (JSeshPasteFlavors.ListOfTopItemsFlavor.equals(flavor) && embeddedSigns.isEmpty()) {
+        } else if (JSeshPasteFlavors.ListOfTopItemsFlavor.equals(flavor) && !needsFragment()) {
             return getItemListData();
-        } else if (JSeshPasteFlavors.JSeshFragmentFlavor.equals(flavor) && !embeddedSigns.isEmpty()) {
-            return new JSeshFragment(getItemListData(), embeddedSigns);
+        } else if (JSeshPasteFlavors.JSeshFragmentFlavor.equals(flavor) && needsFragment()) {
+            return new JSeshFragment(getItemListData(), embeddedSigns, pictures);
         } else if (DataFlavor.imageFlavor.equals(flavor)) {
             result = getImageData();
         } else if (JSeshPasteFlavors.MACPictFlavor.equals(flavor)) {

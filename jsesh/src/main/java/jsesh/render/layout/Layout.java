@@ -21,6 +21,7 @@ import jsesh.glyphs.shape.HorizontalGravity;
 import jsesh.glyphs.shape.LigatureZone;
 import jsesh.glyphs.shape.VerticalGravity;
 import jsesh.sharedvocabulary.KerningAxis;
+import jsesh.document.pictures.SvgPicture;
 import jsesh.model.constants.SymbolCodes;
 import jsesh.model.constants.TextDirection;
 import jsesh.model.constants.TextOrientation;
@@ -53,6 +54,9 @@ import jsesh.model.AbsoluteTab;
 import jsesh.model.RunningAnnotation;
 import jsesh.model.Tab;
 import jsesh.model.HieroglyphicText;
+import jsesh.model.Picture;
+import jsesh.model.PictureParameters;
+import jsesh.model.TopItem;
 import jsesh.model.Zone;
 import jsesh.model.ZoneContent;
 import jsesh.model.ZoneParameters;
@@ -1230,10 +1234,68 @@ public class Layout {
 		}
 
 		/// The content of a zone is laid out as a text, in the zone's context
-		/// (see [Layout#preLayoutHook(MDCView)]).
+		/// (see [Layout#preLayoutHook(MDCView)]). The content of a free zone
+		/// is laid out by [#layoutFreeItems(ZoneContent)].
 		@Override
 		public void visitZoneContent(ZoneContent content) {
-			layoutTopItems();
+			if (content.isFree()) {
+				layoutFreeItems(content);
+			} else {
+				layoutTopItems();
+			}
+		}
+
+		/// Places the items of a free zone (zones and pictures) at their own
+		/// position, `x` and `y`, in percent of a quadrat. The content is as
+		/// large as the bounding box of the items, from the origin.
+		///
+		/// As everywhere, the layout places the items from the left; in a
+		/// right-to-left free zone, the drawing mirrors them, so that `x` is
+		/// the distance from the right edge.
+		private void layoutFreeItems(ZoneContent content) {
+			double unit = zoneLengthUnit(renderContext.jseshStyle());
+			double width = 0;
+			double height = 0;
+			for (int i = 0; i < currentView.getNumberOfSubviews(); i++) {
+				MDCView v = currentView.getSubView(i);
+				TopItem item = content.getItemAt(i);
+				double x = 0;
+				double y = 0;
+				if (item instanceof Zone z) {
+					x = z.getParameters().xOrZero() * unit;
+					y = z.getParameters().yOrZero() * unit;
+				} else if (item instanceof Picture picture) {
+					x = picture.getParameters().xOrZero() * unit;
+					y = picture.getParameters().yOrZero() * unit;
+				}
+				v.resetPos();
+				v.getPosition().setLocation(x, y);
+				width = Math.max(width, x + v.getWidth());
+				height = Math.max(height, y + v.getHeight());
+			}
+			currentView.setWidth(width);
+			currentView.setHeight(height);
+		}
+
+		/// A picture has the size given by its parameters (see
+		/// [PictureParameters#size]), or its own size (one SVG unit is one
+		/// point). A picture which can't be found is one quadrat wide and high,
+		/// unless its parameters give a size.
+		@Override
+		public void visitPicture(Picture picture) {
+			JSeshStyle jseshStyle = renderContext.jseshStyle();
+			double quadrat = jseshStyle.geometry().maxCadratHeight();
+			double naturalWidth = quadrat;
+			double naturalHeight = quadrat;
+			Optional<SvgPicture> svg = renderContext.pictureSource().get(picture.getRef());
+			if (svg.isPresent()) {
+				naturalWidth = svg.get().getWidth();
+				naturalHeight = svg.get().getHeight();
+			}
+			double[] size = picture.getParameters().size(naturalWidth, naturalHeight, 1.0,
+					zoneLengthUnit(jseshStyle));
+			currentView.setWidth(size[0]);
+			currentView.setHeight(size[1]);
 		}
 
 		/// A zone is its content, of natural or fixed size, plus the frame's

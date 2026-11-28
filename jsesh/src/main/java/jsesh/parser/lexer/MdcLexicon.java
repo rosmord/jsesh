@@ -103,6 +103,7 @@ public final class MdcLexicon {
                 .rule(MdcTokenType.HRULE_WIDE, hrule('L'))
                 .rule(MdcTokenType.ALPHABETIC_TEXT, alphabeticText())
                 .rule(MdcTokenType.ZONE, literal("%zone"))
+                .rule(MdcTokenType.PICTURE, literal("%picture"))
                 .rule(MdcTokenType.TAB, literal("%tab"))
                 .rule(MdcTokenType.QUADRAT, literal("%quadrat"))
                 .rule(MdcTokenType.INSERT, literal("%insert"))

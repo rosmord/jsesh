@@ -33,6 +33,8 @@ import jsesh.model.Philology;
 import jsesh.model.RunningAnnotation;
 import jsesh.model.SubCadrat;
 import jsesh.model.Superscript;
+import jsesh.model.Picture;
+import jsesh.model.PictureParameters;
 import jsesh.model.Tab;
 import jsesh.model.TextLayoutSettings;
 import jsesh.model.TopItem;
@@ -75,6 +77,7 @@ import jsesh.parser.ast.AstRunningAnnotation;
 import jsesh.parser.ast.AstStartHieroglyphicText;
 import jsesh.parser.ast.AstSubCadrat;
 import jsesh.parser.ast.AstSuperscript;
+import jsesh.parser.ast.AstPicture;
 import jsesh.parser.ast.AstTab;
 import jsesh.parser.ast.AstToggle;
 import jsesh.parser.ast.AstTopItem;
@@ -433,17 +436,36 @@ class AstModelBuilder implements AstVisitor {
         } finally {
             zoneDepth--;
         }
-        push(new Zone(zoneParameters(node.options()), content));
+        ZoneParameters parameters = zoneParameters(node.options());
+        if (parameters.free()) {
+            List<TopItem> items = content.removeItems(0, content.getNumberOfChildren());
+            content = new ZoneContent(ZoneContent.wrapForFreeZone(items));
+        }
+        push(new Zone(parameters, content));
+    }
+
+    /// Reads `ref` (the code of the picture), `x`, `y`, `width` and `height`.
+    @Override
+    public void visitPicture(AstPicture node) {
+        AstOptionList options = node.options();
+        push(new Picture(new PictureParameters(
+                options.getString("ref", ""),
+                options.getInt("x", PictureParameters.UNSET),
+                options.getInt("y", PictureParameters.UNSET),
+                options.getInt("width", PictureParameters.UNSET),
+                options.getInt("height", PictureParameters.UNSET))));
     }
 
     /// Reads the shared layout settings (`layout`, `dir`, `linegap`,
     /// `fitsigns`..., see [LayoutSetting]) and the settings proper to zones:
-    /// `scale`, `width`, `height`, `tabgap`, `separator`, `frame` and `fill`
-    /// (`yes`/`no`). Unknown
-    /// options and values are ignored.
+    /// `scale`, `width`, `height`, `tabgap`, `separator`, `frame`, `fill`
+    /// (`yes`/`no`), and the position in a free zone, `x` and `y`. The value
+    /// `free` of `layout` makes a free zone (which has no orientation of its
+    /// own). Unknown options and values are ignored.
     private static ZoneParameters zoneParameters(AstOptionList options) {
         TextLayoutSettings settings = TextLayoutSettings.INHERIT_ALL;
         boolean fill = false;
+        boolean free = false;
         for (AstOption option : options.options()) {
             String text = switch (option.value()) {
                 case AstOptionValue.Int i -> Integer.toString(i.value());
@@ -453,6 +475,9 @@ class AstModelBuilder implements AstVisitor {
             if (option.name().equals("fill")) {
                 // A bare `fill` is read as `fill=yes`.
                 fill = text == null || LayoutSetting.parseFlag(text).orElse(false);
+            }
+            if (option.name().equals(LayoutSetting.LAYOUT.settingName()) && "free".equals(text)) {
+                free = true;
             }
             Optional<LayoutSetting> setting = LayoutSetting.byName(option.name());
             if (text != null && setting.isPresent()) {
@@ -469,7 +494,10 @@ class AstModelBuilder implements AstVisitor {
                 options.getInt("tabgap", ZoneParameters.UNSET),
                 options.getInt("separator", ZoneParameters.UNSET),
                 options.hasOption("frame"),
-                fill);
+                fill,
+                free,
+                options.getInt("x", ZoneParameters.UNSET),
+                options.getInt("y", ZoneParameters.UNSET));
     }
 
     @Override

@@ -222,6 +222,7 @@ export class MdcParser {
   /// topitems ::= ε | topitems optSeparator topitem
   /// topitem ::= cadrat optShading | TOGGLE | STARTHIEROGLYPHS | TEXT | TEXTSUPER
   ///           | LINEEND optionList? | PAGEEND optionList? | ABSOLUTETAB | TAB optionList?
+  ///           | PICTURE optionList?
   ///           | HRULE | zone | (HAPLOGRAPHY | LACUNA) optionList?
   /// ```
   private parseTopItems(): AstTopItem[] {
@@ -273,6 +274,10 @@ export class MdcParser {
         case S.TAB:
           this.advance();
           item = { nodeType: "Tab", options: this.parseOptOptionList() };
+          break;
+        case S.PICTURE:
+          this.advance();
+          item = { nodeType: "Picture", options: this.parseOptOptionList() };
           break;
         case S.HAPLOGRAPHY:
           item = this.parseRunningAnnotation("HAPLOGRAPHY");

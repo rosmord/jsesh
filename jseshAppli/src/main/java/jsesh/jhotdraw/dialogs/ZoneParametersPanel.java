@@ -35,16 +35,17 @@ import net.miginfocom.swing.MigLayout;
 /// on top of the panel says it once. The shared layout settings are
 /// listed from [LayoutSetting], so that a new one appears here.
 ///
-/// The settings are in two sections: those of the zone itself (its direction,
-/// size, scale and frame), and the layout of its text. The sections are side by
+/// The settings are in two sections: those of the zone itself (free
+/// placement, direction, size, scale, frame and, in a free zone, its
+/// position), and the layout of its text. The sections are side by
 /// side when the screen is wide enough, one above the other otherwise; the
 /// dialog showing the panel (see [jsesh.jhotdraw.utils.JSimpleDialog]) scrolls
 /// when it is still too tall.
 @SuppressWarnings("serial")
 public class ZoneParametersPanel extends JPanel {
 
-    /// A length which can be left unset.
-    private static class OptionalLength {
+    /// A length which can be left unset (also used by [PictureParametersPanel]).
+    static class OptionalLength {
         final JCheckBox enabled = new JCheckBox();
         final JSpinner value;
 
@@ -93,9 +94,23 @@ public class ZoneParametersPanel extends JPanel {
     private final OptionalLength separator = new OptionalLength(5, 1, 1);
     private final JCheckBox frame = new JCheckBox();
     private final JCheckBox fill = new JCheckBox();
+    private final JCheckBox free = new JCheckBox();
+    private final OptionalLength x = new OptionalLength(0, 0, 10);
+    private final OptionalLength y = new OptionalLength(0, 0, 10);
+    /// Is the zone in a free zone (so that its position is shown)?
+    private final boolean inFreeZone;
 
+    /// A panel for a zone which is not in a free zone.
     public ZoneParametersPanel(ZoneParameters parameters) {
+        this(parameters, false);
+    }
+
+    /// @param parameters the settings shown first.
+    /// @param inFreeZone is the zone in a free zone? Its position, `x` and
+    ///        `y`, is then shown; otherwise, it is kept as it is.
+    public ZoneParametersPanel(ZoneParameters parameters, boolean inFreeZone) {
         super(new MigLayout("insets 0"));
+        this.inFreeZone = inFreeZone;
         BundleHelper labels = BundleHelper.getInstance();
         orientation.setRenderer((list, value, index, selected, focus) -> new JLabel(
                 labels.getLabel(value == null ? "zone.inherited" : "zone.orientation." + value.name())));
@@ -103,6 +118,8 @@ public class ZoneParametersPanel extends JPanel {
                 labels.getLabel(value == null ? "zone.inherited" : "zone.direction." + value.name())));
 
         JPanel zoneSection = FormLayoutHelper.section(labels.getLabel("zone.section.zone"));
+        addRow(zoneSection, "zone.free", free);
+        free.addActionListener(e -> orientation.setEnabled(!free.isSelected()));
         addRow(zoneSection, "zone.orientation", orientation);
         addRow(zoneSection, "zone.direction", direction);
         addRow(zoneSection, "zone.scale", scale.panel());
@@ -112,6 +129,10 @@ public class ZoneParametersPanel extends JPanel {
         addRow(zoneSection, "zone.separator", separator.panel());
         addRow(zoneSection, "zone.frame", frame);
         addRow(zoneSection, "zone.fill", fill);
+        if (inFreeZone) {
+            addRow(zoneSection, "zone.x", x.panel());
+            addRow(zoneSection, "zone.y", y.panel());
+        }
 
         JPanel layoutSection = FormLayoutHelper.section(labels.getLabel("zone.section.layout"));
         for (LayoutSetting setting : LayoutSetting.values()) {
@@ -176,12 +197,17 @@ public class ZoneParametersPanel extends JPanel {
         separator.set(p.separator());
         frame.setSelected(p.frame());
         fill.setSelected(p.fill());
+        free.setSelected(p.free());
+        orientation.setEnabled(!p.free());
+        x.set(p.x());
+        y.set(p.y());
     }
 
     /// @return the settings chosen by the user.
     public ZoneParameters getParameters() {
+        // A free zone has no orientation of its own.
         TextLayoutSettings settings = TextLayoutSettings.INHERIT_ALL
-                .withOrientation((TextOrientation) orientation.getSelectedItem())
+                .withOrientation(free.isSelected() ? null : (TextOrientation) orientation.getSelectedItem())
                 .withDirection((TextDirection) direction.getSelectedItem());
         for (Map.Entry<LayoutSetting, OptionalLength> e : lengths.entrySet()) {
             int value = e.getValue().get();
@@ -191,6 +217,6 @@ public class ZoneParametersPanel extends JPanel {
             settings = settings.withFlag(e.getKey(), (Boolean) e.getValue().getSelectedItem());
         }
         return new ZoneParameters(settings, scale.get(), width.get(), height.get(), tabGap.get(),
-                separator.get(), frame.isSelected(), fill.isSelected());
+                separator.get(), frame.isSelected(), fill.isSelected(), free.isSelected(), x.get(), y.get());
     }
 }

@@ -89,7 +89,8 @@ public class PDFDataSaver {
             ).build()
             ;
 
-        JSeshRenderContext localRenderContext = new JSeshRenderContext(myDrawingSpecification, renderContext.hieroglyphShapeRepository());
+        JSeshRenderContext localRenderContext = new JSeshRenderContext(myDrawingSpecification, renderContext.hieroglyphShapeRepository(),
+                renderContext.pictureSource());
 
         ViewBuilder builder = new ViewBuilder();
         MDCView view = builder.buildView(topItemList, localRenderContext, JSeshTechRenderContext.VECTOR_CONTEXT);

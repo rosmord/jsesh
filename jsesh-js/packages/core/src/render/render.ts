@@ -17,6 +17,7 @@ import { applyDocumentPreferences, DEFAULT_STYLE, withStyle, type JSeshStyle, ty
 import { drawSvg, type SvgOptions } from "./svg.js";
 import type { TextMeasurer } from "./text.js";
 import type { MDCView } from "./view.js";
+import { documentPictures, NO_PICTURES, type PictureProvider } from "./pictures.js";
 
 export interface RenderOptions extends SvgOptions {
   /// Where the signs come from (see `@jsesh/glyphs`).
@@ -29,6 +30,9 @@ export interface RenderOptions extends SvgOptions {
   measurer?: TextMeasurer;
   /// Height of a quadrat (that is, of A1), in CSS pixels. It sets `scale`.
   cadratHeight?: number;
+  /// The pictures of the text (`%picture`), when `source` is a [HieroglyphicText]. For a
+  /// JSesh document, the pictures of its header are used.
+  pictures?: PictureProvider;
 }
 
 /// A text laid out, ready to draw.
@@ -38,6 +42,7 @@ export interface LaidOutText {
   view: MDCView;
   drawer: HieroglyphDrawer;
   measurer: TextMeasurer;
+  pictures: PictureProvider;
 }
 
 let defaultMeasurer: TextMeasurer | undefined;
@@ -58,18 +63,21 @@ function isFullStyle(style: JSeshStyle | StyleChanges): style is JSeshStyle {
 }
 
 /// Reads a text (MdC, with an optional JSesh header) and computes its style.
-/// The signs embedded in the header (`sign1`...) are added to the glyphs.
+/// The signs embedded in the header (`sign1`...) are added to the glyphs, and
+/// the pictures of the header (`pic1`...) are used.
 function prepare(
   source: string | HieroglyphicText,
   options: RenderOptions,
-): { text: HieroglyphicText; style: JSeshStyle; glyphs: GlyphProvider } {
+): { text: HieroglyphicText; style: JSeshStyle; glyphs: GlyphProvider; pictures: PictureProvider } {
   let text: HieroglyphicText;
   let style: JSeshStyle = DEFAULT_STYLE;
   let glyphs = options.glyphs;
+  let pictures = options.pictures ?? NO_PICTURES;
   if (typeof source === "string") {
     const document = readMdcDocument(source);
     text = document.text;
     glyphs = withEmbeddedSigns(glyphs, document.embeddedSigns);
+    if (document.pictures !== undefined) pictures = documentPictures(document.pictures);
     if (Object.keys(stripJSeshHeader(source).properties).length > 0) {
       style = applyDocumentPreferences(document.preferences, style);
     }
@@ -79,33 +87,34 @@ function prepare(
   if (options.style !== undefined) {
     style = isFullStyle(options.style) ? options.style : withStyle(style, options.style);
   }
-  return { text, style, glyphs };
+  return { text, style, glyphs, pictures };
 }
 
 /// Lays out a text. The shapes of rotated signs must be loaded (see
 /// [layOutText]).
 export function layOutTextSync(source: string | HieroglyphicText, options: RenderOptions): LaidOutText {
-  const { text, style, glyphs } = prepare(source, options);
-  return layOutPrepared(text, style, glyphs, options);
+  const { text, style, glyphs, pictures } = prepare(source, options);
+  return layOutPrepared(text, style, glyphs, pictures, options);
 }
 
 /// Loads the shapes of the signs of a text, and lays it out.
 export async function layOutText(source: string | HieroglyphicText, options: RenderOptions): Promise<LaidOutText> {
-  const { text, style, glyphs } = prepare(source, options);
+  const { text, style, glyphs, pictures } = prepare(source, options);
   await glyphs.loadShapes(signCodes(text, glyphs));
-  return layOutPrepared(text, style, glyphs, options);
+  return layOutPrepared(text, style, glyphs, pictures, options);
 }
 
 function layOutPrepared(
   text: HieroglyphicText,
   style: JSeshStyle,
   glyphs: GlyphProvider,
+  pictures: PictureProvider,
   options: RenderOptions,
 ): LaidOutText {
   const drawer = new HieroglyphDrawer(glyphs);
   const measurer = options.measurer ?? getDefaultMeasurer();
-  const view = buildView(text, { style, drawer, measurer });
-  return { text, style, view, drawer, measurer };
+  const view = buildView(text, { style, drawer, measurer, pictures });
+  return { text, style, view, drawer, measurer, pictures };
 }
 
 /// Draws a laid out text as SVG.
@@ -113,7 +122,7 @@ export function drawLaidOutText(laidOut: LaidOutText, options: SvgOptions & { ca
   const scale = options.cadratHeight !== undefined ? options.cadratHeight / laidOut.style.geometry.standardSignHeight : options.scale;
   return drawSvg(
     laidOut.view,
-    { style: laidOut.style, drawer: laidOut.drawer, measurer: laidOut.measurer },
+    { style: laidOut.style, drawer: laidOut.drawer, measurer: laidOut.measurer, pictures: laidOut.pictures },
     { ...options, scale },
   );
 }

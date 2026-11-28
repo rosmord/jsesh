@@ -18,6 +18,10 @@ public class JSeshPreferenceKeys {
     /// added from.
     public static final String EMBEDDED_SIGNS_DIRECTORY = "embeddedSignsDirectory";
 
+    /// preference key for the last folder a picture (SVG file) was added
+    /// from.
+    public static final String PICTURES_DIRECTORY = "picturesDirectory";
+
     private JSeshPreferenceKeys() {}
 
 }

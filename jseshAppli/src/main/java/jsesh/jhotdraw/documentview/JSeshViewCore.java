@@ -57,6 +57,9 @@ import jsesh.defaults.HieroglyphResources;
 import jsesh.document.DocumentPreferences;
 import jsesh.document.MDCDocument;
 import jsesh.document.MdCSearchQuery;
+import jsesh.document.pictures.EmbeddedPictureList;
+import jsesh.document.pictures.EmbeddedPictureListChangedEvent;
+import jsesh.document.pictures.PictureRepository;
 import jsesh.document.embeddedsigns.EmbeddedSignList;
 import jsesh.document.embeddedsigns.EmbeddedSignListChangedEvent;
 import jsesh.document.embeddedsigns.EmbeddedSignPossibilityRepository;
@@ -121,10 +124,14 @@ public final class JSeshViewCore {
     /// [#viewShapes].
     private final EmbeddedSignShapeRepository embeddedSignShapes = new EmbeddedSignShapeRepository();
 
+    /// The pictures of the current document (`%picture`).
+    private final PictureRepository pictures = new PictureRepository();
+
     /// The shapes used by this view: the embedded signs, then the global ones.
     private final CompositeHieroglyphShapeRepository viewShapes = new CompositeHieroglyphShapeRepository();
 
-    /// Have the embedded signs changed since the document was loaded or saved?
+    /// Have the embedded signs (or the pictures) changed since the document
+    /// was loaded or saved?
     private boolean embeddedSignsModified = false;
 
     /// Called when the embedded signs change (the owner view updates its
@@ -133,6 +140,13 @@ public final class JSeshViewCore {
     };
 
     private final ObservableEventListener<EmbeddedSignListChangedEvent> embeddedSignsListener = e -> {
+        embeddedSignsModified = true;
+        embeddedSignsObserver.run();
+    };
+
+    /// The pictures are stored with the embedded signs: a change to them is an
+    /// unsaved change too (a new description, a replaced SVG...).
+    private final ObservableEventListener<EmbeddedPictureListChangedEvent> picturesListener = e -> {
         embeddedSignsModified = true;
         embeddedSignsObserver.run();
     };
@@ -180,6 +194,7 @@ public final class JSeshViewCore {
         this.iconFactory = iconFactory;
         viewComponent = new JSeshViewComponent<ZoomInfo>(hieroglyphResources, style, iconFactory);
         messageDefaultColor = viewComponent.getMessageField().getForeground();
+        viewComponent.getEditor().setPictureSource(pictures);
         setCurrentDocument(new MDCDocument());
 
         // Activate the objects
@@ -266,12 +281,15 @@ public final class JSeshViewCore {
         if (mdcDocument != null) {
             mdcDocument.getHieroglyphicTextModel().removeListener(delegatingObserver);
             mdcDocument.getEmbeddedSigns().removeListener(embeddedSignsListener);
+            mdcDocument.getPictures().removeListener(picturesListener);
         }
         mdcDocument = newDocument;
         mdcDocument.getHieroglyphicTextModel().addListener(delegatingObserver);
         mdcDocument.getEmbeddedSigns().addListener(embeddedSignsListener);
+        mdcDocument.getPictures().addListener(picturesListener);
         embeddedSignsModified = false;
         embeddedSignShapes.bind(mdcDocument.getEmbeddedSigns());
+        pictures.bind(mdcDocument.getPictures());
         DocumentPreferences prefs = mdcDocument.getDocumentPreferences();
         JSeshStyle newStyle = JSeshStyleHelper.applyDocumentPreferences(prefs, getEditor().getJSeshStyle());
         getEditor().setJSeshStyle(newStyle);
@@ -587,12 +605,22 @@ public final class JSeshViewCore {
         return mdcDocument.getEmbeddedSigns();
     }
 
-    /// Removes all embedded signs, starting again from `sign1` (for a cleared view).
+    /// The pictures stored in the current document (`pic1`...).
+    public EmbeddedPictureList getPictures() {
+        return mdcDocument.getPictures();
+    }
+
+    /// Removes all embedded signs and pictures, starting again from `sign1`
+    /// and `pic1` (for a cleared view).
     public void clearEmbeddedSigns() {
         mdcDocument.getEmbeddedSigns().removeListener(embeddedSignsListener);
         mdcDocument.setEmbeddedSigns(new EmbeddedSignList());
         mdcDocument.getEmbeddedSigns().addListener(embeddedSignsListener);
         embeddedSignShapes.bind(mdcDocument.getEmbeddedSigns());
+        mdcDocument.getPictures().removeListener(picturesListener);
+        mdcDocument.setPictures(new EmbeddedPictureList());
+        mdcDocument.getPictures().addListener(picturesListener);
+        pictures.bind(mdcDocument.getPictures());
         embeddedSignsModified = false;
     }
 

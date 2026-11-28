@@ -19,11 +19,13 @@ import java.awt.geom.Dimension2D;
 import java.awt.geom.Line2D;
 import java.awt.geom.Path2D;
 import java.awt.geom.Rectangle2D;
+import java.util.Optional;
 
 import jsesh.render.style.JSeshStyle;
 import jsesh.render.style.ShadingMode;
 import jsesh.sharedvocabulary.KerningAxis;
 import jsesh.sharedvocabulary.RunningAnnotationKind;
+import jsesh.document.pictures.SvgPicture;
 import jsesh.model.constants.LexicalSymbolsUtils;
 import jsesh.model.constants.ScriptCode;
 import jsesh.model.constants.SymbolCodes;
@@ -46,6 +48,7 @@ import jsesh.model.RunningAnnotation;
 import jsesh.model.Tab;
 import jsesh.model.TabLine;
 import jsesh.model.TopItemState;
+import jsesh.model.Picture;
 import jsesh.model.Zone;
 import jsesh.model.ZoneParameters;
 import jsesh.render.context.JSeshRenderContext;
@@ -593,6 +596,32 @@ public class DefaultElementDrawer extends ElementDrawer {
                     BasicStroke.CAP_BUTT, BasicStroke.JOIN_MITER, 10.0f, new float[] { (float) dash, (float) dash },
                     0.0f));
             g.draw(new Rectangle2D.Double(0, 0, currentView.getWidth(), currentView.getHeight()));
+        }
+    }
+
+    /// The colour of the frame of a picture which can't be found.
+    private static final Color MISSING_PICTURE_COLOR = new Color(0x99, 0x99, 0x99);
+
+    /// Draws a picture, scaled to fit its view. A picture which can't be
+    /// found (or read) is drawn as a crossed frame.
+    @Override
+    public void visitPicture(Picture picture) {
+        if (postfix) {
+            return;
+        }
+        double w = currentView.getWidth();
+        double h = currentView.getHeight();
+        Optional<SvgPicture> svg = getRenderContext().pictureSource().get(picture.getRef());
+        if (svg.isPresent()) {
+            svg.get().draw(g, w, h);
+        } else {
+            Color old = g.getColor();
+            g.setColor(MISSING_PICTURE_COLOR);
+            g.setStroke(getJSeshStyle().geometry().fineStroke());
+            g.draw(new Rectangle2D.Double(0, 0, w, h));
+            g.draw(new Line2D.Double(0, 0, w, h));
+            g.draw(new Line2D.Double(0, h, w, 0));
+            g.setColor(old);
         }
     }
 

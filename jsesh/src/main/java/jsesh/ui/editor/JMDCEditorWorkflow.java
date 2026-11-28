@@ -84,6 +84,8 @@ import jsesh.model.InnerEdit;
 import jsesh.model.InnerGroup;
 import jsesh.model.Insert;
 import jsesh.model.ItemSequence;
+import jsesh.model.Picture;
+import jsesh.model.PictureParameters;
 import jsesh.model.Ligature;
 import jsesh.model.LineBreak;
 import jsesh.model.LineEnd;
@@ -304,6 +306,10 @@ public class JMDCEditorWorkflow implements MDCCaretChangeListener {
     ///
     /// Zones can't be placed in a cartouche: there, nothing is done.
     ///
+    /// For a free zone, the selected items which can't be placed directly in
+    /// it (all but zones and pictures) are put in zones at (0, 0) (see
+    /// [ZoneContent#wrapForFreeZone(List)]).
+    ///
     /// @param parameters the settings of the new zone.
     /// @return true if the zone was created.
     public boolean addZone(ZoneParameters parameters) {
@@ -311,6 +317,9 @@ public class JMDCEditorWorkflow implements MDCCaretChangeListener {
         MDCPosition minPos = caret.getLocalMinPosition();
         MDCPosition maxPos = caret.getLocalMaxPosition();
         List<TopItem> content = getSelection();
+        if (parameters.free()) {
+            content = ZoneContent.wrapForFreeZone(content);
+        }
         Zone zone = new Zone(parameters, new ZoneContent(content));
         if (!scope.accepts(List.of(zone))) {
             return false;
@@ -352,12 +361,195 @@ public class JMDCEditorWorkflow implements MDCCaretChangeListener {
         int zoneIndex = contentPath[contentPath.length - 2];
         TextScope zoneScope = TextScope.of(Arrays.copyOf(contentPath, contentPath.length - 2));
         ZoneContent oldContent = (ZoneContent) contentScope.resolve(text);
-        Zone newZone = new Zone(parameters, new ZoneContent(oldContent.getItemsBetween(0, oldContent.getNumberOfChildren())));
+        List<TopItem> items = oldContent.getItemsBetween(0, oldContent.getNumberOfChildren());
+        // A zone which becomes free: its other items are put in a zone.
+        boolean wrapped = parameters.free() && !items.stream().allMatch(ZoneContent::acceptedInFreeZone);
+        if (parameters.free()) {
+            items = ZoneContent.wrapForFreeZone(items);
+        }
+        Zone newZone = new Zone(parameters, new ZoneContent(items));
         EditingScope scope = new EditingScope(hieroglyphicTextModel, zoneScope);
         clearMark();
         scope.replaceElement(new MDCPosition(zoneIndex), new MDCPosition(zoneIndex + 1), newZone);
-        // The structure is unchanged: the cursor is still valid.
+        if (wrapped) {
+            // The structure changed: the cursor goes to the end of the zone.
+            int[] path = Arrays.copyOf(contentPath, contentPath.length + 1);
+            path[contentPath.length] = items.size();
+            caret.setInsertPosition(MDCPosition.of(path));
+        } else {
+            // The structure is unchanged: the cursor is still valid.
+            caret.setInsertPosition(cursor);
+        }
+        clearSeparator();
+        return true;
+    }
+
+    /// Is the innermost zone around the cursor placed in a free zone (where it
+    /// has a position, `x` and `y`)?
+    ///
+    /// @return true if the cursor is in a zone whose parent is a free zone.
+    public boolean isZoneAtCaretInFreeZone() {
+        List<Zone> zones = enclosingZones();
+        return !zones.isEmpty() && zones.get(0).getParent() instanceof ZoneContent c && c.isFree();
+    }
+
+    // ---- free zones and pictures ----
+
+    /// Is the cursor directly in a free zone (between its items, not inside
+    /// one of its zones)? Items inserted there are placed at a position.
+    public boolean isCaretInFreeZone() {
+        return caret.getScope().resolve(caret.getModel()) instanceof ZoneContent c && c.isFree();
+    }
+
+    /// Moves an item of a free zone (a zone or a picture): its `x` and `y`
+    /// change by the given amounts, and stay ≥ 0. The change can be undone in
+    /// one step; the cursor and the selection stay where they were (the
+    /// structure of the text doesn't change).
+    ///
+    /// @param item the position of the item in the text (the path of child
+    ///             indices leading to it).
+    /// @param dx   the change of `x`, in percent of a quadrat (positive towards
+    ///             the end edge of the free zone: the right edge, or the left
+    ///             one in right-to-left text).
+    /// @param dy   the change of `y`, in percent of a quadrat (positive
+    ///             downwards).
+    /// @return false if there is no item of a free zone there.
+    public boolean moveFreeItem(MDCPosition item, int dx, int dy) {
+        int[] path = item.getPath();
+        if (path.length == 0) {
+            return false;
+        }
+        HieroglyphicText text = caret.getModel();
+        TextScope parentScope = TextScope.of(Arrays.copyOf(path, path.length - 1));
+        int index = path[path.length - 1];
+        ItemSequence parent;
+        try {
+            parent = parentScope.resolve(text);
+        } catch (RuntimeException e) {
+            return false;
+        }
+        if (!(parent instanceof ZoneContent content) || !content.isFree()
+                || index < 0 || index >= parent.getNumberOfChildren()) {
+            return false;
+        }
+        TopItem moved;
+        if (parent.getItemAt(index) instanceof Zone zone) {
+            ZoneParameters p = zone.getParameters();
+            ZoneContent old = zone.getContent();
+            moved = new Zone(p.withPosition(Math.max(0, p.xOrZero() + dx), Math.max(0, p.yOrZero() + dy)),
+                    new ZoneContent(old.getItemsBetween(0, old.getNumberOfChildren())));
+        } else if (parent.getItemAt(index) instanceof Picture picture) {
+            PictureParameters p = picture.getParameters();
+            moved = picture.withParameters(
+                    p.withPosition(Math.max(0, p.xOrZero() + dx), Math.max(0, p.yOrZero() + dy)));
+        } else {
+            return false;
+        }
+        MDCPosition cursor = caret.getInsertExactPosition();
+        MDCPosition mark = caret.hasMark() ? caret.getMarkPosition() : null;
+        EditingScope scope = new EditingScope(hieroglyphicTextModel, parentScope);
+        scope.replaceElement(new MDCPosition(index), new MDCPosition(index + 1), moved);
         caret.setInsertPosition(cursor);
+        if (mark != null) {
+            caret.setMarkPosition(mark);
+        }
+        clearSeparator();
+        return true;
+    }
+
+    /// Puts the selection in a new free zone (`%zone[layout=free]`), or
+    /// inserts an empty one. See [#addZone(ZoneParameters)].
+    ///
+    /// @return true if the zone was created.
+    public boolean addFreeZone() {
+        return addZone(ZoneParameters.FREE);
+    }
+
+    /// Inserts a picture at the cursor (replacing the selection, if any). In a
+    /// free zone, it is placed at the position of its parameters.
+    ///
+    /// Pictures can't be placed in a cartouche: there, nothing is done.
+    ///
+    /// @param parameters the picture (its `ref`), its position and size.
+    /// @return true if the picture was inserted.
+    public boolean insertPicture(PictureParameters parameters) {
+        possibilitiesHandler.clear();
+        Picture picture = new Picture(parameters);
+        EditingScope scope = scope();
+        if (!scope.accepts(List.of(picture))) {
+            return false;
+        }
+        MDCPosition minPos = caret.getLocalMinPosition();
+        MDCPosition maxPos = caret.getLocalMaxPosition();
+        clearMark();
+        scope.replaceElement(minPos, maxPos, picture);
+        clearSeparator();
+        return true;
+    }
+
+    /// Where the picture concerned by the picture commands is: its scope and
+    /// index.
+    private record PictureLocation(TextScope scope, int index, Picture picture) {
+    }
+
+    /// The picture the picture commands work on: the selection, if it is one
+    /// picture; else the item just before the cursor, if it is a picture; else
+    /// the item just after it.
+    private Optional<PictureLocation> pictureAtCaret() {
+        HieroglyphicText text = caret.getModel();
+        TextScope current = caret.getScope();
+        ItemSequence sequence = current.resolve(text);
+        int min = caret.getLocalMinPosition().getIndex();
+        int max = caret.getLocalMaxPosition().getIndex();
+        List<Integer> candidates = caret.hasSelection()
+                ? (max - min == 1 ? List.of(min) : List.of())
+                : List.of(min - 1, min);
+        for (int i : candidates) {
+            if (i >= 0 && i < sequence.getNumberOfChildren() && sequence.getItemAt(i) instanceof Picture p) {
+                return Optional.of(new PictureLocation(current, i, p));
+            }
+        }
+        return Optional.empty();
+    }
+
+    /// The parameters of the picture around the cursor (see
+    /// [#setPictureParametersAtCaret(PictureParameters)]).
+    ///
+    /// @return the parameters, or empty if there is no picture there.
+    public Optional<PictureParameters> getPictureParametersAtCaret() {
+        return pictureAtCaret().map(l -> l.picture().getParameters());
+    }
+
+    /// Is the picture around the cursor in a free zone (where it has a
+    /// position)?
+    public boolean isPictureAtCaretInFreeZone() {
+        return pictureAtCaret()
+                .map(l -> l.picture().getParent() instanceof ZoneContent c && c.isFree())
+                .orElse(false);
+    }
+
+    /// Changes the picture the picture commands work on: the selection, if it
+    /// is one picture; else the picture just before the cursor; else the one
+    /// just after it. The change can be undone; the cursor and the selection
+    /// stay where they were.
+    ///
+    /// @param parameters the new parameters (`ref`, position and size).
+    /// @return false if there is no picture there.
+    public boolean setPictureParametersAtCaret(PictureParameters parameters) {
+        Optional<PictureLocation> location = pictureAtCaret();
+        if (location.isEmpty()) {
+            return false;
+        }
+        PictureLocation l = location.get();
+        MDCPosition cursor = caret.getInsertExactPosition();
+        MDCPosition mark = caret.hasMark() ? caret.getMarkPosition() : null;
+        EditingScope scope = new EditingScope(hieroglyphicTextModel, l.scope());
+        scope.replaceElement(new MDCPosition(l.index()), new MDCPosition(l.index() + 1),
+                l.picture().withParameters(parameters));
+        caret.setInsertPosition(cursor);
+        if (mark != null) {
+            caret.setMarkPosition(mark);
+        }
         clearSeparator();
         return true;
     }

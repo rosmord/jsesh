@@ -126,7 +126,8 @@ public class PDFExporter {
                                     .topMargin(32.0))
                             .build();
 
-            renderContext = new JSeshRenderContext(actualStyle, renderContext.hieroglyphShapeRepository());
+            renderContext = new JSeshRenderContext(actualStyle, renderContext.hieroglyphShapeRepository(),
+                    renderContext.pictureSource());
 
             ExportData exportData = new ExportData(renderContext,
                     caret, model, scale);
@@ -219,7 +220,7 @@ public class PDFExporter {
                 DocumentException {
 
             this.renderContext = new JSeshRenderContext(fixStyle(renderContext.jseshStyle()),
-                    renderContext.hieroglyphShapeRepository());
+                    renderContext.hieroglyphShapeRepository(), renderContext.pictureSource());
             /*
              * Create various utilitary objects.
              */

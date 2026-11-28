@@ -35,6 +35,10 @@ import jsesh.render.view.MDCView;
 /// quadrat, nor inside a sub-quadrat: there, a cursor would be more
 /// disturbing than useful, and the click is resolved to the gap before or
 /// after the whole quadrat.
+///
+/// In a free zone, the order of the items says nothing about their place: a
+/// click goes to the item under the point, the one drawn on top if several
+/// overlap (as for [FreeItemLocator]).
 final class PositionLocator {
 
     private final PlacedView root;
@@ -70,6 +74,9 @@ final class PositionLocator {
             return scope.positionAt(n);
         }
         Point2D local = found.get();
+        if (sequence.model().placesChildrenFreely()) {
+            return locateInFree(sequence, scope, local, rootPoint);
+        }
 
         // The main idea is that we visit all positions until
         // we see we are too far.
@@ -132,6 +139,27 @@ final class PositionLocator {
         }
         // If nothing was found, chose the last cadrat.
         return scope.positionAt(nested ? gapNearest(sequence, local) : n);
+    }
+
+    /// The position under a point, in a free zone.
+    ///
+    /// The items are placed at their own positions, and may overlap: we look
+    /// for the one under the point, in the order they are drawn, top first.
+    /// A point on no item goes to the end of the zone.
+    private MDCPosition locateInFree(PlacedView sequence, TextScope scope, Point2D local, Point2D rootPoint) {
+        for (int i : FreeItemLocator.topFirst(sequence, true)) {
+            Rectangle2D bounds = sequence.childBounds(i);
+            if (!bounds.contains(local)) {
+                continue;
+            }
+            Optional<PlacedView> inner = sequence.child(i).flatMap(item -> scopeAt(item, rootPoint));
+            if (inner.isPresent()) {
+                return locateIn(inner.get(), rootPoint);
+            }
+            return scope.positionAt(gapOnItem(sequence, i, sequence.subView(i), bounds.getMinX(),
+                    bounds.getMinY(), local));
+        }
+        return scope.positionAt(sequence.model().getNumberOfChildren());
     }
 
     /// For text in columns: the gap in the column a point falls into.

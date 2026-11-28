@@ -51,11 +51,13 @@ import java.awt.Graphics2D;
 import java.awt.Insets;
 import java.awt.Point;
 import java.awt.Rectangle;
+import java.awt.Shape;
 import java.awt.datatransfer.Clipboard;
 import java.awt.datatransfer.DataFlavor;
 import java.awt.datatransfer.StringSelection;
 import java.awt.datatransfer.Transferable;
 import java.awt.datatransfer.UnsupportedFlavorException;
+import java.awt.geom.Point2D;
 import java.awt.geom.Rectangle2D;
 import java.beans.PropertyChangeListener;
 import java.io.IOException;
@@ -76,6 +78,10 @@ import javax.swing.SwingUtilities;
 import org.qenherkhopeshef.observable.ObservableEventListener;
 
 import jsesh.document.embeddedsigns.EmbeddedSignImport;
+import jsesh.document.pictures.EmbeddedPictureImport;
+import jsesh.document.pictures.EmbeddedPictureListChangedEvent;
+import jsesh.document.pictures.PictureRepository;
+import jsesh.document.pictures.PictureSource;
 import jsesh.document.embeddedsigns.EmbeddedSignList;
 import jsesh.document.embeddedsigns.EmbeddedSignShapeRepository;
 import jsesh.ui.clipboard.JSeshFragment;
@@ -84,6 +90,8 @@ import jsesh.ui.clipboard.MDCModelTransferable;
 import jsesh.render.style.GeometrySpecification;
 import jsesh.render.style.JSeshStyle;
 import jsesh.render.style.PageSpecification;
+import jsesh.render.draw.FreeItemLocator;
+import jsesh.render.draw.FreeItemLocator.FreeItem;
 import jsesh.render.draw.PageDecorationDrawer;
 import jsesh.ui.editor.actions.text.EditorShadeAction;
 import jsesh.glyphs.fonts.HieroglyphShapeRepository;
@@ -201,6 +209,14 @@ public class JMDCEditor extends JPanel implements Scrollable {
      */
     private HieroglyphShapeRepository hieroglyphShapeRepository;
 
+    /// The outline of an item of a free zone being moved with the mouse, in
+    /// the root system of the view (see [FreeItemLocator]), or null.
+    private Shape freeMoveOutline;
+
+    /// The pictures of the document (`%picture`), [PictureSource#NONE] by
+    /// default.
+    private PictureSource pictureSource = PictureSource.NONE;
+
     // /**
     // * The code to draw the glyphs from the hieroglyphShapeRepository.
     // *
@@ -250,6 +266,8 @@ public class JMDCEditor extends JPanel implements Scrollable {
     private PropertyChangeListener styleChangeListener = evt -> invalidateView();
 
     private ObservableEventListener<HieroglyphShapeRepositoryChangedEvent> shapeRepositoryListener = evt -> invalidateView();
+
+    private final ObservableEventListener<EmbeddedPictureListChangedEvent> pictureListener = evt -> invalidateView();
 
     /**
      * Icon factory for building menus.
@@ -478,6 +496,30 @@ public class JMDCEditor extends JPanel implements Scrollable {
         return workflow;
     }
 
+    /// A point of the component (in pixels), in the root system of the view
+    /// of the text (see [FreeItemLocator]).
+    Point2D toViewPoint(Point p) {
+        return new Point2D.Double(p.x / getScale(), p.y / getScale());
+    }
+
+    /// The item of a free zone (zone or picture) drawn on top at a point of
+    /// the component.
+    ///
+    /// @param p a point of the component, in pixels.
+    /// @return the item, or empty if there is none.
+    Optional<FreeItem> freeItemAt(Point p) {
+        return new FreeItemLocator(getView()).itemAt(toViewPoint(p));
+    }
+
+    /// Shows (or hides, with null) the outline of an item of a free zone being
+    /// moved with the mouse.
+    ///
+    /// @param outline the outline, in the root system of the view, or null.
+    void setFreeMoveOutline(Shape outline) {
+        this.freeMoveOutline = outline;
+        repaint();
+    }
+
     /**
      * Moves cursor to screen position p.
      *
@@ -565,6 +607,14 @@ public class JMDCEditor extends JPanel implements Scrollable {
         JSeshStyle cursorStyle = getRenderContext().jseshStyle();
         new TextGeometry(getView(), cursorStyle).cursorAt(getMDCCaret())
                 .ifPresent(cursor -> cursor.paint(g2d, cursorStyle));
+        if (freeMoveOutline != null) {
+            // An item of a free zone being moved with the mouse.
+            float dash = (float) (4 / scale);
+            g2d.setColor(cursorStyle.painting().cursorColor());
+            g2d.setStroke(new BasicStroke((float) (1.5 / scale), BasicStroke.CAP_BUTT, BasicStroke.JOIN_MITER, 10f,
+                    new float[] { dash, dash }, 0f));
+            g2d.draw(freeMoveOutline);
+        }
 
         if (caretChanged) {
             // Disarm caret change updates.
@@ -905,15 +955,18 @@ public class JMDCEditor extends JPanel implements Scrollable {
 
     }
 
-    /// Pastes text with its embedded signs. The signs are added only if the
-    /// text could be inserted. Without embedded signs in this editor, the
-    /// codes are pasted as they are.
+    /// Pastes text with its embedded signs and pictures. They are added only
+    /// if the text could be inserted. Without embedded signs (or pictures) in
+    /// this editor, the codes are pasted as they are.
     private void pasteFragment(JSeshFragment fragment) {
         Optional<EmbeddedSignImport> plan = EmbeddedSignShapeRepository
                 .find(getRenderContext().hieroglyphShapeRepository())
                 .map(fragment::adaptTo);
+        Optional<EmbeddedPictureImport> picturePlan = pictureSource.getPictureList()
+                .map(fragment::adaptPicturesTo);
         if (workflow.insertElements(fragment.items())) {
             plan.ifPresent(EmbeddedSignImport::commit);
+            picturePlan.ifPresent(EmbeddedPictureImport::commit);
         }
     }
 
@@ -1309,7 +1362,28 @@ public class JMDCEditor extends JPanel implements Scrollable {
      * @return
      */
     public JSeshRenderContext getRenderContext() {
-        return new JSeshRenderContext(getJSeshStyle(), hieroglyphShapeRepository);
+        return new JSeshRenderContext(getJSeshStyle(), hieroglyphShapeRepository, pictureSource);
+    }
+
+    /// The pictures this editor draws (`%picture`).
+    public PictureSource getPictureSource() {
+        return pictureSource;
+    }
+
+    /// Sets where this editor finds the pictures of its text (`%picture`).
+    /// When it is a [PictureRepository], the view is laid out again whenever
+    /// its pictures change.
+    ///
+    /// @param newSource the pictures, or null for none.
+    public void setPictureSource(PictureSource newSource) {
+        if (pictureSource instanceof PictureRepository r && isDisplayable()) {
+            r.removeListener(pictureListener);
+        }
+        pictureSource = newSource == null ? PictureSource.NONE : newSource;
+        if (pictureSource instanceof PictureRepository r && isDisplayable()) {
+            r.addListener(pictureListener);
+        }
+        invalidateView();
     }
 
     /// The render context used to build the editor's own view: the document's
@@ -1329,7 +1403,7 @@ public class JMDCEditor extends JPanel implements Scrollable {
         // The display is optimised for reading, not WYSIWYG: the lines are not aligned.
         JSeshStyle style = getJSeshStyle().copy().geometry(g -> g.wrapWidth(wrapWidth))
                 .options(o -> o.ignoreLineAlignment(true)).build();
-        return new JSeshRenderContext(style, hieroglyphShapeRepository);
+        return new JSeshRenderContext(style, hieroglyphShapeRepository, pictureSource);
     }
 
     /// The wrapping width implied by the component's size, in layout units.
@@ -1426,6 +1500,9 @@ public class JMDCEditor extends JPanel implements Scrollable {
             LOGGER.info(() -> "registering listener " + this);
             hieroglyphShapeRepository.addListener(shapeRepositoryListener);
         }
+        if (pictureSource instanceof PictureRepository r) {
+            r.addListener(pictureListener);
+        }
     }
 
     /**
@@ -1442,6 +1519,9 @@ public class JMDCEditor extends JPanel implements Scrollable {
         if (hieroglyphShapeRepository != null) {
             LOGGER.info(() -> "unregistering listener " + this);
             hieroglyphShapeRepository.removeListener(shapeRepositoryListener);
+        }
+        if (pictureSource instanceof PictureRepository r) {
+            r.removeListener(pictureListener);
         }
         super.removeNotify();
     }

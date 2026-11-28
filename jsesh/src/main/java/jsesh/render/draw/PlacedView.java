@@ -141,6 +141,12 @@ final class PlacedView {
                 && local.getY() < view.getInternalHeight();
     }
 
+    /// @return a copy of the transformation from the local system to the
+    ///         root system.
+    AffineTransform toRootTransform() {
+        return new AffineTransform(toRoot);
+    }
+
     /// A point of the local system, in the root system.
     Point2D toRoot(Point2D point) {
         return toRoot.transform(point, null);
