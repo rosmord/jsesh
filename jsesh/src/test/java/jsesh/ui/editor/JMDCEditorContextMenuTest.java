@@ -20,6 +20,7 @@ import org.junit.jupiter.api.Test;
 
 import jsesh.document.HieroglyphicTextModel;
 import jsesh.model.MDCPosition;
+import jsesh.model.TextScope;
 
 /// The context menu of the editor: what a right-click does to the cursor and
 /// the selection, and the test of a sign for the sign commands.
@@ -73,6 +74,36 @@ class JMDCEditorContextMenuTest {
         editor.showContextMenu(middleOf(1));
         assertEquals(1, calls);
         assertTrue(editor.hasSelection());
+    }
+
+    /// The middle of a view, as a mouse position (as in `JMDCEditorMouseTest`).
+    ///
+    /// @param path the child indices of the view.
+    private Point middleOfView(int... path) {
+        jsesh.render.view.MDCView view = editor.getView();
+        java.awt.geom.AffineTransform toRoot = new java.awt.geom.AffineTransform(view.getAffineTransform());
+        for (int i : path) {
+            Rectangle2D bounds = view.getSubViewBounds(i);
+            view = view.getSubView(i);
+            toRoot.translate(bounds.getMinX(), bounds.getMinY());
+            toRoot.concatenate(view.getAffineTransform());
+        }
+        java.awt.geom.Point2D p = toRoot.transform(
+                new java.awt.geom.Point2D.Double(view.getInternalWidth() / 2, view.getInternalHeight() / 2), null);
+        return new Point((int) Math.round(p.getX() * editor.getScale()),
+                (int) Math.round(p.getY() * editor.getScale()));
+    }
+
+    @Test
+    void rightClickInsideASelectionInAZoneKeepsIt() {
+        withProvider("A1-%zone(B1-B2-B3)-A2");
+        TextScope zone = TextScope.of(1, 0);
+        editor.getWorkflow().setCursor(zone.positionAt(0));
+        editor.getWorkflow().setMark(zone.positionAt(3));
+        assertTrue(editor.hasSelection());
+        editor.showContextMenu(middleOfView(1, 0, 1));
+        assertEquals(1, calls);
+        assertTrue(editor.hasSelection(), "the selection in the zone is kept");
     }
 
     @Test

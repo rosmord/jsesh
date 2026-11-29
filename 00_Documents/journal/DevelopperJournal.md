@@ -74,6 +74,7 @@ This file, which contains the fonts, is currently a jar file, containing the svg
   - A right-click outside the selection moves the cursor first; inside, the selection is kept, so that the commands act on it.
   - `jseshAppli`: `EditorContextMenu`, installed in `JSeshApplicationModel#initView`. Sections: sign, group, zone, clipboard; all are actions of the menu bar.
   - Tests: `JMDCEditorContextMenuTest` (provider returning null, so no screen is needed).
+  - Fixed: a right-click inside a selection *in a zone* (or a cartouche) cleared it. The test compared the click with the top-level ends of the selection, which are both the zone's position; it now works in the scope of the selection (`MDCCaret#getScope`, local positions).
   - Not tried in the running app.
 
 ## 2026-11-24

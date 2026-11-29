@@ -100,6 +100,7 @@ import jsesh.ui.editor.arrows.ArrowKeyPolicy;
 import jsesh.ui.editor.arrows.ArrowKeyPreferences;
 import jsesh.model.ListOfTopItems;
 import jsesh.model.MDCPosition;
+import jsesh.model.TextScope;
 import jsesh.model.HieroglyphicText;
 import jsesh.glyphs.possibilities.Possibility;
 import jsesh.io.mdc.MdcTextHelper;
@@ -399,11 +400,18 @@ public class JMDCEditor extends JPanel implements Scrollable {
         if (pos == null) {
             return false;
         }
-        MDCPosition a = caret.getInsertPosition();
-        MDCPosition b = caret.getMarkPosition();
-        MDCPosition min = a.compareTo(b) <= 0 ? a : b;
-        MDCPosition max = a.compareTo(b) <= 0 ? b : a;
-        return pos.compareTo(min) >= 0 && pos.compareTo(max) <= 0;
+        // Compare in the scope of the selection: inside a zone or a cartouche,
+        // the top-level positions of both ends are the same.
+        TextScope scope = caret.getScope();
+        if (!scope.contains(pos)) {
+            return false;
+        }
+        int index = scope.localIndexOf(pos);
+        int min = caret.getLocalMinPosition().getIndex();
+        int max = caret.getLocalMaxPosition().getIndex();
+        // A gap may be one of the ends; an item (index of the gap before it)
+        // must be one of those selected.
+        return scope.isGap(pos) ? min <= index && index <= max : min <= index && index < max;
     }
 
     /**
