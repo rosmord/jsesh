@@ -38,7 +38,8 @@ public class GenericExportAction extends AbstractCoreViewAction {
 
     private void genericExport(JSeshViewCore v) {
         if (!v.hasSelection()) {
-                v.selectCurrentPage();
+                // The page of the whole text, even if the cursor is in a zone.
+                v.selectCurrentTextPage();
             }
             exporter.setDirectory(getCurrentDirectory());
             exporter.setOriginalDocumentFile(getURI());

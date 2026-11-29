@@ -735,6 +735,12 @@ public final class JSeshViewCore {
     }
 
 
+    /// Selects the page of the whole text around the cursor, even when the
+    /// cursor is inside a zone or a cartouche.
+    public void selectCurrentTextPage() {
+        getEditor().getWorkflow().selectCurrentTextPage();
+    }
+
     /**
      * Select the current page. 
      */

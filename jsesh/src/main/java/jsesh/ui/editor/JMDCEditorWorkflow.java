@@ -2339,6 +2339,18 @@ public class JMDCEditorWorkflow implements MDCCaretChangeListener {
         caret.setMarkPosition(scope.toTextPosition(limits.get(1)));
     }
 
+    /// Selects the page of the whole text around the cursor, even when the
+    /// cursor is inside a zone or a cartouche (unlike [#selectCurrentPage()],
+    /// which selects the page of the current scope). Used by the exports,
+    /// which can only export top items.
+    public void selectCurrentTextPage() {
+        possibilitiesHandler.clear();
+        List<MDCPosition> limits = hieroglyphicTextModel
+                .getPageLimitsAround(caret.getInsert().getTopLevelPosition());
+        caret.setInsertPosition(limits.get(0));
+        caret.setMarkPosition(limits.get(1));
+    }
+
     public void selectCurrentPage() {
         possibilitiesHandler.clear();
         EditingScope scope = scope();

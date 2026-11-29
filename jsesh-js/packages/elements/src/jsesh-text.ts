@@ -22,7 +22,7 @@
 /// Events: `jsesh-render` once the text is displayed, `jsesh-error` if it
 /// could not be (with the error as `detail`).
 
-import type { StyleChanges } from "@jsesh/core";
+import type { StyleChanges, SvgSignAnnotationOptions } from "@jsesh/core";
 import { drawLaidOutText } from "@jsesh/core";
 import { layOutInPage } from "./config.js";
 
@@ -38,6 +38,8 @@ export class JSeshTextElement extends HTMLElement {
     "orientation",
     "centered",
     "glyphs-url",
+    "sign-annotations",
+    "sign-modifiers",
   ];
 
   private readonly root: ShadowRoot;
@@ -110,6 +112,26 @@ export class JSeshTextElement extends HTMLElement {
     };
   }
 
+  /// The sign annotations asked by `sign-annotations` (a space-separated
+  /// list among `code`, `sid`, `ending`, `grammar` and `zone`; empty for
+  /// `code sid zone`) and `sign-modifiers` (exported modifiers, e.g.
+  /// `det, ?=doubtful`). Undefined if neither attribute is present.
+  private signAnnotations(): SvgSignAnnotationOptions | undefined {
+    const annotations = this.getAttribute("sign-annotations");
+    const modifiers = this.getAttribute("sign-modifiers");
+    if (annotations === null && modifiers === null) return undefined;
+    const words = (annotations ?? "").toLowerCase().split(/\s+/).filter((w) => w !== "");
+    const all = annotations !== null && words.length === 0 ? ["code", "sid", "zone"] : words;
+    return {
+      code: all.includes("code"),
+      sid: all.includes("sid"),
+      ending: all.includes("ending"),
+      grammar: all.includes("grammar"),
+      zone: all.includes("zone"),
+      exportedModifiers: modifiers ?? "",
+    };
+  }
+
   private cadratHeight(): number {
     const attribute = Number.parseFloat(this.getAttribute("cadrat-height") ?? "");
     if (Number.isFinite(attribute) && attribute > 0) return attribute;
@@ -126,7 +148,12 @@ export class JSeshTextElement extends HTMLElement {
         glyphsUrl: this.getAttribute("glyphs-url") ?? undefined,
       });
       if (generation !== this.generation) return;
-      const svg = drawLaidOutText(laidOut, { cadratHeight: this.cadratHeight(), title: mdc, idPrefix: this.idPrefix });
+      const svg = drawLaidOutText(laidOut, {
+        cadratHeight: this.cadratHeight(),
+        title: mdc,
+        idPrefix: this.idPrefix,
+        signAnnotations: this.signAnnotations(),
+      });
       this.root.innerHTML = `<style>${STYLE}</style>${svg}`;
       this.dispatchEvent(new CustomEvent("jsesh-render"));
     } catch (error) {

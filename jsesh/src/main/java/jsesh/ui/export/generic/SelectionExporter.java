@@ -21,6 +21,7 @@ import jsesh.model.HieroglyphicText;
 import jsesh.render.context.JSeshRenderContext;
 import jsesh.render.context.JSeshTechRenderContext;
 import jsesh.render.draw.PageDecorationDrawer;
+import jsesh.render.draw.SignAnnotator;
 import jsesh.render.draw.ViewDrawer;
 import jsesh.render.view.MDCView;
 import jsesh.render.view.ViewBuilder;
@@ -42,6 +43,9 @@ public class SelectionExporter {
     private Color background;
 
     private boolean clearBeforeDrawing = true;
+
+    /// Annotations of the signs (for SVG); null for none.
+    private SignAnnotator signAnnotator = null;
 
     /**
      * @param exportData
@@ -149,6 +153,18 @@ public class SelectionExporter {
         this.clearBeforeDrawing = clearBeforeDrawing;
     }
 
+    /// The annotator used for signs, or null.
+    public SignAnnotator getSignAnnotator() {
+        return signAnnotator;
+    }
+
+    /// Sets the annotator used for signs (see [ViewDrawer#setSignAnnotator(SignAnnotator)]).
+    ///
+    /// @param signAnnotator the annotator, or null for none (the default).
+    public void setSignAnnotator(SignAnnotator signAnnotator) {
+        this.signAnnotator = signAnnotator;
+    }
+
     // -------------------------------------------------------------------------------------------------
     // Private methods.
 
@@ -178,6 +194,7 @@ public class SelectionExporter {
             g2d.translate(0, -i * (double) page.pageStride());
             ViewDrawer drawer = new ViewDrawer();
             drawer.setShadeAfter(false);
+            drawer.setSignAnnotator(signAnnotator);
             drawer.draw(g2d, renderContext, techRenderContext, view);
             // Page number and title, in the margins.
             g2d.setColor(style.painting().blackColor());
@@ -213,6 +230,7 @@ public class SelectionExporter {
         // Prepare to draw.
         ViewDrawer drawer = new ViewDrawer();
         drawer.setShadeAfter(false);
+        drawer.setSignAnnotator(signAnnotator);
 
         // draw !
         drawer.draw(g2d, renderContext, techRenderContext, view);

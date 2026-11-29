@@ -6,7 +6,6 @@
 /// Writes the document model as Manuel de Codage: port of
 /// `jsesh.io.mdc.MdCModelWriter` (JSESH1 dialect).
 
-import { formatLayoutSetting, layoutSettingKind, setLayoutSettings } from "../model/layout-settings.js";
 import {
   cartoucheTypeCode,
   closeCodeForPhilology,
@@ -24,7 +23,7 @@ import {
   PageBreak,
   TopItemState,
   Zone,
-  ZONE_UNSET,
+  zoneMdcOptions,
   type AbsoluteGroup,
   type BasicItemList,
   type Cadrat,
@@ -295,25 +294,9 @@ class ModelWriter implements ModelElementVisitor<void> {
 
   /// Writes `%zone[options](content)`, with only the options which are set.
   visitZone(zone: Zone): void {
-    const p = zone.parameters;
-    const options: string[] = [];
-    for (const [name, value] of setLayoutSettings(p.settings)) {
-      // The lexer only reads integer option values.
-      const written = layoutSettingKind(name) === "LENGTH" ? Math.round(value as number) : value;
-      options.push(name + "=" + formatLayoutSetting(name, written));
-    }
-    const lengths: [string, number][] = [
-      ["scale", p.scale],
-      ["width", p.width],
-      ["height", p.height],
-      ["tabgap", p.tabGap],
-      ["separator", p.separator],
-    ];
-    for (const [name, value] of lengths) if (value !== ZONE_UNSET) options.push(name + "=" + value);
-    if (p.frame) options.push("frame");
-    if (p.fill) options.push("fill=yes");
+    const options = zoneMdcOptions(zone.parameters);
     this.write("%zone");
-    if (options.length > 0) this.write("[" + options.join(",") + "]");
+    if (options !== "") this.write("[" + options + "]");
     this.write("(");
     zone.content.accept(this);
     this.write(")");

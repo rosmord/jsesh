@@ -647,41 +647,15 @@ public class MdCModelWriter {
 		/// set.
 		@Override
 		public void visitZone(Zone zone) {
-			ZoneParameters p = zone.getParameters();
-			List<String> options = new ArrayList<>();
-			for (Map.Entry<LayoutSetting, Object> e : p.settings().asMap().entrySet()) {
-				LayoutSetting setting = e.getKey();
-				// The lexer only reads integer option values.
-				Object value = setting.kind() == LayoutSetting.Kind.LENGTH
-						? (double) Math.round((Double) e.getValue())
-						: e.getValue();
-				options.add(setting.settingName() + "=" + setting.format(value));
-			}
-			addLengthOption(options, "scale", p.scale());
-			addLengthOption(options, "width", p.width());
-			addLengthOption(options, "height", p.height());
-			addLengthOption(options, "tabgap", p.tabGap());
-			addLengthOption(options, "separator", p.separator());
-			if (p.frame()) {
-				options.add("frame");
-			}
-			if (p.fill()) {
-				options.add("fill=yes");
-			}
+			String options = zone.getParameters().toMdcOptions();
 			write("%zone");
 			if (!options.isEmpty()) {
-				write("[" + String.join(",", options) + "]");
+				write("[" + options + "]");
 			}
 			write("(");
 			zone.getContent().accept(this);
 			write(")");
 			wantsMinus = true;
-		}
-
-		private void addLengthOption(List<String> options, String name, int value) {
-			if (value != ZoneParameters.UNSET) {
-				options.add(name + "=" + value);
-			}
 		}
 
 		@Override
