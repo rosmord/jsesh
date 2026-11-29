@@ -52,6 +52,14 @@ This file, which contains the fonts, is currently a jar file, containing the svg
   - Still two levels deep: the cartouche variants, until the inspector exists.
   - New labels in English and French only. In other languages, the new submenus fall back to English.
   - Not tried in the running app.
+- **Phase 2 done: merged dialogs.** File is now Import ▸, Export…, Export Again, Quick PDF Export, Document Settings…, Document Resources…, Text Library ▸.
+  - *Export…* (`ExportDialogAction`, `ExportFormatChooser`, `ExportFormat`): the user chooses a format from a list, where each format has a line saying what it's good for; then the format's own dialog opens, as before. The folder of Quick PDF Export is shown and changed there.
+  - *Export Again* (`ExportAgainAction`): the last format, remembered in the preferences (`lastExportFormat`), and shown in the name of the entry. The options are still asked: exporting without any dialog would mean reworking the five exporter APIs. For the same reason, Quick PDF Export stays as it is.
+  - Export as JPEG or PNG leaves the menus, but Mod-Shift-B is now bound on the window (`JSeshApplicationModel#bindShortcutInWindow`).
+  - *Document Settings…* (`DocumentSettingsAction`, `DocumentSettingsPresenter`): three tabs, Layout, Pages and Model, built from the two existing presenters (which now expose `getPanel()`). It replaces Document Properties, Pagination, the Document Format submenu, Set as Model and Use Model preferences. "Reset to the Model" only fills the dialog, so nothing changes before Ok or Apply. `JSeshView#setJSeshStyle` fires `DOCUMENT_INFO_PROPERTY`, like the old direction and orientation setters.
+  - *Document Resources…* (`DocumentResourcesAction`, `DocumentResourcesDialog`): two tabs, Text-Specific Signs and Sign Ids. The list of the old dialog is now `EmbeddedSignsPanel` (in `jsesh`); `EmbeddedSignsDialog` keeps its API and wraps it. `addTab` is there for the pictures of `svg-include`.
+  - The old actions are still in the action maps, out of the menus. To sort out with Find Command (phase 3).
+  - Not tried in the running app.
 
 ## 2026-11-24
 

@@ -36,6 +36,7 @@ package jsesh.jhotdraw;
 import java.awt.Component;
 import java.awt.datatransfer.DataFlavor;
 import java.io.File;
+import java.util.Optional;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -43,6 +44,8 @@ import java.nio.file.Paths;
 
 import javax.swing.Action;
 import javax.swing.ActionMap;
+import javax.swing.JComponent;
+import javax.swing.KeyStroke;
 import javax.swing.JOptionPane;
 import javax.swing.filechooser.FileFilter;
 
@@ -89,6 +92,11 @@ import jsesh.jhotdraw.actions.file.ExportAsBitmapAction;
 import jsesh.jhotdraw.actions.file.ExportAsHTMLAction;
 import jsesh.jhotdraw.actions.file.ExportAsPDFAction;
 import jsesh.jhotdraw.actions.file.ExportAsRTFAction;
+import jsesh.jhotdraw.actions.file.ExportFormat;
+import jsesh.jhotdraw.actions.file.ExportAgainAction;
+import jsesh.jhotdraw.actions.file.ExportDialogAction;
+import jsesh.jhotdraw.actions.file.DocumentResourcesAction;
+import jsesh.jhotdraw.actions.file.DocumentSettingsAction;
 import jsesh.jhotdraw.actions.file.ExportTextLibraryAction;
 import jsesh.jhotdraw.actions.file.TextLibraryAction;
 import jsesh.jhotdraw.actions.file.NewFromTemplateAction;
@@ -225,6 +233,26 @@ public class JSeshApplicationModel extends DefaultApplicationModel implements JS
         // TODO: the following should be handled by initWithResources.
         // TODO: Which means moving the corresponding data to JSeshApplicationBase.
         jSeshView.setMDCModelTransferableBroker(transferableBroker); // Might be performed by initWithResources
+        // Export as JPEG or PNG is no longer in the menus (see File ▸ Export…),
+        // but keeps its shortcut.
+        bindShortcutInWindow(a, v, ExportAsBitmapAction.ID);
+    }
+
+    /// Makes the shortcut of an action work in the window of a view, for an
+    /// action which is not in the menus (the shortcut of a menu item only works
+    /// through the menu).
+    ///
+    /// @param a        the application.
+    /// @param v        the view.
+    /// @param actionID the id of the action, in the action map of the view.
+    private static void bindShortcutInWindow(Application a, View v, String actionID) {
+        Action action = a.getActionMap(v).get(actionID);
+        if (action == null || !(action.getValue(Action.ACCELERATOR_KEY) instanceof KeyStroke key)) {
+            return;
+        }
+        JComponent component = v.getComponent();
+        component.getInputMap(JComponent.WHEN_IN_FOCUSED_WINDOW).put(key, actionID);
+        component.getActionMap().put(actionID, action);
     }
 
     /*
@@ -333,6 +361,10 @@ public class JSeshApplicationModel extends DefaultApplicationModel implements JS
                     jseshView));
             map.put(QuickPDFSelectExportFolderAction.ID,
                     new QuickPDFSelectExportFolderAction(a));
+            map.put(ExportDialogAction.ID, new ExportDialogAction(a, v));
+            map.put(ExportAgainAction.ID, new ExportAgainAction(a, v));
+            map.put(DocumentSettingsAction.ID, new DocumentSettingsAction(a, v));
+            map.put(DocumentResourcesAction.ID, new DocumentResourcesAction(a, v));
 
             map.put(AddToGlossaryAction.ID, new AddToGlossaryAction(a, jseshView, jseshApplicationCore.getMdcIconFactory()));
             map.put(NumberSignsAction.ID, new NumberSignsAction(a, jseshView));
@@ -480,6 +512,27 @@ public class JSeshApplicationModel extends DefaultApplicationModel implements JS
 
     public void setQuickPDFExportFolder(File folder) {
         jseshApplicationCore.setQuickPDFExportFolder(folder);
+    }
+
+    /// Name of the property fired when the format of the last export changes.
+    public static final String LAST_EXPORT_FORMAT_PROPERTY = "lastExportFormat";
+
+    /// The format of the last export done with the Export dialog.
+    ///
+    /// @return the format, or nothing if no export was done yet.
+    public Optional<ExportFormat> getLastExportFormat() {
+        return ExportFormat.fromName(jseshApplicationCore.getLastExportFormat());
+    }
+
+    /// Remembers the format of the last export (it's saved with the
+    /// preferences), and tells the listeners of
+    /// [#LAST_EXPORT_FORMAT_PROPERTY].
+    ///
+    /// @param format the format.
+    public void setLastExportFormat(ExportFormat format) {
+        ExportFormat old = getLastExportFormat().orElse(null);
+        jseshApplicationCore.setLastExportFormat(format.name());
+        firePropertyChange(LAST_EXPORT_FORMAT_PROPERTY, old, format);
     }
 
     @Override

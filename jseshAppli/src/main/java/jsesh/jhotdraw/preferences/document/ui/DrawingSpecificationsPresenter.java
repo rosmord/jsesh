@@ -39,6 +39,7 @@ import java.util.Map;
 
 import javax.swing.JCheckBox;
 import javax.swing.JFormattedTextField;
+import javax.swing.JPanel;
 
 import jsesh.document.DocumentPreferences;
 import jsesh.jhotdraw.utils.JSimpleDialog;
@@ -134,6 +135,13 @@ public class DrawingSpecificationsPresenter {
 		prefs = prefs.withUseLinesForShading(form.getUseLinesForShadingCheckBox().isSelected());
 		prefs = prefs.withUseUnderlineForRed(form.getUnderlineRedCheckBox().isSelected());
 		return DocumentPreferencesStyleConverter.applyDocumentPreferences(prefs, original);
+	}
+
+	/// The form, to show it in a larger dialog (see [DocumentSettingsPresenter]).
+	///
+	/// @return the panel of the form.
+	public JPanel getPanel() {
+		return form.getPanel();
 	}
 
 	public int showDialog(Component parent) {

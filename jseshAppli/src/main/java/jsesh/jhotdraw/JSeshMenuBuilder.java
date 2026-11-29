@@ -60,35 +60,23 @@ import jsesh.ui.editor.actions.text.EditorSignShadeAction;
 import jsesh.jhotdraw.actions.BundleHelper;
 import jsesh.jhotdraw.actions.JSeshApplicationActionsID;
 import jsesh.jhotdraw.actions.edit.AddToGlossaryAction;
-import jsesh.jhotdraw.actions.edit.NumberSignsAction;
-import jsesh.jhotdraw.actions.edit.RemoveSignIdsAction;
 import jsesh.jhotdraw.actions.edit.FindInFolderAction;
 import jsesh.jhotdraw.actions.edit.InsertNextLineNumberAction;
 import jsesh.jhotdraw.actions.edit.InsertShortTextAction;
 import jsesh.jhotdraw.actions.edit.SelectCopyPasteConfigurationAction;
-import jsesh.jhotdraw.actions.file.ApplySavedStyleAction;
-import jsesh.jhotdraw.actions.file.EditDocumentPreferencesAction;
-import jsesh.jhotdraw.actions.file.EditPaginationAction;
-import jsesh.jhotdraw.actions.file.ExportAsBitmapAction;
-import jsesh.jhotdraw.actions.file.ExportAsHTMLAction;
-import jsesh.jhotdraw.actions.file.ExportAsPDFAction;
-import jsesh.jhotdraw.actions.file.ExportAsRTFAction;
 import jsesh.jhotdraw.actions.file.ExportTextLibraryAction;
 import jsesh.jhotdraw.actions.file.TextLibraryAction;
 import jsesh.jhotdraw.actions.file.NewFromTemplateAction;
-import jsesh.jhotdraw.actions.file.ImportNewSignAction;
 import jsesh.jhotdraw.actions.file.ImportPDFAction;
 import jsesh.jhotdraw.actions.file.ImportRTFAction;
 import jsesh.jhotdraw.actions.file.QuickPDFExportAction;
-import jsesh.jhotdraw.actions.file.QuickPDFSelectExportFolderAction;
-import jsesh.jhotdraw.actions.file.UpdateNewDocumentStyleAction;
-import jsesh.jhotdraw.actions.format.*;
+import jsesh.jhotdraw.actions.file.DocumentResourcesAction;
+import jsesh.jhotdraw.actions.file.DocumentSettingsAction;
+import jsesh.jhotdraw.actions.file.ExportAgainAction;
+import jsesh.jhotdraw.actions.file.ExportDialogAction;
 import jsesh.jhotdraw.actions.help.JSeshHelpAction;
 import jsesh.jhotdraw.actions.help.JSeshTutorialsAction;
-import jsesh.jhotdraw.actions.text.AddEmbeddedSignAction;
 import jsesh.jhotdraw.actions.text.EditGroupAction;
-import jsesh.jhotdraw.actions.text.EmbeddedSignsAction;
-import jsesh.jhotdraw.actions.file.ExportEmbeddedSignsAction;
 import jsesh.jhotdraw.actions.text.EditZoneAction;
 import jsesh.jhotdraw.actions.text.ToggleCartoucheFillAction;
 import jsesh.jhotdraw.actions.text.InsertRunningAnnotationAction;
@@ -103,8 +91,6 @@ import jsesh.jhotdraw.actions.windows.ToggleGlossaryEditorAction;
 import jsesh.jhotdraw.actions.windows.ToggleGlyphPaletteAction;
 import jsesh.jhotdraw.constants.AdditionalSymbols;
 import jsesh.jhotdraw.documentview.JSeshView;
-import jsesh.model.constants.TextDirection;
-import jsesh.model.constants.TextOrientation;
 
 import org.jhotdraw_7_6.app.Application;
 import org.jhotdraw_7_6.app.DefaultMenuBuilder;
@@ -126,6 +112,10 @@ import org.jhotdraw_7_6.app.action.edit.PasteAction;
 /// - **Format**: what changes the look of the selection (size, rotation,
 ///   colour, shading, philological markup around the selection, sign flags);
 /// - **Group**: the structure of quadrats and zones.
+///
+/// In File, the formats of export, the settings of the document and its
+/// resources are each one entry, which opens a dialog: *Export…*, *Document
+/// Settings…*, *Document Resources…*.
 ///
 /// Menus have at most one level of submenus, except the cartouche variants
 /// (until the inspector exists).
@@ -366,43 +356,19 @@ public class JSeshMenuBuilder extends DefaultMenuBuilder {
                 importMenu.add(map.get(ImportRTFAction.ID));
                 fileMenu.add(importMenu);
 
-                JMenu exportMenu = bundle.configure(new JMenu(), "file.export");
-                addToMenu(exportMenu, app, jSeshView, ExportAsBitmapAction.ID);
-                addToMenu(exportMenu, app, jSeshView, JSeshApplicationActionsID.EXPORT_WMF);
-                addToMenu(exportMenu, app, jSeshView, JSeshApplicationActionsID.EXPORT_EMF);
-                addToMenu(exportMenu, app, jSeshView, JSeshApplicationActionsID.EXPORT_MACPICT);
-                addToMenu(exportMenu, app, jSeshView, JSeshApplicationActionsID.EXPORT_EPS);
-                addToMenu(exportMenu, app, jSeshView, JSeshApplicationActionsID.EXPORT_SVG);
-                addToMenu(exportMenu, app, jSeshView, ExportAsPDFAction.ID);
-                addToMenu(exportMenu, app, jSeshView, ExportAsRTFAction.ID);
-                addToMenu(exportMenu, app, jSeshView, ExportAsHTMLAction.ID);
-                if (exportMenu.getItemCount() > 0) {
-                        exportMenu.addSeparator();
-                }
-                addToMenu(exportMenu, app, jSeshView, QuickPDFExportAction.ID);
-                addToMenu(exportMenu, app, jSeshView, QuickPDFSelectExportFolderAction.ID);
-                addIfNotEmpty(fileMenu, exportMenu);
+                // One entry for all the export formats; Quick PDF Export keeps its own
+                // entry, for its shortcut. Export as JPEG or PNG keeps its shortcut
+                // through the window (see JSeshApplicationModel#initView).
+                addToMenu(fileMenu, app, jSeshView, ExportDialogAction.ID);
+                addToMenu(fileMenu, app, jSeshView, ExportAgainAction.ID);
+                addToMenu(fileMenu, app, jSeshView, QuickPDFExportAction.ID);
 
-                // The document's settings.
+                // The document's settings, and what it stores besides its text.
                 if (view != null) {
                         fileMenu.addSeparator();
-                        addToMenu(fileMenu, app, jSeshView, EditDocumentPreferencesAction.ID);
-                        addToMenu(fileMenu, app, jSeshView, EditPaginationAction.ID);
-                        fileMenu.add(buildFormatMenu(app, jSeshView));
+                        addToMenu(fileMenu, app, jSeshView, DocumentSettingsAction.ID);
+                        addToMenu(fileMenu, app, jSeshView, DocumentResourcesAction.ID);
                 }
-
-                // What the document stores besides its text: text-specific signs, sign ids.
-                JMenu resourcesMenu = bundle.configure(new JMenu(), "file.documentResources");
-                addToMenu(resourcesMenu, app, jSeshView, EmbeddedSignsAction.ID);
-                addToMenu(resourcesMenu, app, jSeshView, AddEmbeddedSignAction.ID);
-                addToMenu(resourcesMenu, app, jSeshView, ImportNewSignAction.ID);
-                addToMenu(resourcesMenu, app, jSeshView, ExportEmbeddedSignsAction.ID);
-                if (view != null) {
-                        resourcesMenu.addSeparator();
-                        addToMenu(resourcesMenu, app, jSeshView, NumberSignsAction.ID);
-                        addToMenu(resourcesMenu, app, jSeshView, RemoveSignIdsAction.ID);
-                }
-                addIfNotEmpty(fileMenu, resourcesMenu);
 
                 JMenu libraryMenu = bundle.configure(new JMenu(), "file.textLibraryMenu");
                 addToMenu(libraryMenu, app, jSeshView, TextLibraryAction.ID);
@@ -411,69 +377,6 @@ public class JSeshMenuBuilder extends DefaultMenuBuilder {
                         fileMenu.addSeparator();
                         fileMenu.add(libraryMenu);
                 }
-        }
-
-        /**
-         * Build the Menu for document format.
-         * <p>
-         * This is a rather complex menu, with specific types of buttons (and a
-         * button group in one case). It ends with the "model" document settings
-         * (the settings used for new documents).
-         *
-         * @param app
-         * @param jSeshView
-         * @return
-         */
-        private JMenu buildFormatMenu(Application app, JSeshView jSeshView) {
-                JMenu documentFormat;
-                documentFormat = BundleHelper.getInstance().configure(new JMenu(),
-                                "format");
-
-                /**
-                 * Add the actions to the map...
-                 */
-                ButtonGroup orientationGroup = new ButtonGroup();
-
-                JRadioButtonMenuItem horizontalButton = new JRadioButtonMenuItem(
-                                new SetDocumentOrientationAction(app, jSeshView,
-                                                TextOrientation.HORIZONTAL));
-                JRadioButtonMenuItem verticalButton = new JRadioButtonMenuItem(
-                                new SetDocumentOrientationAction(app, jSeshView,
-                                                TextOrientation.VERTICAL));
-                orientationGroup.add(horizontalButton);
-                orientationGroup.add(verticalButton);
-                documentFormat.add(horizontalButton);
-                documentFormat.add(verticalButton);
-
-                documentFormat.addSeparator();
-                ButtonGroup directionGroup = new ButtonGroup();
-
-                JRadioButtonMenuItem leftToRightButton = new JRadioButtonMenuItem(
-                                new SetDocumentDirectionAction(app, jSeshView,
-                                                TextDirection.LEFT_TO_RIGHT));
-                JRadioButtonMenuItem rightToLeftButton = new JRadioButtonMenuItem(
-                                new SetDocumentDirectionAction(app, jSeshView,
-                                                TextDirection.RIGHT_TO_LEFT));
-                directionGroup.add(leftToRightButton);
-                directionGroup.add(rightToLeftButton);
-                documentFormat.add(leftToRightButton);
-                documentFormat.add(rightToLeftButton);
-                documentFormat.addSeparator();
-
-                JCheckBoxMenuItem centeredMenuItem = new JCheckBoxMenuItem(
-                                new CenterSmallSignsAction(app, jSeshView));
-                documentFormat.add(centeredMenuItem);
-
-                documentFormat.addSeparator();
-                Action setAsModel = app.getActionMap(jSeshView).get(UpdateNewDocumentStyleAction.ID);
-                if (setAsModel != null) {
-                        documentFormat.add(setAsModel);
-                }
-                Action applyModel = app.getActionMap(jSeshView).get(ApplySavedStyleAction.ID);
-                if (applyModel != null) {
-                        documentFormat.add(applyModel);
-                }
-                return documentFormat;
         }
 
         @Override

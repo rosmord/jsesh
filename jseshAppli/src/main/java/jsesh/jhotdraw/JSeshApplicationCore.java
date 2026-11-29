@@ -86,6 +86,7 @@ public class JSeshApplicationCore {
      * pdf export folder property name for preferences.
      */
     private static final String QUICK_PDF_EXPORT_DIRECTORY = "quickPdfExportDirectory";
+    private static final String LAST_EXPORT_FORMAT = "lastExportFormat";
 
     /**
      * Folder for exporting small pdf pictures (useful for press release).
@@ -111,6 +112,9 @@ public class JSeshApplicationCore {
      * Base style for <em>new</em> documents.
      */
     private JSeshStyle newDocumentStyle;
+
+    /// See [#getLastExportFormat()].
+    private String lastExportFormat = "";
 
     /**
      * Style for dialogs and widgets.
@@ -260,6 +264,7 @@ public class JSeshApplicationCore {
                         "quickPdf").getAbsolutePath()));
         exportPreferences = ExportPreferences.getFromPreferences(preferences);
         clipboardPreferences = MDCClipboardPreferences.getFromPreferences(preferences);
+        lastExportFormat = preferences.get(LAST_EXPORT_FORMAT, "");
     }
 
     /**
@@ -276,6 +281,7 @@ public class JSeshApplicationCore {
         preferences.put(QUICK_PDF_EXPORT_DIRECTORY, quickPDFExportDirectory.getAbsolutePath());
         exportPreferences.saveToPrefs(preferences);
         clipboardPreferences.saveToPrefs(preferences);
+        preferences.put(LAST_EXPORT_FORMAT, lastExportFormat);
         try {
             preferences.flush();
         } catch (BackingStoreException e) {
@@ -535,7 +541,27 @@ public class JSeshApplicationCore {
      * @param viewCore
      */
     public void updateNewDocumentStyleFrom(JSeshViewCore viewCore) {
-        this.newDocumentStyle = viewCore.getJSeshStyle();
+        setNewDocumentStyle(viewCore.getJSeshStyle());
+    }
+
+    /// Sets the style used for new documents.
+    ///
+    /// @param style the new model.
+    public void setNewDocumentStyle(JSeshStyle style) {
+        this.newDocumentStyle = style;
+    }
+
+    /// The name of the format of the last export done with the Export dialog
+    /// (a `jsesh.jhotdraw.actions.file.ExportFormat`), or the empty string.
+    ///
+    /// @return the name, never null.
+    public String getLastExportFormat() {
+        return lastExportFormat;
+    }
+
+    /// @param formatName the name of the format of the last export.
+    public void setLastExportFormat(String formatName) {
+        this.lastExportFormat = formatName == null ? "" : formatName;
     }
 
     

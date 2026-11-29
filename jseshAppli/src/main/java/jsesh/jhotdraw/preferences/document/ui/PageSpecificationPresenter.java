@@ -7,6 +7,7 @@ import java.util.Optional;
 
 import javax.swing.JFormattedTextField;
 import javax.swing.JOptionPane;
+import javax.swing.JPanel;
 
 import jsesh.jhotdraw.preferences.document.ui.JPageSpecificationEditor.SizeChoice;
 import jsesh.jhotdraw.utils.JSimpleDialog;
@@ -174,6 +175,13 @@ public class PageSpecificationPresenter {
 	// Two decimals are enough, and keep the saved values readable.
 	private static double round(double points) {
 		return Math.round(points * 100) / 100.0;
+	}
+
+	/// The form, to show it in a larger dialog (see [DocumentSettingsPresenter]).
+	///
+	/// @return the panel of the form.
+	public JPanel getPanel() {
+		return form.getPanel();
 	}
 
 	/// Checks the values of the dialog.

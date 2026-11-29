@@ -33,6 +33,7 @@ knowledge of the CeCILL license and that you accept its terms.
  */
 package jsesh.jhotdraw.documentview;
 
+import jsesh.render.style.JSeshStyle;
 import java.awt.BorderLayout;
 import java.awt.Window;
 import java.awt.event.WindowAdapter;
@@ -601,6 +602,15 @@ public class JSeshView extends AbstractView {
 
     public void setTextDirection(TextDirection textDirection) {
         viewCore.setTextDirection(textDirection);
+        firePropertyChange(DOCUMENT_INFO_PROPERTY, false, true);
+    }
+
+    /// Changes the whole style of the document, and tells the actions which
+    /// show its settings (direction, orientation...).
+    ///
+    /// @param style the new style.
+    public void setJSeshStyle(JSeshStyle style) {
+        viewCore.setJSeshStyle(style);
         firePropertyChange(DOCUMENT_INFO_PROPERTY, false, true);
     }
 

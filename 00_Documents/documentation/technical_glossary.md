@@ -37,7 +37,8 @@ is *not* when there is a trap. Entries are alphabetical inside each section.
   fitting, text geometry, device
 - [Editor and user interface](#editor-and-user-interface): document, text model, template,
   workflow, action id, labels, interface scale, nominal size, palette sign height,
-  command finder, context menu, document resources, inspector
+  command finder, context menu, document resources, document settings, inspector,
+  model (document settings)
 - [Project and build](#project-and-build): modules, JS port, fixtures, genuine singletons
 
 ---
@@ -712,10 +713,17 @@ mouse. Today, right-click extends the selection instead. Not to be confused with
 
 ### Document resources
 
-*Proposed, not implemented* (see [ui-design.md](ui-design.md)). The data stored in a
-document besides its text and settings: [embedded signs](#embedded-sign-text-specific-sign),
-pictures (`svg-include`), sign ids. Also the name of the proposed window which manages
-them.
+The data stored in a document besides its text and settings:
+[embedded signs](#embedded-sign-text-specific-sign), pictures (`svg-include`), sign ids.
+Also the name of the window which manages them, *File ▸ Document Resources…*
+(`jsesh.jhotdraw.dialogs.DocumentResourcesDialog`; see [ui-design.md](ui-design.md)).
+
+### Document settings
+
+The settings of one document, as opposed to the application preferences: lines or
+columns, direction, drawing settings (the `JSeshStyle` minus the fonts), page and
+margins. Also the dialog *File ▸ Document Settings…*, which edits them, and where the
+*model* is set.
 
 ### Document, text, and text model
 
@@ -755,6 +763,13 @@ library, which does not depend on FlatLaf).
 
 All user-visible strings live in the `jseshLabels` module, one `labels_xx.properties` per
 language. Add text there, not inline.
+
+### Model (document settings)
+
+The document settings given to new documents ("Set as Model" in older versions).
+Saved in the preferences. Not to be confused with the document model
+(`jsesh.model`), nor with a [template](#template-template-header), which is a whole
+document to start from.
 
 ### Nominal size
 

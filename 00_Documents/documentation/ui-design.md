@@ -1,6 +1,6 @@
 # JSesh user interface: a revised design
 
-*Status: proposal (2026-11-29). Phase 1 (menu reorganisation) is implemented; see §10.*
+*Status: proposal (2026-11-29). Phases 1 (menu reorganisation) and 2 (merged dialogs) are implemented; see §10.*
 
 ## 1. Why
 
@@ -380,6 +380,37 @@ Each phase can be delivered on its own, and gets its entry in the developer jour
 2. **Merged dialogs**: Export…, Export Again, Document Settings…, Document Resources…,
    built from the existing panels. `svg-include` plugs its pictures into Document
    Resources.
+   *Done (2026-11-29).* File now reads: Import ▸, Export…, Export Again, Quick PDF
+   Export, ─, Document Settings…, Document Resources…, ─, Text Library ▸. Differences
+   with §6:
+   - **Export…** is a first step only: the choice of the format, each with a line on
+     what it's good for. The options and the file are then asked by the format's own
+     dialog, as before. Turning each option dialog into a panel of one dialog means
+     reworking the five exporter APIs of `jsesh.ui.export`; it's left for later.
+   - **Export Again** reuses the last format chosen in Export… (remembered in the
+     preferences), and its name says which ("Export Again as PDF"). It skips the
+     choice of the format, but not the format's dialog, which opens filled with the
+     previous values. A real "no question" re-export needs the same exporter work.
+   - So **Quick PDF Export** stays, with Mod-Shift-F1: it's the only export with no
+     dialog at all. Its folder is shown and changed in the Export dialog; *Select
+     Quick PDF Export Folder* is no longer in the menus.
+   - **Export as JPEG or PNG** keeps Mod-Shift-B. Since it's no longer a menu item,
+     the shortcut is bound on the window (`JSeshApplicationModel#initView`).
+   - **Document Settings…** has three tabs: *Layout* (lines or columns, direction,
+     centring of small signs, then the drawing settings), *Pages*, *Model* ("Use
+     These Settings for New Documents", "Reset to the Model"). Nothing changes in the
+     document before Ok or Apply; "Reset to the Model" only fills the dialog.
+     Switching between lines and columns, or the direction, now takes a dialog: the
+     toolbar of phase 6 is meant to give them back as one click.
+   - **Document Resources…** has two tabs: *Text-Specific Signs* (the old dialog,
+     now `EmbeddedSignsPanel`, plus Import new Sign below a separator, since it
+     adds the sign to the user's folder, not to the document) and *Sign Ids*.
+     `DocumentResourcesDialog#addTab` is where `svg-include` adds its *Pictures* tab.
+   - The old actions (Document Properties, Pagination, Set as Model, Use Model
+     preferences, Text-Specific Signs, Add from SVG, Export as SVG, Number Signs,
+     Remove Sign Ids, the export formats) are still in the action maps, out of the
+     menus. Phase 3 (Find Command) will decide which ones it lists; the others can
+     then be removed.
 3. **Find Command**, with synonyms, and the *Where did my menu go?* help page.
 4. **Context menu**, with the right-click / Shift-click change in
    `MDCEditorMouseAndFocusController`.
