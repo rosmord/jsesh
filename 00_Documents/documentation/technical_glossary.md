@@ -754,10 +754,12 @@ paths are written down; the current places are read from the menu bar.
 
 ### Inspector
 
-*Proposed, not implemented* (see [ui-design.md](ui-design.md)). A hideable side panel of
-the document window, whose sections follow the selection (sign, group, cartouche, zone,
-picture, philology). Its buttons call the same actions as the menus. Not the "Sign
-Description" tab of the hieroglyphic palette.
+*View ▸ Inspector* (Mod-Alt-I, `jsesh.jhotdraw.documentview.InspectorPanel`): a side
+panel on the right of the editor, hidden at first. Its sections follow what the commands
+would act on: *Sign* and *Group* when there is a sign, *Zone* in a zone (its settings,
+edited in place), and the *Cartouches* and *Philological markup* grids, always there.
+Its buttons call the same actions as the menus. Not the "Sign Description" tab of the
+hieroglyphic palette.
 
 ### Interface scale
 

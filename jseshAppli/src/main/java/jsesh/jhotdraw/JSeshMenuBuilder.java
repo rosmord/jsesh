@@ -89,6 +89,7 @@ import jsesh.jhotdraw.actions.view.TogglePageLimitsAction;
 import jsesh.jhotdraw.actions.view.ToggleTabsAction;
 import jsesh.jhotdraw.actions.view.ToggleZoneLimitsAction;
 import jsesh.jhotdraw.actions.view.ToggleWrapLinesAction;
+import jsesh.jhotdraw.actions.view.ToggleInspectorAction;
 import jsesh.jhotdraw.actions.windows.ToggleGlossaryEditorAction;
 import jsesh.jhotdraw.actions.windows.ToggleGlyphPaletteAction;
 import jsesh.jhotdraw.constants.AdditionalSymbols;
@@ -142,6 +143,11 @@ public class JSeshMenuBuilder extends DefaultMenuBuilder {
                         m.add(new JCheckBoxMenuItem(new ToggleTabsAction(app, view)));
                         m.add(new JCheckBoxMenuItem(new TogglePageLimitsAction(app, view)));
                         m.add(new JCheckBoxMenuItem(new ToggleWrapLinesAction(app, view)));
+                        Action inspector = app.getActionMap(view).get(ToggleInspectorAction.ID);
+                        if (inspector != null) {
+                                m.addSeparator();
+                                m.add(new JCheckBoxMenuItem(inspector));
+                        }
                         Action innerCursor = app.getActionMap(view).get(ActionsID.TOGGLE_INNER_CURSOR);
                         if (innerCursor != null) {
                                 m.addSeparator();

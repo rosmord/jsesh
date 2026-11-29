@@ -108,6 +108,9 @@ import jsesh.jhotdraw.actions.help.JSeshHelpAction;
 import jsesh.jhotdraw.actions.help.JSeshTutorialsAction;
 import jsesh.jhotdraw.actions.help.MenuChangesAction;
 import jsesh.jhotdraw.documentview.EditorContextMenu;
+import jsesh.jhotdraw.documentview.InspectorPanel;
+import jsesh.jhotdraw.documentview.JSeshViewComponent;
+import jsesh.jhotdraw.actions.view.ToggleInspectorAction;
 import jsesh.jhotdraw.actions.edit.FindCommandAction;
 import jsesh.jhotdraw.actions.text.AddEmbeddedSignAction;
 import jsesh.jhotdraw.actions.text.EditGroupAction;
@@ -236,6 +239,15 @@ public class JSeshApplicationModel extends DefaultApplicationModel implements JS
         bindShortcutInWindow(a, v, ExportAsBitmapAction.ID);
         // Right-click opens a context menu; Shift-click extends the selection.
         jSeshView.getEditor().setContextMenuProvider(new EditorContextMenu(a, v));
+        // The inspector, on the right of the editor (View ▸ Inspector).
+        JSeshViewComponent<?> component = jSeshView.getViewComponent();
+        component.setInspector(new InspectorPanel(a, v, jSeshView.getEditor()).inScrollPane());
+        if (jseshApplicationCore.isInspectorVisible()) {
+            component.setInspectorVisible(true);
+        }
+        if (a.getActionMap(v).get(ToggleInspectorAction.ID) instanceof ToggleInspectorAction toggle) {
+            toggle.updateState();
+        }
     }
 
     /// Makes the shortcut of an action work in the window of a view, for an
@@ -361,6 +373,7 @@ public class JSeshApplicationModel extends DefaultApplicationModel implements JS
             map.put(DocumentSettingsAction.ID, new DocumentSettingsAction(a, v));
             map.put(DocumentResourcesAction.ID, new DocumentResourcesAction(a, v));
             map.put(FindCommandAction.ID, new FindCommandAction(a, v));
+            map.put(ToggleInspectorAction.ID, new ToggleInspectorAction(a, v));
 
             map.put(AddToGlossaryAction.ID, new AddToGlossaryAction(a, jseshView, jseshApplicationCore.getMdcIconFactory()));
             map.put(NumberSignsAction.ID, new NumberSignsAction(a, jseshView));

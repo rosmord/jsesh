@@ -87,6 +87,7 @@ public class JSeshApplicationCore {
      */
     private static final String QUICK_PDF_EXPORT_DIRECTORY = "quickPdfExportDirectory";
     private static final String LAST_EXPORT_FORMAT = "lastExportFormat";
+    private static final String INSPECTOR_VISIBLE = "inspectorVisible";
 
     /**
      * Folder for exporting small pdf pictures (useful for press release).
@@ -115,6 +116,9 @@ public class JSeshApplicationCore {
 
     /// See [#getLastExportFormat()].
     private String lastExportFormat = "";
+
+    /// See [#isInspectorVisible()].
+    private boolean inspectorVisible = false;
 
     /**
      * Style for dialogs and widgets.
@@ -265,6 +269,7 @@ public class JSeshApplicationCore {
         exportPreferences = ExportPreferences.getFromPreferences(preferences);
         clipboardPreferences = MDCClipboardPreferences.getFromPreferences(preferences);
         lastExportFormat = preferences.get(LAST_EXPORT_FORMAT, "");
+        inspectorVisible = preferences.getBoolean(INSPECTOR_VISIBLE, false);
     }
 
     /**
@@ -282,6 +287,7 @@ public class JSeshApplicationCore {
         exportPreferences.saveToPrefs(preferences);
         clipboardPreferences.saveToPrefs(preferences);
         preferences.put(LAST_EXPORT_FORMAT, lastExportFormat);
+        preferences.putBoolean(INSPECTOR_VISIBLE, inspectorVisible);
         try {
             preferences.flush();
         } catch (BackingStoreException e) {
@@ -555,6 +561,16 @@ public class JSeshApplicationCore {
     /// (a `jsesh.jhotdraw.actions.file.ExportFormat`), or the empty string.
     ///
     /// @return the name, never null.
+    /// Is the inspector shown in new document windows? (the last choice of
+    /// *View ▸ Inspector*; hidden at first, for long-time users).
+    public boolean isInspectorVisible() {
+        return inspectorVisible;
+    }
+
+    public void setInspectorVisible(boolean visible) {
+        this.inspectorVisible = visible;
+    }
+
     public String getLastExportFormat() {
         return lastExportFormat;
     }

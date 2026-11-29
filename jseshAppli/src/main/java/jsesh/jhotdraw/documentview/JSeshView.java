@@ -205,6 +205,11 @@ public class JSeshView extends AbstractView {
         }
     }
 
+    /// The Swing component of the view (editor, bars, inspector).
+    public JSeshViewComponent<?> getViewComponent() {
+        return viewCore.getViewComponent();
+    }
+
     public JMDCEditor getEditor() {
         return viewCore.getEditor();
     }

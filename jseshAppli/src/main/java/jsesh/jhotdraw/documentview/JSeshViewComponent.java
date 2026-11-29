@@ -49,6 +49,8 @@ import javax.swing.JComponent;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
+import javax.swing.JSplitPane;
+import javax.swing.SwingUtilities;
 import javax.swing.JTextField;
 import javax.swing.JToolBar;
 import javax.swing.SwingConstants;
@@ -139,6 +141,19 @@ public final class JSeshViewComponent<ZOOMINFO> extends JPanel {
     /// The label of [#lineAlignmentComboBox] ("Line:" or "Column:").
     private final JLabel lineAlignmentLabel = new JLabel();
 
+    /// The scroll pane of the editor.
+    private final JScrollPane editorScroll;
+
+    /// The editor and the inspector, side by side, once there is an
+    /// inspector ([#setInspector(JComponent)]).
+    private JSplitPane split;
+
+    /// The inspector (on the right of the editor), or null.
+    private JComponent inspector;
+
+    /// The width of the inspector the last time it was shown.
+    private int inspectorWidth = -1;
+
     public JSeshViewComponent(HieroglyphResources fontKit, JSeshStyle style, MDCIconFactory iconFactory) {
         // simple components.
         editor = new JMDCEditor(new HieroglyphicTextModel(), new JSeshStyleReference(style), fontKit, iconFactory);
@@ -155,7 +170,8 @@ public final class JSeshViewComponent<ZOOMINFO> extends JPanel {
         bottomPanel = prepareBottomPanel();
         // final layout.
         setLayout(new BorderLayout());
-        add(new JScrollPane(editor), BorderLayout.CENTER);
+        editorScroll = new JScrollPane(editor);
+        add(editorScroll, BorderLayout.CENTER);
         add(bottomPanel, BorderLayout.PAGE_END);
         add(topPanel, BorderLayout.PAGE_START);
     }
@@ -235,6 +251,47 @@ public final class JSeshViewComponent<ZOOMINFO> extends JPanel {
 
     public JMDCEditor getEditor() {
         return editor;
+    }
+
+    /// Gives the view an inspector, on the right of the editor. It is hidden
+    /// until [#setInspectorVisible(boolean)].
+    ///
+    /// @param inspector the inspector.
+    public void setInspector(JComponent inspector) {
+        this.inspector = inspector;
+    }
+
+    /// Shows or hides the inspector (if there is one).
+    public void setInspectorVisible(boolean visible) {
+        if (inspector == null || visible == isInspectorVisible()) {
+            return;
+        }
+        if (visible) {
+            remove(editorScroll);
+            split = new JSplitPane(JSplitPane.HORIZONTAL_SPLIT, editorScroll, inspector);
+            split.setResizeWeight(1.0); // the editor gets the extra room.
+            split.setContinuousLayout(true);
+            split.setBorder(BorderFactory.createEmptyBorder());
+            add(split, BorderLayout.CENTER);
+            revalidate();
+            int width = inspectorWidth > 0 ? inspectorWidth : inspector.getPreferredSize().width;
+            SwingUtilities.invokeLater(() -> {
+                if (split != null && getWidth() > 0) {
+                    split.setDividerLocation(Math.max(100, split.getWidth() - width - split.getDividerSize()));
+                }
+            });
+        } else {
+            inspectorWidth = inspector.getWidth();
+            remove(split);
+            split = null;
+            add(editorScroll, BorderLayout.CENTER);
+            revalidate();
+        }
+        repaint();
+    }
+
+    public boolean isInspectorVisible() {
+        return split != null;
     }
 
     public JTextField getCodeField() {

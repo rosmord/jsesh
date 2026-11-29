@@ -95,6 +95,15 @@ public class ZoneParametersPanel extends JPanel {
     private final JCheckBox fill = new JCheckBox();
 
     public ZoneParametersPanel(ZoneParameters parameters) {
+        this(parameters, false);
+    }
+
+    /// @param parameters the settings shown first.
+    /// @param stacked    if true, the two sections are always one above the
+    ///                   other (for a narrow place, like the inspector);
+    ///                   otherwise they are side by side when the screen has
+    ///                   room for it.
+    public ZoneParametersPanel(ZoneParameters parameters, boolean stacked) {
         super(new MigLayout("insets 0"));
         BundleHelper labels = BundleHelper.getInstance();
         orientation.setRenderer((list, value, index, selected, focus) -> new JLabel(
@@ -136,7 +145,7 @@ public class ZoneParametersPanel extends JPanel {
         }
 
         int sideBySideWidth = zoneSection.getPreferredSize().width + layoutSection.getPreferredSize().width + 20;
-        boolean sideBySide = FormLayoutHelper.hasRoomFor(sideBySideWidth);
+        boolean sideBySide = !stacked && FormLayoutHelper.hasRoomFor(sideBySideWidth);
         String placement = sideBySide ? "aligny top" : "aligny top, wrap";
         // The unit is the same for all the lengths: it is said once, on top,
         // rather than in each label. The note is as wide as the sections.

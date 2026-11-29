@@ -75,6 +75,14 @@ This file, which contains the fonts, is currently a jar file, containing the svg
   - `jseshAppli`: `EditorContextMenu`, installed in `JSeshApplicationModel#initView`. Sections: sign, group, zone, clipboard; all are actions of the menu bar.
   - Tests: `JMDCEditorContextMenuTest` (provider returning null, so no screen is needed).
   - Fixed: a right-click inside a selection *in a zone* (or a cartouche) cleared it. The test compared the click with the top-level ends of the selection, which are both the zone's position; it now works in the scope of the selection (`MDCCaret#getScope`, local positions).
+- **Phase 5, first version: the inspector** (`InspectorPanel`, View ▸ Inspector, Mod-Alt-I).
+  - On the right of the editor, in a split pane (`JSeshViewComponent#setInspector`/`setInspectorVisible`). Hidden at first; the last choice is kept in the preferences for new windows.
+  - Sections Sign, Group, Zone (only when they apply), Cartouches and Philological markup (always). Each title folds its section.
+  - Every button is an action of the view's action map; the buttons don't take the focus.
+  - Zone: `ZoneParametersPanel` gets a `stacked` layout, and is edited in place, with Revert and Apply (`setZoneParametersAtCaret`, undoable).
+  - Not yet: the current state on the buttons (todo 00157), changing the type of an existing cartouche, the Line and Picture sections, the palette and glossary tabs.
+  - Tests: `InspectorPanelTest`, with the editor's own action map.
+  - Not tried in the running app.
   - Not tried in the running app.
 
 ## 2026-11-24

@@ -1,6 +1,6 @@
 # JSesh user interface: a revised design
 
-*Status: proposal (2026-11-29). Phases 1 (menu reorganisation), 2 (merged dialogs) 3 (Find Command) and 4 (context menu) are implemented; see §10.*
+*Status: proposal (2026-11-29). Phases 1 (menu reorganisation), 2 (merged dialogs) 3 (Find Command), 4 (context menu) and 5 (inspector, first version) are implemented; see §10.*
 
 ## 1. Why
 
@@ -461,6 +461,32 @@ Each phase can be delivered on its own, and gets its entry in the developer jour
    - Pictures (`svg-include`): to add to `EditorContextMenu` when the branch is merged.
 5. **Inspector**, which means making the zone, picture, shading, rotation and cartouche
    panels reusable.
+   *First version done (2026-11-29).* `InspectorPanel`, in a `JSplitPane` of
+   `JSeshViewComponent`, toggled by *View ▸ Inspector* (Mod-Alt-I). Hidden at first;
+   the last choice is kept in the preferences (`inspectorVisible`) for new windows.
+   - Sections, shown only when they apply (the same test as the context menu):
+     - *Sign*: the 10 sizes, a 4×4 rotation grid, the sign shading grid, Reverse /
+       Red / Wide / Ignored, word end and grammar;
+     - *Group*: red, black, shade, unshade, the 4×4 quadrat shading grid, Explode,
+       Center Vertically, Edit Group…;
+     - *Zone*: `ZoneParametersPanel` (new `stacked` option, for a narrow column), with
+       Revert and Apply, then Select Zone, Unwrap Zone, Move to Parent Zone. The
+       settings are reloaded when the cursor goes to another zone, or when the zone
+       changes and the panel hasn't been edited;
+     - *Cartouches*: a grid of all the cartouche icons (types and variants), and
+       Fill the Tab Cell;
+     - *Philological markup*: 7 lines (around / start / end) and the arrows.
+   - A click on the title of a section folds it.
+   - The buttons are the actions of the view's action map, and don't take the focus.
+   - Differences with §4, left for later:
+     - the buttons don't show the current state (size, rotation, flags of the sign):
+       that's todo 00157's model, to do for each widget;
+     - the cartouche section is an insertion grid, it doesn't show or change the type
+       of an existing cartouche;
+     - no *Line* section (the alignment is in the toolbar), no *Picture* section (to
+       add with `svg-include`), no palette or glossary tabs (phase 6);
+     - the cartouche variants and the lone philological markers are still in the
+       menus too: they can leave them once the inspector has been tried.
 6. **Compact toolbar** and **dockable palette**.
 
 Each UI phase ends with the manual test checklist of `CLAUDE.md`: first window and a
