@@ -109,15 +109,34 @@ import jsesh.model.constants.TextOrientation;
 import org.jhotdraw_7_6.app.Application;
 import org.jhotdraw_7_6.app.DefaultMenuBuilder;
 import org.jhotdraw_7_6.app.View;
+import org.jhotdraw_7_6.app.action.edit.CopyAction;
+import org.jhotdraw_7_6.app.action.edit.CutAction;
+import org.jhotdraw_7_6.app.action.edit.DeleteAction;
+import org.jhotdraw_7_6.app.action.edit.DuplicateAction;
+import org.jhotdraw_7_6.app.action.edit.PasteAction;
 
+/// Builds the menus of JSesh's document windows.
+///
+/// The menu bar is File, Edit, View, Insert, Format, Group, Window, Help (the
+/// framework puts File, Edit and View first, and Window and Help last). The
+/// organisation follows `00_Documents/documentation/ui-design.md`:
+///
+/// - **Insert**: what creates a new element (spaces, marks, tabs, cartouches,
+///   zones, lone philological markers...), plus the input modes;
+/// - **Format**: what changes the look of the selection (size, rotation,
+///   colour, shading, philological markup around the selection, sign flags);
+/// - **Group**: the structure of quadrats and zones.
+///
+/// Menus have at most one level of submenus, except the cartouche variants
+/// (until the inspector exists).
 public class JSeshMenuBuilder extends DefaultMenuBuilder {
 
         @Override
         public void addOtherMenus(List<JMenu> menus, Application app, View v) {
                 if (v != null) {
                         menus.add(createInsertMenu(app, (JSeshView) v));
-                        menus.add(createTextMenu(app, (JSeshView) v));
-                        menus.add(createSignMenu(app, (JSeshView) v));
+                        menus.add(createFormatMenu(app, (JSeshView) v));
+                        menus.add(createGroupMenu(app, (JSeshView) v));
                 }
         }
 
@@ -131,44 +150,50 @@ public class JSeshMenuBuilder extends DefaultMenuBuilder {
                         m.add(new JCheckBoxMenuItem(new ToggleTabsAction(app, view)));
                         m.add(new JCheckBoxMenuItem(new TogglePageLimitsAction(app, view)));
                         m.add(new JCheckBoxMenuItem(new ToggleWrapLinesAction(app, view)));
+                        Action innerCursor = app.getActionMap(view).get(ActionsID.TOGGLE_INNER_CURSOR);
+                        if (innerCursor != null) {
+                                m.addSeparator();
+                                m.add(new JCheckBoxMenuItem(innerCursor));
+                        }
                 }
         }
 
+        /// The Insert menu: input modes, then everything which creates a new
+        /// element in the text.
         private JMenu createInsertMenu(Application app, JSeshView view) {
                 JMenu insertMenu = new JMenu();
                 ActionMap map = app.getActionMap(view);
 
                 BundleHelper.getInstance().configure(insertMenu, "insert");
+                insertMenu.add(buildInputModeMenu(app, view));
+                addToMenu(insertMenu, app, view, ActionsID.CHOOSE_POSSIBILITY);
                 insertMenu.addSeparator();
+
                 addToMenu(insertMenu, app, view, ActionsID.INSERT_SPACE);
                 addToMenu(insertMenu, app, view, ActionsID.INSERT_HALF_SPACE);
                 addToMenu(insertMenu, app, view, ActionsID.NEW_PAGE);
                 addToMenu(insertMenu, app, view, ActionsID.INSERT_RED_POINT);
                 addToMenu(insertMenu, app, view, ActionsID.INSERT_BLACK_POINT);
-                insertMenu.addSeparator();
 
-                // I am not sure it is interesting to give names to those actions...
-                // addAll the import and export as menus...
-                // JMenu shadingSymbolsMenu = BundleHelper.getInstance().configure(
-                // new JMenu(), "text.shadingSymbols");
-                addToMenu(insertMenu, app, view,
-                                JSeshApplicationActionsID.INSERT_FULL_SHADING);
-                addToMenu(insertMenu, app, view,
-                                JSeshApplicationActionsID.INSERT_HORIZONTAL_SHADING);
-                addToMenu(insertMenu, app, view,
-                                JSeshApplicationActionsID.INSERT_VERTICAL_SHADING);
-                addToMenu(insertMenu, app, view,
-                                JSeshApplicationActionsID.INSERT_QUARTER_SHADING);
+                JMenu shadingSymbolsMenu = BundleHelper.getInstance().configure(new JMenu(),
+                                "text.shadingSymbols");
+                addToMenu(shadingSymbolsMenu, app, view, JSeshApplicationActionsID.INSERT_FULL_SHADING);
+                addToMenu(shadingSymbolsMenu, app, view, JSeshApplicationActionsID.INSERT_HORIZONTAL_SHADING);
+                addToMenu(shadingSymbolsMenu, app, view, JSeshApplicationActionsID.INSERT_VERTICAL_SHADING);
+                addToMenu(shadingSymbolsMenu, app, view, JSeshApplicationActionsID.INSERT_QUARTER_SHADING);
+                insertMenu.add(shadingSymbolsMenu);
 
-                // insertMenu.add(shadingSymbolsMenu);
-                insertMenu.addSeparator();
+                JMenu kerningMenu = BundleHelper.getInstance().configure(new JMenu(), "insert.kerningMenu");
+                addToMenu(kerningMenu, app, view, JSeshApplicationActionsID.INSERT_HORIZONTAL_KERNING);
+                addToMenu(kerningMenu, app, view, JSeshApplicationActionsID.INSERT_VERTICAL_KERNING);
+                insertMenu.add(kerningMenu);
 
-                addToMenu(insertMenu, app, view,
-                                JSeshApplicationActionsID.INSERT_HORIZONTAL_KERNING);
-                addToMenu(insertMenu, app, view,
-                                JSeshApplicationActionsID.INSERT_VERTICAL_KERNING);
-                insertMenu.addSeparator();
                 insertMenu.add(buildTabMenu(app, view));
+                insertMenu.addSeparator();
+
+                insertMenu.add(buildCartoucheMenu(app, view));
+                addToMenu(insertMenu, app, view, InsertZoneWithOptionsAction.ID);
+                insertMenu.add(buildPhilologicalMarkersMenu(app, view));
                 insertMenu.addSeparator();
 
                 addToMenu(insertMenu, app, view, InsertRunningAnnotationAction.HAPLOGRAPHY_ID);
@@ -180,73 +205,117 @@ public class JSeshMenuBuilder extends DefaultMenuBuilder {
                 return insertMenu;
         }
 
-        private JMenu createTextMenu(Application app, JSeshView view) {
-                ActionMap map = app.getActionMap(view);
-                JMenu textMenu = new JMenu();
-                BundleHelper.getInstance().configure(textMenu, "text");
-                addToMenu(textMenu, app, view, ActionsID.GROUP_HORIZONTAL);
-                addToMenu(textMenu, app, view, ActionsID.GROUP_VERTICAL);
-                addToMenu(textMenu, app, view, ActionsID.GROUP_AS_INSERTION);
-                addToMenu(textMenu, app, view, ActionsID.GROUP_AS_STACK);
-                textMenu.add(buildLegacyLigatureMenu(app, view));
-                addToMenu(textMenu, app, view, ActionsID.EXPLODE_GROUP);
-                addToMenu(textMenu, app, view, CenterGroupAction.ID);
-                textMenu.addSeparator();
-                textMenu.add(buildZoneMenu(app, view));
-                addToMenu(textMenu, app, view, EditGroupAction.ID);
-                textMenu.addSeparator();
-                addToMenu(textMenu, app, view, ActionsID.SHADE_ZONE);
-                addToMenu(textMenu, app, view, ActionsID.UNSHADE_ZONE);
-                addToMenu(textMenu, app, view, ActionsID.RED_ZONE);
-                addToMenu(textMenu, app, view, ActionsID.BLACK_ZONE);
-                textMenu.addSeparator();
-                textMenu.add(buildShadingMenu(app, view));
-                textMenu.add(buildCartoucheMenu(app, view));
-                textMenu.add(buildEcdoticMenu(app, view));
-                textMenu.add(map.get(AddToGlossaryAction.ID));
-                return textMenu;
+        /// The input modes (hieroglyphs, latin, italic...). They decide what the
+        /// keyboard inserts, hence their place in the Insert menu.
+        private JMenu buildInputModeMenu(Application app, JSeshView view) {
+                JMenu modeMenu = BundleHelper.getInstance().configure(new JMenu(), "edit.modeMenu");
+                addToMenu(modeMenu, app, view, ActionsID.SET_MODE_HIEROGLYPHS);
+                addToMenu(modeMenu, app, view, ActionsID.SET_MODE_LATIN);
+                addToMenu(modeMenu, app, view, ActionsID.SET_MODE_ITALIC);
+                addToMenu(modeMenu, app, view, ActionsID.SET_MODE_BOLD);
+                addToMenu(modeMenu, app, view, ActionsID.SET_MODE_TRANSLIT);
+                addToMenu(modeMenu, app, view, ActionsID.SET_MODE_UPPERCASE_TRANSLIT);
+                addToMenu(modeMenu, app, view, ActionsID.SET_MODE_LINENUMBER);
+                return modeMenu;
         }
 
-        private JMenu createSignMenu(Application a, JSeshView v) {
-                JMenu menu = new JMenu();
-                BundleHelper.getInstance().configure(menu, "sign");
+        /// The Format menu: changes the look of the selection (signs, then
+        /// groups), the philological markup around the selection, and the sign
+        /// flags.
+        private JMenu createFormatMenu(Application a, JSeshView v) {
+                BundleHelper bundle = BundleHelper.getInstance();
+                ActionMap actionMap = a.getActionMap(v);
+                JMenu menu = bundle.configure(new JMenu(), "formatMenu");
+
+                // Signs.
                 addToMenu(menu, a, v, ActionsID.REVERSE_SIGN);
-                // Size...
-                JMenu sizeMenu = new JMenu();
-                BundleHelper.getInstance().configure(sizeMenu, "sign.size");
+                JMenu sizeMenu = bundle.configure(new JMenu(), "sign.size");
                 for (String sizeActionName : EditorSignSizeAction.actionNames) {
-                        sizeMenu.add(a.getActionMap(v).get(sizeActionName));
+                        sizeMenu.add(actionMap.get(sizeActionName));
                 }
                 menu.add(sizeMenu);
-                // Rotation...
-                JMenu rotationMenu = new JMenu();
-                BundleHelper.getInstance().configure(rotationMenu, "sign.rotate");
+                JMenu rotationMenu = bundle.configure(new JMenu(), "sign.rotate");
                 for (String actionName : EditorSignRotationAction.getActionNames()) {
-                        rotationMenu.add(a.getActionMap(v).get(actionName));
+                        rotationMenu.add(actionMap.get(actionName));
                 }
                 menu.add(rotationMenu);
-                // Shading...
-                JMenu shadingMenu = BundleHelper.getInstance().configure(new JMenu(),
-                                "sign.shadingMenu");
-                shadingMenu.setMnemonic(KeyEvent.VK_H);
-                JPopupMenu pm = shadingMenu.getPopupMenu();
-                pm.setLayout(new GridLayout(0, 4));
+                JMenu signShadingMenu = bundle.configure(new JMenu(), "sign.shadingMenu");
+                signShadingMenu.getPopupMenu().setLayout(new GridLayout(0, 4));
                 for (String s : EditorSignShadeAction.getActionNames()) {
-                        shadingMenu.add(a.getActionMap(v).get(s));
+                        signShadingMenu.add(actionMap.get(s));
                 }
-                // Others...
-                menu.add(shadingMenu);
+                menu.add(signShadingMenu);
                 menu.addSeparator();
-                addToMenu(menu, a, v, ActionsID.TOGGLE_SIGN_IS_RED);
-                addToMenu(menu, a, v, ActionsID.TOGGLE_SIGN_IS_WIDE);
-                addToMenu(menu, a, v, ActionsID.TOGGLE_IGNORED_SIGN);
-                menu.addSeparator();
-                addToMenu(menu, a, v, ActionsID.SIGN_IS_INSIDE_WORD);
-                addToMenu(menu, a, v, ActionsID.SIGN_IS_WORD_END);
-                addToMenu(menu, a, v, ActionsID.SIGN_IS_SENTENCE_END);
-                addToMenu(menu, a, v, ActionsID.TOGGLE_GRAMMAR);
 
+                // The selection as a whole.
+                addToMenu(menu, a, v, ActionsID.RED_ZONE);
+                addToMenu(menu, a, v, ActionsID.BLACK_ZONE);
+                addToMenu(menu, a, v, ActionsID.SHADE_ZONE);
+                addToMenu(menu, a, v, ActionsID.UNSHADE_ZONE);
+                menu.add(buildShadingMenu(a, v));
+                menu.addSeparator();
+
+                menu.add(buildPhilologicalMarkupMenu(a, v));
+                menu.addSeparator();
+
+                // Sign flags.
+                JMenu flagsMenu = bundle.configure(new JMenu(), "formatMenu.signFlags");
+                addToMenu(flagsMenu, a, v, ActionsID.TOGGLE_SIGN_IS_RED);
+                addToMenu(flagsMenu, a, v, ActionsID.TOGGLE_SIGN_IS_WIDE);
+                addToMenu(flagsMenu, a, v, ActionsID.TOGGLE_IGNORED_SIGN);
+                menu.add(flagsMenu);
+                JMenu grammarMenu = bundle.configure(new JMenu(), "formatMenu.wordAndGrammar");
+                addToMenu(grammarMenu, a, v, ActionsID.SIGN_IS_INSIDE_WORD);
+                addToMenu(grammarMenu, a, v, ActionsID.SIGN_IS_WORD_END);
+                addToMenu(grammarMenu, a, v, ActionsID.SIGN_IS_SENTENCE_END);
+                addToMenu(grammarMenu, a, v, ActionsID.TOGGLE_GRAMMAR);
+                menu.add(grammarMenu);
+                menu.addSeparator();
+
+                // Stretching the cartouches to the width of their tab cell.
+                ToggleCartoucheFillAction fillAction = (ToggleCartoucheFillAction) actionMap
+                                .get(ToggleCartoucheFillAction.ID);
+                menu.add(new JCheckBoxMenuItem(fillAction));
+                // Its state depends on the cursor.
+                menu.addMenuListener(new MenuListener() {
+                        @Override
+                        public void menuSelected(MenuEvent e) {
+                                fillAction.refresh();
+                        }
+
+                        @Override
+                        public void menuDeselected(MenuEvent e) {
+                        }
+
+                        @Override
+                        public void menuCanceled(MenuEvent e) {
+                        }
+                });
                 return menu;
+        }
+
+        /// The Group menu: the structure of quadrats and zones.
+        private JMenu createGroupMenu(Application app, JSeshView view) {
+                ActionMap map = app.getActionMap(view);
+                JMenu groupMenu = BundleHelper.getInstance().configure(new JMenu(), "groupMenu");
+                addToMenu(groupMenu, app, view, ActionsID.GROUP_HORIZONTAL);
+                addToMenu(groupMenu, app, view, ActionsID.GROUP_VERTICAL);
+                addToMenu(groupMenu, app, view, ActionsID.GROUP_AS_INSERTION);
+                addToMenu(groupMenu, app, view, ActionsID.GROUP_AS_STACK);
+                groupMenu.add(buildLegacyLigatureMenu(app, view));
+                addToMenu(groupMenu, app, view, ActionsID.EXPLODE_GROUP);
+                addToMenu(groupMenu, app, view, CenterGroupAction.ID);
+                groupMenu.addSeparator();
+                addToMenu(groupMenu, app, view, EditGroupAction.ID);
+                groupMenu.addSeparator();
+                // addToMenu(groupMenu, app, view, ActionsID.INSERT_ZONE); the full zone (Insert menu) is better.
+                addToMenu(groupMenu, app, view, EditZoneAction.ID);
+                addToMenu(groupMenu, app, view, ActionsID.UNWRAP_ZONE);
+                addToMenu(groupMenu, app, view, ActionsID.SELECT_CURRENT_ZONE);
+                addToMenu(groupMenu, app, view, ActionsID.MOVE_TO_PARENT_ZONE);
+                groupMenu.addSeparator();
+                groupMenu.add(map.get(AddToGlossaryAction.ID));
+                return groupMenu;
         }
 
         /**
@@ -266,6 +335,14 @@ public class JSeshMenuBuilder extends DefaultMenuBuilder {
                 }
         }
 
+        /// Adds a submenu to a menu, unless it is empty (which happens in the
+        /// menu bar of a window with no document).
+        private static void addIfNotEmpty(JMenu menu, JMenu submenu) {
+                if (submenu.getItemCount() > 0) {
+                        menu.add(submenu);
+                }
+        }
+
         /// "New", followed by "New from Template".
         @Override
         public void addNewFileItems(JMenu fileMenu, Application app, View view) {
@@ -280,65 +357,68 @@ public class JSeshMenuBuilder extends DefaultMenuBuilder {
         public void addOtherFileItems(JMenu fileMenu, Application app, View view) {
                 ActionMap map = app.getActionMap(view);
                 JSeshView jSeshView = (JSeshView) view;
+                BundleHelper bundle = BundleHelper.getInstance();
 
-                // addAll the import and export as menus...
-                JMenu importMenu = BundleHelper.getInstance().configure(new JMenu(),
-                                "file.import");
+                // Import and export.
+                fileMenu.addSeparator();
+                JMenu importMenu = bundle.configure(new JMenu(), "file.import");
                 importMenu.add(map.get(ImportPDFAction.ID));
                 importMenu.add(map.get(ImportRTFAction.ID));
+                fileMenu.add(importMenu);
 
-                JMenu exportMenu = BundleHelper.getInstance().configure(new JMenu(),
-                                "file.export");
+                JMenu exportMenu = bundle.configure(new JMenu(), "file.export");
                 addToMenu(exportMenu, app, jSeshView, ExportAsBitmapAction.ID);
-                addToMenu(exportMenu, app, jSeshView,
-                                JSeshApplicationActionsID.EXPORT_WMF);
-                addToMenu(exportMenu, app, jSeshView,
-                                JSeshApplicationActionsID.EXPORT_EMF);
-                addToMenu(exportMenu, app, jSeshView,
-                                JSeshApplicationActionsID.EXPORT_MACPICT);
-                addToMenu(exportMenu, app, jSeshView,
-                                JSeshApplicationActionsID.EXPORT_EPS);
-                addToMenu(exportMenu, app, jSeshView,
-                                JSeshApplicationActionsID.EXPORT_SVG);
+                addToMenu(exportMenu, app, jSeshView, JSeshApplicationActionsID.EXPORT_WMF);
+                addToMenu(exportMenu, app, jSeshView, JSeshApplicationActionsID.EXPORT_EMF);
+                addToMenu(exportMenu, app, jSeshView, JSeshApplicationActionsID.EXPORT_MACPICT);
+                addToMenu(exportMenu, app, jSeshView, JSeshApplicationActionsID.EXPORT_EPS);
+                addToMenu(exportMenu, app, jSeshView, JSeshApplicationActionsID.EXPORT_SVG);
                 addToMenu(exportMenu, app, jSeshView, ExportAsPDFAction.ID);
                 addToMenu(exportMenu, app, jSeshView, ExportAsRTFAction.ID);
                 addToMenu(exportMenu, app, jSeshView, ExportAsHTMLAction.ID);
-                addToMenu(exportMenu, app, jSeshView, ExportEmbeddedSignsAction.ID);
-                addToMenu(exportMenu, app, jSeshView, QuickPDFExportAction.ID);
-                addToMenu(exportMenu, app, jSeshView,
-                                QuickPDFSelectExportFolderAction.ID);
-
-                fileMenu.add(importMenu);
-                fileMenu.add(exportMenu);
-                fileMenu.addSeparator();
-                addToMenu(fileMenu, app, jSeshView, UpdateNewDocumentStyleAction.ID);
-                addToMenu(fileMenu, app, jSeshView, ApplySavedStyleAction.ID);
-                fileMenu.addSeparator();
-                addToMenu(fileMenu, app, jSeshView, EditDocumentPreferencesAction.ID);
-                addToMenu(fileMenu, app, jSeshView, EditPaginationAction.ID);
-
-                if (view != null) {
-                        JMenu documentFormat;
-                        documentFormat = buildFormatMenu(app, jSeshView);
-                        fileMenu.add(documentFormat);
+                if (exportMenu.getItemCount() > 0) {
+                        exportMenu.addSeparator();
                 }
-                addToMenu(fileMenu, app, jSeshView, NumberSignsAction.ID);
-                addToMenu(fileMenu, app, jSeshView, RemoveSignIdsAction.ID);
-                fileMenu.addSeparator();
-                addToMenu(fileMenu, app, jSeshView, ImportNewSignAction.ID);
-                addToMenu(fileMenu, app, jSeshView, AddEmbeddedSignAction.ID);
-                addToMenu(fileMenu, app, jSeshView, EmbeddedSignsAction.ID);
-                fileMenu.addSeparator(); // maybe not.
-                addToMenu(fileMenu, app, jSeshView, TextLibraryAction.ID);
-                addToMenu(fileMenu, app, jSeshView, ExportTextLibraryAction.ID);
+                addToMenu(exportMenu, app, jSeshView, QuickPDFExportAction.ID);
+                addToMenu(exportMenu, app, jSeshView, QuickPDFSelectExportFolderAction.ID);
+                addIfNotEmpty(fileMenu, exportMenu);
 
+                // The document's settings.
+                if (view != null) {
+                        fileMenu.addSeparator();
+                        addToMenu(fileMenu, app, jSeshView, EditDocumentPreferencesAction.ID);
+                        addToMenu(fileMenu, app, jSeshView, EditPaginationAction.ID);
+                        fileMenu.add(buildFormatMenu(app, jSeshView));
+                }
+
+                // What the document stores besides its text: text-specific signs, sign ids.
+                JMenu resourcesMenu = bundle.configure(new JMenu(), "file.documentResources");
+                addToMenu(resourcesMenu, app, jSeshView, EmbeddedSignsAction.ID);
+                addToMenu(resourcesMenu, app, jSeshView, AddEmbeddedSignAction.ID);
+                addToMenu(resourcesMenu, app, jSeshView, ImportNewSignAction.ID);
+                addToMenu(resourcesMenu, app, jSeshView, ExportEmbeddedSignsAction.ID);
+                if (view != null) {
+                        resourcesMenu.addSeparator();
+                        addToMenu(resourcesMenu, app, jSeshView, NumberSignsAction.ID);
+                        addToMenu(resourcesMenu, app, jSeshView, RemoveSignIdsAction.ID);
+                }
+                addIfNotEmpty(fileMenu, resourcesMenu);
+
+                JMenu libraryMenu = bundle.configure(new JMenu(), "file.textLibraryMenu");
+                addToMenu(libraryMenu, app, jSeshView, TextLibraryAction.ID);
+                addToMenu(libraryMenu, app, jSeshView, ExportTextLibraryAction.ID);
+                if (libraryMenu.getItemCount() > 0) {
+                        fileMenu.addSeparator();
+                        fileMenu.add(libraryMenu);
+                }
         }
 
         /**
          * Build the Menu for document format.
          * <p>
          * This is a rather complex menu, with specific types of buttons (and a
-         * button group in one case).
+         * button group in one case). It ends with the "model" document settings
+         * (the settings used for new documents).
          *
          * @param app
          * @param jSeshView
@@ -383,6 +463,16 @@ public class JSeshMenuBuilder extends DefaultMenuBuilder {
                 JCheckBoxMenuItem centeredMenuItem = new JCheckBoxMenuItem(
                                 new CenterSmallSignsAction(app, jSeshView));
                 documentFormat.add(centeredMenuItem);
+
+                documentFormat.addSeparator();
+                Action setAsModel = app.getActionMap(jSeshView).get(UpdateNewDocumentStyleAction.ID);
+                if (setAsModel != null) {
+                        documentFormat.add(setAsModel);
+                }
+                Action applyModel = app.getActionMap(jSeshView).get(ApplySavedStyleAction.ID);
+                if (applyModel != null) {
+                        documentFormat.add(applyModel);
+                }
                 return documentFormat;
         }
 
@@ -392,52 +482,56 @@ public class JSeshMenuBuilder extends DefaultMenuBuilder {
                 m.add(app.getActionMap(null).get(FindInFolderAction.ID));
         }
 
+        /// Cut, Copy, *Copy as* (with the copy size), Paste, Delete.
+        ///
+        /// Same items as the framework's version, with the *Copy as* submenu
+        /// right after Copy.
         @Override
-        public void addOtherEditItems(JMenu editMenu, Application app, View view) {
-                // On all windows with a proper menu
-                // editMenu.addSeparator(); (no need/too much space)
-                // Only on view windows...
-                if (view != null) {
-                        editMenu.addSeparator();
-                        JMenu copyAsMenu = BundleHelper.getInstance().configure(new JMenu(),
-                                        "edit.copyAs");
-                        ActionMap map = app.getActionMap(view);
-                        copyAsMenu.add(map.get(ActionsID.COPY_AS_PDF));
-                        copyAsMenu.add(map.get(ActionsID.COPY_AS_RTF));
-                        copyAsMenu.add(map.get(ActionsID.COPY_AS_BITMAP));
-                        copyAsMenu.add(map.get(ActionsID.COPY_AS_MDC));
-                        copyAsMenu.add(map.get(ActionsID.COPY_AS_UNICODE));
-                        copyAsMenu.add(map.get(ActionsID.COPY_AS_UNICODE_WITH_FORMAT_CONTROLS));
-
-                        editMenu.add(copyAsMenu);
-                        editMenu.addSeparator();
-                        JMenu modeMenu = BundleHelper.getInstance().configure(new JMenu(), "edit.modeMenu");
-
-                        modeMenu.add(map.get(ActionsID.SET_MODE_HIEROGLYPHS));
-                        modeMenu.add(map.get(ActionsID.SET_MODE_LATIN));
-                        modeMenu.add(map.get(ActionsID.SET_MODE_ITALIC));
-                        modeMenu.add(map.get(ActionsID.SET_MODE_BOLD));
-                        modeMenu.add(map.get(ActionsID.SET_MODE_TRANSLIT));
-                        modeMenu.add(map.get(ActionsID.SET_MODE_UPPERCASE_TRANSLIT));
-                        modeMenu.add(map.get(ActionsID.SET_MODE_LINENUMBER));
-
-                        editMenu.add(modeMenu);
-                        editMenu.add(map.get(ActionsID.CHOOSE_POSSIBILITY));
-                        editMenu.addSeparator();
-                        editMenu.add(new JCheckBoxMenuItem(map.get(ActionsID.TOGGLE_INNER_CURSOR)));
-                        editMenu.addSeparator();
-                        ButtonGroup group = new ButtonGroup();
-                        boolean isFirst = true;
-                        for (String s : SelectCopyPasteConfigurationAction
-                                        .getSelectCopyPasteConfigurationActionNames()) {
-                                JRadioButtonMenuItem selectConfigButton = new JRadioButtonMenuItem(
-                                                map.get(s));
-                                group.add(selectConfigButton);
-                                editMenu.add(selectConfigButton);
-                                selectConfigButton.setSelected(isFirst);
-                                isFirst = false;
-                        }
+        public void addClipboardItems(JMenu m, Application app, View v) {
+                ActionMap am = app.getActionMap(v);
+                Action a;
+                if (null != (a = am.get(CutAction.ID))) {
+                        m.add(a);
                 }
+                if (null != (a = am.get(CopyAction.ID))) {
+                        m.add(a);
+                }
+                if (v != null) {
+                        m.add(buildCopyAsMenu(am));
+                }
+                if (null != (a = am.get(PasteAction.ID))) {
+                        m.add(a);
+                }
+                if (null != (a = am.get(DuplicateAction.ID))) {
+                        m.add(a);
+                }
+                if (null != (a = am.get(DeleteAction.ID))) {
+                        m.add(a);
+                }
+        }
+
+        /// The *Copy as* submenu: the formats, then the size used for copies.
+        private JMenu buildCopyAsMenu(ActionMap map) {
+                JMenu copyAsMenu = BundleHelper.getInstance().configure(new JMenu(), "edit.copyAs");
+                copyAsMenu.add(map.get(ActionsID.COPY_AS_PDF));
+                copyAsMenu.add(map.get(ActionsID.COPY_AS_RTF));
+                copyAsMenu.add(map.get(ActionsID.COPY_AS_BITMAP));
+                copyAsMenu.add(map.get(ActionsID.COPY_AS_MDC));
+                copyAsMenu.add(map.get(ActionsID.COPY_AS_UNICODE));
+                copyAsMenu.add(map.get(ActionsID.COPY_AS_UNICODE_WITH_FORMAT_CONTROLS));
+                copyAsMenu.addSeparator();
+                ButtonGroup group = new ButtonGroup();
+                boolean isFirst = true;
+                for (String s : SelectCopyPasteConfigurationAction
+                                .getSelectCopyPasteConfigurationActionNames()) {
+                        JRadioButtonMenuItem selectConfigButton = new JRadioButtonMenuItem(
+                                        map.get(s));
+                        group.add(selectConfigButton);
+                        copyAsMenu.add(selectConfigButton);
+                        selectConfigButton.setSelected(isFirst);
+                        isFirst = false;
+                }
+                return copyAsMenu;
         }
 
         /**
@@ -486,20 +580,6 @@ public class JSeshMenuBuilder extends DefaultMenuBuilder {
                 return tabMenu;
         }
 
-        /// Builds the submenu for creating zones and changing their settings.
-        private JMenu buildZoneMenu(Application a, JSeshView v) {
-                JMenu zoneMenu = BundleHelper.getInstance().configure(new JMenu(),
-                                "text.zoneMenu");
-                addToMenu(zoneMenu, a, v, InsertZoneWithOptionsAction.ID);
-                //addToMenu(zoneMenu, a, v, ActionsID.INSERT_ZONE); the full zone is better.
-                addToMenu(zoneMenu, a, v, ActionsID.UNWRAP_ZONE);
-                addToMenu(zoneMenu, a, v, EditZoneAction.ID);
-                zoneMenu.addSeparator();
-                addToMenu(zoneMenu, a, v, ActionsID.SELECT_CURRENT_ZONE);
-                addToMenu(zoneMenu, a, v, ActionsID.MOVE_TO_PARENT_ZONE);
-                return zoneMenu;
-        }
-
         /**
          * Builds the Cartouche menu: one entry per construct type (cartouche,
          * serekh, hwt...) for its default (start=1, end=2) form, plus - for
@@ -511,6 +591,10 @@ public class JSeshMenuBuilder extends DefaultMenuBuilder {
          * to native NSMenus, which don't honor a {@link GridLayout} set on
          * the popup (see {@code HieroglyphicMenu} for the same limitation),
          * so the grid trick used elsewhere in this class doesn't help here.
+         * <p>
+         * The variants submenus are the only second level of submenus left in
+         * the menu bar; they should move to the inspector (see `ui-design.md`).
+         * The "fill the tab cell" option is in the Format menu.
          *
          * @param menubar
          * @return
@@ -537,26 +621,6 @@ public class JSeshMenuBuilder extends DefaultMenuBuilder {
                                 cartoucheMenu.add(variantsMenu);
                         }
                 }
-                // Stretching the cartouches to the width of their tab cell.
-                cartoucheMenu.addSeparator();
-                ToggleCartoucheFillAction fillAction = (ToggleCartoucheFillAction) actionMap
-                                .get(ToggleCartoucheFillAction.ID);
-                cartoucheMenu.add(new JCheckBoxMenuItem(fillAction));
-                // Its state depends on the cursor.
-                cartoucheMenu.addMenuListener(new MenuListener() {
-                        @Override
-                        public void menuSelected(MenuEvent e) {
-                                fillAction.refresh();
-                        }
-
-                        @Override
-                        public void menuDeselected(MenuEvent e) {
-                        }
-
-                        @Override
-                        public void menuCanceled(MenuEvent e) {
-                        }
-                });
                 return cartoucheMenu;
         }
 
@@ -598,48 +662,59 @@ public class JSeshMenuBuilder extends DefaultMenuBuilder {
                 }
         }
 
-        /// Builds the menu for Ecdotic/Philological marks.
+        /// Builds the Format submenu for philological markup placed around the
+        /// selection: one entry per kind of markup, labelled with its meaning.
         ///
-        /// One submenu per kind of markup, titled with its meaning, holding the
-        /// balanced markup (placed around the selection) and the separate start
-        /// and end symbols; plus an "arrows" submenu.
-        ///
-        /// As for [#buildCartoucheMenu(Application, JSeshView)], a grid layout
-        /// wouldn't help on macOS, hence the submenus.
-        private JMenu buildEcdoticMenu(Application a, JSeshView v) {
+        /// The lone start and end symbols are in the Insert menu
+        /// ([#buildPhilologicalMarkersMenu(Application, JSeshView)]).
+        private JMenu buildPhilologicalMarkupMenu(Application a, JSeshView v) {
                 BundleHelper bundle = BundleHelper.getInstance();
                 JMenu ecdoticMenu = bundle.configure(new JMenu(), "text.ecdoticMenu");
+                ActionMap actionMap = a.getActionMap(v);
+                for (String name : AddPhilologicalMarkupAction.philologyActionNames) {
+                        addLabelledItem(ecdoticMenu, actionMap.get(name),
+                                        bundle.getLabel(name + ".ShortDescription"));
+                }
+                return ecdoticMenu;
+        }
+
+        /// Builds the Insert submenu for the lone philological symbols: the start
+        /// symbols, the end symbols, and the arrows.
+        ///
+        /// As for [#buildCartoucheMenu(Application, JSeshView)], a grid layout
+        /// wouldn't help on macOS, hence a single column.
+        private JMenu buildPhilologicalMarkersMenu(Application a, JSeshView v) {
+                BundleHelper bundle = BundleHelper.getInstance();
+                JMenu markersMenu = bundle.configure(new JMenu(), "insert.philologicalMarkers");
                 ActionMap actionMap = a.getActionMap(v);
 
                 String[] names = AddPhilologicalMarkupAction.philologyActionNames;
                 int[] codes = AddPhilologicalMarkupAction.philologyCodes;
+                // Start and end symbols are code * 2 and code * 2 + 1 (see SymbolCodes).
                 for (int i = 0; i < names.length; i++) {
-                        JMenu markupMenu = new JMenu(bundle.getLabel(names[i] + ".ShortDescription"));
-                        // Start and end symbols are code * 2 and code * 2 + 1 (see SymbolCodes).
-                        addLabelledItem(markupMenu, actionMap.get(names[i]),
-                                        "text.ecdoticMenu.enclose.text");
-                        addLabelledItem(markupMenu,
+                        addLabelledItem(markersMenu,
                                         actionMap.get(JSeshApplicationModel.INSERT_CODE + (codes[i] * 2)),
-                                        "text.ecdoticMenu.start.text");
-                        addLabelledItem(markupMenu,
+                                        bundle.getFormatedLabel("insert.philologicalMarkers.start.text",
+                                                        bundle.getLabel(names[i] + ".ShortDescription")));
+                }
+                markersMenu.addSeparator();
+                for (int i = 0; i < names.length; i++) {
+                        addLabelledItem(markersMenu,
                                         actionMap.get(JSeshApplicationModel.INSERT_CODE + (codes[i] * 2 + 1)),
-                                        "text.ecdoticMenu.end.text");
-                        ecdoticMenu.add(markupMenu);
+                                        bundle.getFormatedLabel("insert.philologicalMarkers.end.text",
+                                                        bundle.getLabel(names[i] + ".ShortDescription")));
                 }
-
-                JMenu arrowsMenu = bundle.configure(new JMenu(), "text.ecdoticMenu.arrows");
+                markersMenu.addSeparator();
                 for (String s : AdditionalSymbols.ARROWS) {
-                        arrowsMenu.add(actionMap.get(JSeshApplicationModel.INSERT_CODE + s));
+                        markersMenu.add(actionMap.get(JSeshApplicationModel.INSERT_CODE + s));
                 }
-                ecdoticMenu.addSeparator();
-                ecdoticMenu.add(arrowsMenu);
-                return ecdoticMenu;
+                return markersMenu;
         }
 
         /// Adds a menu item for an (icon-only) action, with an explicit label.
-        private void addLabelledItem(JMenu menu, Action action, String labelKey) {
+        private void addLabelledItem(JMenu menu, Action action, String label) {
                 JMenuItem item = new JMenuItem(action);
-                item.setText(BundleHelper.getInstance().getLabel(labelKey));
+                item.setText(label);
                 menu.add(item);
         }
 

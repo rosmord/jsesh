@@ -32,6 +32,27 @@ This file, which contains the fonts, is currently a jar file, containing the svg
 
 ## Daily log
 
+## 2026-11-29
+
+- **UI redesign proposal**: `00_Documents/documentation/ui-design.md`. The menus were too long and too deep for small laptop screens, and `svg-include` would add five more entries. The proposal covers new menus, an inspector, a context menu, a command finder and merged dialogs, in six phases.
+- **Phase 1 done: menu reorganisation** (`JSeshMenuBuilder`, existing actions only). The menu bar is now File, Edit, View, Insert, Format, Group, Window, Help.
+  - The old "Text" menu (Group Manipulation) is split between **Insert** (cartouches, zone, lone philological markers), **Format** (red/black, shading, philological markup around the selection, fill the tab cell) and **Group** (grouping, ligatures, Edit Group, zone settings, glossary).
+  - The "Sign" menu goes into Format, with its flags and its word/grammar items in two submenus.
+  - Edit Mode (renamed *Input Mode*) and Choose Sign from List move to Insert, and Move Cursor Inside Quadrats moves to View.
+  - The copy sizes (small/large/wysiwyg) move to the end of *Copy as*, and *Copy as* now comes right after Copy.
+  - In File:
+    - Document Format gets Set as Model / Use Model preferences;
+    - the text-specific signs and the sign ids go into a *Document Resources* submenu;
+    - the text library goes into a submenu.
+  - Philological markup:
+    - the 7 × 3 submenus become Format ▸ Philological Markup (7 entries, around the selection);
+    - the lone start and end symbols and the arrows go to Insert ▸ Philological Markers, one level only.
+  - Fixed on the way: the double separator in Edit, the leading separator in Insert, and the trailing one in File on macOS (`QenherOSXApplication`).
+  - No shortcut changed.
+  - Still two levels deep: the cartouche variants, until the inspector exists.
+  - New labels in English and French only. In other languages, the new submenus fall back to English.
+  - Not tried in the running app.
+
 ## 2026-11-24
 
 - **Unicode export updated to Unicode 17** (`MdCToUnicodeConverter` with format controls): `%insert` (container, control, inserted sign, whatever the reading order), `##` as overlay (`OVERLAY MIDDLE`), mirror, rotation (variation sequences), sign and quadrat shading (damage modifiers), minimal segments by control precedence. New: `UnicodeHieroglyphControls`, `UnikemetData`, `UnicodeFormatRenderer`; data extracted from the UCD by `00_Documents/tools/extract_unikemet.py`.

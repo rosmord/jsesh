@@ -36,7 +36,8 @@ is *not* when there is a trap. Entries are alphabetical inside each section.
 - [Rendering](#rendering): style, render context, layout unit, view, layout, lone sign
   fitting, text geometry, device
 - [Editor and user interface](#editor-and-user-interface): document, text model, template,
-  workflow, action id, labels, interface scale, nominal size, palette sign height
+  workflow, action id, labels, interface scale, nominal size, palette sign height,
+  command finder, context menu, document resources, inspector
 - [Project and build](#project-and-build): modules, JS port, fixtures, genuine singletons
 
 ---
@@ -695,6 +696,27 @@ downwards. A view is deliberately *not* intelligent: layout is somewhere else.
 `ActionsID`: the identifier of every action in the editor's action map. Menus are built
 elsewhere (`JSeshMenuBuilder`, in `jseshAppli`).
 
+### Command finder
+
+*Proposed, not implemented* (see [ui-design.md](ui-design.md)). *Edit > Find Command…*:
+a search field over all the actions of the view's action map, which also knows the old
+menu paths and some keywords. A shortcut to existing actions, never the only way to reach
+one.
+
+### Context menu
+
+*Proposed, not implemented* (see [ui-design.md](ui-design.md)). The menu opened by a
+right-click (Ctrl-click on a Mac) in the editor, whose entries depend on what is under the
+mouse. Today, right-click extends the selection instead. Not to be confused with the
+*Basic Hieroglyphs* popup or the shading popup opened by `#`.
+
+### Document resources
+
+*Proposed, not implemented* (see [ui-design.md](ui-design.md)). The data stored in a
+document besides its text and settings: [embedded signs](#embedded-sign-text-specific-sign),
+pictures (`svg-include`), sign ids. Also the name of the proposed window which manages
+them.
+
 ### Document, text, and text model
 
 Three levels, see §4 of [programmer_documentation.md](programmer_documentation.md):
@@ -710,6 +732,13 @@ a template has a *template header*: lines of text giving its name (first line) a
 description, ended by a line whose text is `END`. The template header is not part of the
 new document. Not to be confused with the texts of the text library (`jsesh-texts`), which
 are opened to be read.
+
+### Inspector
+
+*Proposed, not implemented* (see [ui-design.md](ui-design.md)). A hideable side panel of
+the document window, whose sections follow the selection (sign, group, cartouche, zone,
+picture, philology). Its buttons call the same actions as the menus. Not the "Sign
+Description" tab of the hieroglyphic palette.
 
 ### Interface scale
 

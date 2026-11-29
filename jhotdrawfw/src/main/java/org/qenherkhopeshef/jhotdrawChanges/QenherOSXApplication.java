@@ -531,7 +531,7 @@ public class QenherOSXApplication extends AbstractApplication implements ActiveV
 
         mb.addOtherFileItems(m, this, view);
 
-        maybeAddSeparator(m);
+        // No Exit item on macOS (it's in the application menu), so no separator here.
         return (m.getItemCount() == 0) ? null : m;
     }
 
