@@ -85,9 +85,6 @@ import jsesh.jhotdraw.actions.edit.InsertShortTextAction;
 import jsesh.jhotdraw.actions.edit.JSeshClearSelectionAction;
 import jsesh.jhotdraw.actions.edit.JSeshSelectAllAction;
 import jsesh.jhotdraw.actions.edit.SelectCopyPasteConfigurationAction;
-import jsesh.jhotdraw.actions.file.ApplySavedStyleAction;
-import jsesh.jhotdraw.actions.file.EditDocumentPreferencesAction;
-import jsesh.jhotdraw.actions.file.EditPaginationAction;
 import jsesh.jhotdraw.actions.file.ExportAsBitmapAction;
 import jsesh.jhotdraw.actions.file.ExportAsHTMLAction;
 import jsesh.jhotdraw.actions.file.ExportAsPDFAction;
@@ -106,13 +103,13 @@ import jsesh.jhotdraw.actions.file.ImportPDFAction;
 import jsesh.jhotdraw.actions.file.ImportRTFAction;
 import jsesh.jhotdraw.actions.file.QuickPDFExportAction;
 import jsesh.jhotdraw.actions.file.QuickPDFSelectExportFolderAction;
-import jsesh.jhotdraw.actions.file.UpdateNewDocumentStyleAction;
 import jsesh.jhotdraw.actions.generic.ViewOpenerWorker;
 import jsesh.jhotdraw.actions.help.JSeshHelpAction;
 import jsesh.jhotdraw.actions.help.JSeshTutorialsAction;
+import jsesh.jhotdraw.actions.help.MenuChangesAction;
+import jsesh.jhotdraw.actions.edit.FindCommandAction;
 import jsesh.jhotdraw.actions.text.AddEmbeddedSignAction;
 import jsesh.jhotdraw.actions.text.EditGroupAction;
-import jsesh.jhotdraw.actions.text.EmbeddedSignsAction;
 import jsesh.jhotdraw.actions.file.ExportEmbeddedSignsAction;
 import jsesh.jhotdraw.actions.text.EditZoneAction;
 import jsesh.jhotdraw.actions.text.ToggleCartoucheFillAction;
@@ -296,6 +293,7 @@ public class JSeshApplicationModel extends DefaultApplicationModel implements JS
             map.put(NewFromTemplateAction.ID, new NewFromTemplateAction(a));
             map.put(JSeshHelpAction.ID, new JSeshHelpAction(a));
             map.put(JSeshTutorialsAction.ID, new JSeshTutorialsAction(a));
+            map.put(MenuChangesAction.ID, new MenuChangesAction(a));
             // Corpus search...
             map.put(FindInFolderAction.ID,
                     new FindInFolderAction((ActiveViewAwareApplication) a));
@@ -327,12 +325,6 @@ public class JSeshApplicationModel extends DefaultApplicationModel implements JS
             map.put(ClearSelectionAction.ID, new JSeshClearSelectionAction(a, jseshView));
             map.put(FindNextAction.ID, new FindNextAction(a, v));
             map.put(ExportAsBitmapAction.ID, new ExportAsBitmapAction(a, v));
-            map.put(EditDocumentPreferencesAction.ID,
-                    new EditDocumentPreferencesAction(a, v));
-            map.put(EditPaginationAction.ID,
-                    new EditPaginationAction(a, v));
-            map.put(UpdateNewDocumentStyleAction.ID, new UpdateNewDocumentStyleAction(a, v));
-            map.put(ApplySavedStyleAction.ID, new ApplySavedStyleAction(a, jseshView));
             map.put(JSeshApplicationActionsID.EXPORT_WMF,
                     new GenericExportAction(a, jseshView, new WMFExporter(),
                             JSeshApplicationActionsID.EXPORT_WMF));
@@ -365,6 +357,7 @@ public class JSeshApplicationModel extends DefaultApplicationModel implements JS
             map.put(ExportAgainAction.ID, new ExportAgainAction(a, v));
             map.put(DocumentSettingsAction.ID, new DocumentSettingsAction(a, v));
             map.put(DocumentResourcesAction.ID, new DocumentResourcesAction(a, v));
+            map.put(FindCommandAction.ID, new FindCommandAction(a, v));
 
             map.put(AddToGlossaryAction.ID, new AddToGlossaryAction(a, jseshView, jseshApplicationCore.getMdcIconFactory()));
             map.put(NumberSignsAction.ID, new NumberSignsAction(a, jseshView));
@@ -378,7 +371,6 @@ public class JSeshApplicationModel extends DefaultApplicationModel implements JS
             }
 
             map.put(EditGroupAction.ID, new EditGroupAction(a, v));
-            map.put(EmbeddedSignsAction.ID, new EmbeddedSignsAction(a, v));
             map.put(AddEmbeddedSignAction.ID, new AddEmbeddedSignAction(a, v));
             map.put(ExportEmbeddedSignsAction.ID, new ExportEmbeddedSignsAction(a, v));
             map.put(InsertZoneWithOptionsAction.ID, new InsertZoneWithOptionsAction(a, v));

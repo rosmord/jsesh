@@ -1,6 +1,6 @@
 # JSesh user interface: a revised design
 
-*Status: proposal (2026-11-29). Phases 1 (menu reorganisation) and 2 (merged dialogs) are implemented; see §10.*
+*Status: proposal (2026-11-29). Phases 1 (menu reorganisation), 2 (merged dialogs) and 3 (Find Command) are implemented; see §10.*
 
 ## 1. Why
 
@@ -367,12 +367,15 @@ Each phase can be delivered on its own, and gets its entry in the developer jour
        text-specific signs, Import new Sign and the sign ids.
    - View has no Zoom, Toolbar or Inspector entries yet.
    - Rotation and the two shadings (sign and quadrat) are still submenus in Format.
-   - Insert keeps the cartouche variants as submenus. They are the only second
-     level of submenus left, until the inspector.
+   - Insert keeps the cartouche variants as submenus, until the inspector.
    - Insert is a bit longer than planned (17 entries). The lone philological
-     markers are in *Insert ▸ Philological Markers ▸*, one level only: 7 starts,
-     7 ends, the arrows. Format ▸ Philological Markup holds the 7 "around the
-     selection" entries.
+     markers are in *Insert ▸ Philological Markers ▸*. Format ▸ Philological Markup
+     holds the 7 "around the selection" entries.
+     - *Later (2026-11-29):* the flat list of the markers (7 starts, 7 ends, 5
+       arrows, 19 entries) was too long. It is now one submenu per kind (Start,
+       End), then *Arrows ▸*: 8 entries, the organisation of JSesh 7. With the
+       cartouche variants, it is the only second level of submenus left, until
+       the inspector.
    - The red and black points stay as two entries, because they are frequently
      used.
    - The view marks stay flat in View: a *Show Marks ▸* submenu is only worth it
@@ -409,9 +412,35 @@ Each phase can be delivered on its own, and gets its entry in the developer jour
    - The old actions (Document Properties, Pagination, Set as Model, Use Model
      preferences, Text-Specific Signs, Add from SVG, Export as SVG, Number Signs,
      Remove Sign Ids, the export formats) are still in the action maps, out of the
-     menus. Phase 3 (Find Command) will decide which ones it lists; the others can
+     menus. Phase 3 (Find Command) lists some of them (see below); the others can
      then be removed.
 3. **Find Command**, with synonyms, and the *Where did my menu go?* help page.
+   *Done (2026-11-29).* Code in `jsesh.jhotdraw.commands`. Differences with §5 and §7:
+   - Find Command lists the **items of the window's menu bar**, rather than the action
+     map: the paths shown are then those the user sees, with the labels of the menus
+     (some items have their own text, like the cartouche types), and a check box or
+     radio item is run by a click on it. A few actions which left the menus are added,
+     under the entry which now gives access to them: the export formats one by one,
+     Select Quick PDF Export Folder, Add from SVG, Export Text-Specific Signs, Import
+     new Sign, Number Signs, Remove Sign Ids.
+   - The other actions which left the menus (Document Properties, Pagination, Set as
+     Model, Use Model preferences, Text-Specific Signs…) are not listed: their former
+     paths lead to the tab of Document Settings or Document Resources which replaces
+     them. They have been removed, with their classes (`EditDocumentPreferencesAction`,
+     `EditPaginationAction`, `UpdateNewDocumentStyleAction`, `ApplySavedStyleAction`,
+     `EmbeddedSignsAction`).
+   - The words typed can be in any order; case and accents are ignored. Label matches
+     come first, then label + menu path, then former paths and keywords; a result found
+     by its former path says so ("formerly: Sign ▸ Rotation").
+   - The table of §9 is `MenuHistory`. Only the former paths are written (labels
+     `menuHistory.*`, English and French); the current place is read from the menu
+     bar, so the table can't get out of date. *Help ▸ Where Did My Menu Go?* shows it
+     in a non-modal window. Without a document window (macOS), it asks to open one.
+   - Keywords: a few `<action id>.keywords` labels (Export…, Document Settings…,
+     Document Resources…, Choose Sign from List, Edit Group…, Insert Zone…).
+   - Mod-Shift-K, as planned (§8). Checked again: no other Mod-Shift-K in the labels,
+     the actions or the editor's key manager, and no macOS system use.
+   - Not done: the banner at the first start (§7).
 4. **Context menu**, with the right-click / Shift-click change in
    `MDCEditorMouseAndFocusController`.
 5. **Inspector**, which means making the zone, picture, shading, rotation and cartouche

@@ -60,6 +60,15 @@ This file, which contains the fonts, is currently a jar file, containing the svg
   - *Document Resources…* (`DocumentResourcesAction`, `DocumentResourcesDialog`): two tabs, Text-Specific Signs and Sign Ids. The list of the old dialog is now `EmbeddedSignsPanel` (in `jsesh`); `EmbeddedSignsDialog` keeps its API and wraps it. `addTab` is there for the pictures of `svg-include`.
   - The old actions are still in the action maps, out of the menus. To sort out with Find Command (phase 3).
   - Not tried in the running app.
+- **Phase 3 done: Find Command and "Where Did My Menu Go?"** (`jsesh.jhotdraw.commands`).
+  - *Edit ▸ Find Command…* (Mod-Shift-K): a field and a list. Up/Down, Enter, Escape; the last query comes back, selected.
+  - The commands are read from the menu bar of the window (`CommandCollector`), not from the action map. So the paths are the ones the user sees, and a check box item is clicked rather than called. A few actions which left the menus are added under the entry which leads to them (the export formats, the sign ids, Import new Sign...).
+  - `MenuHistory` is the old → new table of `ui-design.md` §9. Only the former paths are written (labels `menuHistory.*`); the current places come from the menu bar. Find Command searches them, and *Help ▸ Where Did My Menu Go?* lists them.
+  - Matching (`CommandMatcher`): words in any order, no case, no accents; label first, then label and path, then former paths and keywords.
+  - Document Properties, Pagination, Set as Model, Use Model preferences and Text-Specific Signs are removed (actions and classes): Document Settings and Document Resources replace them, and their former paths lead there.
+  - Tests: `CommandsTest`, on a small menu bar built in the test.
+  - Not tried in the running app.
+- **Insert ▸ Philological Markers** was too long (19 entries in one column). Now one submenu per kind of markup, with Start and End, then an Arrows submenu: 8 entries, as in JSesh 7. It's a second level of submenus, like the cartouche variants, until the inspector. The labels `insert.philologicalMarkers.start/end` are gone.
 
 ## 2026-11-24
 

@@ -76,6 +76,8 @@ import jsesh.jhotdraw.actions.file.ExportAgainAction;
 import jsesh.jhotdraw.actions.file.ExportDialogAction;
 import jsesh.jhotdraw.actions.help.JSeshHelpAction;
 import jsesh.jhotdraw.actions.help.JSeshTutorialsAction;
+import jsesh.jhotdraw.actions.help.MenuChangesAction;
+import jsesh.jhotdraw.actions.edit.FindCommandAction;
 import jsesh.jhotdraw.actions.text.EditGroupAction;
 import jsesh.jhotdraw.actions.text.EditZoneAction;
 import jsesh.jhotdraw.actions.text.ToggleCartoucheFillAction;
@@ -118,7 +120,7 @@ import org.jhotdraw_7_6.app.action.edit.PasteAction;
 /// Settings…*, *Document Resources…*.
 ///
 /// Menus have at most one level of submenus, except the cartouche variants
-/// (until the inspector exists).
+/// and the lone philological markers (until the inspector exists).
 public class JSeshMenuBuilder extends DefaultMenuBuilder {
 
         @Override
@@ -383,6 +385,11 @@ public class JSeshMenuBuilder extends DefaultMenuBuilder {
         public void addFindItems(JMenu m, Application app, View v) {
                 super.addFindItems(m, app, v);
                 m.add(app.getActionMap(null).get(FindInFolderAction.ID));
+                Action findCommand = app.getActionMap(v).get(FindCommandAction.ID);
+                if (findCommand != null) {
+                        m.addSeparator();
+                        m.add(findCommand);
+                }
         }
 
         /// Cut, Copy, *Copy as* (with the copy size), Paste, Delete.
@@ -581,36 +588,40 @@ public class JSeshMenuBuilder extends DefaultMenuBuilder {
                 return ecdoticMenu;
         }
 
-        /// Builds the Insert submenu for the lone philological symbols: the start
-        /// symbols, the end symbols, and the arrows.
+        /// Builds the Insert submenu for the lone philological symbols: one
+        /// submenu per kind of markup, with its start and end symbols, then the
+        /// arrows.
         ///
-        /// As for [#buildCartoucheMenu(Application, JSeshView)], a grid layout
-        /// wouldn't help on macOS, hence a single column.
+        /// A flat list (7 starts, 7 ends, 5 arrows) was too long. This is the
+        /// organisation of JSesh 7 (*Philological Markup ▸ kind ▸ Start / End*),
+        /// which long-time users know. Like the cartouche variants, it goes one
+        /// level deeper than the other menus, until the inspector exists. As for
+        /// [#buildCartoucheMenu(Application, JSeshView)], a grid layout wouldn't
+        /// help on macOS.
         private JMenu buildPhilologicalMarkersMenu(Application a, JSeshView v) {
                 BundleHelper bundle = BundleHelper.getInstance();
                 JMenu markersMenu = bundle.configure(new JMenu(), "insert.philologicalMarkers");
                 ActionMap actionMap = a.getActionMap(v);
+                String startLabel = bundle.getLabel("text.ecdoticMenu.start.text");
+                String endLabel = bundle.getLabel("text.ecdoticMenu.end.text");
 
                 String[] names = AddPhilologicalMarkupAction.philologyActionNames;
                 int[] codes = AddPhilologicalMarkupAction.philologyCodes;
                 // Start and end symbols are code * 2 and code * 2 + 1 (see SymbolCodes).
                 for (int i = 0; i < names.length; i++) {
-                        addLabelledItem(markersMenu,
-                                        actionMap.get(JSeshApplicationModel.INSERT_CODE + (codes[i] * 2)),
-                                        bundle.getFormatedLabel("insert.philologicalMarkers.start.text",
-                                                        bundle.getLabel(names[i] + ".ShortDescription")));
+                        JMenu kindMenu = new JMenu(bundle.getLabel(names[i] + ".ShortDescription"));
+                        addLabelledItem(kindMenu,
+                                        actionMap.get(JSeshApplicationModel.INSERT_CODE + (codes[i] * 2)), startLabel);
+                        addLabelledItem(kindMenu,
+                                        actionMap.get(JSeshApplicationModel.INSERT_CODE + (codes[i] * 2 + 1)), endLabel);
+                        markersMenu.add(kindMenu);
                 }
                 markersMenu.addSeparator();
-                for (int i = 0; i < names.length; i++) {
-                        addLabelledItem(markersMenu,
-                                        actionMap.get(JSeshApplicationModel.INSERT_CODE + (codes[i] * 2 + 1)),
-                                        bundle.getFormatedLabel("insert.philologicalMarkers.end.text",
-                                                        bundle.getLabel(names[i] + ".ShortDescription")));
-                }
-                markersMenu.addSeparator();
+                JMenu arrowsMenu = bundle.configure(new JMenu(), "text.ecdoticMenu.arrows");
                 for (String s : AdditionalSymbols.ARROWS) {
-                        markersMenu.add(actionMap.get(JSeshApplicationModel.INSERT_CODE + s));
+                        arrowsMenu.add(actionMap.get(JSeshApplicationModel.INSERT_CODE + s));
                 }
+                markersMenu.add(arrowsMenu);
                 return markersMenu;
         }
 
@@ -625,6 +636,7 @@ public class JSeshMenuBuilder extends DefaultMenuBuilder {
         public void addHelpItems(JMenu m, Application app, View v) {
                 m.add(app.getActionMap(v).get(JSeshHelpAction.ID));
                 m.add(app.getActionMap(v).get(JSeshTutorialsAction.ID));
+                m.add(app.getActionMap(v).get(MenuChangesAction.ID));
         }
 
         /*

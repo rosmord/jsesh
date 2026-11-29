@@ -37,7 +37,8 @@ is *not* when there is a trap. Entries are alphabetical inside each section.
   fitting, text geometry, device
 - [Editor and user interface](#editor-and-user-interface): document, text model, template,
   workflow, action id, labels, interface scale, nominal size, palette sign height,
-  command finder, context menu, document resources, document settings, inspector,
+  command finder, context menu, document resources, document settings, former menu path,
+  inspector,
   model (document settings)
 - [Project and build](#project-and-build): modules, JS port, fixtures, genuine singletons
 
@@ -699,10 +700,11 @@ elsewhere (`JSeshMenuBuilder`, in `jseshAppli`).
 
 ### Command finder
 
-*Proposed, not implemented* (see [ui-design.md](ui-design.md)). *Edit > Find Command…*:
-a search field over all the actions of the view's action map, which also knows the old
-menu paths and some keywords. A shortcut to existing actions, never the only way to reach
-one.
+*Edit ▸ Find Command…* (Mod-Shift-K, `jsesh.jhotdraw.commands.FindCommandDialog`): a
+search field over the items of the window's menu bar, plus a few actions which left the
+menus but are still useful alone (the export formats, the sign ids...). It also searches
+the [former menu paths](#former-menu-path) and some keywords (`<action id>.keywords`
+labels). A shortcut to existing commands, never the only way to reach one.
 
 ### Context menu
 
@@ -740,6 +742,13 @@ a template has a *template header*: lines of text giving its name (first line) a
 description, ended by a line whose text is `END`. The template header is not part of the
 new document. Not to be confused with the texts of the text library (`jsesh-texts`), which
 are opened to be read.
+
+### Former menu path
+
+Where a command was in the menus of JSesh 7, before the reorganisation of 2026
+(`jsesh.jhotdraw.commands.MenuHistory`, `menuHistory.*` labels). Used by the
+[command finder](#command-finder) and by *Help ▸ Where Did My Menu Go?*. Only the former
+paths are written down; the current places are read from the menu bar.
 
 ### Inspector
 
