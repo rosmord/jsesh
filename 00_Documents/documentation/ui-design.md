@@ -1,6 +1,6 @@
 # JSesh user interface: a revised design
 
-*Status: proposal (2026-11-29). Phases 1 (menu reorganisation), 2 (merged dialogs) 3 (Find Command), 4 (context menu) and 5 (inspector, first version) are implemented; see §10.*
+*Status: proposal (2026-11-29). Phases 1 (menu reorganisation), 2 (merged dialogs) 3 (Find Command), 4 (context menu), 5 (inspector, first version) and 6 (toolbar, docked palette) are implemented; see §10.*
 
 ## 1. Why
 
@@ -488,6 +488,26 @@ Each phase can be delivered on its own, and gets its entry in the developer jour
      - the cartouche variants and the lone philological markers are still in the
        menus too: they can leave them once the inspector has been tried.
 6. **Compact toolbar** and **dockable palette**.
+   *Done (2026-11-29).*
+   - **Toolbar** (`DocumentToolBar`), around the line alignment and arrow key controls
+     already there: the input modes (toggle buttons which follow the editor),
+     Group H / V, Ligature, Explode, Red, Shade, Cartouche, Zone, then the layout of the
+     whole document (Right to Left, In Columns: the one-click access lost in phase 2),
+     zoom − / +, Inspector, Hieroglyphs. MdC icons where they are clear, short texts
+     elsewhere, the full name and the shortcut in the tooltips; no button takes the
+     focus. *View ▸ Toolbar* hides it; the choice is kept (`toolBarVisible`).
+   - **View** now reads: Zoom In (Mod-=), Zoom Out (Mod--), Actual Size (Mod-0, 100 %),
+     ─, Toolbar, Inspector, ─, *Show Marks ▸* (the five marks), Wrap Lines, ─, Move
+     Cursor Inside Quadrats. Checked: no other binding of Mod-=, Mod-- or Mod-0 (the
+     `VK_0` of the shading actions are mnemonics, without modifier).
+   - **Docked palette** (`PaletteDock`, `InspectorContainer`): *Window ▸ Dock the
+     Palette in the Inspector* puts the palette in a *Signs* tab of the inspector, next
+     to *Properties*. There is still one palette for the application: it moves to the
+     inspector of the active window. *Window ▸ Hieroglyphs* then shows that tab. The
+     choice is kept (`paletteDocked`); the floating window stays the default.
+   - Not done: the overflow "»" button for narrow windows (the toolbar is cut off on
+     the right), the glossary as a tab, and the toolbar buttons for Picture
+     (`svg-include`).
 
 Each UI phase ends with the manual test checklist of `CLAUDE.md`: first window and a
 window opened with Cmd-N, left-to-right, right-to-left and vertical texts, an empty

@@ -42,6 +42,12 @@ import jsesh.jhotdraw.actions.text.EditGroupAction;
 import jsesh.jhotdraw.actions.text.EditZoneAction;
 import jsesh.jhotdraw.actions.text.InsertZoneWithOptionsAction;
 import jsesh.jhotdraw.actions.text.ToggleCartoucheFillAction;
+import jsesh.jhotdraw.actions.view.ToggleDocumentLayoutAction;
+import jsesh.jhotdraw.actions.view.ToggleKerningMarksAction;
+import jsesh.jhotdraw.actions.view.ToggleLineBreakMarksAction;
+import jsesh.jhotdraw.actions.view.TogglePageLimitsAction;
+import jsesh.jhotdraw.actions.view.ToggleTabsAction;
+import jsesh.jhotdraw.actions.view.ToggleZoneLimitsAction;
 import jsesh.jhotdraw.constants.AdditionalSymbols;
 import jsesh.resources.JSeshMessages;
 import jsesh.ui.editor.ActionsID;
@@ -129,6 +135,9 @@ public final class MenuHistory {
             { ImportNewSignAction.ID, RESOURCES },
             { NumberSignsAction.ID, RESOURCES },
             { RemoveSignIdsAction.ID, RESOURCES },
+            // In the toolbar.
+            { ToggleDocumentLayoutAction.DIRECTION_ID, SETTINGS },
+            { ToggleDocumentLayoutAction.ORIENTATION_ID, SETTINGS },
     };
 
     private static List<Move> buildMoves() {
@@ -143,8 +152,10 @@ public final class MenuHistory {
         m.add(target("quickPdfFolder", EXPORT, null, QuickPDFSelectExportFolderAction.ID));
         m.add(target("exportEmbeddedSigns", RESOURCES, "documentResources.tab.signs", ExportEmbeddedSignsAction.ID));
         m.add(target("documentProperties", SETTINGS, "documentSettings.tab.layout"));
-        m.add(target("formatOrientation", SETTINGS, "documentSettings.tab.layout"));
-        m.add(target("formatDirection", SETTINGS, "documentSettings.tab.layout"));
+        m.add(target("formatOrientation", SETTINGS, "documentSettings.tab.layout",
+                ToggleDocumentLayoutAction.ORIENTATION_ID));
+        m.add(target("formatDirection", SETTINGS, "documentSettings.tab.layout",
+                ToggleDocumentLayoutAction.DIRECTION_ID));
         m.add(target("centerSmallSigns", SETTINGS, "documentSettings.tab.layout"));
         m.add(target("pagination", SETTINGS, "documentSettings.tab.pages"));
         m.add(target("setAsModel", SETTINGS, "documentSettings.tab.model"));
@@ -160,6 +171,9 @@ public final class MenuHistory {
                 ActionsID.SET_MODE_LINENUMBER));
         m.add(perItem("edit", ActionsID.CHOOSE_POSSIBILITY, ActionsID.TOGGLE_INNER_CURSOR));
         m.add(group("copySize", SelectCopyPasteConfigurationAction.getSelectCopyPasteConfigurationActionNames()));
+        // View.
+        m.add(group("viewMarks", ToggleKerningMarksAction.ID, ToggleLineBreakMarksAction.ID,
+                ToggleZoneLimitsAction.ID, ToggleTabsAction.ID, TogglePageLimitsAction.ID));
         // Insert.
         m.add(group("shadingSymbols", JSeshApplicationActionsID.INSERT_FULL_SHADING,
                 JSeshApplicationActionsID.INSERT_HORIZONTAL_SHADING, JSeshApplicationActionsID.INSERT_VERTICAL_SHADING,

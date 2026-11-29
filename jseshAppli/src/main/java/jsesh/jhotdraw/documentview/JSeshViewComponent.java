@@ -253,6 +253,21 @@ public final class JSeshViewComponent<ZOOMINFO> extends JPanel {
         return editor;
     }
 
+    /// The toolbar, on top of the editor.
+    public JToolBar getToolBar() {
+        return (JToolBar) topPanel;
+    }
+
+    /// Shows or hides the toolbar.
+    public void setToolBarVisible(boolean visible) {
+        topPanel.setVisible(visible);
+        revalidate();
+    }
+
+    public boolean isToolBarVisible() {
+        return topPanel.isVisible();
+    }
+
     /// Gives the view an inspector, on the right of the editor. It is hidden
     /// until [#setInspectorVisible(boolean)].
     ///

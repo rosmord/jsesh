@@ -90,6 +90,9 @@ import jsesh.jhotdraw.actions.view.ToggleTabsAction;
 import jsesh.jhotdraw.actions.view.ToggleZoneLimitsAction;
 import jsesh.jhotdraw.actions.view.ToggleWrapLinesAction;
 import jsesh.jhotdraw.actions.view.ToggleInspectorAction;
+import jsesh.jhotdraw.actions.view.ToggleToolbarAction;
+import jsesh.jhotdraw.actions.view.ZoomAction;
+import jsesh.jhotdraw.actions.windows.DockPaletteAction;
 import jsesh.jhotdraw.actions.windows.ToggleGlossaryEditorAction;
 import jsesh.jhotdraw.actions.windows.ToggleGlyphPaletteAction;
 import jsesh.jhotdraw.constants.AdditionalSymbols;
@@ -120,6 +123,9 @@ import org.jhotdraw_7_6.app.action.edit.PasteAction;
 /// resources are each one entry, which opens a dialog: *Export…*, *Document
 /// Settings…*, *Document Resources…*.
 ///
+/// View has the zoom, the parts of the window (toolbar, inspector), then what
+/// is shown of the text (*Show Marks ▸*, wrapping, the inner cursor).
+///
 /// Menus have at most one level of submenus, except the cartouche variants
 /// and the lone philological markers (until the inspector exists).
 public class JSeshMenuBuilder extends DefaultMenuBuilder {
@@ -137,17 +143,29 @@ public class JSeshMenuBuilder extends DefaultMenuBuilder {
         @Override
         public void addOtherViewItems(JMenu m, Application app, View v) {
                 if (v instanceof JSeshView view) {
-                        m.add(new JCheckBoxMenuItem(new ToggleKerningMarksAction(app, view)));
-                        m.add(new JCheckBoxMenuItem(new ToggleLineBreakMarksAction(app, view)));
-                        m.add(new JCheckBoxMenuItem(new ToggleZoneLimitsAction(app, view)));
-                        m.add(new JCheckBoxMenuItem(new ToggleTabsAction(app, view)));
-                        m.add(new JCheckBoxMenuItem(new TogglePageLimitsAction(app, view)));
-                        m.add(new JCheckBoxMenuItem(new ToggleWrapLinesAction(app, view)));
-                        Action inspector = app.getActionMap(view).get(ToggleInspectorAction.ID);
-                        if (inspector != null) {
-                                m.addSeparator();
-                                m.add(new JCheckBoxMenuItem(inspector));
+                        ActionMap map = app.getActionMap(view);
+                        // Zoom.
+                        addToMenu(m, app, view, ZoomAction.ZOOM_IN_ID);
+                        addToMenu(m, app, view, ZoomAction.ZOOM_OUT_ID);
+                        addToMenu(m, app, view, ZoomAction.ACTUAL_SIZE_ID);
+                        m.addSeparator();
+                        // The parts of the window.
+                        for (String id : new String[] { ToggleToolbarAction.ID, ToggleInspectorAction.ID }) {
+                                Action toggle = map.get(id);
+                                if (toggle != null) {
+                                        m.add(new JCheckBoxMenuItem(toggle));
+                                }
                         }
+                        m.addSeparator();
+                        // What is shown of the text.
+                        JMenu marks = BundleHelper.getInstance().configure(new JMenu(), "view.marksMenu");
+                        marks.add(new JCheckBoxMenuItem(new ToggleKerningMarksAction(app, view)));
+                        marks.add(new JCheckBoxMenuItem(new ToggleLineBreakMarksAction(app, view)));
+                        marks.add(new JCheckBoxMenuItem(new ToggleZoneLimitsAction(app, view)));
+                        marks.add(new JCheckBoxMenuItem(new ToggleTabsAction(app, view)));
+                        marks.add(new JCheckBoxMenuItem(new TogglePageLimitsAction(app, view)));
+                        m.add(marks);
+                        m.add(new JCheckBoxMenuItem(new ToggleWrapLinesAction(app, view)));
                         Action innerCursor = app.getActionMap(view).get(ActionsID.TOGGLE_INNER_CURSOR);
                         if (innerCursor != null) {
                                 m.addSeparator();
@@ -659,6 +677,10 @@ public class JSeshMenuBuilder extends DefaultMenuBuilder {
                                 ToggleGlossaryEditorAction.ID)));
                 m.add(new JCheckBoxMenuItem(app.getActionMap(v).get(
                                 ToggleGlyphPaletteAction.ID)));
+                Action dock = app.getActionMap(v).get(DockPaletteAction.ID);
+                if (dock != null) {
+                        m.add(new JCheckBoxMenuItem(dock));
+                }
         }
 
 }

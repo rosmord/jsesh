@@ -88,6 +88,8 @@ public class JSeshApplicationCore {
     private static final String QUICK_PDF_EXPORT_DIRECTORY = "quickPdfExportDirectory";
     private static final String LAST_EXPORT_FORMAT = "lastExportFormat";
     private static final String INSPECTOR_VISIBLE = "inspectorVisible";
+    private static final String TOOLBAR_VISIBLE = "toolBarVisible";
+    private static final String PALETTE_DOCKED = "paletteDocked";
 
     /**
      * Folder for exporting small pdf pictures (useful for press release).
@@ -119,6 +121,12 @@ public class JSeshApplicationCore {
 
     /// See [#isInspectorVisible()].
     private boolean inspectorVisible = false;
+
+    /// See [#isToolBarVisible()].
+    private boolean toolBarVisible = true;
+
+    /// See [#isPaletteDocked()].
+    private boolean paletteDocked = false;
 
     /**
      * Style for dialogs and widgets.
@@ -270,6 +278,8 @@ public class JSeshApplicationCore {
         clipboardPreferences = MDCClipboardPreferences.getFromPreferences(preferences);
         lastExportFormat = preferences.get(LAST_EXPORT_FORMAT, "");
         inspectorVisible = preferences.getBoolean(INSPECTOR_VISIBLE, false);
+        toolBarVisible = preferences.getBoolean(TOOLBAR_VISIBLE, true);
+        paletteDocked = preferences.getBoolean(PALETTE_DOCKED, false);
     }
 
     /**
@@ -288,6 +298,8 @@ public class JSeshApplicationCore {
         clipboardPreferences.saveToPrefs(preferences);
         preferences.put(LAST_EXPORT_FORMAT, lastExportFormat);
         preferences.putBoolean(INSPECTOR_VISIBLE, inspectorVisible);
+        preferences.putBoolean(TOOLBAR_VISIBLE, toolBarVisible);
+        preferences.putBoolean(PALETTE_DOCKED, paletteDocked);
         try {
             preferences.flush();
         } catch (BackingStoreException e) {
@@ -569,6 +581,25 @@ public class JSeshApplicationCore {
 
     public void setInspectorVisible(boolean visible) {
         this.inspectorVisible = visible;
+    }
+
+    /// Is the toolbar shown in new document windows? (shown at first).
+    public boolean isToolBarVisible() {
+        return toolBarVisible;
+    }
+
+    public void setToolBarVisible(boolean visible) {
+        this.toolBarVisible = visible;
+    }
+
+    /// Is the hieroglyphic palette in the inspector of the document windows,
+    /// rather than in a window of its own? (a window of its own at first).
+    public boolean isPaletteDocked() {
+        return paletteDocked;
+    }
+
+    public void setPaletteDocked(boolean docked) {
+        this.paletteDocked = docked;
     }
 
     public String getLastExportFormat() {

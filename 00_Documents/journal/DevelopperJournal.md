@@ -83,6 +83,14 @@ This file, which contains the fonts, is currently a jar file, containing the svg
   - Not yet: the current state on the buttons (todo 00157), changing the type of an existing cartouche, the Line and Picture sections, the palette and glossary tabs.
   - Tests: `InspectorPanelTest`, with the editor's own action map.
   - Not tried in the running app.
+- **Phase 6 done: toolbar and docked palette.**
+  - `DocumentToolBar`: input modes (follow the editor), grouping, red and shade, cartouche, zone, document direction and orientation (`ToggleDocumentLayoutAction`, new: one click again), zoom, inspector and palette. View ▸ Toolbar (`ToggleToolbarAction`), kept in the preferences.
+  - View: Zoom In / Out / Actual Size (`ZoomAction`, Mod-= / Mod-- / Mod-0), Toolbar, Inspector, *Show Marks ▸* (the five marks are now a submenu), Wrap Lines, inner cursor.
+  - `PaletteDock`: the palette window's content moves to a *Signs* tab of the active window's inspector (`InspectorContainer`), when Window ▸ Dock the Palette in the Inspector is checked. One palette for the application, as before.
+  - Find Command lists the two layout toggles (under Document Settings), and `MenuHistory` has the old View marks.
+  - Not done: the overflow button of the toolbar, the glossary tab.
+  - Tests: `ToolBarAndDockTest`.
+  - Not tried in the running app.
   - Not tried in the running app.
 
 ## 2026-11-24

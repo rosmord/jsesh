@@ -36,7 +36,7 @@ public class ToggleInspectorAction extends AbstractCoreViewAction {
 
     /// Makes the check box of the menu follow the window.
     public void updateState() {
-        if (getActiveView() instanceof JSeshView view) {
+        if (getActiveView() instanceof JSeshView view && view.getViewComponent() != null) {
             putValue(Action.SELECTED_KEY, view.getViewComponent().isInspectorVisible());
         }
     }

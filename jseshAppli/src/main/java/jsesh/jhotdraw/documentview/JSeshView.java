@@ -205,13 +205,27 @@ public class JSeshView extends AbstractView {
         }
     }
 
-    /// The Swing component of the view (editor, bars, inspector).
-    public JSeshViewComponent<?> getViewComponent() {
-        return viewCore.getViewComponent();
+    /// Zooms in or out by steps of the zoom menu (see [JSeshViewCore#zoomBy(int)]).
+    public void zoomBy(int steps) {
+        viewCore.zoomBy(steps);
     }
 
+    /// Zooms to 100 %.
+    public void zoomToActualSize() {
+        viewCore.zoomToActualSize();
+    }
+
+    /// The Swing component of the view (editor, bars, inspector).
+    ///
+    /// @return null before [#initWithResources(JSeshApplicationCore)] (jhotdraw fires property changes, such as
+    ///         `application`, before it).
+    public JSeshViewComponent<?> getViewComponent() {
+        return viewCore == null ? null : viewCore.getViewComponent();
+    }
+
+    /// @return the editor, or null before [#initWithResources(JSeshApplicationCore)].
     public JMDCEditor getEditor() {
-        return viewCore.getEditor();
+        return viewCore == null ? null : viewCore.getEditor();
     }
 
     @Override

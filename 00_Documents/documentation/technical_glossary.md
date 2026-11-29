@@ -758,7 +758,9 @@ paths are written down; the current places are read from the menu bar.
 panel on the right of the editor, hidden at first. Its sections follow what the commands
 would act on: *Sign* and *Group* when there is a sign, *Zone* in a zone (its settings,
 edited in place), and the *Cartouches* and *Philological markup* grids, always there.
-Its buttons call the same actions as the menus. Not the "Sign Description" tab of the
+Its buttons call the same actions as the menus. With *Window ▸ Dock the Palette in the
+Inspector*, it has two tabs, *Properties* and *Signs* (the hieroglyphic palette, which
+moves to the active window: `PaletteDock`). Not the "Sign Description" tab of the
 hieroglyphic palette.
 
 ### Interface scale
