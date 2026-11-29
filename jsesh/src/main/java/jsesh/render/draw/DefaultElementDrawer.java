@@ -12,6 +12,7 @@ import java.awt.font.TextAttribute;
 import java.awt.font.TextLayout;
 import java.text.AttributedString;
 import java.text.Bidi;
+import java.util.Map;
 
 import java.awt.geom.AffineTransform;
 import java.awt.geom.Area;
@@ -56,6 +57,8 @@ import jsesh.render.elements.PhilologyHelper;
 import jsesh.render.elements.SignPlacement;
 import jsesh.render.elements.cartouche.CartoucheDrawerHelper;
 import jsesh.render.view.MDCView;
+
+import org.qenherkhopeshef.graphics.svg.SVGGroupHints;
 
 /// The actual element drawer.
 /// 
@@ -313,6 +316,7 @@ public class DefaultElementDrawer extends ElementDrawer {
         JSeshStyle jseshStyle = getJSeshStyle();
 
         Graphics2D tmpG = (Graphics2D) g.create();
+        annotateSign(tmpG, h);
         boolean reversed = (h.isReversed() ^ currentTextDirection
                 .equals(TextDirection.RIGHT_TO_LEFT));
         if (reversed) {
@@ -360,6 +364,25 @@ public class DefaultElementDrawer extends ElementDrawer {
             tmpG.setColor(color);
         }
         tmpG.dispose();
+    }
+
+    /// Sets the sign's annotations as a rendering hint on g, which will be
+    /// used by the SVG output to put the sign in a group.
+    ///
+    /// Only real signs are annotated, not philological marks.
+    ///
+    /// @param g a graphics context which is used only for this sign (it
+    /// will be disposed after drawing the sign, which closes the group).
+    /// @param h the sign.
+    private void annotateSign(Graphics2D g, Hieroglyph h) {
+        SignAnnotator annotator = getSignAnnotator();
+        if (annotator == null || h.getType() != SymbolCodes.MDCCODE) {
+            return;
+        }
+        Map<String, String> annotations = annotator.annotate(h);
+        if (annotations != null && !annotations.isEmpty()) {
+            g.setRenderingHint(SVGGroupHints.KEY_GROUP_ATTRIBUTES, annotations);
+        }
     }
 
     /*

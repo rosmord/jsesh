@@ -34,7 +34,7 @@ is *not* when there is a trap. Entries are alphabetical inside each section.
 - [Signs and fonts](#signs-and-fonts): embedded sign, Gardiner code, phonetic code, shape
   repository, sign icon, hieroglyph database, glossary, hieroglyph resources, possibility list
 - [Rendering](#rendering): style, render context, layout unit, view, layout, lone sign
-  fitting, text geometry, device
+  fitting, text geometry, device, sign annotation
 - [Editor and user interface](#editor-and-user-interface): document, text model, template,
   workflow, action id, labels, interface scale, nominal size, palette sign height
 - [Project and build](#project-and-build): modules, JS port, fixtures, genuine singletons
@@ -667,6 +667,20 @@ of `%insert` or with `honourMaxQuadratWidthInLines` (which scales quadrats *down
 Two objects, to be told apart: `JSeshRenderContext` says *what* to draw with (the style and
 the shape repository); `JSeshTechRenderContext` says *where* (the `Graphics2D` font context
 and the device scale).
+
+### Sign annotation
+
+Information about a sign written in a vector export, as an attribute of the `<g>` group which
+encloses the sign's drawing in SVG: `data-jsesh-code` (canonical Gardiner code),
+`data-jsesh-sid` ([sign id](#sign-id-sid)), `data-jsesh-ending`, `data-jsesh-grammar`, and
+chosen modifiers (`\det` → `data-jsesh-det`). Zones may be annotated too (`data-jsesh-zone`, their
+MdC options): their group contains everything drawn for the zone, and the groups of their signs
+are nested in it (`SignAnnotator.annotateZone`, drawn on a context of its own by `ViewDrawer`). Computed by a `jsesh.render.draw.SignAnnotator`
+(JSesh's own is `ConfigurableSignAnnotator`, configured by `SvgSignAnnotationOptions`), passed to
+the drawer as the rendering hint `SVGGroupHints.KEY_GROUP_ATTRIBUTES` of jvectclipboard; the
+other outputs ignore it. Only real signs are annotated (not small texts, red points or philology
+marks). Not an XML `id`: the same sign id may appear in two pictures of the same page. JS port:
+`sign-annotations.ts`, option `signAnnotations` of `drawSvg`. Format: `svg-export-format.md`.
 
 ### Style
 

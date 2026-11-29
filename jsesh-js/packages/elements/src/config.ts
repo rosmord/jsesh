@@ -17,6 +17,7 @@ import {
   type JSeshStyle,
   type LaidOutText,
   type StyleChanges,
+  type SvgOptions,
   type TextMeasurer,
 } from "@jsesh/core";
 import { defaultGlyphDataUrl, loadGlyphProvider } from "@jsesh/glyphs";
@@ -108,8 +109,14 @@ let idCounter = 0;
 /// Renders MdC text as an SVG string.
 export async function renderMdc(
   mdc: string,
-  options: BrowserRenderOptions & { cadratHeight?: number } = {},
+  options: BrowserRenderOptions & { cadratHeight?: number } & Pick<SvgOptions, "signAnnotations" | "mdcMetadata"> = {},
 ): Promise<string> {
   const laidOut = await layOutInPage(mdc, options);
-  return drawLaidOutText(laidOut, { cadratHeight: options.cadratHeight, title: mdc, idPrefix: `jsesh${idCounter++}` });
+  return drawLaidOutText(laidOut, {
+    cadratHeight: options.cadratHeight,
+    title: mdc,
+    idPrefix: `jsesh${idCounter++}`,
+    signAnnotations: options.signAnnotations,
+    mdcMetadata: options.mdcMetadata,
+  });
 }

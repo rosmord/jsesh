@@ -6,6 +6,7 @@ import java.awt.Graphics2D;
 import java.awt.Rectangle;
 import java.awt.geom.Line2D;
 import java.awt.geom.Rectangle2D;
+import java.util.Map;
 
 import jsesh.document.caret.MDCCaret;
 import jsesh.model.Cadrat;
@@ -19,6 +20,8 @@ import jsesh.render.context.JSeshRenderContext;
 import jsesh.render.context.JSeshTechRenderContext;
 import jsesh.render.style.JSeshStyle;
 import jsesh.render.view.MDCView;
+
+import org.qenherkhopeshef.graphics.svg.SVGGroupHints;
 
 /**
  * Knows how to draw a view and its subviews.
@@ -207,6 +210,17 @@ public class ViewDrawer {
         elementDrawer.setShowTabs(showTabs);
     }
 
+    /// Sets the annotator for signs (see [ElementDrawer#setSignAnnotator(SignAnnotator)]).
+    ///
+    /// @param signAnnotator the annotator, or null for none.
+    public void setSignAnnotator(SignAnnotator signAnnotator) {
+        elementDrawer.setSignAnnotator(signAnnotator);
+    }
+
+    public SignAnnotator getSignAnnotator() {
+        return elementDrawer.getSignAnnotator();
+    }
+
     public boolean isShowTabs() {
         return elementDrawer.isShowTabs();
     }
@@ -355,6 +369,13 @@ public class ViewDrawer {
             elementDrawer.setDrawingState(topItem.getState());
         }
 
+        // A zone may be annotated: it's then drawn on a context of its own,
+        // which carries its group attributes (see SignAnnotator#annotateZone).
+        Graphics2D zoneG = annotatedZoneGraphics(g, v);
+        if (zoneG != null) {
+            currentG = zoneG;
+        }
+
         // The content of a zone is drawn in the context it was laid out in
         // (its sign height, its cartouche lines...).
         JSeshRenderContext outerContext = null;
@@ -409,7 +430,26 @@ public class ViewDrawer {
         if (outerContext != null) {
             elementDrawer.setRenderContext(outerContext);
         }
+        if (zoneG != null) {
+            zoneG.dispose();
+        }
         return true;
+    }
+
+    /// For an annotated zone, a graphics context of its own, with the
+    /// zone's group attributes as rendering hint; else null.
+    private Graphics2D annotatedZoneGraphics(Graphics2D g, MDCView v) {
+        SignAnnotator annotator = elementDrawer.getSignAnnotator();
+        if (annotator == null || !(v.getModel() instanceof Zone zone)) {
+            return null;
+        }
+        Map<String, String> annotations = annotator.annotateZone(zone);
+        if (annotations == null || annotations.isEmpty()) {
+            return null;
+        }
+        Graphics2D zoneG = (Graphics2D) g.create();
+        zoneG.setRenderingHint(SVGGroupHints.KEY_GROUP_ATTRIBUTES, annotations);
+        return zoneG;
     }
 
     /// Is a view entirely outside the clip of the graphics, so that it doesn't

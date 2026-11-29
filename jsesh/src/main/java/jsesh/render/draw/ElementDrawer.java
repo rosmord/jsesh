@@ -176,6 +176,25 @@ public abstract class ElementDrawer implements ModelElementVisitor {
 
 
 
+	/// Computes the annotations of each sign, for outputs which can store
+	/// them (SVG). Null (the default) for no annotation.
+	private SignAnnotator signAnnotator = null;
+
+	public SignAnnotator getSignAnnotator() {
+		return signAnnotator;
+	}
+
+	/// Sets the annotator for signs.
+	///
+	/// When it's not null, each real sign is drawn with the rendering hint
+	/// `SVGGroupHints.KEY_GROUP_ATTRIBUTES` (from jvectclipboard) set to its
+	/// annotations. Only the SVG output uses it.
+	///
+	/// @param signAnnotator the annotator, or null for none.
+	public void setSignAnnotator(SignAnnotator signAnnotator) {
+		this.signAnnotator = signAnnotator;
+	}
+
 	/**
 	 * Initialize the drawer before drawing the text. This method is called once
 	 * before drawing a whole MDC text. implementations of ElementDrawer can

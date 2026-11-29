@@ -20,7 +20,7 @@
 /// Elements are mutable and own their children. Every change is reported as a
 /// [ModelOperation], which bubbles up to the [HieroglyphicText]'s observers.
 
-import type { TextLayoutSettings } from "./layout-settings.js";
+import { formatLayoutSetting, layoutSettingKind, setLayoutSettings, type TextLayoutSettings } from "./layout-settings.js";
 import {
   ShadingCode,
   SymbolCodes,
@@ -1780,6 +1780,29 @@ export function zoneParameters(p: Partial<ZoneParameters> = {}): ZoneParameters 
 /// (port of `ZoneParameters.fills`).
 export function zoneFills(p: ZoneParameters, parentHorizontal: boolean): boolean {
   return p.fill && (parentHorizontal ? p.width : p.height) === ZONE_UNSET;
+}
+
+/// The options of a zone, as written between brackets in MdC
+/// (`layout=columns,dir=rl`), without the brackets; empty when no option is
+/// set (port of `ZoneParameters.toMdcOptions`).
+export function zoneMdcOptions(p: ZoneParameters): string {
+  const options: string[] = [];
+  for (const [name, value] of setLayoutSettings(p.settings)) {
+    // The lexer only reads integer option values.
+    const written = layoutSettingKind(name) === "LENGTH" ? Math.round(value as number) : value;
+    options.push(name + "=" + formatLayoutSetting(name, written));
+  }
+  const lengths: [string, number][] = [
+    ["scale", p.scale],
+    ["width", p.width],
+    ["height", p.height],
+    ["tabgap", p.tabGap],
+    ["separator", p.separator],
+  ];
+  for (const [name, value] of lengths) if (value !== ZONE_UNSET) options.push(name + "=" + value);
+  if (p.frame) options.push("frame");
+  if (p.fill) options.push("fill=yes");
+  return options.join(",");
 }
 
 /// The scale of the content of a zone, as a factor (1 for none).

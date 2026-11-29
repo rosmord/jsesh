@@ -38,6 +38,7 @@ import { parsePath, pathBounds, rotation, transformPath } from "./path.js";
 import { zoneStyle } from "./layout.js";
 import { cssFont, fontForScript, isPaginated, percentUnit, philologyWidth, smallTextFont, type FontDescription, type JSeshStyle } from "./style.js";
 import { escapeXml, filledPath, num, PathBuilder, strokedPath } from "./svg-writer.js";
+import { configurableSignAnnotator, type SignAnnotator, type SvgSignAnnotationOptions } from "./sign-annotations.js";
 import { drawSpecialSymbol } from "./symbols.js";
 import { displayString, type TextMeasurer } from "./text.js";
 import { Rect, type MDCView } from "./view.js";
@@ -70,7 +71,17 @@ export interface SvgOptions {
   /// Draw dynamic tabs (`%tab`) as marks: a blue line across the text at the tab stop, with the
   /// index of the stop. Meant for editors; false by default.
   showTabs?: boolean;
+  /// Put each sign in a `<g>` whose `data-jsesh-…` attributes describe it
+  /// (see `sign-annotations.ts`): either JSesh's own options, or an
+  /// annotator of your own. None by default.
+  signAnnotations?: SvgSignAnnotationOptions | SignAnnotator;
+  /// MdC text written in the picture's metadata, as
+  /// `<metadata><jsesh:mdc>…</jsesh:mdc></metadata>` (as in the Java SVG export).
+  mdcMetadata?: string;
 }
+
+/// The namespace of JSesh's own elements in SVG pictures (`SVGExporter.JSESH_SVG_NAMESPACE`).
+export const JSESH_SVG_NAMESPACE = "https://jsesh.qenherkhopeshef.org/ns/svg";
 
 /// Draws a view tree (usually of a whole text) as an SVG document.
 export function drawSvg(view: MDCView, context: DrawContext, options: SvgOptions = {}): string {
@@ -79,14 +90,25 @@ export function drawSvg(view: MDCView, context: DrawContext, options: SvgOptions
   const height = Math.ceil(view.height) + 2;
   const prefix = options.idPrefix ?? "jsesh";
   const drawer = new SvgViewDrawer(context, prefix, options.showKerningMarks ?? false, options.showTabs ?? false);
+  const annotations = options.signAnnotations;
+  if (annotations !== undefined) {
+    drawer.annotator =
+      "sign" in annotations
+        ? annotations
+        : configurableSignAnnotator(annotations, (code) => context.drawer.provider.canonicalCode(code));
+  }
   const content = drawer.draw(view);
   const title = options.title === undefined ? "" : `<title>${escapeXml(options.title)}</title>`;
   const role = options.title === undefined ? ' aria-hidden="true"' : ' role="img"';
+  const metadata =
+    options.mdcMetadata === undefined ? "" : `<metadata><jsesh:mdc>${escapeXml(options.mdcMetadata)}</jsesh:mdc></metadata>`;
+  const namespace = options.mdcMetadata === undefined ? "" : ` xmlns:jsesh="${JSESH_SVG_NAMESPACE}"`;
   const background = options.background ? `<rect width="100%" height="100%" fill="${context.style.painting.backgroundColor}"/>` : "";
   return (
-    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}" width="${num(width * scale)}" ` +
+    `<svg xmlns="http://www.w3.org/2000/svg"${namespace} viewBox="0 0 ${width} ${height}" width="${num(width * scale)}" ` +
     `height="${num(height * scale)}"${role}${options.attributes ? " " + options.attributes : ""}>` +
     title +
+    metadata +
     drawer.defs() +
     background +
     content +
@@ -116,6 +138,8 @@ class SvgViewDrawer {
   /// The shapes used, each defined once: id for each code.
   private readonly shapeIds = new Map<string, string>();
   private shapeDefs = "";
+  /// Annotations of the signs (`ElementDrawer.setSignAnnotator`); none if undefined.
+  annotator: SignAnnotator | undefined;
 
   constructor(
     context: DrawContext,
@@ -180,7 +204,12 @@ class SvgViewDrawer {
       this.style = zoneStyle(outerStyle, v.model.parent.parameters);
     }
     try {
-      return this.drawViewIn(v, depth, page);
+      const drawing = this.drawViewIn(v, depth, page);
+      // An annotated zone is a group (`ViewDrawer.annotatedZoneGraphics`).
+      if (drawing !== "" && v.model instanceof Zone && this.annotator?.zone !== undefined) {
+        return annotatedGroup(this.annotator.zone(v.model), drawing);
+      }
+      return drawing;
     } finally {
       this.style = outerStyle;
     }
@@ -266,6 +295,13 @@ function translate(x: number, y: number): string {
 function scale(sx: number, sy: number): string {
   if (sx === 1 && sy === 1) return "";
   return sx === sy ? `scale(${num(sx)})` : `scale(${num(sx)} ${num(sy)})`;
+}
+
+/// A drawing in a group with annotation attributes; the drawing alone if there is none.
+function annotatedGroup(annotations: Readonly<Record<string, string>>, drawing: string): string {
+  const attributes = Object.entries(annotations);
+  if (attributes.length === 0) return drawing;
+  return `<g${attributes.map(([k, v]) => ` ${k}="${escapeXml(v)}"`).join("")}>${drawing}</g>`;
 }
 
 function group(transform: string, content: string): string {
@@ -378,9 +414,18 @@ class ElementDrawer extends ModelElementAdapter {
         // Inside a zone, the direction may differ from the document's: the view knows it.
         const reversed = h.isReversed !== (this.view.direction === "RIGHT_TO_LEFT");
         const baseSignScale = special ? 1 : this.d.signs.scaleFromFontToStyle(style);
-        this.out += this.sign(h.code, h.angle, reversed, baseSignScale, this.color);
+        this.out += this.annotated(h, this.sign(h.code, h.angle, reversed, baseSignScale, this.color));
       }
     }
+  }
+
+  /// Puts a drawn sign in a group with its annotations
+  /// (`DefaultElementDrawer.annotateSign`). Only real signs are annotated,
+  /// and nothing is added when the sign draws nothing.
+  private annotated(h: Hieroglyph, drawing: string): string {
+    const annotator = this.d.annotator;
+    if (annotator === undefined || drawing === "" || h.type !== SymbolCodes.MDCCODE) return drawing;
+    return annotatedGroup(annotator.sign(h), drawing);
   }
 
   /// A sign (`DefaultElementDrawer.drawSign`, `HieroglyphDrawer.draw`).

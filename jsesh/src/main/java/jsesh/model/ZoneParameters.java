@@ -8,6 +8,9 @@
 package jsesh.model;
 
 import java.io.Serializable;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
 import java.util.Comparator;
 
 import jsesh.model.constants.TextDirection;
@@ -156,5 +159,40 @@ public record ZoneParameters(TextLayoutSettings settings, int scale,
     /// An arbitrary but consistent order, for [ModelElement#compareTo].
     public int compareTo(ZoneParameters other) {
         return ORDER.compare(this, other);
+    }
+
+    /// The options of the zone, as written between brackets in MdC
+    /// (`layout=columns,dir=rl`), without the brackets. Empty when no option
+    /// is set.
+    ///
+    /// @return the options, comma-separated.
+    public String toMdcOptions() {
+        List<String> options = new ArrayList<>();
+        for (Map.Entry<LayoutSetting, Object> e : settings().asMap().entrySet()) {
+            LayoutSetting setting = e.getKey();
+            // The lexer only reads integer option values.
+            Object value = setting.kind() == LayoutSetting.Kind.LENGTH
+                    ? (double) Math.round((Double) e.getValue())
+                    : e.getValue();
+            options.add(setting.settingName() + "=" + setting.format(value));
+        }
+        addLengthOption(options, "scale", scale());
+        addLengthOption(options, "width", width());
+        addLengthOption(options, "height", height());
+        addLengthOption(options, "tabgap", tabGap());
+        addLengthOption(options, "separator", separator());
+        if (frame()) {
+            options.add("frame");
+        }
+        if (fill()) {
+            options.add("fill=yes");
+        }
+        return String.join(",", options);
+    }
+
+    private static void addLengthOption(List<String> options, String name, int value) {
+        if (value != UNSET) {
+            options.add(name + "=" + value);
+        }
     }
 }
