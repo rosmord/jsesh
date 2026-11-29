@@ -41,6 +41,7 @@ import java.awt.event.FocusEvent;
 import java.awt.event.FocusListener;
 import java.awt.event.MouseEvent;
 
+import javax.swing.SwingUtilities;
 import javax.swing.event.MouseInputAdapter;
 
 /**
@@ -79,6 +80,10 @@ final class MDCEditorMouseAndFocusController extends MouseInputAdapter implement
 
 
 	public void mouseDragged(MouseEvent e) {
+		// With a context menu, only the left button selects by dragging.
+		if (hasContextMenu() && !SwingUtilities.isLeftMouseButton(e)) {
+			return;
+		}
 		if (!dragging) {
 			editor.getWorkflow().setMarkToCursor();
 		}
@@ -88,12 +93,27 @@ final class MDCEditorMouseAndFocusController extends MouseInputAdapter implement
 		dragging = true;
 	}
 
-	
+	/// A click moves the cursor; Shift-click extends the selection.
+	///
+	/// The right button (or Ctrl-click on a Mac) opens the context menu, if
+	/// the editor has one ([JMDCEditor#setContextMenuProvider]); otherwise it
+	/// extends the selection, as in older versions. The popup trigger is the
+	/// press on macOS and Linux, and the release on Windows: both are tested.
 	public void mousePressed(MouseEvent e) {
 		int action = 0;
 		if (dragging) {
 			dragging = false;
 			return;
+		}
+		if (hasContextMenu()) {
+			if (e.isPopupTrigger()) {
+				editor.showContextMenu(e.getPoint());
+				return;
+			}
+			if (!SwingUtilities.isLeftMouseButton(e)) {
+				// The menu may come at the release (Windows).
+				return;
+			}
 		}
 		if (e.getButton() == MouseEvent.BUTTON1) {
 			action = 1;
@@ -115,6 +135,13 @@ final class MDCEditorMouseAndFocusController extends MouseInputAdapter implement
 	}
 	
 	public void mouseReleased(MouseEvent e) {
+		if (hasContextMenu() && e.isPopupTrigger()) {
+			editor.showContextMenu(e.getPoint());
+		}
+	}
+
+	private boolean hasContextMenu() {
+		return editor.getContextMenuProvider() != null;
 	}
 
 	public void focusGained(FocusEvent e) {

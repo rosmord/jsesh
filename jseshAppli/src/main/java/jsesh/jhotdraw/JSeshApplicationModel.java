@@ -107,6 +107,7 @@ import jsesh.jhotdraw.actions.generic.ViewOpenerWorker;
 import jsesh.jhotdraw.actions.help.JSeshHelpAction;
 import jsesh.jhotdraw.actions.help.JSeshTutorialsAction;
 import jsesh.jhotdraw.actions.help.MenuChangesAction;
+import jsesh.jhotdraw.documentview.EditorContextMenu;
 import jsesh.jhotdraw.actions.edit.FindCommandAction;
 import jsesh.jhotdraw.actions.text.AddEmbeddedSignAction;
 import jsesh.jhotdraw.actions.text.EditGroupAction;
@@ -233,6 +234,8 @@ public class JSeshApplicationModel extends DefaultApplicationModel implements JS
         // Export as JPEG or PNG is no longer in the menus (see File ▸ Export…),
         // but keeps its shortcut.
         bindShortcutInWindow(a, v, ExportAsBitmapAction.ID);
+        // Right-click opens a context menu; Shift-click extends the selection.
+        jSeshView.getEditor().setContextMenuProvider(new EditorContextMenu(a, v));
     }
 
     /// Makes the shortcut of an action work in the window of a view, for an

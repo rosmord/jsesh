@@ -65,6 +65,11 @@ import java.util.Objects;
 import java.util.logging.Logger;
 
 import javax.swing.Icon;
+import java.awt.event.KeyEvent;
+import java.awt.event.InputEvent;
+import java.awt.event.ActionEvent;
+import javax.swing.KeyStroke;
+import javax.swing.AbstractAction;
 import javax.swing.UIManager;
 import javax.swing.Action;
 import javax.swing.JPanel;
@@ -317,7 +322,88 @@ public class JMDCEditor extends JPanel implements Scrollable {
         mouseAndFocusController.attachTo(this);
         documentView = recomputeDocumentView();
         new MDCEditorKeyManager(mdcIconFactory).addActionsTo(this);
+        // The context menu from the keyboard: Shift-F10 and the context menu key.
+        getInputMap(WHEN_FOCUSED).put(KeyStroke.getKeyStroke(KeyEvent.VK_F10, InputEvent.SHIFT_DOWN_MASK),
+                CONTEXT_MENU_ACTION);
+        getInputMap(WHEN_FOCUSED).put(KeyStroke.getKeyStroke(KeyEvent.VK_CONTEXT_MENU, 0), CONTEXT_MENU_ACTION);
+        getActionMap().put(CONTEXT_MENU_ACTION, new AbstractAction() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                showContextMenu(null);
+            }
+        });
+    }
 
+    /// The key of the action which opens the context menu, in the action map
+    /// of the editor.
+    private static final String CONTEXT_MENU_ACTION = "editor.showContextMenu";
+
+    /// Builds the context menu, or null (no context menu: a right-click then
+    /// extends the selection, as Shift-click does).
+    private ContextMenuProvider contextMenuProvider;
+
+    /// Sets what builds the context menu of this editor.
+    ///
+    /// @param provider the provider, or null for no context menu (a
+    ///                 right-click then extends the selection, as in older
+    ///                 versions).
+    public void setContextMenuProvider(ContextMenuProvider provider) {
+        this.contextMenuProvider = provider;
+    }
+
+    /// The provider of the context menu, or null.
+    public ContextMenuProvider getContextMenuProvider() {
+        return contextMenuProvider;
+    }
+
+    /// Opens the context menu, if there is a provider.
+    ///
+    /// @param p where the user clicked, or null to open it at the cursor (from
+    ///          the keyboard). A click outside the selection first moves the
+    ///          cursor there, and clears the selection; a click inside it
+    ///          keeps it, so that the commands act on it.
+    void showContextMenu(Point p) {
+        if (contextMenuProvider == null) {
+            return;
+        }
+        if (p != null && !isInSelection(p)) {
+            moveCursorToMouse(p);
+            workflow.clearMark();
+        }
+        requestFocusInWindow();
+        JPopupMenu menu = contextMenuProvider.createContextMenu(this);
+        if (menu == null || menu.getComponentCount() == 0) {
+            return;
+        }
+        if (p == null) {
+            Rectangle r = getCursorRectangle();
+            menu.show(this, (int) r.getCenterX(), (int) r.getMaxY());
+        } else {
+            menu.show(this, p.x, p.y);
+        }
+    }
+
+    /// The text position under a point of the component, or null.
+    private MDCPosition positionAtMouse(Point p) {
+        Point clickPoint = new Point((int) (p.x / getScale()), (int) (p.y / getScale()));
+        return new TextGeometry(getView(), getJSeshStyle()).positionAt(clickPoint);
+    }
+
+    /// Is a point of the component inside the selection?
+    private boolean isInSelection(Point p) {
+        MDCCaret caret = workflow.getCaret();
+        if (!caret.hasSelection()) {
+            return false;
+        }
+        MDCPosition pos = positionAtMouse(p);
+        if (pos == null) {
+            return false;
+        }
+        MDCPosition a = caret.getInsertPosition();
+        MDCPosition b = caret.getMarkPosition();
+        MDCPosition min = a.compareTo(b) <= 0 ? a : b;
+        MDCPosition max = a.compareTo(b) <= 0 ? b : a;
+        return pos.compareTo(min) >= 0 && pos.compareTo(max) <= 0;
     }
 
     /**

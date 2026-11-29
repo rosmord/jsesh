@@ -708,10 +708,12 @@ labels). A shortcut to existing commands, never the only way to reach one.
 
 ### Context menu
 
-*Proposed, not implemented* (see [ui-design.md](ui-design.md)). The menu opened by a
-right-click (Ctrl-click on a Mac) in the editor, whose entries depend on what is under the
-mouse. Today, right-click extends the selection instead. Not to be confused with the
-*Basic Hieroglyphs* popup or the shading popup opened by `#`.
+The menu opened by a right-click (Ctrl-click on a Mac, Shift-F10, the context menu key)
+in the editor, whose entries depend on what the commands would act on: a sign, a group,
+a zone (`jsesh.jhotdraw.documentview.EditorContextMenu`). The editor only knows a
+`ContextMenuProvider` (`JMDCEditor#setContextMenuProvider`); without one, as in older
+versions, right-click extends the selection. Shift-click always does. Not to be confused
+with the *Basic Hieroglyphs* popup or the shading popup opened by `#`.
 
 ### Document resources
 

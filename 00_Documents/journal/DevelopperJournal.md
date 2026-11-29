@@ -69,6 +69,12 @@ This file, which contains the fonts, is currently a jar file, containing the svg
   - Tests: `CommandsTest`, on a small menu bar built in the test.
   - Not tried in the running app.
 - **Insert ▸ Philological Markers** was too long (19 entries in one column). Now one submenu per kind of markup, with Start and End, then an Arrows submenu: 8 entries, as in JSesh 7. It's a second level of submenus, like the cartouche variants, until the inspector. The labels `insert.philologicalMarkers.start/end` are gone.
+- **Phase 4 done: context menu.**
+  - `jsesh`: new `ContextMenuProvider`, `JMDCEditor#setContextMenuProvider`, `JMDCEditorWorkflow#hasSignAtCaret`. `MDCEditorMouseAndFocusController` opens the menu on the popup trigger (press on macOS/Linux, release on Windows) when there is a provider; otherwise the right-click extends the selection, as before. Shift-click extends the selection in both cases. Shift-F10 and the context menu key open it at the cursor.
+  - A right-click outside the selection moves the cursor first; inside, the selection is kept, so that the commands act on it.
+  - `jseshAppli`: `EditorContextMenu`, installed in `JSeshApplicationModel#initView`. Sections: sign, group, zone, clipboard; all are actions of the menu bar.
+  - Tests: `JMDCEditorContextMenuTest` (provider returning null, so no screen is needed).
+  - Not tried in the running app.
 
 ## 2026-11-24
 

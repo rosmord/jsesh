@@ -479,6 +479,15 @@ The three-argument constructor
 `JMDCEditor(HieroglyphicTextModel, JSeshStyle, HieroglyphResources)` lets you
 share a model, apply a custom style, and supply your own fonts/signs (§11).
 
+**Context menu.** By default, a right-click extends the selection, like Shift-click.
+Give the editor a `jsesh.ui.editor.ContextMenuProvider` with
+`editor.setContextMenuProvider(e -> { JPopupMenu m = new JPopupMenu(); ...; return m; })`,
+and the right-click (Ctrl-click on a Mac, Shift-F10, the context menu key) opens the
+menu instead. When the provider is called, the cursor is already where the user
+clicked, or the selection is kept if the click was inside it.
+`editor.getWorkflow().hasSignAtCaret()` and `getCurrentZone()` tell what the commands
+would act on.
+
 Runnable example:
 [`MDCEditorDemo.java`](../../jseshTests/src/main/java/jsesh/demo/swingdemos/MDCEditorDemo.java).
 For a single-line input field, see `JMDCField`.

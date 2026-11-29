@@ -1,6 +1,6 @@
 # JSesh user interface: a revised design
 
-*Status: proposal (2026-11-29). Phases 1 (menu reorganisation), 2 (merged dialogs) and 3 (Find Command) are implemented; see §10.*
+*Status: proposal (2026-11-29). Phases 1 (menu reorganisation), 2 (merged dialogs) 3 (Find Command) and 4 (context menu) are implemented; see §10.*
 
 ## 1. Why
 
@@ -443,6 +443,22 @@ Each phase can be delivered on its own, and gets its entry in the developer jour
    - Not done: the banner at the first start (§7).
 4. **Context menu**, with the right-click / Shift-click change in
    `MDCEditorMouseAndFocusController`.
+   *Done (2026-11-29).* Differences with §5:
+   - The entries depend on what the commands would act on (the selection, or the item
+     before the cursor), not on what is under the mouse: a right-click outside the
+     selection first moves the cursor there, a right-click inside keeps the selection.
+   - On a sign: Size ▸, Rotation ▸ (a submenu, until the rotation grid), Reverse Sign,
+     Choose Sign from List… (without a selection). On a group: Paint in Red, Group
+     Horizontally / Vertically (with a selection), Explode, Edit Group…. In a zone:
+     Edit Zone Settings…, Select Zone, Unwrap Zone. Always: Cut, Copy, Copy as ▸,
+     Paste. At most 15 entries, usually fewer.
+   - Also from the keyboard: Shift-F10 and the context menu key (checked: no other
+     binding).
+   - The editor (`jsesh`) only has a hook, `ContextMenuProvider`; the menu itself is
+     in `jseshAppli` (`EditorContextMenu`), and uses the actions of the menu bar.
+     Without a provider (embedders), the right-click still extends the selection.
+   - With a provider, only the left button selects by dragging.
+   - Pictures (`svg-include`): to add to `EditorContextMenu` when the branch is merged.
 5. **Inspector**, which means making the zone, picture, shading, rotation and cartouche
    panels reusable.
 6. **Compact toolbar** and **dockable palette**.

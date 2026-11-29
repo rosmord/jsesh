@@ -2939,6 +2939,19 @@ public class JMDCEditorWorkflow implements MDCCaretChangeListener {
      *         null.
      */
 
+    /// Is there a sign for the sign commands (size, rotation, reverse...) to
+    /// act on? With a selection, a sign anywhere in it; without, the last sign
+    /// of the item before the cursor (see `applySignLevelModifications`).
+    public boolean hasSignAtCaret() {
+        if (!caret.hasSelection()) {
+            return getLastHieroglyph(getCurrentItem()) != null;
+        }
+        List<TopItem> items = scope().getTopItemsBetween(caret.getLocalMinPosition(), caret.getLocalMaxPosition());
+        boolean[] found = { false };
+        new DeepHieroglyphsProcessor().processItems(items, h -> found[0] = true);
+        return found[0];
+    }
+
     private Hieroglyph getLastHieroglyph(TopItem t) {
         Hieroglyph result = null;
         if (t != null) {
