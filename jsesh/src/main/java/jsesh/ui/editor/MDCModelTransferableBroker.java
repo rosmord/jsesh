@@ -74,4 +74,12 @@ public interface MDCModelTransferableBroker {
 	MDCModelTransferable buildTransferable(HieroglyphicText top, JSeshRenderContext renderContext,
 			DataFlavor[] dataFlavors);
 
+	/// Should "Copy as Unicode" use approximate equivalents for the signs which have
+	/// no Unicode character of their own? See [jsesh.model.unicode.MdcUnicodeTable].
+	///
+	/// @return false by default.
+	default boolean isUnicodeApproximationsWanted() {
+		return false;
+	}
+
 }
