@@ -4,8 +4,6 @@ import java.awt.event.ActionEvent;
 import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
 
-import java.util.function.BooleanSupplier;
-
 import javax.swing.JFrame;
 import javax.swing.SwingUtilities;
 
@@ -40,23 +38,7 @@ public class ToggleGlyphPaletteAction extends AbstractCoreApplicationAction {
 		palette.addWindowListener(new PaletteListener());
 	}
 
-	/// When the palette is docked in the inspector: shows it there.
-	private BooleanSupplier showDocked;
-
-	/// Sets what the action does when the palette is docked in the inspector
-	/// (see `jsesh.jhotdraw.documentview.PaletteDock`).
-	///
-	/// @param showDocked shows the docked palette, and returns false if the
-	///                   palette is not docked or can't be shown.
-	public void setShowDocked(BooleanSupplier showDocked) {
-		this.showDocked = showDocked;
-	}
-
 	public void actionPerformed(ActionEvent e) {
-		if (showDocked != null && showDocked.getAsBoolean()) {
-			putValue(ActionUtil.SELECTED_KEY, true);
-			return;
-		}
 		if (doOnFirstDisplay != null) {
 			doOnFirstDisplay.run();
 			doOnFirstDisplay = null;

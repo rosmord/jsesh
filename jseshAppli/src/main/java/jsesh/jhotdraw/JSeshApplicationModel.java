@@ -108,16 +108,10 @@ import jsesh.jhotdraw.actions.help.JSeshHelpAction;
 import jsesh.jhotdraw.actions.help.JSeshTutorialsAction;
 import jsesh.jhotdraw.actions.help.MenuChangesAction;
 import jsesh.jhotdraw.documentview.EditorContextMenu;
-import jsesh.jhotdraw.documentview.InspectorPanel;
 import jsesh.jhotdraw.documentview.JSeshViewComponent;
-import jsesh.jhotdraw.actions.view.ToggleInspectorAction;
 import jsesh.jhotdraw.actions.view.ToggleToolbarAction;
 import jsesh.jhotdraw.actions.view.ZoomAction;
-import jsesh.jhotdraw.actions.view.ToggleDocumentLayoutAction;
-import jsesh.jhotdraw.actions.windows.DockPaletteAction;
 import jsesh.jhotdraw.documentview.DocumentToolBar;
-import jsesh.jhotdraw.documentview.InspectorContainer;
-import jsesh.jhotdraw.documentview.PaletteDock;
 import jsesh.jhotdraw.actions.edit.FindCommandAction;
 import jsesh.jhotdraw.actions.text.AddEmbeddedSignAction;
 import jsesh.jhotdraw.actions.text.EditGroupAction;
@@ -246,46 +240,14 @@ public class JSeshApplicationModel extends DefaultApplicationModel implements JS
         bindShortcutInWindow(a, v, ExportAsBitmapAction.ID);
         // Right-click opens a context menu; Shift-click extends the selection.
         jSeshView.getEditor().setContextMenuProvider(new EditorContextMenu(a, v));
-        // The inspector, on the right of the editor (View ▸ Inspector).
-        JSeshViewComponent<?> component = jSeshView.getViewComponent();
-        InspectorContainer inspector = new InspectorContainer(
-                new InspectorPanel(a, v, jSeshView.getEditor()).inScrollPane());
-        component.setInspector(inspector);
-        PaletteDock dock = paletteDock(a);
-        dock.register(v, inspector);
-        if (jseshApplicationCore.isPaletteDocked() && !dock.isDocked()) {
-            dock.setDocked(true);
-        }
-        if (jseshApplicationCore.isInspectorVisible()) {
-            component.setInspectorVisible(true);
-        }
         // The toolbar (View ▸ Toolbar).
+        JSeshViewComponent<?> component = jSeshView.getViewComponent();
         ActionMap viewActions = a.getActionMap(v);
-        DocumentToolBar.install(component.getToolBar(), viewActions, jseshApplicationCore.getMdcIconFactory(),
-                jSeshView.getEditor());
+        DocumentToolBar.install(component.getToolBar(), viewActions, jSeshView.getEditor());
         component.setToolBarVisible(jseshApplicationCore.isToolBarVisible());
-        if (viewActions.get(ToggleInspectorAction.ID) instanceof ToggleInspectorAction toggle) {
-            toggle.updateState();
-        }
         if (viewActions.get(ToggleToolbarAction.ID) instanceof ToggleToolbarAction toggle) {
             toggle.updateState();
         }
-        for (String id : new String[] { ToggleDocumentLayoutAction.DIRECTION_ID,
-                ToggleDocumentLayoutAction.ORIENTATION_ID }) {
-            if (viewActions.get(id) instanceof ToggleDocumentLayoutAction toggle) {
-                toggle.updateState();
-            }
-        }
-    }
-
-    /// The dock of the hieroglyphic palette, built when first needed.
-    private PaletteDock paletteDock;
-
-    private PaletteDock paletteDock(Application a) {
-        if (paletteDock == null) {
-            paletteDock = new PaletteDock(a, jseshApplicationCore.palettePresenter().getDialog());
-        }
-        return paletteDock;
     }
 
     /// Makes the shortcut of an action work in the window of a view, for an
@@ -351,11 +313,8 @@ public class JSeshApplicationModel extends DefaultApplicationModel implements JS
             map.put(FindInFolderAction.ID,
                     new FindInFolderAction((ActiveViewAwareApplication) a));
 
-            ToggleGlyphPaletteAction paletteToggle = new ToggleGlyphPaletteAction(a,
-                    jseshApplicationCore.palettePresenter().getDialog(), null);
-            paletteToggle.setShowDocked(() -> paletteDock(a).showDocked());
-            map.put(ToggleGlyphPaletteAction.ID, paletteToggle);
-            map.put(DockPaletteAction.ID, new DockPaletteAction(a, () -> paletteDock(a)));
+            map.put(ToggleGlyphPaletteAction.ID, new ToggleGlyphPaletteAction(a,
+                    jseshApplicationCore.palettePresenter().getDialog(), null));
 
             Action glossaryEditorAction = new ToggleGlossaryEditorAction(a);
 
@@ -414,13 +373,10 @@ public class JSeshApplicationModel extends DefaultApplicationModel implements JS
             map.put(DocumentSettingsAction.ID, new DocumentSettingsAction(a, v));
             map.put(DocumentResourcesAction.ID, new DocumentResourcesAction(a, v));
             map.put(FindCommandAction.ID, new FindCommandAction(a, v));
-            map.put(ToggleInspectorAction.ID, new ToggleInspectorAction(a, v));
             map.put(ToggleToolbarAction.ID, new ToggleToolbarAction(a, v));
             map.put(ZoomAction.ZOOM_IN_ID, ZoomAction.zoomIn(a, v));
             map.put(ZoomAction.ZOOM_OUT_ID, ZoomAction.zoomOut(a, v));
             map.put(ZoomAction.ACTUAL_SIZE_ID, ZoomAction.actualSize(a, v));
-            map.put(ToggleDocumentLayoutAction.DIRECTION_ID, ToggleDocumentLayoutAction.direction(a, v));
-            map.put(ToggleDocumentLayoutAction.ORIENTATION_ID, ToggleDocumentLayoutAction.orientation(a, v));
 
             map.put(AddToGlossaryAction.ID, new AddToGlossaryAction(a, jseshView, jseshApplicationCore.getMdcIconFactory()));
             map.put(NumberSignsAction.ID, new NumberSignsAction(a, jseshView));

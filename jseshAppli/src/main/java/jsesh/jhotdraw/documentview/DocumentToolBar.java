@@ -32,22 +32,18 @@ import com.formdev.flatlaf.extras.FlatSVGIcon;
 import jsesh.utils.swing.ThemeColors;
 
 import jsesh.jhotdraw.actions.BundleHelper;
-import jsesh.jhotdraw.actions.text.InsertZoneWithOptionsAction;
-import jsesh.jhotdraw.actions.view.ToggleDocumentLayoutAction;
-import jsesh.jhotdraw.actions.view.ToggleInspectorAction;
 import jsesh.jhotdraw.actions.view.ZoomAction;
 import jsesh.jhotdraw.actions.windows.ToggleGlyphPaletteAction;
 import jsesh.jhotdraw.commands.FindCommandDialog;
-import jsesh.render.draw.MDCIconFactory;
 import jsesh.ui.editor.ActionsID;
 import jsesh.ui.editor.InputMode;
 import jsesh.ui.editor.JMDCEditor;
 import jsesh.ui.editor.MDCModelEditionAdapter;
-import jsesh.ui.editor.actions.text.EditorCartoucheAction;
 
 /// The commands of the document toolbar (`ui-design.md`, §5): input mode,
-/// grouping, colour and shading, cartouche and zone, the layout of the
-/// document, zoom, and the inspector and palette.
+/// grouping, zoom and the hieroglyphic palette.
+///
+/// The toolbar is deliberately short: the other commands are in the menus.
 ///
 /// They go around the line alignment and arrow key controls already in the
 /// toolbar of [JSeshViewComponent]. All the buttons are actions of the view's
@@ -60,12 +56,10 @@ public final class DocumentToolBar {
     private static final float SVG_SCALE = 30f / 1800f;
 
     private final ActionMap map;
-    private final MDCIconFactory icons;
     private final BundleHelper bundle = BundleHelper.getInstance();
 
-    private DocumentToolBar(ActionMap map, MDCIconFactory icons) {
+    private DocumentToolBar(ActionMap map) {
         this.map = map;
-        this.icons = icons;
     }
 
     /// Adds the commands to the toolbar of a view.
@@ -73,10 +67,9 @@ public final class DocumentToolBar {
     /// @param toolBar the toolbar, which already holds the line alignment and
     ///                arrow key controls, followed by a glue.
     /// @param map     the action map of the view.
-    /// @param icons   to draw the MdC icons.
     /// @param editor  the editor (for the input mode).
-    public static void install(JToolBar toolBar, ActionMap map, MDCIconFactory icons, JMDCEditor editor) {
-        new DocumentToolBar(map, icons).fill(toolBar, editor);
+    public static void install(JToolBar toolBar, ActionMap map, JMDCEditor editor) {
+        new DocumentToolBar(map).fill(toolBar, editor);
     }
 
     private void fill(JToolBar toolBar, JMDCEditor editor) {
@@ -90,28 +83,14 @@ public final class DocumentToolBar {
         index = add(toolBar, index, svgButton(ActionsID.GROUP_VERTICAL, "groupv", "toolbar.short.groupVertically"));
         index = add(toolBar, index, svgButton(ActionsID.GROUP_AS_INSERTION, "lig", "toolbar.short.ligature"));
         index = add(toolBar, index, svgButton(ActionsID.EXPLODE_GROUP, "ungroup", "toolbar.short.explode"));
-        toolBar.add(new JToolBar.Separator(), index++);
-        index = add(toolBar, index, iconButton(ActionsID.RED_ZONE, null, "toolbar.short.red"));
-        index = add(toolBar, index, iconButton(ActionsID.SHADE_ZONE, "A1#1234", "toolbar.short.shade"));
-        toolBar.add(new JToolBar.Separator(), index++);
-        index = add(toolBar, index, iconButton(EditorCartoucheAction.getSimpleActionName('c'), null,
-                "toolbar.short.cartouche"));
-        index = add(toolBar, index, iconButton(InsertZoneWithOptionsAction.ID, null, "toolbar.short.zone"));
-        toolBar.add(new JToolBar.Separator(), index++);
+        toolBar.add(new JToolBar.Separator(), index);
         // Then the line alignment and the arrow keys (already there).
 
-        // Before the glue: the layout of the whole document.
-        int glue = toolBar.getComponentCount() - 1;
-        toolBar.add(new JToolBar.Separator(), glue++);
-        glue = add(toolBar, glue, toggle(ToggleDocumentLayoutAction.DIRECTION_ID, "toolbar.short.direction"));
-        add(toolBar, glue, toggle(ToggleDocumentLayoutAction.ORIENTATION_ID, "toolbar.short.orientation"));
-
-        // On the right: the display.
-        add(toolBar, toolBar.getComponentCount(), iconButton(ZoomAction.ZOOM_OUT_ID, null, "toolbar.short.zoomOut"));
-        add(toolBar, toolBar.getComponentCount(), iconButton(ZoomAction.ZOOM_IN_ID, null, "toolbar.short.zoomIn"));
+        // On the right, after the glue: the display.
+        add(toolBar, toolBar.getComponentCount(), iconButton(ZoomAction.ZOOM_OUT_ID, "toolbar.short.zoomOut"));
+        add(toolBar, toolBar.getComponentCount(), iconButton(ZoomAction.ZOOM_IN_ID, "toolbar.short.zoomIn"));
         toolBar.addSeparator();
-        add(toolBar, toolBar.getComponentCount(), toggle(ToggleInspectorAction.ID, "toolbar.short.inspector"));
-        add(toolBar, toolBar.getComponentCount(), toggle(ToggleGlyphPaletteAction.ID, null));
+        add(toolBar, toolBar.getComponentCount(), toggle(ToggleGlyphPaletteAction.ID));
         toolBar.add(Box.createRigidArea(new Dimension(4, 0)));
     }
 
@@ -183,17 +162,16 @@ public final class DocumentToolBar {
         }
     }
 
-    /// A button for an action: an MdC icon, or the action's own icon, or a
-    /// short text. The full name and the shortcut are in the tooltip.
+    /// A button for an action: the action's own icon, or a short text. The
+    /// full name and the shortcut are in the tooltip.
     ///
     /// @return null if the action doesn't exist.
-    private AbstractButton iconButton(String id, String mdc, String shortKey) {
+    private AbstractButton iconButton(String id, String shortKey) {
         Action action = map.get(id);
         if (action == null) {
             return null;
         }
-        JButton b = new JButton(action);
-        return dress(b, action, mdc, shortKey);
+        return dress(new JButton(action), action, shortKey);
     }
 
     /// A button for an action, with an SVG icon of the application (or a short
@@ -202,7 +180,7 @@ public final class DocumentToolBar {
     /// @param svg the name of the icon, as for [#svgIcon(String)].
     /// @return null if the action doesn't exist.
     private AbstractButton svgButton(String id, String svg, String shortKey) {
-        AbstractButton b = iconButton(id, null, shortKey);
+        AbstractButton b = iconButton(id, shortKey);
         Icon icon = svgIcon(svg);
         if (b != null && icon != null) {
             b.setText(null);
@@ -232,19 +210,22 @@ public final class DocumentToolBar {
         return icon;
     }
 
-    /// A toggle button for an action with a selected state.
-    private AbstractButton toggle(String id, String shortKey) {
+    /// A toggle button for an action with a selected state, with the action's
+    /// icon or name.
+    ///
+    /// @return null if the action doesn't exist.
+    private AbstractButton toggle(String id) {
         Action action = map.get(id);
         if (action == null) {
             return null;
         }
-        return dress(new JToggleButton(action), action, null, shortKey);
+        return dress(new JToggleButton(action), action, null);
     }
 
-    private AbstractButton dress(AbstractButton b, Action action, String mdc, String shortKey) {
+    private AbstractButton dress(AbstractButton b, Action action, String shortKey) {
         b.setFocusable(false);
         b.setToolTipText(toolTip(action));
-        Icon icon = mdc == null ? (Icon) action.getValue(Action.SMALL_ICON) : mdcIcon(mdc);
+        Icon icon = (Icon) action.getValue(Action.SMALL_ICON);
         if (icon != null) {
             b.setHideActionText(true);
             b.setIcon(icon);
@@ -253,14 +234,6 @@ public final class DocumentToolBar {
             b.setText(bundle.getLabel(shortKey));
         }
         return b;
-    }
-
-    private Icon mdcIcon(String mdc) {
-        try {
-            return icons == null ? null : icons.buildImage(mdc);
-        } catch (RuntimeException e) {
-            return null;
-        }
     }
 
     /// The name of the action, and its shortcut if any.

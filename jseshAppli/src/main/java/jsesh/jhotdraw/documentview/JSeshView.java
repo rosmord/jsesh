@@ -215,7 +215,7 @@ public class JSeshView extends AbstractView {
         viewCore.zoomToActualSize();
     }
 
-    /// The Swing component of the view (editor, bars, inspector).
+    /// The Swing component of the view (editor and bars).
     ///
     /// @return null before [#initWithResources(JSeshApplicationCore)] (jhotdraw fires property changes, such as
     ///         `application`, before it).

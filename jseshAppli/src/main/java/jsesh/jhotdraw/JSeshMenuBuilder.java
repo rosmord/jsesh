@@ -89,10 +89,8 @@ import jsesh.jhotdraw.actions.view.TogglePageLimitsAction;
 import jsesh.jhotdraw.actions.view.ToggleTabsAction;
 import jsesh.jhotdraw.actions.view.ToggleZoneLimitsAction;
 import jsesh.jhotdraw.actions.view.ToggleWrapLinesAction;
-import jsesh.jhotdraw.actions.view.ToggleInspectorAction;
 import jsesh.jhotdraw.actions.view.ToggleToolbarAction;
 import jsesh.jhotdraw.actions.view.ZoomAction;
-import jsesh.jhotdraw.actions.windows.DockPaletteAction;
 import jsesh.jhotdraw.actions.windows.ToggleGlossaryEditorAction;
 import jsesh.jhotdraw.actions.windows.ToggleGlyphPaletteAction;
 import jsesh.jhotdraw.constants.AdditionalSymbols;
@@ -123,11 +121,11 @@ import org.jhotdraw_7_6.app.action.edit.PasteAction;
 /// resources are each one entry, which opens a dialog: *Export…*, *Document
 /// Settings…*, *Document Resources…*.
 ///
-/// View has the zoom, the parts of the window (toolbar, inspector), then what
+/// View has the zoom, the toolbar, then what
 /// is shown of the text (*Show Marks ▸*, wrapping, the inner cursor).
 ///
 /// Menus have at most one level of submenus, except the cartouche variants
-/// and the lone philological markers (until the inspector exists).
+/// and the lone philological markers.
 public class JSeshMenuBuilder extends DefaultMenuBuilder {
 
         @Override
@@ -150,11 +148,9 @@ public class JSeshMenuBuilder extends DefaultMenuBuilder {
                         addToMenu(m, app, view, ZoomAction.ACTUAL_SIZE_ID);
                         m.addSeparator();
                         // The parts of the window.
-                        for (String id : new String[] { ToggleToolbarAction.ID, ToggleInspectorAction.ID }) {
-                                Action toggle = map.get(id);
-                                if (toggle != null) {
-                                        m.add(new JCheckBoxMenuItem(toggle));
-                                }
+                        Action toolBar = map.get(ToggleToolbarAction.ID);
+                        if (toolBar != null) {
+                                m.add(new JCheckBoxMenuItem(toolBar));
                         }
                         m.addSeparator();
                         // What is shown of the text.
@@ -526,8 +522,8 @@ public class JSeshMenuBuilder extends DefaultMenuBuilder {
          * the popup (see {@code HieroglyphicMenu} for the same limitation),
          * so the grid trick used elsewhere in this class doesn't help here.
          * <p>
-         * The variants submenus are the only second level of submenus left in
-         * the menu bar; they should move to the inspector (see `ui-design.md`).
+         * The variants submenus are, with the lone philological markers, the
+         * only second level of submenus in the menu bar (see `ui-design.md`).
          * The "fill the tab cell" option is in the Format menu.
          *
          * @param menubar
@@ -619,7 +615,7 @@ public class JSeshMenuBuilder extends DefaultMenuBuilder {
         /// A flat list (7 starts, 7 ends, 5 arrows) was too long. This is the
         /// organisation of JSesh 7 (*Philological Markup ▸ kind ▸ Start / End*),
         /// which long-time users know. Like the cartouche variants, it goes one
-        /// level deeper than the other menus, until the inspector exists. As for
+        /// level deeper than the other menus. As for
         /// [#buildCartoucheMenu(Application, JSeshView)], a grid layout wouldn't
         /// help on macOS.
         private JMenu buildPhilologicalMarkersMenu(Application a, JSeshView v) {
@@ -677,10 +673,6 @@ public class JSeshMenuBuilder extends DefaultMenuBuilder {
                                 ToggleGlossaryEditorAction.ID)));
                 m.add(new JCheckBoxMenuItem(app.getActionMap(v).get(
                                 ToggleGlyphPaletteAction.ID)));
-                Action dock = app.getActionMap(v).get(DockPaletteAction.ID);
-                if (dock != null) {
-                        m.add(new JCheckBoxMenuItem(dock));
-                }
         }
 
 }

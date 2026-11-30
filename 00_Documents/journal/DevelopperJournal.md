@@ -32,6 +32,14 @@ This file, which contains the fonts, is currently a jar file, containing the svg
 
 ## Daily log
 
+## 2026-11-30
+
+- **Simpler user interface.**
+  - The inspector is removed: it didn't bring much, it was rather clumsy, and it looked needlessly intimidating. The docked palette, which was one of its tabs, goes with it. The palette is back to its own window only. Mod-Alt-I is free again.
+  - Toolbar: Red, Shade, Cartouche, Zone, Right to Left and In Columns are removed. The first four are still in the menus; direction and orientation are in Document Settings ▸ Layout (`ToggleDocumentLayoutAction` is gone). Line alignment and the arrow key controls stay.
+  - The *Hieroglyphs* toggle (toolbar and Window menu) is renamed *Palette*.
+  - Not tried in the running app.
+
 ## 2026-11-29
 
 - **UI redesign proposal**: `00_Documents/documentation/ui-design.md`. The menus were too long and too deep for small laptop screens, and `svg-include` would add five more entries. The proposal covers new menus, an inspector, a context menu, a command finder and merged dialogs, in six phases.

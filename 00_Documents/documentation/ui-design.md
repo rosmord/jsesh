@@ -1,6 +1,6 @@
 # JSesh user interface: a revised design
 
-*Status: proposal (2026-11-29). Phases 1 (menu reorganisation), 2 (merged dialogs) 3 (Find Command), 4 (context menu), 5 (inspector, first version) and 6 (toolbar, docked palette) are implemented; see §10.*
+*Status: proposal (2026-11-29). Phases 1 (menu reorganisation), 2 (merged dialogs) 3 (Find Command), 4 (context menu) and 6 (toolbar) are implemented; the inspector (phase 5) and the docked palette have been tried and removed (2026-11-30); see §4 and §10.*
 
 ## 1. Why
 
@@ -26,20 +26,20 @@ The decisions already taken are:
 
 - right-click opens a **context menu**, and Shift-click extends the selection (today,
   right-click extends it);
-- a hideable **inspector** panel takes the variants, and the menus keep the common
-  cases, at depth 2 at most.
+- ~~a hideable **inspector** panel takes the variants~~ (dropped, see §4); the menus
+  keep the common cases, at depth 2 at most.
 
 The web editor (`jsesh-js`) is not concerned by this document.
 
 ## 2. Principles
 
 1. **The menu bar stays the complete reference.** Every command is in a menu, or in a
-   dialog opened from a menu. The inspector, the toolbar, the context menu and the
+   dialog opened from a menu. The toolbar, the context menu and the
    command finder are shortcuts to the same actions. No command lives *only* there:
    someone who only knows the menus loses nothing.
 2. **Two levels at most** (menu ▸ submenu ▸ command), **about 15 entries per menu at
    most**. Long series of variants (16 rotations, 16 shadings, 12 hwt variants) go in
-   visual grids, in the inspector or in a popup opened by one menu entry.
+   visual grids, in a popup opened by one menu entry.
 3. **Commands are sorted by what the user wants to do.** One *inserts* something new
    (Insert), *formats* what is selected (Format), *structures* quadrats and zones
    (Group), *sets up* the document (File ▸ Document Settings). Today's "Text" menu
@@ -49,7 +49,7 @@ The web editor (`jsesh-js`) is not concerned by this document.
 5. **Old habits still work.** No keyboard shortcut changes. The command finder knows the
    old menu paths as synonyms. A help page, *Where did my menu go?*, gives the
    old → new table (§9).
-6. **Everything can be hidden**: toolbar, inspector, docked palette. On a small screen,
+6. **Everything can be hidden**: toolbar, palette. On a small screen,
    one keeps the text view and the MdC line.
 
 ## 3. The new menu bar
@@ -90,7 +90,7 @@ elsewhere.
 ### View (12 entries)
 
 - Zoom In, Zoom Out, Actual Size (today, zoom is only in the status bar combo box)
-- ─ [x] Toolbar, [x] Inspector, [x] Hieroglyphic Palette
+- ─ [x] Toolbar, [x] Hieroglyphic Palette
 - ─ Show Marks ▸ (Kerning, Line Breaks, Zone Limits, Tabs, Page Limits)
 - [x] Wrap Lines
 - ─ [x] Move Cursor Inside Quadrats (Mod-Shift-A)
@@ -110,7 +110,7 @@ elsewhere.
 - Tab ▸: Tab (Mod-Alt-T), Move to Next Stop, Move to Previous Stop ─ the four cell
   alignments
 - ─ Cartouche ▸: Cartouche (Mod-Shift-C), Serekh, Hwt, Enclosure, Circular Enclosure.
-  Each type comes with its default shape; the variants are in the inspector (§4).
+  Each type comes with its default shape; the variants are in submenus.
 - Zone…: the dialog already has a "Free placement" check box, so *Insert Free Zone*
   doesn't need its own entry.
 - Picture… (from `svg-include`)
@@ -142,7 +142,8 @@ elsewhere.
 
 ### Window
 
-Unchanged: Minimize, Zoom/Maximize ─ the documents ─ [x] Glossary, [x] Hieroglyphs.
+Unchanged: Minimize, Zoom/Maximize ─ the documents ─ [x] Glossary, [x] Palette (formerly
+*Hieroglyphs*).
 The palette and the glossary are separate windows, so they stay here (View ▸
 Hieroglyphic Palette is the same action).
 
@@ -163,32 +164,12 @@ The number of top-level entries hardly changes (about 95), but they are spread o
 eight balanced menus, and the huge submenus disappear: Cartouches (21 leaves),
 Philological Markup (26), Rotation (16), the two Shading grids.
 
-## 4. The inspector
+## 4. The inspector (removed)
 
-A panel on the right of the text view (a `JSplitPane` in `JSeshViewComponent`), folded
-with View ▸ Inspector or a toolbar button. Its content follows the selection; sections
-which don't apply are collapsed.
-
-- **Sign**: size (slider and the 10 values), a 16-angle rotation grid, Reverse, Red /
-  Wide / Ignored, word end and grammar.
-- **Group**: Edit Group…, Center Vertically, the 4×4 shading grid, red and black.
-- **Cartouche**: the type, and a grid of variant icons. It replaces the three variant
-  submenus (7, 2 and 12 icons). Also Fill the tab cell.
-- **Zone**: the fields of `ZoneParametersPanel`, edited in place, with Apply.
-- **Picture**: the fields of `PictureParametersPanel` (ref, width, height, x/y).
-- **Philology**: a 7 × 3 grid (around / start / end), plus the arrows.
-- **Line**: line alignment (also kept in the toolbar).
-
-The inspector's buttons call **the same actions** as the menus, taken from the view's
-`ActionMap`; no logic is duplicated. This means that the dialog panels
-(`ZoneParametersPanel`, `PictureParametersPanel`, the grid of `showShadingPopup`, the
-icons of `EditorSignRotationAction` and of the cartouche actions) must be usable
-outside a `JSimpleDialog`. To show the current or "mixed" state, follow the model of
-todo 00157 (MVC for the alignment widget).
-
-The inspector can also hold the hieroglyphic palette and the glossary as tabs
-(*Properties | Signs | Glossary*), so that a laptop user works in one window. The
-floating palette stays the default, for long-time users.
+A panel on the right of the text view, whose content followed the selection, with the
+hieroglyphic palette as an optional tab. A first version was written (2026-11-29) and
+removed the next day: it didn't bring much, it was rather clumsy, and it looked
+needlessly intimidating. Its commands are all in the menus.
 
 ## 5. Quick access
 
@@ -224,16 +205,14 @@ One compact toolbar per document, icons with tooltips, hidden with View ▸ Tool
 
 - input mode, as segmented buttons (Hieroglyphs, Latin, Italic, Bold, Transliteration);
 - Group H, Group V, Ligature, Explode;
-- Red, Shade;
-- Cartouche;
-- Zone, Picture;
-- line alignment (the existing combo box);
-- document direction and orientation;
+- line alignment (the existing combo box) and the behaviour of the arrow keys;
 - zoom;
-- inspector and palette.
+- the palette.
 
-On a narrow window (under about 1000 px), the last groups go into an overflow "»"
-button.
+Red, Shade, Cartouche, Zone and the direction and orientation of the document were in a
+first version; they were removed (2026-11-30) to keep the toolbar simple.
+
+On a narrow window, the last groups could go into an overflow "»" button.
 
 ## 6. Merged dialogs
 
@@ -280,7 +259,6 @@ Cmd-Shift-Space (input source), Cmd-M (minimize), Cmd-H (hide), Cmd-Q, Cmd-W.
 |---|---|---|
 | Find Command… | Mod-Shift-K | free in JSesh, no known macOS system use |
 | Zoom In / Out / Actual Size | Mod-= / Mod-- / Mod-0 | free; the usual macOS convention |
-| Inspector | Mod-Alt-I | free (Mod-I is italic) |
 
 To be checked again with a full grep of the action definitions at implementation time.
 
@@ -303,8 +281,8 @@ Library items moving into a *Text Library ▸* submenu).
 | File ▸ Use Model preferences | File ▸ Document Settings… ▸ Defaults |
 | File ▸ Document Properties | File ▸ Document Settings… ▸ Layout |
 | File ▸ Pagination | File ▸ Document Settings… ▸ Pages |
-| File ▸ Format ▸ Text in Lines / Columns | File ▸ Document Settings… ▸ Layout; toolbar |
-| File ▸ Format ▸ Left-to-Right / Right-to-Left | File ▸ Document Settings… ▸ Layout; toolbar |
+| File ▸ Format ▸ Text in Lines / Columns | File ▸ Document Settings… ▸ Layout |
+| File ▸ Format ▸ Left-to-Right / Right-to-Left | File ▸ Document Settings… ▸ Layout |
 | File ▸ Format ▸ Center small signs | File ▸ Document Settings… ▸ Layout |
 | File ▸ Number Signs / Remove Sign Ids | File ▸ Document Resources… ▸ Sign Ids |
 | File ▸ Import new Sign | File ▸ Document Resources… ▸ Signs ▸ Import sign… |
@@ -328,21 +306,21 @@ Library items moving into a *Text Library ▸* submenu).
 | *(svg-include)* Text ▸ Zone ▸ Insert Free Zone | Insert ▸ Zone… ("Free placement" box) |
 | Text ▸ Zone ▸ Unwrap / Edit Settings / Select / Move to Parent | Group ▸ (same names); context menu |
 | *(svg-include)* Text ▸ Picture ▸ Insert Picture from SVG… | Insert ▸ Picture… |
-| *(svg-include)* Text ▸ Picture ▸ Edit Picture… | Group ▸ Edit Picture…; inspector; double-click; context menu |
+| *(svg-include)* Text ▸ Picture ▸ Edit Picture… | Group ▸ Edit Picture…; double-click; context menu |
 | *(svg-include)* Text ▸ Picture ▸ Pictures of the Document… | File ▸ Document Resources… ▸ Pictures |
 | Text ▸ Shade / Unshade Selection | Format ▸ Shade / Unshade |
 | Text ▸ Paint Selection in Red / Black | Format ▸ Paint in Red / Black |
-| Text ▸ Shading ▸ (16) | Format ▸ Shading… (4×4 popup); inspector ▸ Group |
+| Text ▸ Shading ▸ (16) | Format ▸ Shading… (4×4 popup) |
 | Text ▸ Cartouches ▸ Cartouche / Serekh / Hwt / Enclosure / Circular enclosure | Insert ▸ Cartouche ▸ |
-| Text ▸ Cartouches ▸ Cartouche / Serekh / Hwt variants ▸ | inspector ▸ Cartouche (variant grid) |
-| Text ▸ Cartouches ▸ Fill the tab cell | Format ▸ Fill the Tab Cell; inspector ▸ Cartouche |
+| Text ▸ Cartouches ▸ Cartouche / Serekh / Hwt variants ▸ | Insert ▸ Cartouche ▸ *variants* ▸ |
+| Text ▸ Cartouches ▸ Fill the tab cell | Format ▸ Fill the Tab Cell |
 | Text ▸ Philological Markup ▸ *kind* ▸ Around the selection | Format ▸ Philology ▸ *kind* |
-| Text ▸ Philological Markup ▸ *kind* ▸ Start / End | Format ▸ Philology ▸ Start/End Marker…; inspector ▸ Philology |
-| Text ▸ Philological Markup ▸ Arrows ▸ (5) | Format ▸ Philology ▸ Start/End Marker…; inspector ▸ Philology |
+| Text ▸ Philological Markup ▸ *kind* ▸ Start / End | Format ▸ Philology ▸ Start/End Marker… |
+| Text ▸ Philological Markup ▸ Arrows ▸ (5) | Format ▸ Philology ▸ Start/End Marker… |
 | Text ▸ Add Selection to Glossary | Group ▸ Add Selection to Glossary |
-| Sign ▸ Reverse Sign | Format ▸ Reverse Sign; inspector; context menu |
-| Sign ▸ Size ▸ (10) | Format ▸ Size ▸; inspector; context menu |
-| Sign ▸ Rotation ▸ (16) | Format ▸ Rotation… (popup grid); inspector; context menu |
+| Sign ▸ Reverse Sign | Format ▸ Reverse Sign; context menu |
+| Sign ▸ Size ▸ (10) | Format ▸ Size ▸; context menu |
+| Sign ▸ Rotation ▸ (16) | Format ▸ Rotation… (popup grid); context menu |
 | Sign ▸ Shading ▸ (16) | Format ▸ Shading… (same popup as for groups) |
 | Sign ▸ Toggle Sign is Red / Wide / Ignored | Format ▸ Sign Flags ▸ |
 | Sign ▸ Inside Word / End of Word / End of Sentence / Toggle Grammar | Format ▸ Word and Grammar ▸ |
@@ -459,6 +437,9 @@ Each phase can be delivered on its own, and gets its entry in the developer jour
      Without a provider (embedders), the right-click still extends the selection.
    - With a provider, only the left button selects by dragging.
    - Pictures (`svg-include`): to add to `EditorContextMenu` when the branch is merged.
+*Phase 5, and the docked palette of phase 6, were removed on 2026-11-30 (§4), as well
+as some toolbar buttons (§5). The notes below are kept as history.*
+
 5. **Inspector**, which means making the zone, picture, shading, rotation and cartouche
    panels reusable.
    *First version done (2026-11-29).* `InspectorPanel`, in a `JSplitPane` of

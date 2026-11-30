@@ -38,7 +38,6 @@ is *not* when there is a trap. Entries are alphabetical inside each section.
 - [Editor and user interface](#editor-and-user-interface): document, text model, template,
   workflow, action id, labels, interface scale, nominal size, palette sign height,
   command finder, context menu, document resources, document settings, former menu path,
-  inspector,
   model (document settings)
 - [Project and build](#project-and-build): modules, JS port, fixtures, genuine singletons
 
@@ -765,17 +764,6 @@ Where a command was in the menus of JSesh 7, before the reorganisation of 2026
 (`jsesh.jhotdraw.commands.MenuHistory`, `menuHistory.*` labels). Used by the
 [command finder](#command-finder) and by *Help ▸ Where Did My Menu Go?*. Only the former
 paths are written down; the current places are read from the menu bar.
-
-### Inspector
-
-*View ▸ Inspector* (Mod-Alt-I, `jsesh.jhotdraw.documentview.InspectorPanel`): a side
-panel on the right of the editor, hidden at first. Its sections follow what the commands
-would act on: *Sign* and *Group* when there is a sign, *Zone* in a zone (its settings,
-edited in place), and the *Cartouches* and *Philological markup* grids, always there.
-Its buttons call the same actions as the menus. With *Window ▸ Dock the Palette in the
-Inspector*, it has two tabs, *Properties* and *Signs* (the hieroglyphic palette, which
-moves to the active window: `PaletteDock`). Not the "Sign Description" tab of the
-hieroglyphic palette.
 
 ### Interface scale
 

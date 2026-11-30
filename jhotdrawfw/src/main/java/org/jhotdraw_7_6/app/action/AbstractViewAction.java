@@ -55,6 +55,11 @@ public abstract class AbstractViewAction extends AbstractAction {
         public void propertyChange(PropertyChangeEvent evt) {
             if (evt.getPropertyName() == Application.ACTIVE_VIEW_PROPERTY) { // Strings get interned
                 updateView((View) evt.getOldValue(), (View) evt.getNewValue());
+            } else if (ENABLED_PROPERTY.equals(evt.getPropertyName())) {
+                // The combined state depends on the application too: without
+                // this, a view enabled while the application is disabled
+                // (Quit, then Cancel) keeps its actions disabled.
+                updateEnabled();
             }
         }
     };
