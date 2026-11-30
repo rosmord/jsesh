@@ -24,6 +24,7 @@ import javax.swing.JButton;
 import javax.swing.JToggleButton;
 import javax.swing.JToolBar;
 import javax.swing.KeyStroke;
+import javax.swing.UIManager;
 
 import jsesh.jhotdraw.actions.BundleHelper;
 import jsesh.jhotdraw.actions.text.InsertZoneWithOptionsAction;
@@ -75,8 +76,8 @@ public final class DocumentToolBar {
             toolBar.add(c, index++);
         }
         toolBar.add(new JToolBar.Separator(), index++);
-        index = add(toolBar, index, iconButton(ActionsID.GROUP_HORIZONTAL, "A1*A1", "toolbar.short.groupHorizontally"));
-        index = add(toolBar, index, iconButton(ActionsID.GROUP_VERTICAL, "N35:N35", "toolbar.short.groupVertically"));
+        index = add(toolBar, index, groupButton(ActionsID.GROUP_HORIZONTAL, "p*t", "toolbar.short.groupHorizontally"));
+        index = add(toolBar, index, groupButton(ActionsID.GROUP_VERTICAL, "p:t", "toolbar.short.groupVertically"));
         index = add(toolBar, index, iconButton(ActionsID.GROUP_AS_INSERTION, null, "toolbar.short.ligature"));
         index = add(toolBar, index, iconButton(ActionsID.EXPLODE_GROUP, null, "toolbar.short.explode"));
         toolBar.add(new JToolBar.Separator(), index++);
@@ -178,6 +179,24 @@ public final class DocumentToolBar {
         }
         JButton b = new JButton(action);
         return dress(b, action, mdc, shortKey);
+    }
+
+    /// A button for a grouping action: the MdC picture of the group, in a
+    /// dashed frame which stands for the quadrat (see [GroupFrameIcon]). The
+    /// same signs are used for both directions, so that only the layout differs.
+    ///
+    /// @return null if the action doesn't exist.
+    private AbstractButton groupButton(String id, String mdc, String shortKey) {
+        AbstractButton b = iconButton(id, mdc, shortKey);
+        if (b != null && b.getIcon() != null) {
+            Icon content = b.getIcon();
+            b.setIcon(new GroupFrameIcon(content));
+            // Swing can't grey a drawn icon by itself: grey the picture, the
+            // frame fades by itself.
+            Icon disabled = UIManager.getLookAndFeel().getDisabledIcon(b, content);
+            b.setDisabledIcon(new GroupFrameIcon(disabled != null ? disabled : content));
+        }
+        return b;
     }
 
     /// A toggle button for an action with a selected state.
