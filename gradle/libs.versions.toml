@@ -3,6 +3,7 @@ itext = "2.1.5"
 jvectclipboard = "8.3.0"
 miglayout = "3.7.4"
 finitestate = "2.0"
+flatlaf = "3.7.2"
 maven = "3.9.11"
 mavenPluginAnnotations = "3.15.2"
 plexusCompilerApi = "2.16.2"
@@ -14,7 +15,9 @@ itext = { module = "com.lowagie:itext", version.ref = "itext" }
 jvectclipboard = { module = "org.qenherkhopeshef:jvectclipboard", version.ref = "jvectclipboard" }
 miglayout = { module = "com.miglayout:miglayout", version.ref = "miglayout" }
 finitestate = { module = "org.qenherkhopeshef:finitestate", version.ref = "finitestate" }
-mavenPluginApi = { module = "org.apache.maven:maven-plugin-api", version.ref = "maven" }
+flatlaf = { module = "com.formdev:flatlaf", version.ref = "flatlaf" }
+flatlafExtras = { module = "com.formdev:flatlaf-extras", version.ref = "flatlaf" }
+mavenPluginApi ={ module = "org.apache.maven:maven-plugin-api", version.ref = "maven" }
 mavenCore = { module = "org.apache.maven:maven-core", version.ref = "maven" }
 mavenPluginAnnotations = { module = "org.apache.maven.plugin-tools:maven-plugin-annotations", version.ref = "mavenPluginAnnotations" }
 plexusCompilerApi = { module = "org.codehaus.plexus:plexus-compiler-api", version.ref = "plexusCompilerApi" }

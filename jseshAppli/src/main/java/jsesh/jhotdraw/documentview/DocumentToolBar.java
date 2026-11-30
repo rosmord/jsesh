@@ -11,6 +11,7 @@ import java.awt.Component;
 import java.awt.Dimension;
 import java.awt.Font;
 import java.awt.event.ActionEvent;
+import java.net.URL;
 import java.util.EnumMap;
 import java.util.Map;
 
@@ -24,7 +25,8 @@ import javax.swing.JButton;
 import javax.swing.JToggleButton;
 import javax.swing.JToolBar;
 import javax.swing.KeyStroke;
-import javax.swing.UIManager;
+
+import com.formdev.flatlaf.extras.FlatSVGIcon;
 
 import jsesh.jhotdraw.actions.BundleHelper;
 import jsesh.jhotdraw.actions.text.InsertZoneWithOptionsAction;
@@ -48,6 +50,11 @@ import jsesh.ui.editor.actions.text.EditorCartoucheAction;
 /// toolbar of [JSeshViewComponent]. All the buttons are actions of the view's
 /// action map (the ones of the menus), and don't take the focus.
 public final class DocumentToolBar {
+
+    /// The scale of the SVG icons: the tallest drawing (1800 units) gets the
+    /// height of the MdC icons (30 pixels). All of them share it, so that a sign
+    /// has the same size from one icon to the other.
+    private static final float SVG_SCALE = 30f / 1800f;
 
     private final ActionMap map;
     private final MDCIconFactory icons;
@@ -76,9 +83,9 @@ public final class DocumentToolBar {
             toolBar.add(c, index++);
         }
         toolBar.add(new JToolBar.Separator(), index++);
-        index = add(toolBar, index, groupButton(ActionsID.GROUP_HORIZONTAL, "p*t", "toolbar.short.groupHorizontally"));
-        index = add(toolBar, index, groupButton(ActionsID.GROUP_VERTICAL, "p:t", "toolbar.short.groupVertically"));
-        index = add(toolBar, index, iconButton(ActionsID.GROUP_AS_INSERTION, null, "toolbar.short.ligature"));
+        index = add(toolBar, index, svgButton(ActionsID.GROUP_HORIZONTAL, "grouph", "toolbar.short.groupHorizontally"));
+        index = add(toolBar, index, svgButton(ActionsID.GROUP_VERTICAL, "groupv", "toolbar.short.groupVertically"));
+        index = add(toolBar, index, svgButton(ActionsID.GROUP_AS_INSERTION, "lig", "toolbar.short.ligature"));
         index = add(toolBar, index, iconButton(ActionsID.EXPLODE_GROUP, null, "toolbar.short.explode"));
         toolBar.add(new JToolBar.Separator(), index++);
         index = add(toolBar, index, iconButton(ActionsID.RED_ZONE, null, "toolbar.short.red"));
@@ -181,20 +188,19 @@ public final class DocumentToolBar {
         return dress(b, action, mdc, shortKey);
     }
 
-    /// A button for a grouping action: the MdC picture of the group, in a
-    /// dashed frame which stands for the quadrat (see [GroupFrameIcon]). The
-    /// same signs are used for both directions, so that only the layout differs.
+    /// A button for an action, with an SVG icon of the application (or a short
+    /// text if the picture is missing).
     ///
+    /// @param svg the name of the file in `/jsesh/jhotdraw/icons`, without
+    ///            extension.
     /// @return null if the action doesn't exist.
-    private AbstractButton groupButton(String id, String mdc, String shortKey) {
-        AbstractButton b = iconButton(id, mdc, shortKey);
-        if (b != null && b.getIcon() != null) {
-            Icon content = b.getIcon();
-            b.setIcon(new GroupFrameIcon(content));
-            // Swing can't grey a drawn icon by itself: grey the picture, the
-            // frame fades by itself.
-            Icon disabled = UIManager.getLookAndFeel().getDisabledIcon(b, content);
-            b.setDisabledIcon(new GroupFrameIcon(disabled != null ? disabled : content));
+    private AbstractButton svgButton(String id, String svg, String shortKey) {
+        AbstractButton b = iconButton(id, null, shortKey);
+        URL url = DocumentToolBar.class.getResource("/jsesh/jhotdraw/icons/" + svg + ".svg");
+        if (b != null && url != null) {
+            b.setText(null);
+            // FlatLaf greys the icon by itself when the button is disabled.
+            b.setIcon(new FlatSVGIcon(url).derive(SVG_SCALE));
         }
         return b;
     }

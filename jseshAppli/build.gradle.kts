@@ -20,7 +20,9 @@ dependencies {
             classifier = "swing"
         }
     }
-    implementation("com.formdev:flatlaf:3.7.2")
+    implementation(libs.flatlaf)
+    // For FlatSVGIcon (brings in JSVG).
+    implementation(libs.flatlafExtras)
 }
 
 application {

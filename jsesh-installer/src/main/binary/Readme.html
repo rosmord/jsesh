@@ -4,47 +4,63 @@
 	</head>
 <body>
 <p>JSesh is both a hieroglyphic text editor, which follows quite closely the manuel de codage,
-and a java library for the manipulation of hieroglyphic texts. It is thus distributed
-with its complete sources, and a technical documentation.
-</p>
+and a java library for the manipulation of hieroglyphic texts.</p>
 
-<p align="center">
-To start JSesh, simply click on jseshAppli.jar (in the libs directory).
-</p>
+<p>See the JSesh web site (https://jsesh.qenherkhopeshef.org) for information about the software,
+and the documentation (https://jseshdoc.qenherkhopeshef.org/en).
+The sources are available on github (https://github.com/rosmord/jsesh).</p>
 
 <p>Enjoy ! </p>
 
-<p> JSesh has been mainly programmed by Serge Rosmorduc. 
-<p> M. Serge J. Thomas is actively contributing quite a few hieroglyphs to the sign list. Thanks a lot, M. Thomas!
+<p>JSesh has been mainly programmed by Serge Rosmorduc.</p>
+<p>M. Serge J. Thomas is actively contributing quite a few hieroglyphs to the sign list. Thanks a lot, M. Thomas!</p>
+
+<h2>Libraries</h2>
 <p>JSesh uses the following libraries :</p>
 <ul>
-<li> JHotDraw 7, by Werner
-			Randelshofer (http://www.randelshofer.ch/oop/jhotdraw/index.html),
-			which provides a nice, Mac-Friendly, document-oriented system, and is
-			usable for lots of projects, even those which don't deal with vector
-			graphics.
-<li>IText, a very complete pdf library for java (http://www.lowagie.com/iText/) ; distributed under either the LGPL or the Mozilla public license.</li>	
-<li>IzPack for its installer :
-http://www.izforge.com/izpack/, available under the GPL, but the
-distributed software itself can have any license.</li> <li>JLex for
-the lexical analyser :
-http://www.cs.princeton.edu/~appel/modern/java/JLex/ . License : see
-directory licenses </li> <li>JCup for the
-parser. http://www.cs.princeton.edu/~appel/modern/java/CUP/. License :
-see directory licenses</li> 
-<li> The quaqua look and feel library for the mac provides a better mac user experience. It's made by
-	Werner Randelshofer (http://www.randelshofer.ch/quaqua/) and distributed under the LGPL license.
-</li>
-<em>The text of all these licenses can be found in the licenses directory of the JSesh installation.</em>
+<li>JHotDraw 7, by Werner Randelshofer (https://www.randelshofer.ch/oop/jhotdraw/),
+	which provides a nice, Mac-Friendly, document-oriented system, and is
+	usable for lots of projects, even those which don't deal with vector
+	graphics. JSesh uses a modified version of its application framework, under the LGPL license.</li>
+<li>iText, a very complete pdf library for java (http://www.lowagie.com/iText/) ; distributed under either
+	the LGPL or the Mozilla public license.</li>
+<li>Bouncy Castle (http://www.bouncycastle.org), used by iText ; distributed under the Bouncy Castle license.</li>
+<li>JVectClipboard (https://github.com/rosmord/jvectclipboard), for copy and paste of vector pictures,
+	distributed under the LGPL 2.1 license.</li>
+<li>FiniteState (https://github.com/rosmord/finitestate), distributed under the LGPL 2.1 license.</li>
+<li>MigLayout (http://www.miglayout.com), a layout manager made by Mikael Grev, MiG InfoCom AB,
+	distributed under the BSD license.</li>
+<li>FlatLaf (including FlatLaf Extras), a modern look and feel library for java. It's made by
+	FormDev Software GmbH (https://www.formdev.com/flatlaf/) and distributed under the Apache License 2.0.</li>
+<li>JSVG, a library which draws SVG pictures, used for the icons. It's made by
+	Jannis Weis (https://github.com/weisJ/jsvg) and distributed under the MIT license.</li>
+</ul>
+<p>The text of these licenses can be found in the licenses directory.</p>
 
-<p>
-Everything in JSesh (for versions distributed after the 1st may 2011), except the previously quoted libraries, is
-distributed under the CeCILL license (which is compatible with the GNU GPL license).
-In practical terms, this means that any project including code from JSesh must be distributed with a license compatible with the GPL.
-(Note that this applies to the software, not to the documents produced with it. If you create books or PDF using JSesh, you are free to distribute them the way you want)
+<h2>Fonts and data</h2>
+<ul>
+<li>The hieroglyphic fonts have their own license : see FONT-LICENSE.md.</li>
+<li>The EgyptoSerif font is derived from the DejaVu fonts, themselves derived from the Bitstream Vera fonts.
+	See licenses/librariesused/EgyptoSerifLicense.txt.</li>
+<li>The sign descriptions (signs_description.xml) are distributed under the CC-BY 4.0 license
+	(https://creativecommons.org/licenses/by/4.0/).</li>
+<li>The file namemdc.csv, kindly provided by Mark-Jan Nederhof (https://github.com/nederhof/hieropy),
+	is distributed under the LGPL.</li>
+<li>The licenses of the texts in the JSesh text library are included in the texts themselves.</li>
+</ul>
 
-<p>According to the CeCILL or GNU License, it's possible to include JSesh code in commercial projects, but they must themselves be distributed along the CeCILL license.
-Now, if you need to use JSesh for a commercial closed-source project, contact me. <p>
-<p>As a rule, I'm likely to allow its use under less restrictive terms if the project is scientifically important.
+<h2>License</h2>
+<p>JSesh source code is distributed under the CeCILL-C license, which is roughly equivalent to the
+GNU Lesser General Public License (LGPL). Some files are explicitly distributed under more permissive
+licenses : see their headers. The third-party libraries, fonts and data listed above keep their own licenses.</p>
+<p>In practical terms, this means that :</p>
+<ul>
+<li>you can use JSesh as a code library, including in proprietary software ;</li>
+<li>on the other hand, if you modify JSesh itself, the modifications should be redistributed
+	under the CeCILL-C license.</li>
+</ul>
+<p>Note that this applies to the software, not to the documents produced with it. If you create books or PDF
+using JSesh, you are free to distribute them the way you want.</p>
+<p>The text of the CeCILL-C license can be found in the licenses/Cecill directory.</p>
 </body>
 </html>
