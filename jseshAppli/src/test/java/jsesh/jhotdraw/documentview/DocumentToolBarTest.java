@@ -6,10 +6,14 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.awt.Component;
 import java.util.Arrays;
+import java.util.List;
+import java.util.stream.Stream;
 
 import javax.swing.AbstractButton;
 import javax.swing.Box;
+import javax.swing.JButton;
 import javax.swing.JLabel;
+import javax.swing.JPanel;
 import javax.swing.JToggleButton;
 import javax.swing.JToolBar;
 
@@ -24,32 +28,64 @@ class DocumentToolBarTest {
     @Test
     void theToolBarGetsTheCommandsAroundWhatIsThere() {
         JMDCEditor editor = new JMDCEditor();
-        JToolBar toolBar = new JToolBar();
+        JToolBar editing = new JToolBar();
+        JToolBar layout = new JToolBar();
         JLabel existing = new JLabel("alignment");
-        toolBar.add(existing);
-        toolBar.add(Box.createHorizontalGlue());
-        DocumentToolBar.install(toolBar, editor.getActionMap(), editor);
-        Component[] parts = toolBar.getComponents();
-        long buttons = Arrays.stream(parts).filter(c -> c instanceof AbstractButton).count();
-        assertTrue(buttons >= 9, "input modes and editing commands: " + buttons);
-        // What was there stays, after the new commands on the left.
-        int alignment = Arrays.asList(parts).indexOf(existing);
-        assertTrue(alignment > 5);
-        assertTrue(Arrays.stream(parts).noneMatch(c -> c instanceof AbstractButton b && b.isFocusable()),
+        layout.add(existing);
+        layout.add(Box.createHorizontalGlue());
+        DocumentToolBar.install(editing, layout, editor.getActionMap(), editor);
+        long buttons = Arrays.stream(editing.getComponents()).filter(c -> c instanceof AbstractButton).count();
+        assertTrue(buttons >= 10, "input modes (line numbers included) and editing commands: " + buttons);
+        // What was there stays first in the second part.
+        List<Component> parts = Arrays.asList(layout.getComponents());
+        assertEquals(0, parts.indexOf(existing));
+        assertTrue(Stream.concat(Arrays.stream(editing.getComponents()), parts.stream())
+                .noneMatch(c -> c instanceof AbstractButton b && b.isFocusable()),
                 "no button takes the focus");
     }
 
     @Test
     void theInputModeButtonsFollowTheEditor() {
         JMDCEditor editor = new JMDCEditor();
-        JToolBar toolBar = new JToolBar();
-        toolBar.add(Box.createHorizontalGlue());
-        DocumentToolBar.install(toolBar, editor.getActionMap(), editor);
-        JToggleButton first = (JToggleButton) toolBar.getComponent(0);
+        JToolBar editing = new JToolBar();
+        JToolBar layout = new JToolBar();
+        layout.add(Box.createHorizontalGlue());
+        DocumentToolBar.install(editing, layout, editor.getActionMap(), editor);
+        JToggleButton first = (JToggleButton) editing.getComponent(0);
+        // The line numbers come right after the transliteration.
+        JToggleButton lineNumbers = (JToggleButton) editing.getComponent(5);
         assertEquals(InputMode.HIEROGLYPHS, editor.getWorkflow().getMode());
         assertTrue(first.isSelected());
         editor.getWorkflow().setMode(InputMode.LATIN);
         assertFalse(first.isSelected());
-        assertTrue(((JToggleButton) toolBar.getComponent(1)).isSelected());
+        assertTrue(((JToggleButton) editing.getComponent(1)).isSelected());
+        editor.getWorkflow().setMode(InputMode.LINE_NUMBER);
+        assertTrue(lineNumbers.isSelected());
+        assertFalse(((JToggleButton) editing.getComponent(1)).isSelected());
+    }
+
+    @Test
+    void theSecondPartGoesUnderTheFirstInANarrowWindow() {
+        JPanel panel = new JPanel(new FoldingToolBarLayout());
+        JButton first = new JButton("first part");
+        JButton second = new JButton("second part");
+        panel.add(first);
+        panel.add(second);
+        int oneRow = first.getPreferredSize().width + second.getPreferredSize().width + 8;
+        int rowHeight = Math.max(first.getPreferredSize().height, second.getPreferredSize().height);
+
+        panel.setSize(oneRow + 100, 100);
+        panel.doLayout();
+        assertEquals(first.getY(), second.getY());
+        assertTrue(second.getX() > first.getX());
+        assertEquals(panel.getWidth(), second.getX() + second.getWidth(), "the last part takes the rest");
+        assertEquals(rowHeight, panel.getPreferredSize().height);
+
+        panel.setSize(oneRow - 1, 100);
+        panel.doLayout();
+        assertEquals(0, second.getX());
+        assertEquals(first.getY() + first.getHeight(), second.getY());
+        assertEquals(first.getPreferredSize().height + second.getPreferredSize().height,
+                panel.getPreferredSize().height);
     }
 }

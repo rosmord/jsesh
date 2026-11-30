@@ -23,11 +23,11 @@
      inkscape:pagecheckerboard="0"
      inkscape:deskcolor="#d1d1d1"
      inkscape:zoom="0.11555556"
-     inkscape:cx="874.03846"
-     inkscape:cy="95.192308"
+     inkscape:cx="874.03843"
+     inkscape:cy="95.192304"
      inkscape:window-width="1312"
      inkscape:window-height="681"
-     inkscape:window-x="347"
+     inkscape:window-x="128"
      inkscape:window-y="25"
      inkscape:window-maximized="0"
      inkscape:current-layer="svg2" />
@@ -40,7 +40,7 @@
      style="fill:#6e6e6e;stroke:none;font-variation-settings:normal;opacity:1;vector-effect:none;fill-opacity:1;stroke-width:1;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;-inkscape-stroke:none;stop-color:#000000;stop-opacity:1"
      id="path2" />
   <rect
-     style="fill:none;stroke:#59a869;stroke-width:40;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:80, 160;stroke-dashoffset:0;stroke-opacity:1;font-variation-settings:normal;opacity:1;vector-effect:none;fill-opacity:1;stroke-miterlimit:4;-inkscape-stroke:none;stop-color:#000000;stop-opacity:1"
+     style="fill:none;stroke:#59a869;stroke-width:80;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:146.667, 186.667;stroke-dashoffset:0;stroke-opacity:1;font-variation-settings:normal;opacity:1;fill-opacity:1;stroke-miterlimit:4;stop-color:#000000;stop-opacity:1;vector-effect:none;-inkscape-stroke:none"
      id="rect2"
      width="1756.7308"
      height="1125.0001"

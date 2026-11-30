@@ -243,7 +243,7 @@ public class JSeshApplicationModel extends DefaultApplicationModel implements JS
         // The toolbar (View ▸ Toolbar).
         JSeshViewComponent<?> component = jSeshView.getViewComponent();
         ActionMap viewActions = a.getActionMap(v);
-        DocumentToolBar.install(component.getToolBar(), viewActions, jSeshView.getEditor());
+        DocumentToolBar.install(component.getEditingToolBar(), component.getLayoutToolBar(), viewActions, jSeshView.getEditor());
         component.setToolBarVisible(jseshApplicationCore.isToolBarVisible());
         if (viewActions.get(ToggleToolbarAction.ID) instanceof ToggleToolbarAction toggle) {
             toggle.updateState();

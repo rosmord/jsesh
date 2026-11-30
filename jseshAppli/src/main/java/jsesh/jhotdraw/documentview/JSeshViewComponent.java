@@ -80,10 +80,18 @@ public final class JSeshViewComponent<ZOOMINFO> extends JPanel {
      */
     private final JMDCEditor editor;
 
-    /**
-     * Toolbar associated with this element.
-     */
+    /// The toolbar on top of the editor: [#editingToolBar] and
+    /// [#layoutToolBar], on one row or two depending on the width
+    /// ([FoldingToolBarLayout]).
     private final JComponent topPanel;
+
+    /// The first part of the toolbar, for what is used while typing (input
+    /// mode, grouping). Empty here; filled by [DocumentToolBar].
+    private final JToolBar editingToolBar = new JToolBar(SwingConstants.HORIZONTAL);
+
+    /// The second part of the toolbar, from the line alignment on. It goes
+    /// under [#editingToolBar] when the window is narrow.
+    private final JToolBar layoutToolBar = new JToolBar(SwingConstants.HORIZONTAL);
     /**
      * Panel holding various information.
      */
@@ -162,8 +170,8 @@ public final class JSeshViewComponent<ZOOMINFO> extends JPanel {
 
     private JComponent prepareTopPanel() {
         BundleHelper bundle = BundleHelper.getInstance();
-        JToolBar top = new JToolBar(SwingConstants.HORIZONTAL);
-        top.setFloatable(false);
+        editingToolBar.setFloatable(false);
+        layoutToolBar.setFloatable(false);
 
         lineAlignmentComboBox.setFocusable(false);
         lineAlignmentComboBox.setRenderer(new DefaultListCellRenderer() {
@@ -180,12 +188,15 @@ public final class JSeshViewComponent<ZOOMINFO> extends JPanel {
         });
         lineAlignmentComboBox.setMaximumSize(lineAlignmentComboBox.getPreferredSize());
         updateLineAlignmentLabels();
-        top.add(lineAlignmentLabel);
-        top.addSeparator(new Dimension(4, 0));
-        top.add(lineAlignmentComboBox);
-        top.add(new ArrowKeyControls(editor));
-        top.add(Box.createHorizontalGlue());
-        return top;
+        layoutToolBar.add(lineAlignmentLabel);
+        layoutToolBar.addSeparator(new Dimension(4, 0));
+        layoutToolBar.add(lineAlignmentComboBox);
+        layoutToolBar.add(new ArrowKeyControls(editor));
+        layoutToolBar.add(Box.createHorizontalGlue());
+        JPanel panel = new JPanel(new FoldingToolBarLayout());
+        panel.add(editingToolBar);
+        panel.add(layoutToolBar);
+        return panel;
     }
 
     /**
@@ -237,9 +248,17 @@ public final class JSeshViewComponent<ZOOMINFO> extends JPanel {
         return editor;
     }
 
-    /// The toolbar, on top of the editor.
-    public JToolBar getToolBar() {
-        return (JToolBar) topPanel;
+    /// The first part of the toolbar (what is used while typing), empty until
+    /// [DocumentToolBar] fills it.
+    public JToolBar getEditingToolBar() {
+        return editingToolBar;
+    }
+
+    /// The second part of the toolbar, which starts with the line alignment
+    /// and the arrow key controls, followed by a glue. It goes under
+    /// [#getEditingToolBar()] when the window is narrow.
+    public JToolBar getLayoutToolBar() {
+        return layoutToolBar;
     }
 
     /// Shows or hides the toolbar.

@@ -8,7 +8,6 @@
 package jsesh.jhotdraw.documentview;
 
 import java.awt.Color;
-import java.awt.Component;
 import java.awt.Dimension;
 import java.awt.Font;
 import java.awt.event.ActionEvent;
@@ -32,6 +31,7 @@ import com.formdev.flatlaf.extras.FlatSVGIcon;
 import jsesh.utils.swing.ThemeColors;
 
 import jsesh.jhotdraw.actions.BundleHelper;
+import jsesh.jhotdraw.actions.edit.InsertNextLineNumberAction;
 import jsesh.jhotdraw.actions.view.ZoomAction;
 import jsesh.jhotdraw.actions.windows.ToggleGlyphPaletteAction;
 import jsesh.jhotdraw.commands.FindCommandDialog;
@@ -41,13 +41,19 @@ import jsesh.ui.editor.JMDCEditor;
 import jsesh.ui.editor.MDCModelEditionAdapter;
 
 /// The commands of the document toolbar (`ui-design.md`, §5): input mode,
-/// grouping, zoom and the hieroglyphic palette.
+/// grouping, line numbers, zoom and the hieroglyphic palette.
 ///
 /// The toolbar is deliberately short: the other commands are in the menus.
 ///
-/// They go around the line alignment and arrow key controls already in the
-/// toolbar of [JSeshViewComponent]. All the buttons are actions of the view's
-/// action map (the ones of the menus), and don't take the focus.
+/// It has two parts (see [JSeshViewComponent]), on one row or, in a narrow
+/// window, one under the other:
+///
+/// - the editing part: input mode (line numbers included) and grouping;
+/// - the layout part, which already holds the line alignment and arrow key
+///   controls: the display (zoom, palette) is added on the right.
+///
+/// All the buttons are actions of the view's action map (the ones of the
+/// menus), and don't take the focus.
 public final class DocumentToolBar {
 
     /// The scale of the SVG icons: the tallest drawing (1800 units) gets the
@@ -64,34 +70,38 @@ public final class DocumentToolBar {
 
     /// Adds the commands to the toolbar of a view.
     ///
-    /// @param toolBar the toolbar, which already holds the line alignment and
-    ///                arrow key controls, followed by a glue.
-    /// @param map     the action map of the view.
-    /// @param editor  the editor (for the input mode).
-    public static void install(JToolBar toolBar, ActionMap map, JMDCEditor editor) {
-        new DocumentToolBar(map).fill(toolBar, editor);
+    /// @param editingToolBar the first part of the toolbar, empty.
+    /// @param layoutToolBar  the second part, which already holds the line
+    ///                       alignment and arrow key controls, followed by a
+    ///                       glue.
+    /// @param map            the action map of the view.
+    /// @param editor         the editor (for the input mode).
+    public static void install(JToolBar editingToolBar, JToolBar layoutToolBar, ActionMap map, JMDCEditor editor) {
+        new DocumentToolBar(map).fill(editingToolBar, layoutToolBar, editor);
     }
 
-    private void fill(JToolBar toolBar, JMDCEditor editor) {
-        int index = 0;
-        // On the left: what is used while typing.
-        for (Component c : inputModeButtons(editor)) {
-            toolBar.add(c, index++);
+    private void fill(JToolBar editingToolBar, JToolBar layoutToolBar, JMDCEditor editor) {
+        // First part: what is used while typing.
+        for (JToggleButton b : inputModeButtons(editor).values()) {
+            editingToolBar.add(b);
         }
-        toolBar.add(new JToolBar.Separator(), index++);
-        index = add(toolBar, index, svgButton(ActionsID.GROUP_HORIZONTAL, "grouph", "toolbar.short.groupHorizontally"));
-        index = add(toolBar, index, svgButton(ActionsID.GROUP_VERTICAL, "groupv", "toolbar.short.groupVertically"));
-        index = add(toolBar, index, svgButton(ActionsID.GROUP_AS_INSERTION, "lig", "toolbar.short.ligature"));
-        index = add(toolBar, index, svgButton(ActionsID.EXPLODE_GROUP, "ungroup", "toolbar.short.explode"));
-        toolBar.add(new JToolBar.Separator(), index);
-        // Then the line alignment and the arrow keys (already there).
+        editingToolBar.addSeparator();
+        add(editingToolBar, svgButton(ActionsID.GROUP_HORIZONTAL, "grouph", "toolbar.short.groupHorizontally"));
+        add(editingToolBar, svgButton(ActionsID.GROUP_VERTICAL, "groupv", "toolbar.short.groupVertically"));
+        add(editingToolBar, svgButton(ActionsID.GROUP_AS_INSERTION, "lig", "toolbar.short.ligature"));
+        add(editingToolBar, svgButton(ActionsID.EXPLODE_GROUP, "ungroup", "toolbar.short.explode"));
 
-        // On the right, after the glue: the display.
-        add(toolBar, toolBar.getComponentCount(), iconButton(ZoomAction.ZOOM_OUT_ID, "toolbar.short.zoomOut"));
-        add(toolBar, toolBar.getComponentCount(), iconButton(ZoomAction.ZOOM_IN_ID, "toolbar.short.zoomIn"));
-        toolBar.addSeparator();
-        add(toolBar, toolBar.getComponentCount(), toggle(ToggleGlyphPaletteAction.ID));
-        toolBar.add(Box.createRigidArea(new Dimension(4, 0)));
+        // Second part: the line alignment and the arrow keys (already there),
+        // then, on the right, after the glue: the display.
+        add(layoutToolBar, iconButton(ZoomAction.ZOOM_OUT_ID, "toolbar.short.zoomOut"));
+        add(layoutToolBar, iconButton(ZoomAction.ZOOM_IN_ID, "toolbar.short.zoomIn"));
+        layoutToolBar.addSeparator();
+        add(layoutToolBar, toggle(ToggleGlyphPaletteAction.ID));
+        layoutToolBar.add(Box.createRigidArea(new Dimension(4, 0)));
+    }
+
+    private static void add(JToolBar toolBar, AbstractButton button) {
+        add(toolBar, toolBar.getComponentCount(), button);
     }
 
     private static int add(JToolBar toolBar, int index, AbstractButton button) {
@@ -102,8 +112,12 @@ public final class DocumentToolBar {
         return index + 1;
     }
 
-    /// The input modes, as a group of toggle buttons which follows the editor.
-    private Component[] inputModeButtons(JMDCEditor editor) {
+    /// The input modes, as a group of toggle buttons which follows the editor
+    /// (line numbers included).
+    ///
+    /// A second click on the line number button, when this mode is already
+    /// selected, inserts the next line number ([InsertNextLineNumberAction]).
+    private Map<InputMode, JToggleButton> inputModeButtons(JMDCEditor editor) {
         Map<InputMode, JToggleButton> buttons = new EnumMap<>(InputMode.class);
         ButtonGroup group = new ButtonGroup();
         Object[][] modes = {
@@ -112,6 +126,7 @@ public final class DocumentToolBar {
                 { InputMode.ITALIC, ActionsID.SET_MODE_ITALIC, "toolbar.short.italic", Font.ITALIC },
                 { InputMode.BOLD, ActionsID.SET_MODE_BOLD, "toolbar.short.bold", Font.BOLD },
                 { InputMode.TRANSLITERATION, ActionsID.SET_MODE_TRANSLIT, "toolbar.short.translit", Font.PLAIN },
+                { InputMode.LINE_NUMBER, ActionsID.SET_MODE_LINENUMBER, "toolbar.short.lineNumbers", Font.PLAIN },
         };
         for (Object[] m : modes) {
             Action action = map.get((String) m[1]);
@@ -126,17 +141,32 @@ public final class DocumentToolBar {
                 // serif font is also a bit smaller, hence the extra points.
                 b.setFont(new Font(Font.SERIF, Font.ITALIC, b.getFont().getSize() + 2));
             }
-            if (m[0] == InputMode.HIEROGLYPHS) {
-                Icon icon = svgIcon("hiero");
+            String svg = switch ((InputMode) m[0]) {
+                case HIEROGLYPHS -> "hiero";
+                case LINE_NUMBER -> "linenumber";
+                default -> null;
+            };
+            if (svg != null) {
+                Icon icon = svgIcon(svg);
                 if (icon != null) {
                     b.setText(null);
                     b.setIcon(icon);
                 }
             }
-            b.setToolTipText(toolTip(action));
+            Action next = m[0] == InputMode.LINE_NUMBER ? map.get(InsertNextLineNumberAction.ID) : null;
+            if (next == null) {
+                b.setToolTipText(toolTip(action));
+            } else {
+                b.setToolTipText("<html>" + toolTip(action) + "<br>"
+                        + bundle.getLabel("toolbar.lineNumbers.secondClick") + " " + toolTip(next) + "</html>");
+            }
             b.setFocusable(false);
             b.addActionListener(e -> {
-                action.actionPerformed(new ActionEvent(editor, ActionEvent.ACTION_PERFORMED, (String) m[1]));
+                if (next != null && editor.getWorkflow().getMode() == InputMode.LINE_NUMBER) {
+                    next.actionPerformed(new ActionEvent(editor, ActionEvent.ACTION_PERFORMED, InsertNextLineNumberAction.ID));
+                } else {
+                    action.actionPerformed(new ActionEvent(editor, ActionEvent.ACTION_PERFORMED, (String) m[1]));
+                }
                 select(buttons, group, editor.getWorkflow().getMode());
             });
             group.add(b);
@@ -149,14 +179,14 @@ public final class DocumentToolBar {
             }
         });
         select(buttons, group, editor.getWorkflow().getMode());
-        return buttons.values().toArray(Component[]::new);
+        return buttons;
     }
 
     private static void select(Map<InputMode, JToggleButton> buttons, ButtonGroup group, InputMode mode) {
         InputMode shown = mode == InputMode.UPPERCASE_TRANSLITERATION ? InputMode.TRANSLITERATION : mode;
         JToggleButton b = buttons.get(shown);
         if (b == null) {
-            group.clearSelection(); // line numbers.
+            group.clearSelection();
         } else {
             b.setSelected(true);
         }

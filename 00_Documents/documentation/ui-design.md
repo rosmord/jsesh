@@ -133,7 +133,9 @@ elsewhere.
 ### Group (13 entries): structure of quadrats and zones
 
 - Group Horizontally (Cmd-J / Ctrl-H), Group Vertically (Mod-G), Ligature (Mod-L),
-  Stack, Explode (Mod-Shift-E), Center Vertically
+  Stack, Explode (Mod-Shift-E), Center Vertically. Group Horizontally / Vertically,
+  Ligature and Stack work on the selection, or, without a selection, on the two
+  items before the cursor.
 - Legacy Ligatures ▸ (the three entries, shortcuts unchanged)
 - ─ Edit Group… (Mod-Shift-G)
 - ─ Edit Zone Settings…, Unwrap Zone, Select Zone, Move to Parent Zone
@@ -203,7 +205,9 @@ Shift-click extends the selection (it replaces today's right-click, see
 
 One compact toolbar per document, icons with tooltips, hidden with View ▸ Toolbar:
 
-- input mode, as segmented buttons (Hieroglyphs, Latin, Italic, Bold, Transliteration);
+- input mode, as segmented buttons (Hieroglyphs, Latin, Italic, Bold, Transliteration,
+  Line Numbers); a second click on Line Numbers, once selected, inserts the next line
+  number;
 - Group H, Group V, Ligature, Explode;
 - line alignment (the existing combo box) and the behaviour of the arrow keys;
 - zoom;
@@ -212,7 +216,9 @@ One compact toolbar per document, icons with tooltips, hidden with View ▸ Tool
 Red, Shade, Cartouche, Zone and the direction and orientation of the document were in a
 first version; they were removed (2026-11-30) to keep the toolbar simple.
 
-On a narrow window, the last groups could go into an overflow "»" button.
+The toolbar has two parts: input mode and grouping, then everything from the line
+alignment on. When the window is too narrow for one row, the second part goes under the
+first (`FoldingToolBarLayout`, 2026-11-30).
 
 ## 6. Merged dialogs
 

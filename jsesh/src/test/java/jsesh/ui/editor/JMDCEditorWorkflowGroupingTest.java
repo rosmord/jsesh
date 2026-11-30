@@ -1,0 +1,72 @@
+/*
+ * Copyright (c) 2026 Serge Rosmorduc/Conservatoire National des Arts et Métiers, Paris, France
+ * SPDX-License-Identifier: CECILL-C
+ *
+ * This file is licensed under the CeCILL-C Free Software License, version 1.1.
+ * Full text available at: https://cecill.info/licences/Licence_CeCILL-C_V1-en.html
+ */
+package jsesh.ui.editor;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+
+import jsesh.document.HieroglyphicTextModel;
+import jsesh.parser.MDCSyntaxError;
+
+/// Horizontal (`*`) and vertical (`:`) grouping from the editor, with and
+/// without a selection.
+class JMDCEditorWorkflowGroupingTest {
+
+    private JMDCEditorWorkflow workflow;
+
+    @BeforeEach
+    void setUp() {
+        workflow = new JMDCEditorWorkflow(new HieroglyphicTextModel(), code -> null);
+    }
+
+    private void text(String mdc) throws MDCSyntaxError {
+        workflow.setMDCCode(mdc);
+        workflow.cursorToEndOfLine();
+    }
+
+    @Test
+    void groupsTheTwoItemsBeforeTheCursorHorizontally() throws MDCSyntaxError {
+        text("A1-D36-t");
+        assertTrue(workflow.groupHorizontally());
+        assertEquals("A1-D36*t", workflow.getMDCCode());
+    }
+
+    @Test
+    void groupsTheTwoItemsBeforeTheCursorVertically() throws MDCSyntaxError {
+        text("A1-n-t");
+        assertTrue(workflow.groupVertically());
+        assertEquals("A1-n:t", workflow.getMDCCode());
+    }
+
+    @Test
+    void groupsExistingGroupsWithoutSelection() throws MDCSyntaxError {
+        text("D36:n-t*w");
+        assertTrue(workflow.groupVertically());
+        assertEquals("D36:n:t*w", workflow.getMDCCode());
+    }
+
+    @Test
+    void needsTwoItemsWithoutSelection() throws MDCSyntaxError {
+        text("D36");
+        assertFalse(workflow.groupHorizontally());
+        assertFalse(workflow.groupVertically());
+        assertEquals("D36", workflow.getMDCCode());
+    }
+
+    @Test
+    void theSelectionWinsOverThePreviousItems() throws MDCSyntaxError {
+        text("A1-n-t");
+        workflow.selectAll();
+        assertTrue(workflow.groupVertically());
+        assertEquals("A1:n:t", workflow.getMDCCode());
+    }
+}
