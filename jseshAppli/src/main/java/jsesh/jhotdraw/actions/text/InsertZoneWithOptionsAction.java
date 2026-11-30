@@ -23,6 +23,8 @@ import jsesh.ui.editor.JMDCEditor;
 
 /// Asks for the settings of a new zone, and puts the selection in it (or inserts
 /// an empty zone). The cursor ends up in the zone.
+///
+/// It also makes the free zones (*Free placement* in the dialog).
 @SuppressWarnings("serial")
 public class InsertZoneWithOptionsAction extends AbstractCoreViewAction {
 
@@ -40,7 +42,9 @@ public class InsertZoneWithOptionsAction extends AbstractCoreViewAction {
             return;
         }
         JMDCEditor editor = view.getEditor();
-        ZoneParametersPanel panel = new ZoneParametersPanel(ZoneParameters.DEFAULT);
+        // In a free zone, the new zone has a position.
+        ZoneParametersPanel panel = new ZoneParametersPanel(ZoneParameters.DEFAULT,
+                editor.getWorkflow().isCaretInFreeZone());
         JSimpleDialog dialog = new JSimpleDialog(editor, panel,
                 BundleHelper.getInstance().getLabel("zone.dialog.insertTitle"));
         int choice = dialog.show();

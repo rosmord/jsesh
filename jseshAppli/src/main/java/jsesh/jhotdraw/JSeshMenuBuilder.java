@@ -79,8 +79,10 @@ import jsesh.jhotdraw.actions.help.JSeshTutorialsAction;
 import jsesh.jhotdraw.actions.help.MenuChangesAction;
 import jsesh.jhotdraw.actions.edit.FindCommandAction;
 import jsesh.jhotdraw.actions.text.EditGroupAction;
+import jsesh.jhotdraw.actions.text.EditPictureAction;
 import jsesh.jhotdraw.actions.text.EditZoneAction;
 import jsesh.jhotdraw.actions.text.ToggleCartoucheFillAction;
+import jsesh.jhotdraw.actions.text.InsertPictureAction;
 import jsesh.jhotdraw.actions.text.InsertRunningAnnotationAction;
 import jsesh.jhotdraw.actions.text.InsertZoneWithOptionsAction;
 import jsesh.jhotdraw.actions.view.ToggleKerningMarksAction;
@@ -112,10 +114,12 @@ import org.jhotdraw_7_6.app.action.edit.PasteAction;
 /// organisation follows `00_Documents/documentation/ui-design.md`:
 ///
 /// - **Insert**: what creates a new element (spaces, marks, tabs, cartouches,
-///   zones, lone philological markers...), plus the input modes;
+///   zones, pictures, lone philological markers...), plus the input modes. Free
+///   zones are made by the *Free placement* box of the zone dialog;
 /// - **Format**: what changes the look of the selection (size, rotation,
 ///   colour, shading, philological markup around the selection, sign flags);
-/// - **Group**: the structure of quadrats and zones.
+/// - **Group**: the structure of quadrats and zones, and the settings of a
+///   group, a zone or a picture.
 ///
 /// In File, the formats of export, the settings of the document and its
 /// resources are each one entry, which opens a dialog: *Export…*, *Document
@@ -205,6 +209,7 @@ public class JSeshMenuBuilder extends DefaultMenuBuilder {
 
                 insertMenu.add(buildCartoucheMenu(app, view));
                 addToMenu(insertMenu, app, view, InsertZoneWithOptionsAction.ID);
+                addToMenu(insertMenu, app, view, InsertPictureAction.ID);
                 insertMenu.add(buildPhilologicalMarkersMenu(app, view));
                 insertMenu.addSeparator();
 
@@ -306,7 +311,8 @@ public class JSeshMenuBuilder extends DefaultMenuBuilder {
                 return menu;
         }
 
-        /// The Group menu: the structure of quadrats and zones.
+        /// The Group menu: the structure of quadrats and zones, and the picture
+        /// at the cursor.
         private JMenu createGroupMenu(Application app, JSeshView view) {
                 ActionMap map = app.getActionMap(view);
                 JMenu groupMenu = BundleHelper.getInstance().configure(new JMenu(), "groupMenu");
@@ -325,6 +331,7 @@ public class JSeshMenuBuilder extends DefaultMenuBuilder {
                 addToMenu(groupMenu, app, view, ActionsID.UNWRAP_ZONE);
                 addToMenu(groupMenu, app, view, ActionsID.SELECT_CURRENT_ZONE);
                 addToMenu(groupMenu, app, view, ActionsID.MOVE_TO_PARENT_ZONE);
+                addToMenu(groupMenu, app, view, EditPictureAction.ID);
                 groupMenu.addSeparator();
                 groupMenu.add(map.get(AddToGlossaryAction.ID));
                 return groupMenu;

@@ -76,6 +76,35 @@ public final class FreeItemLocator {
         this.root = PlacedView.root(rootView);
     }
 
+    /// @param root the view of the whole text, placed.
+    FreeItemLocator(PlacedView root) {
+        this.root = root;
+    }
+
+    /// See [TextGeometry#pictureAt(Point2D)].
+    Optional<MDCPosition> pictureAt(Point2D rootPoint) {
+        return searchPicture(root, rootPoint);
+    }
+
+    /// Pictures stand in texts and zones, possibly nested: we follow the item
+    /// drawn on top under the point.
+    private Optional<MDCPosition> searchPicture(PlacedView container, Point2D rootPoint) {
+        boolean free = container.model() instanceof ZoneContent content && content.isFree();
+        for (int i : topFirst(container, free)) {
+            Optional<PlacedView> child = container.child(i)
+                    .filter(c -> c.toLocal(rootPoint).filter(c::containsLocal).isPresent());
+            if (child.isEmpty()) {
+                continue;
+            }
+            PlacedView c = child.get();
+            if (c.model() instanceof Picture) {
+                return Optional.of(MDCPosition.of(c.path()));
+            }
+            return canHoldFreeZones(c.model()) ? searchPicture(c, rootPoint) : Optional.empty();
+        }
+        return Optional.empty();
+    }
+
     /// The item of a free zone drawn on top at a point.
     ///
     /// @param rootPoint a point, in the root system.

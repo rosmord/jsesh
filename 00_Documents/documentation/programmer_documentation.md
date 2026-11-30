@@ -485,8 +485,13 @@ Give the editor a `jsesh.ui.editor.ContextMenuProvider` with
 and the right-click (Ctrl-click on a Mac, Shift-F10, the context menu key) opens the
 menu instead. When the provider is called, the cursor is already where the user
 clicked, or the selection is kept if the click was inside it.
-`editor.getWorkflow().hasSignAtCaret()` and `getCurrentZone()` tell what the commands
-would act on.
+`editor.getWorkflow().hasSignAtCaret()`, `getCurrentZone()` and
+`getPictureParametersAtCaret()` tell what the commands would act on. A right-click on a
+picture (`%picture`) selects it first.
+
+**Double-click on a picture.** `editor.setPictureActivationHandler(e -> ...)` is called
+with the picture selected, typically to edit it. Without a handler, a double-click does
+nothing special.
 
 Runnable example:
 [`MDCEditorDemo.java`](../../jseshTests/src/main/java/jsesh/demo/swingdemos/MDCEditorDemo.java).

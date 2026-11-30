@@ -33,6 +33,7 @@ knowledge of the CeCILL license and that you accept its terms.
  */
 package jsesh.jhotdraw;
 
+import java.awt.event.ActionEvent;
 import java.awt.Component;
 import java.awt.datatransfer.DataFlavor;
 import java.io.File;
@@ -120,10 +121,9 @@ import jsesh.jhotdraw.actions.text.EditZoneAction;
 import jsesh.jhotdraw.actions.text.ToggleCartoucheFillAction;
 import jsesh.jhotdraw.actions.text.InsertRunningAnnotationAction;
 import jsesh.jhotdraw.actions.text.InsertZoneWithOptionsAction;
-import jsesh.jhotdraw.actions.text.InsertFreeZoneAction;
 import jsesh.jhotdraw.actions.text.InsertPictureAction;
 import jsesh.jhotdraw.actions.text.EditPictureAction;
-import jsesh.jhotdraw.actions.text.PicturesAction;
+import jsesh.jhotdraw.actions.text.ReplacePictureAction;
 import jsesh.jhotdraw.actions.file.ExportPicturesAction;
 import jsesh.jhotdraw.actions.text.InsertElementAction;
 import jsesh.jhotdraw.actions.windows.ToggleGlossaryEditorAction;
@@ -245,6 +245,10 @@ public class JSeshApplicationModel extends DefaultApplicationModel implements JS
         bindShortcutInWindow(a, v, ExportAsBitmapAction.ID);
         // Right-click opens a context menu; Shift-click extends the selection.
         jSeshView.getEditor().setContextMenuProvider(new EditorContextMenu(a, v));
+        // Double-clicking a picture edits it, as Group ▸ Edit Picture does.
+        Action editPicture = a.getActionMap(v).get(EditPictureAction.ID);
+        jSeshView.getEditor().setPictureActivationHandler(editor -> editPicture
+                .actionPerformed(new ActionEvent(editor, ActionEvent.ACTION_PERFORMED, EditPictureAction.ID)));
         // The toolbar (View ▸ Toolbar).
         JSeshViewComponent<?> component = jSeshView.getViewComponent();
         ActionMap viewActions = a.getActionMap(v);
@@ -398,10 +402,9 @@ public class JSeshApplicationModel extends DefaultApplicationModel implements JS
             map.put(AddEmbeddedSignAction.ID, new AddEmbeddedSignAction(a, v));
             map.put(ExportEmbeddedSignsAction.ID, new ExportEmbeddedSignsAction(a, v));
             map.put(InsertZoneWithOptionsAction.ID, new InsertZoneWithOptionsAction(a, v));
-            map.put(InsertFreeZoneAction.ID, new InsertFreeZoneAction(a, v));
             map.put(InsertPictureAction.ID, new InsertPictureAction(a, v));
             map.put(EditPictureAction.ID, new EditPictureAction(a, v));
-            map.put(PicturesAction.ID, new PicturesAction(a, v));
+            map.put(ReplacePictureAction.ID, new ReplacePictureAction(a, v));
             map.put(ExportPicturesAction.ID, new ExportPicturesAction(a, v));
             map.put(InsertRunningAnnotationAction.HAPLOGRAPHY_ID,
                     InsertRunningAnnotationAction.haplography(a, v));

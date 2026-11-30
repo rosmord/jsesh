@@ -34,6 +34,7 @@ import jsesh.jhotdraw.actions.file.ExportAsPDFAction;
 import jsesh.jhotdraw.actions.file.ExportAsRTFAction;
 import jsesh.jhotdraw.actions.file.ExportDialogAction;
 import jsesh.jhotdraw.actions.file.ExportEmbeddedSignsAction;
+import jsesh.jhotdraw.actions.file.ExportPicturesAction;
 import jsesh.jhotdraw.actions.file.ImportNewSignAction;
 import jsesh.jhotdraw.actions.file.QuickPDFExportAction;
 import jsesh.jhotdraw.actions.file.QuickPDFSelectExportFolderAction;
@@ -131,6 +132,7 @@ public final class MenuHistory {
             { QuickPDFSelectExportFolderAction.ID, EXPORT },
             { AddEmbeddedSignAction.ID, RESOURCES },
             { ExportEmbeddedSignsAction.ID, RESOURCES },
+            { ExportPicturesAction.ID, RESOURCES },
             { ImportNewSignAction.ID, RESOURCES },
             { NumberSignsAction.ID, RESOURCES },
             { RemoveSignIdsAction.ID, RESOURCES },

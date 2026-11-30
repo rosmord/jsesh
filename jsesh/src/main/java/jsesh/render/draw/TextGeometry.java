@@ -47,12 +47,14 @@ public final class TextGeometry {
 
     private final PositionLocator positionLocator;
 
+    private final PlacedView root;
+
     /// @param rootView the view of the whole text.
     /// @param style the style used to build the view.
     public TextGeometry(MDCView rootView, JSeshStyle style) {
         this.rootView = rootView;
         this.style = style;
-        PlacedView root = PlacedView.root(rootView);
+        this.root = PlacedView.root(rootView);
         this.cursorLocator = new CursorLocator(root, style);
         this.selectionLocator = new SelectionLocator(root);
         this.positionLocator = new PositionLocator(root, style);
@@ -111,6 +113,21 @@ public final class TextGeometry {
     /// @return the position corresponding to the point (never null).
     public MDCPosition positionAt(Point2D point) {
         return positionLocator.locate(point);
+    }
+
+    /// Finds the picture (`%picture`) drawn under a point, for the clicks which
+    /// act on a picture (context menu, double-click).
+    ///
+    /// In a free zone, only the item drawn on top counts: a zone hides the
+    /// pictures behind it.
+    ///
+    /// @param point a point, in drawing coordinates (as for
+    /// [#positionAt(Point2D)]).
+    /// @return the position of the picture in the text (the path of child
+    /// indices leading to it, which is also the position just before it), or
+    /// empty if there is no picture there.
+    public Optional<MDCPosition> pictureAt(Point2D point) {
+        return new FreeItemLocator(root).pictureAt(point);
     }
 
     /// Returns a rectangle around a top-level position: it spans the gap

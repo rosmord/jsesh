@@ -8,6 +8,8 @@
 package jsesh.jhotdraw.actions.file;
 
 import java.awt.event.ActionEvent;
+import java.io.File;
+import java.util.Objects;
 
 import org.jhotdraw_7_6.app.Application;
 import org.jhotdraw_7_6.app.View;
@@ -17,13 +19,15 @@ import com.formdev.flatlaf.util.UIScale;
 import jsesh.document.HieroglyphicTextModel;
 import jsesh.jhotdraw.JSeshStartup;
 import jsesh.jhotdraw.actions.BundleHelper;
+import jsesh.jhotdraw.actions.text.PictureInsertion;
 import jsesh.jhotdraw.dialogs.DocumentResourcesDialog;
 import jsesh.jhotdraw.utils.AbstractCoreViewAction;
 import jsesh.render.draw.MDCIconFactory;
 import jsesh.ui.widgets.embeddedsigns.EmbeddedSignsPanel;
+import jsesh.ui.widgets.pictures.PicturesPanel;
 
-/// Opens the *Document Resources* window: the text-specific signs and the
-/// sign ids of the document. See [DocumentResourcesDialog].
+/// Opens the *Document Resources* window: the text-specific signs, the
+/// pictures and the sign ids of the document. See [DocumentResourcesDialog].
 ///
 /// It replaces, in the menus, the *Document Resources* submenu (Text-Specific
 /// Signs, Add from SVG, Export as SVG, Import new Sign, Number Signs, Remove
@@ -45,20 +49,30 @@ public class DocumentResourcesAction extends AbstractCoreViewAction {
             icons.setCadratHeight(UIScale.scale(JSeshStartup.ACTION_ICON_HEIGHT));
             HieroglyphicTextModel textModel = v.getEditor().getHieroglyphicTextModel();
             DocumentResourcesDialog[] dialog = new DocumentResourcesDialog[1];
+            File directory = getCurrentDirectory();
             EmbeddedSignsPanel signsPanel = new EmbeddedSignsPanel(v.getEmbeddedSigns(), v.getHieroglyphicText(),
                     code -> {
                         dialog[0].close();
                         v.getEditor().insert(code);
                         v.getEditor().requestFocusInWindow();
                     },
-                    getCurrentDirectory(), icons);
-            dialog[0] = new DocumentResourcesDialog(v.getViewComponent(), signsPanel,
+                    directory, icons);
+            PicturesPanel picturesPanel = new PicturesPanel(v.getPictures(), v.getHieroglyphicText(),
+                    code -> {
+                        dialog[0].close();
+                        PictureInsertion.askAndInsert(v, code);
+                    },
+                    directory);
+            dialog[0] = new DocumentResourcesDialog(v.getViewComponent(), signsPanel, picturesPanel,
                     getApplication().getActionMap(getActiveView()).get(ImportNewSignAction.ID),
                     textModel::numberSigns, textModel::removeSignIds,
                     () -> textModel.getSignIds().isNumbered());
             dialog[0].show();
-            if (signsPanel.getDirectory() != null) {
-                setCurrentDirectory(signsPanel.getDirectory());
+            // The folder of the last export, from one tab or the other.
+            File used = Objects.equals(picturesPanel.getDirectory(), directory) ? signsPanel.getDirectory()
+                    : picturesPanel.getDirectory();
+            if (used != null) {
+                setCurrentDirectory(used);
             }
         });
     }

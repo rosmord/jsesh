@@ -110,7 +110,13 @@ final class MDCEditorMouseAndFocusController extends MouseInputAdapter implement
 	}
 
 	
+	/// A double-click on a picture activates it; a triple click selects the
+	/// line.
 	public void mouseClicked(MouseEvent e) {
+		if (e.getClickCount() == 2 && e.getButton() == MouseEvent.BUTTON1 && !e.isShiftDown()
+				&& !e.isPopupTrigger()) {
+			this.editor.activatePictureAt(e.getPoint());
+		}
 		if (e.getClickCount() == 3 && e.getButton() == MouseEvent.BUTTON1) {
 			this.editor.moveCursorToMouse(e.getPoint());
 			this.getWorkflow().selectCurrentLine();

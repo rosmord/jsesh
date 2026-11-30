@@ -2310,3 +2310,11 @@ Start of the TypeScript port (`jsesh-js/`, npm workspaces, Vite + Vitest). Goal:
 - **Existing quirk fixed**: `MDCEditorMouseAndFocusController` reset its `dragging` flag only at the *next* press, which it then swallowed: the first click after a selection made by dragging did nothing. The flag is now reset on release. Found by `JMDCEditorFreeMoveTest` (two drags in a row).
 - Tests: `JMDCEditorFreeMoveTest` (8: drag a picture and undo, simple click, zone only with Alt, Escape, clamping, right-to-left, top item, nested free zone), with simulated mouse events on a headless editor.
 - Not done: the JS editor (its cursor doesn't enter zones yet); snapping or a grid; resizing a picture with the mouse.
+
+## Merge of `svg-include` with the new interface (2026-11-30)
+
+- Merge: the menus of `master` were kept. `ZoneParameters.toMdcOptions(boolean inFreeZone)` now writes `layout=free`, `x` and `y`, both for the MdC writer and for the SVG annotation `data-jsesh-zone` (JS port mirrored); `ZoneContent.isInFreeZone(item)` is the shared test. In a free zone, grouping now returns false (it claimed a success).
+- Menus, following ui-design.md: *Insert ▸ Insert Picture...*, *Group ▸ Edit Picture...*, a *Pictures* tab in *Document Resources* (`PicturesPanel`, the content of `PicturesDialog`, as for the signs). `InsertFreeZoneAction` and `PicturesAction` are removed: the zone dialog has the *Free placement* box (it now asks for `x`/`y` when inserting into a free zone).
+- Context menu: *Edit Picture...* and *Replace SVG...* (`ReplacePictureAction`). Double-click on a picture edits it: hook `JMDCEditor.setPictureActivationHandler`, as the editor doesn't know the commands.
+- **Pitfall**: the cursor can't tell which picture was clicked (a click on the left half of a picture puts the cursor after the previous one, which wins). Right-click and double-click therefore *select* the picture under the mouse (`TextGeometry.pictureAt`: top item first, a zone hides the pictures behind it).
+- Tests: `JMDCEditorPictureClickTest` (8).

@@ -20,8 +20,9 @@ import jsesh.model.PictureParameters;
 import jsesh.ui.editor.JMDCEditor;
 
 /// Asks for the size (and, in a free zone, the position) of a picture, and
-/// inserts it at the cursor. Shared by the picture actions.
-final class PictureInsertion {
+/// inserts it at the cursor. Shared by *Insert Picture* and the *Pictures* tab
+/// of the *Document Resources* window.
+public final class PictureInsertion {
 
     /// The width proposed for a new picture: ten quadrats (its height follows
     /// its proportions).
@@ -39,7 +40,7 @@ final class PictureInsertion {
     ///
     /// @param view the view.
     /// @param code the code of the picture (`pic1`...).
-    static void askAndInsert(JSeshViewCore view, String code) {
+    public static void askAndInsert(JSeshViewCore view, String code) {
         JMDCEditor editor = view.getEditor();
         PictureParameters initial = new PictureParameters(code).withSize(DEFAULT_WIDTH, PictureParameters.UNSET);
         PictureParametersPanel panel = new PictureParametersPanel(initial, codes(view),

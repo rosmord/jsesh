@@ -47,7 +47,7 @@ import jsesh.utils.preferences.JSeshPreferencesRoot;
 /// SVG, editing its description, removing it, exporting the files.
 ///
 /// Each method shows its own dialogs, relative to a parent component. They
-/// are shared by [PicturesDialog] and the menu actions of the application.
+/// are shared by [PicturesPanel] and the menu actions of the application.
 public final class PictureOperations {
 
     private PictureOperations() {

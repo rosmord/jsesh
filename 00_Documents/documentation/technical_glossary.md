@@ -770,7 +770,7 @@ labels). A shortcut to existing commands, never the only way to reach one.
 
 The menu opened by a right-click (Ctrl-click on a Mac, Shift-F10, the context menu key)
 in the editor, whose entries depend on what the commands would act on: a sign, a group,
-a zone (`jsesh.jhotdraw.documentview.EditorContextMenu`). The editor only knows a
+a picture, a zone (`jsesh.jhotdraw.documentview.EditorContextMenu`). The editor only knows a
 `ContextMenuProvider` (`JMDCEditor#setContextMenuProvider`); without one, as in older
 versions, right-click extends the selection. Shift-click always does. Not to be confused
 with the *Basic Hieroglyphs* popup or the shading popup opened by `#`.
@@ -778,7 +778,7 @@ with the *Basic Hieroglyphs* popup or the shading popup opened by `#`.
 ### Document resources
 
 The data stored in a document besides its text and settings:
-[embedded signs](#embedded-sign-text-specific-sign), pictures (`svg-include`), sign ids.
+[embedded signs](#embedded-sign-text-specific-sign), pictures, sign ids.
 Also the name of the window which manages them, *File ▸ Document Resources…*
 (`jsesh.jhotdraw.dialogs.DocumentResourcesDialog`; see [ui-design.md](ui-design.md)).
 

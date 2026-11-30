@@ -63,6 +63,7 @@ import java.beans.PropertyChangeListener;
 import java.io.IOException;
 import java.util.List;
 import java.util.Optional;
+import java.util.function.Consumer;
 import java.util.Objects;
 import java.util.logging.Logger;
 
@@ -375,19 +376,84 @@ public class JMDCEditor extends JPanel implements Scrollable {
         return contextMenuProvider;
     }
 
+    /// What a double-click on a picture does, or null for nothing.
+    private Consumer<JMDCEditor> pictureActivationHandler;
+
+    /// Sets what a double-click on a picture (`%picture`) does: typically,
+    /// editing it. The picture is selected before the handler is called, so
+    /// that the picture commands of the workflow act on it.
+    ///
+    /// @param handler the handler, or null for nothing.
+    public void setPictureActivationHandler(Consumer<JMDCEditor> handler) {
+        this.pictureActivationHandler = handler;
+    }
+
+    /// A double-click: if there is a handler and a picture under the mouse,
+    /// selects the picture and calls the handler.
+    ///
+    /// @param p where the user clicked.
+    void activatePictureAt(Point p) {
+        if (pictureActivationHandler == null) {
+            return;
+        }
+        Optional<MDCPosition> picture = pictureAtMouse(p);
+        if (picture.isPresent()) {
+            selectItem(picture.get());
+            requestFocusInWindow();
+            pictureActivationHandler.accept(this);
+        }
+    }
+
+    /// The picture drawn under a point of the component.
+    private Optional<MDCPosition> pictureAtMouse(Point p) {
+        return new TextGeometry(getView(), getJSeshStyle()).pictureAt(toViewPoint(p));
+    }
+
+    /// Selects one item.
+    ///
+    /// @param item the path of the item (the position just before it).
+    private void selectItem(MDCPosition item) {
+        int[] after = item.getPath();
+        after[after.length - 1]++;
+        workflow.setCursor(item);
+        workflow.setMark(MDCPosition.of(after));
+    }
+
+    /// Is an item (or the item it is part of) one of the selected items?
+    ///
+    /// @param item the path of the item.
+    private boolean isSelectedItem(MDCPosition item) {
+        MDCCaret caret = workflow.getCaret();
+        if (!caret.hasSelection() || !caret.getScope().contains(item)) {
+            return false;
+        }
+        int index = caret.getScope().localIndexOf(item);
+        return caret.getLocalMinPosition().getIndex() <= index
+                && index < caret.getLocalMaxPosition().getIndex();
+    }
+
     /// Opens the context menu, if there is a provider.
     ///
     /// @param p where the user clicked, or null to open it at the cursor (from
     ///          the keyboard). A click outside the selection first moves the
     ///          cursor there, and clears the selection; a click inside it
-    ///          keeps it, so that the commands act on it.
+    ///          keeps it, so that the commands act on it. A click on a picture
+    ///          which isn't selected selects it.
     void showContextMenu(Point p) {
         if (contextMenuProvider == null) {
             return;
         }
-        if (p != null && !isInSelection(p)) {
-            moveCursorToMouse(p);
-            workflow.clearMark();
+        if (p != null) {
+            // On a picture, the cursor alone wouldn't tell which one is meant.
+            Optional<MDCPosition> picture = pictureAtMouse(p);
+            if (picture.isPresent()) {
+                if (!isSelectedItem(picture.get())) {
+                    selectItem(picture.get());
+                }
+            } else if (!isInSelection(p)) {
+                moveCursorToMouse(p);
+                workflow.clearMark();
+            }
         }
         requestFocusInWindow();
         JPopupMenu menu = contextMenuProvider.createContextMenu(this);

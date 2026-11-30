@@ -1,6 +1,6 @@
 # JSesh user interface: a revised design
 
-*Status: proposal (2026-11-29). Phases 1 (menu reorganisation), 2 (merged dialogs) 3 (Find Command), 4 (context menu) and 6 (toolbar) are implemented; the inspector (phase 5) and the docked palette have been tried and removed (2026-11-30); see §4 and §10.*
+*Status: proposal (2026-11-29). Phases 1 (menu reorganisation), 2 (merged dialogs) 3 (Find Command), 4 (context menu) and 6 (toolbar) are implemented; the inspector (phase 5) and the docked palette have been tried and removed (2026-11-30); see §4 and §10. The entries of `svg-include` (pictures, free zones) are in (2026-11-30), see the end of §10.*
 
 ## 1. Why
 
@@ -495,6 +495,24 @@ as some toolbar buttons (§5). The notes below are kept as history.*
    - Not done: the overflow "»" button for narrow windows (the toolbar is cut off on
      the right), the glossary as a tab, and the toolbar buttons for Picture
      (`svg-include`).
+
+### The `svg-include` merge
+
+*Done (2026-11-30).* As in §3: *Insert ▸ Insert Picture…*, *Group ▸ Edit Picture…* (also
+by double-click), a *Pictures* tab in Document Resources (`PicturesPanel`), and on a
+picture *Edit Picture…* and *Replace SVG…* in the context menu. Free zones are made by
+the *Free placement* box of the zone dialog, which also asks for `x` and `y` when the
+new zone goes into a free zone. Details:
+
+- *Insert Free Zone* and *Pictures of the Document* are removed, with their classes
+  (`InsertFreeZoneAction`, `PicturesAction`).
+- Find Command lists *Export Pictures as SVG* under Document Resources, and has keywords
+  for the picture commands. `MenuHistory` is unchanged: pictures weren't in the menus of
+  JSesh 7.
+- *Replace SVG* is not in the menu bar: there, it is a button of the *Pictures* tab.
+- A right-click or a double-click on a picture selects it first, since the cursor alone
+  doesn't tell which picture is meant.
+- No toolbar button, and no new shortcut.
 
 Each UI phase ends with the manual test checklist of `CLAUDE.md`: first window and a
 window opened with Cmd-N, left-to-right, right-to-left and vertical texts, an empty
