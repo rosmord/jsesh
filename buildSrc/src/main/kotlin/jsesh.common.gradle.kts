@@ -8,7 +8,9 @@ repositories {
     // as a temporary workaround when developping the 
     // other libraries (e.g. jvectclipboard).
     // It's important that JSesh can compile without them.
-    // mavenLocal() 
+    // TEMPORARY (svg sign ids): jvectclipboard 8.3 is only in mavenLocal
+    // until it is published on Maven Central. Comment out again then.
+    mavenLocal()
     mavenCentral()
 }
 

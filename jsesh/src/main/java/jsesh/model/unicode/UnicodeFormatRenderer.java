@@ -67,13 +67,16 @@ final class UnicodeFormatRenderer {
 
     private final TextDirection textDirection;
     private final Function<ModelElement, String> plainRenderer;
+    private final boolean includeApproximations;
 
     /// @param textDirection direction of the text (matters for rotations).
+    /// @param includeApproximations use the approximate equivalences of [MdcUnicodeTable].
     /// @param plainRenderer converts an element which is not a quadrat's constituent (text, etc.)
     ///        to a plain string.
-    UnicodeFormatRenderer(TextDirection textDirection,
+    UnicodeFormatRenderer(TextDirection textDirection, boolean includeApproximations,
             Function<ModelElement, String> plainRenderer) {
         this.textDirection = textDirection;
+        this.includeApproximations = includeApproximations;
         this.plainRenderer = plainRenderer;
     }
 
@@ -258,8 +261,8 @@ final class UnicodeFormatRenderer {
         } else if (h.getType() != SymbolCodes.MDCCODE) {
             return new Expr(LexicalSymbolsUtils.getStringForPhilology(h.getType()), ATOM, true, -1);
         }
-        String unicode = MdcUnicodeTable.INSTANCE.getUnicodeFor(h.getCode());
-        if (!MdcUnicodeTable.INSTANCE.hasUnicode(h.getCode())) {
+        String unicode = MdcUnicodeTable.INSTANCE.getUnicodeFor(h.getCode(), includeApproximations);
+        if (!MdcUnicodeTable.INSTANCE.hasUnicode(h.getCode(), includeApproximations)) {
             // The MdC code itself. No control makes sense.
             return new Expr(unicode, ATOM, false, -1);
         }

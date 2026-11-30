@@ -11,7 +11,6 @@ import java.io.StringWriter;
 import java.io.Writer;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Map;
 import java.util.Locale;
 
 import jsesh.model.tools.AlphabeticRuns;
@@ -61,8 +60,6 @@ import jsesh.model.HieroglyphicText;
 import jsesh.model.TopItemState;
 import jsesh.model.Zone;
 import jsesh.model.ZoneContent;
-import jsesh.model.ZoneParameters;
-import jsesh.model.LayoutSetting;
 
 /**
  * A MdCModelWriter knows how to write a MDCModel to a file, in the manuel de
@@ -649,54 +646,15 @@ public class MdCModelWriter {
 		/// set.
 		@Override
 		public void visitZone(Zone zone) {
-			ZoneParameters p = zone.getParameters();
-			List<String> options = new ArrayList<>();
-			if (p.free()) {
-				options.add("layout=free");
-			}
-			for (Map.Entry<LayoutSetting, Object> e : p.settings().asMap().entrySet()) {
-				LayoutSetting setting = e.getKey();
-				// The lexer only reads integer option values.
-				Object value = setting.kind() == LayoutSetting.Kind.LENGTH
-						? (double) Math.round((Double) e.getValue())
-						: e.getValue();
-				options.add(setting.settingName() + "=" + setting.format(value));
-			}
-			addLengthOption(options, "scale", p.scale());
-			addLengthOption(options, "width", p.width());
-			addLengthOption(options, "height", p.height());
-			addLengthOption(options, "tabgap", p.tabGap());
-			addLengthOption(options, "separator", p.separator());
-			if (p.frame()) {
-				options.add("frame");
-			}
-			if (p.fill()) {
-				options.add("fill=yes");
-			}
-			if (isInFreeZone(zone)) {
-				addLengthOption(options, "x", p.x());
-				addLengthOption(options, "y", p.y());
-			}
+			String options = zone.getParameters().toMdcOptions(ZoneContent.isInFreeZone(zone));
 			write("%zone");
 			if (!options.isEmpty()) {
-				write("[" + String.join(",", options) + "]");
+				write("[" + options + "]");
 			}
 			write("(");
 			zone.getContent().accept(this);
 			write(")");
 			wantsMinus = true;
-		}
-
-		private void addLengthOption(List<String> options, String name, int value) {
-			if (value != ZoneParameters.UNSET) {
-				options.add(name + "=" + value);
-			}
-		}
-
-		/// Is an item placed directly in a free zone (where it has a
-		/// position)?
-		private boolean isInFreeZone(TopItem item) {
-			return item.getParent() instanceof ZoneContent c && c.isFree();
 		}
 
 		/// Writes `%picture[ref=pic1,x=..,y=..,width=..,height=..]`. The
@@ -709,7 +667,7 @@ public class MdCModelWriter {
 			if (!p.ref().isEmpty()) {
 				options.add("ref=" + p.ref());
 			}
-			if (isInFreeZone(picture)) {
+			if (ZoneContent.isInFreeZone(picture)) {
 				addLengthOption(options, "x", p.x());
 				addLengthOption(options, "y", p.y());
 			}
@@ -718,6 +676,12 @@ public class MdCModelWriter {
 			write("%picture");
 			if (!options.isEmpty()) {
 				write("[" + String.join(",", options) + "]");
+			}
+		}
+
+		private void addLengthOption(List<String> options, String name, int value) {
+			if (value != PictureParameters.UNSET) {
+				options.add(name + "=" + value);
 			}
 		}
 

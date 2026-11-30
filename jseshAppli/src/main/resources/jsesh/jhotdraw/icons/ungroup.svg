@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- "Ungroup": the icon of grouph.svg, its frame split by a zigzag.
+     Same scale as grouph.svg, with the signs a bit further apart. -->
+
+<svg
+   width="2000"
+   height="1165"
+   viewBox="0 0 2000 1165"
+   version="1.1"
+   id="svg3"
+   sodipodi:docname="ungroup.svg"
+   inkscape:version="1.4 (e7c3feb1, 2024-10-09)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <defs
+     id="defs3" />
+  <sodipodi:namedview
+     id="namedview3"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     inkscape:zoom="0.12624739"
+     inkscape:cx="990.11947"
+     inkscape:cy="578.22977"
+     inkscape:window-width="1440"
+     inkscape:window-height="847"
+     inkscape:window-x="0"
+     inkscape:window-y="25"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="svg3" />
+  <!-- p (Q3) -->
+  <path
+     d="m 537.65341,225.9168 -6.32761,702.3644 -370.16505,6.3276 -3.1638,-705.5282 z m 63.27607,-60.1123 -503.044804,3.1638 3.163804,828.9166 490.38959,-9.4914 z"
+     fill="#6E6E6E"
+     id="path1" />
+  <!-- t (X1) -->
+  <path
+     transform="translate(180,0)"
+     d="m 1237.5344,615.0646 c 107.4022,0 241.8374,55.173 306.889,120.2246 56.9134,56.9133 64.3537,132.3698 66.4399,202.4834 H 867.36936 c 2.08617,-70.1136 9.52654,-145.5701 66.43988,-202.4834 65.05159,-65.0516 196.32306,-120.2246 303.72516,-120.2246 z m 0,-60.1122 c -127.4134,0 -264.50782,58.8605 -344.85461,139.2073 -82.41006,82.4101 -91.75031,190.9023 -91.75031,272.0872 v 31.638 h 873.20992 v -31.638 c 0,-81.1849 -6.1765,-189.6771 -88.5866,-272.0872 -80.3467,-80.3468 -220.6049,-139.2073 -348.0184,-139.2073 z"
+     fill="#6E6E6E"
+     id="path2" />
+  <!-- the frame of the group -->
+  <rect
+     x="40"
+     y="60"
+     width="1920"
+     height="1045"
+     rx="20"
+     fill="none"
+     stroke="#59A869"
+     stroke-width="60"
+     stroke-dasharray="110,140"
+     id="rect2"
+     style="stroke-width:80;stroke-dasharray:146.66666667,186.66666667;stroke-dashoffset:0" />
+  <!-- the break -->
+  <path
+     d="M 850 50 L 690 265 L 890 480 L 690 695 L 890 910 L 730 1115"
+     fill="none"
+     stroke="#59A869"
+     stroke-width="90"
+     stroke-linejoin="miter"
+     stroke-linecap="round"
+     id="path3" />
+</svg>

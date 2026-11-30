@@ -227,6 +227,25 @@ public final class JSeshViewCore {
                 hieroglyphsButton, hieroglyphicMenu));
     }
 
+    /// Zooms in or out, by steps of the zoom menu of the status bar.
+    ///
+    /// @param steps a number of steps (negative to zoom out).
+    public void zoomBy(int steps) {
+        JComboBox<ZoomInfo> combo = viewComponent.getZoomComboBox();
+        int index = Math.max(0, Math.min(combo.getItemCount() - 1, combo.getSelectedIndex() + steps));
+        combo.setSelectedIndex(index);
+    }
+
+    /// Zooms to 100 %.
+    public void zoomToActualSize() {
+        JComboBox<ZoomInfo> combo = viewComponent.getZoomComboBox();
+        for (int i = 0; i < combo.getItemCount(); i++) {
+            if (combo.getItemAt(i).zoom == 100) {
+                combo.setSelectedIndex(i);
+            }
+        }
+    }
+
     private void doZoom() {
         ZoomInfo zoomInfo = (ZoomInfo) viewComponent.getZoomComboBox().getSelectedItem();
         if (zoomInfo != null) {
@@ -743,6 +762,12 @@ public final class JSeshViewCore {
         return getEditor().hasSelection();
     }
 
+
+    /// Selects the page of the whole text around the cursor, even when the
+    /// cursor is inside a zone or a cartouche.
+    public void selectCurrentTextPage() {
+        getEditor().getWorkflow().selectCurrentTextPage();
+    }
 
     /**
      * Select the current page. 

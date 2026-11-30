@@ -53,6 +53,7 @@ import java.util.Optional;
 import java.util.Set;
 import java.util.function.BiFunction;
 import java.util.function.Consumer;
+import java.util.function.Function;
 
 import org.qenherkhopeshef.observable.ObservableEventListener;
 
@@ -1911,59 +1912,69 @@ public class JMDCEditorWorkflow implements MDCCaretChangeListener {
         return topItemList;
     }
 
-    /**
-     * Group the elements in the selection in an hbox (and then in a cadrat).
-     * Can only work if it's possible to fetch innergroups from these elements.
-     *
-     * @return true if success.
-     */
-
+    /// Groups items horizontally in a quadrat (`*`).
+    ///
+    /// The items are the selection, if any, or else the two items before the
+    /// cursor (as for [#groupAsInsertion(InsertionRanker)]). It works only if
+    /// inner groups can be built from these items.
+    ///
+    /// @return true if success.
     public boolean groupHorizontally() {
-        boolean result;
-        HorizontalGrouper f = new HorizontalGrouper();
-        List<TopItem> elts = getSelection();
-
-        Cadrat c = f.buildCadrat(elts);
-        if (c != null) {
-            scope().replaceElement(caret.getLocalMinPosition(),
-                    caret.getLocalMaxPosition(), c);
-            result = true;
-        } else {
-            result = false;
-        }
-        clearSeparator();
-        clearMark();
-        return result;
+        return groupAsCadrat(new HorizontalGrouper()::buildCadrat);
     }
 
-    /**
-     * Stack the elements in the selection on top of each other.
-     * <p>
-     * All these elements should be basic items. For cadrats, the hboxes will be
-     * directly copied into the new cadrat. AlphabeticText will be stored in
-     * SubCadrat and stacked.
-     *
-     * @return true if success.
-     */
-
+    /// Stacks items vertically in a quadrat (`:`).
+    ///
+    /// The items are the selection, if any, or else the two items before the
+    /// cursor (as for [#groupAsInsertion(InsertionRanker)]). For quadrats, the
+    /// hboxes are copied directly into the new quadrat. Alphabetic text is
+    /// stored in sub-quadrats and stacked.
+    ///
+    /// @return true if success.
     public boolean groupVertically() {
-        boolean result;
-        VerticalGrouper v = new VerticalGrouper();
-        List<TopItem> elts = getSelection();
+        return groupAsCadrat(new VerticalGrouper()::buildCadrat);
+    }
+
+    /// Common code for [#groupHorizontally()] and [#groupVertically()].
+    ///
+    /// @param grouper builds the new quadrat, or returns null if it can't.
+    private boolean groupAsCadrat(Function<List<TopItem>, Cadrat> grouper) {
+        possibilitiesHandler.clear();
+        clearSeparator();
+        MDCPosition[] range = selectionOrTwoPreviousItems();
+        if (range == null) {
+            return false;
+        }
+        List<TopItem> elts = scope().getTopItemsBetween(range[0], range[1]);
         if (elts.isEmpty()) {
             return false;
         }
-        Cadrat c = v.buildCadrat(elts);
-        if (c != null) {
-            scope().replaceElement(caret.getLocalMinPosition(),
-                    caret.getLocalMaxPosition(), c);
-            clearMark();
-            result = true;
-        } else {
-            result = false;
+        Cadrat c = grouper.apply(elts);
+        if (c == null) {
+            return false;
         }
-        clearSeparator();
-        return result;
+        // Refused where a quadrat can't be placed (in a free zone).
+        if (!scope().replaceElement(range[0], range[1], c)) {
+            return false;
+        }
+        clearMark();
+        return true;
+    }
+
+    /// The items a grouping command works on: the selection, if any, or else
+    /// the two items before the cursor.
+    ///
+    /// @return the start and end positions, or null if there is no selection and
+    ///         fewer than two items before the cursor.
+    private MDCPosition[] selectionOrTwoPreviousItems() {
+        if (caret.hasSelection()) {
+            return new MDCPosition[] { caret.getLocalMinPosition(), caret.getLocalMaxPosition() };
+        }
+        MDCPosition p2 = caret.getLocalInsertPosition();
+        if (p2.getLastIndex() < 2) {
+            return null;
+        }
+        return new MDCPosition[] { p2.getPreviousPosition(2), p2 };
     }
 
     /**
@@ -2158,17 +2169,11 @@ public class JMDCEditorWorkflow implements MDCCaretChangeListener {
         possibilitiesHandler.clear();
         clearSeparator();
         EditingScope scope = scope();
-        MDCPosition p1, p2;
-        if (caret.hasSelection()) {
-            p1 = caret.getLocalMinPosition();
-            p2 = caret.getLocalMaxPosition();
-        } else {
-            p2 = caret.getLocalInsertPosition();
-            if (p2.getLastIndex() < 2) {
-                return false;
-            }
-            p1 = p2.getPreviousPosition(2);
+        MDCPosition[] range = selectionOrTwoPreviousItems();
+        if (range == null) {
+            return false;
         }
+        MDCPosition p1 = range[0], p2 = range[1];
         List<TopItem> items = scope.getTopItemsBetween(p1, p2);
         if (items.size() != 2) {
             return false;
@@ -2195,17 +2200,11 @@ public class JMDCEditorWorkflow implements MDCCaretChangeListener {
         possibilitiesHandler.clear();
         clearSeparator();
         EditingScope scope = scope();
-        MDCPosition p1, p2;
-        if (caret.hasSelection()) {
-            p1 = caret.getLocalMinPosition();
-            p2 = caret.getLocalMaxPosition();
-        } else {
-            p2 = caret.getLocalInsertPosition();
-            if (p2.getLastIndex() < 2) {
-                return false;
-            }
-            p1 = p2.getPreviousPosition(2);
+        MDCPosition[] range = selectionOrTwoPreviousItems();
+        if (range == null) {
+            return false;
         }
+        MDCPosition p1 = range[0], p2 = range[1];
         List<TopItem> items = scope.getTopItemsBetween(p1, p2);
         if (items.size() != 2) {
             return false;
@@ -2529,6 +2528,18 @@ public class JMDCEditorWorkflow implements MDCCaretChangeListener {
         List<MDCPosition> limits = scope.getLineLimitsAround(caret.getLocalInsertPosition());
         caret.setInsertPosition(scope.toTextPosition(limits.get(0)));
         caret.setMarkPosition(scope.toTextPosition(limits.get(1)));
+    }
+
+    /// Selects the page of the whole text around the cursor, even when the
+    /// cursor is inside a zone or a cartouche (unlike [#selectCurrentPage()],
+    /// which selects the page of the current scope). Used by the exports,
+    /// which can only export top items.
+    public void selectCurrentTextPage() {
+        possibilitiesHandler.clear();
+        List<MDCPosition> limits = hieroglyphicTextModel
+                .getPageLimitsAround(caret.getInsert().getTopLevelPosition());
+        caret.setInsertPosition(limits.get(0));
+        caret.setMarkPosition(limits.get(1));
     }
 
     public void selectCurrentPage() {
@@ -3130,6 +3141,19 @@ public class JMDCEditorWorkflow implements MDCCaretChangeListener {
      * @return the last hieroglyph element in the topitem before index mark, or
      *         null.
      */
+
+    /// Is there a sign for the sign commands (size, rotation, reverse...) to
+    /// act on? With a selection, a sign anywhere in it; without, the last sign
+    /// of the item before the cursor (see `applySignLevelModifications`).
+    public boolean hasSignAtCaret() {
+        if (!caret.hasSelection()) {
+            return getLastHieroglyph(getCurrentItem()) != null;
+        }
+        List<TopItem> items = scope().getTopItemsBetween(caret.getLocalMinPosition(), caret.getLocalMaxPosition());
+        boolean[] found = { false };
+        new DeepHieroglyphsProcessor().processItems(items, h -> found[0] = true);
+        return found[0];
+    }
 
     private Hieroglyph getLastHieroglyph(TopItem t) {
         Hieroglyph result = null;

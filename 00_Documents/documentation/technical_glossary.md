@@ -34,9 +34,11 @@ is *not* when there is a trap. Entries are alphabetical inside each section.
 - [Signs and fonts](#signs-and-fonts): embedded sign, embedded picture, Gardiner code, phonetic code, shape
   repository, sign icon, hieroglyph database, glossary, hieroglyph resources, possibility list
 - [Rendering](#rendering): style, render context, layout unit, view, layout, lone sign
-  fitting, text geometry, device
+  fitting, text geometry, device, sign annotation
 - [Editor and user interface](#editor-and-user-interface): document, text model, template,
-  workflow, action id, labels, interface scale, nominal size, palette sign height
+  workflow, action id, labels, interface scale, nominal size, palette sign height,
+  command finder, context menu, document resources, document settings, former menu path,
+  model (document settings)
 - [Project and build](#project-and-build): modules, JS port, fixtures, genuine singletons
 
 ---
@@ -300,6 +302,20 @@ U+13430-U+1345F), it writes:
 
 If a sign has no Unicode equivalent, no control is written around it. Cartouches are not encoded
 yet, and the JS port has no Unicode export.
+
+The sign table is `jsesh.model.unicode.MdcUnicodeTable`. It distinguishes:
+
+- **exact equivalent**: from our own `mdc2unicode.txt`, or a conversion M.-J. Nederhof considers
+  confirmed (blue in his tables);
+- **approximate equivalent**: a JSesh sign with no Unicode character of its own, mapped onto the
+  nearest one (green in Nederhof's tables; e.g. `A1B`, a linear `A1`, → U+13000, `A1`). Only used if
+  asked for (`MdCToUnicodeConverter.setIncludeApproximations`, clipboard preference); otherwise the
+  sign is written as its MdC code;
+- **composition** (purple in Nederhof's tables): a sign plus format controls or a variation selector.
+  Never taken from `namemdc.csv`: rotations and layout are to be generated from the model.
+
+The status of each entry of `namemdc.csv` is in `namemdc-status.csv`, generated from Nederhof's
+PDF by `00_Documents/tools/extract_nederhof_status.py`.
 
 ### Philology
 
@@ -701,6 +717,20 @@ Two objects, to be told apart: `JSeshRenderContext` says *what* to draw with (th
 the shape repository and the pictures of the document, `PictureSource`); `JSeshTechRenderContext` says *where* (the `Graphics2D` font context
 and the device scale).
 
+### Sign annotation
+
+Information about a sign written in a vector export, as an attribute of the `<g>` group which
+encloses the sign's drawing in SVG: `data-jsesh-code` (canonical Gardiner code),
+`data-jsesh-sid` ([sign id](#sign-id-sid)), `data-jsesh-ending`, `data-jsesh-grammar`, and
+chosen modifiers (`\det` → `data-jsesh-det`). Zones may be annotated too (`data-jsesh-zone`, their
+MdC options): their group contains everything drawn for the zone, and the groups of their signs
+are nested in it (`SignAnnotator.annotateZone`, drawn on a context of its own by `ViewDrawer`). Computed by a `jsesh.render.draw.SignAnnotator`
+(JSesh's own is `ConfigurableSignAnnotator`, configured by `SvgSignAnnotationOptions`), passed to
+the drawer as the rendering hint `SVGGroupHints.KEY_GROUP_ATTRIBUTES` of jvectclipboard; the
+other outputs ignore it. Only real signs are annotated (not small texts, red points or philology
+marks). Not an XML `id`: the same sign id may appear in two pictures of the same page. JS port:
+`sign-annotations.ts`, option `signAnnotations` of `drawSvg`. Format: `svg-export-format.md`.
+
 ### Style
 
 `JSeshStyle`: all the parameters of rendering: `geometry` (`GeometrySpecification`, from
@@ -728,6 +758,37 @@ downwards. A view is deliberately *not* intelligent: layout is somewhere else.
 `ActionsID`: the identifier of every action in the editor's action map. Menus are built
 elsewhere (`JSeshMenuBuilder`, in `jseshAppli`).
 
+### Command finder
+
+*Edit ▸ Find Command…* (Mod-Shift-K, `jsesh.jhotdraw.commands.FindCommandDialog`): a
+search field over the items of the window's menu bar, plus a few actions which left the
+menus but are still useful alone (the export formats, the sign ids...). It also searches
+the [former menu paths](#former-menu-path) and some keywords (`<action id>.keywords`
+labels). A shortcut to existing commands, never the only way to reach one.
+
+### Context menu
+
+The menu opened by a right-click (Ctrl-click on a Mac, Shift-F10, the context menu key)
+in the editor, whose entries depend on what the commands would act on: a sign, a group,
+a zone (`jsesh.jhotdraw.documentview.EditorContextMenu`). The editor only knows a
+`ContextMenuProvider` (`JMDCEditor#setContextMenuProvider`); without one, as in older
+versions, right-click extends the selection. Shift-click always does. Not to be confused
+with the *Basic Hieroglyphs* popup or the shading popup opened by `#`.
+
+### Document resources
+
+The data stored in a document besides its text and settings:
+[embedded signs](#embedded-sign-text-specific-sign), pictures (`svg-include`), sign ids.
+Also the name of the window which manages them, *File ▸ Document Resources…*
+(`jsesh.jhotdraw.dialogs.DocumentResourcesDialog`; see [ui-design.md](ui-design.md)).
+
+### Document settings
+
+The settings of one document, as opposed to the application preferences: lines or
+columns, direction, drawing settings (the `JSeshStyle` minus the fonts), page and
+margins. Also the dialog *File ▸ Document Settings…*, which edits them, and where the
+*model* is set.
+
 ### Document, text, and text model
 
 Three levels, see §4 of [programmer_documentation.md](programmer_documentation.md):
@@ -744,6 +805,13 @@ description, ended by a line whose text is `END`. The template header is not par
 new document. Not to be confused with the texts of the text library (`jsesh-texts`), which
 are opened to be read.
 
+### Former menu path
+
+Where a command was in the menus of JSesh 7, before the reorganisation of 2026
+(`jsesh.jhotdraw.commands.MenuHistory`, `menuHistory.*` labels). Used by the
+[command finder](#command-finder) and by *Help ▸ Where Did My Menu Go?*. Only the former
+paths are written down; the current places are read from the menu bar.
+
 ### Interface scale
 
 The factor by which the whole Swing interface is enlarged (1.5 for 150 %); one single user
@@ -759,6 +827,13 @@ library, which does not depend on FlatLaf).
 
 All user-visible strings live in the `jseshLabels` module, one `labels_xx.properties` per
 language. Add text there, not inline.
+
+### Model (document settings)
+
+The document settings given to new documents ("Set as Model" in older versions).
+Saved in the preferences. Not to be confused with the document model
+(`jsesh.model`), nor with a [template](#template-template-header), which is a whole
+document to start from.
 
 ### Nominal size
 

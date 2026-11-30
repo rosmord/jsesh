@@ -19,11 +19,14 @@ import jsesh.model.constants.SymbolCodes;
 import jsesh.model.Hieroglyph;
 import jsesh.model.HieroglyphicText;
 import jsesh.render.context.JSeshRenderContext;
+import jsesh.utils.swing.ThemeColors;
 
 /**
  * Icons Factory and Cache.
  * 
  * Will build icons for Mdc text, and cache them for later use.
+ * <p>
+ * The icons follow the theme (light or dark) which is current when they are built.
  *
  * @author Serge Rosmorduc (serge.rosmorduc@qenherkhopeshef.org)
  */
@@ -126,10 +129,11 @@ public class MDCIconFactory {
     /// so the icon is sharp on Retina or scaled Windows screens; its size, for
     /// layout, is the nominal one.
     private static Image combine(BufferedImage base, BufferedImage hiDpi) {
+        BufferedImage themedBase = ThemeColors.adaptBlackPicture(base);
         if (hiDpi == null) {
-            return base;
+            return themedBase;
         }
-        return new BaseMultiResolutionImage(base, hiDpi);
+        return new BaseMultiResolutionImage(themedBase, ThemeColors.adaptBlackPicture(hiDpi));
     }
 
     /// The largest pixel scale of the connected screens (2 for a Retina screen,

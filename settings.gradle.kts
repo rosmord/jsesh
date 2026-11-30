@@ -18,4 +18,5 @@ include("jsesh-texts")
 include("jsesh-templates")
 include("mdwlexer")
 include("jseshJsExport")
+include("jseshUnicodeCatalogue")
 

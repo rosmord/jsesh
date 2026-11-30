@@ -41,6 +41,7 @@ import jsesh.ui.editor.arrows.ArrowKeyPolicies;
 import jsesh.ui.editor.arrows.ArrowKeyPreferences;
 
 import jsesh.jhotdraw.preferences.application.model.ApplicationUIPreferences;
+import jsesh.jhotdraw.preferences.application.model.UiTheme;
 import jsesh.jhotdraw.utils.PanelBuilder;
 import net.miginfocom.swing.MigLayout;
 
@@ -73,6 +74,7 @@ public class JOtherPreferences {
     private JPanel panel;
     private JComboBox<LocaleItem> localeSelector;
     private JComboBox<Float> uiScaleSelector;
+    private JComboBox<UiTheme> themeSelector;
     private JComboBox<ArrowKeyPolicies> arrowKeyPolicy;
     private JComboBox<String> arrowKeys;
 
@@ -95,6 +97,16 @@ public class JOtherPreferences {
                     int index, boolean isSelected, boolean cellHasFocus) {
                 return super.getListCellRendererComponent(list, uiScaleLabel((Float) value),
                         index, isSelected, cellHasFocus);
+            }
+        });
+        themeSelector = new JComboBox<>(UiTheme.values());
+        themeSelector.setRenderer(new DefaultListCellRenderer() {
+            @Override
+            public Component getListCellRendererComponent(JList<?> list, Object value,
+                    int index, boolean isSelected, boolean cellHasFocus) {
+                String text = value == null ? ""
+                        : JSeshMessages.getString("otherPrefs.theme." + ((UiTheme) value).name());
+                return super.getListCellRendererComponent(list, text, index, isSelected, cellHasFocus);
             }
         });
         localeSelector = new JComboBox<>();
@@ -124,6 +136,9 @@ public class JOtherPreferences {
         helper.addLabel("otherPrefs.uiScale.label");
         panel.add(uiScaleSelector, "span, grow, wrap");
         panel.add(new JLabel(JSeshMessages.getString("otherPrefs.uiScale.comment")), "span, grow, wrap");
+        helper.addLabel("otherPrefs.theme.label");
+        panel.add(themeSelector, "span, grow, wrap");
+        panel.add(new JLabel(JSeshMessages.getString("otherPrefs.theme.comment")), "span, grow, wrap");
         helper.addLabel("otherPrefs.locale.label");
         panel.add(localeSelector, "span, grow, wrap");
         JLabel localeComment= new JLabel(JSeshMessages.getString("otherPrefs.locale.comment"));
@@ -143,6 +158,7 @@ public class JOtherPreferences {
     public void loadPreferences() {
         ApplicationUIPreferences prefs = ApplicationUIPreferences.getFromPreferences();
         uiScaleSelector.setSelectedItem(closestAvailableScale(prefs.getUiScale()));
+        themeSelector.setSelectedItem(prefs.getTheme());
         localeSelector.setSelectedItem(new LocaleItem(prefs.getLocale()));
         arrowKeyPolicy.setSelectedItem(ArrowKeyPreferences.getPolicy());
         arrowKeys.setSelectedIndex(ArrowKeyPreferences.getDefaultDirection().isLeftToRight() ? 0 : 1);
@@ -152,6 +168,7 @@ public class JOtherPreferences {
         ApplicationUIPreferences prefs = new ApplicationUIPreferences();
         Float scale = (Float) uiScaleSelector.getSelectedItem();
         prefs.setUiScale(scale == null ? 0f : scale);
+        prefs.setTheme((UiTheme) themeSelector.getSelectedItem());
         LocaleItem selected = (LocaleItem) localeSelector.getSelectedItem();
         prefs.setLocale(selected == null ? null : selected.getLocale());
         prefs.savetoPreferences();

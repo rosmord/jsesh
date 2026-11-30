@@ -16,6 +16,7 @@ import javax.swing.Icon;
 
 import jsesh.glyphs.shape.ShapeChar;
 import jsesh.utils.swing.GraphicsUtils;
+import jsesh.utils.swing.ThemeColors;
 
 /// A vector icon for a single sign.
 ///
@@ -41,12 +42,19 @@ final class HieroglyphIcon implements Icon {
     public void paintIcon(Component c, Graphics g, int x, int y) {
         Graphics2D g2 = (Graphics2D) g.create();
         try {
-            if (!transparent) {
+            // With a dark theme, the sign is drawn on the component's own
+            // background, with its text color.
+            boolean dark = ThemeColors.isDarkTheme();
+            if (!transparent && !dark) {
                 g2.setColor(Color.WHITE);
                 g2.fillRect(x, y, layout.width(), layout.height());
             }
             GraphicsUtils.antialias(g2);
-            g2.setColor(Color.BLACK);
+            if (dark) {
+                g2.setColor(c != null ? c.getForeground() : ThemeColors.inkColor());
+            } else {
+                g2.setColor(Color.BLACK);
+            }
             glyph.draw(g2, x + layout.xOrigin(), y + layout.yOrigin(), layout.scale(), layout.scale(), 0);
         } finally {
             g2.dispose();

@@ -198,4 +198,17 @@ public class MdCToUnicodeConverterTest {
         assertEquals(0x13455, UnicodeHieroglyphControls.damageModifier(ShadingCode.FULL));
         assertEquals(-1, UnicodeHieroglyphControls.damageModifier(ShadingCode.NONE));
     }
+
+    @Test
+    public void approximationsOnlyOnRequest() throws Exception {
+        MdCToUnicodeConverter converter = new MdCToUnicodeConverter();
+        HieroglyphicText text = new MDCParserModelGenerator().parse("A1B-A1C");
+        // By default, A1B has no Unicode equivalent: its code is written.
+        assertEquals("A1B" + seq("A1C"), converter.convertToPlainUnicode(text));
+        converter.setIncludeApproximations(true);
+        assertEquals(seq("A1", "A1C"), converter.convertToPlainUnicode(text));
+        // Same thing with format controls.
+        converter.setIncludeFormatControlChars(true);
+        assertEquals(seq("A1", "A1C"), converter.convertToPlainUnicode(text));
+    }
 }

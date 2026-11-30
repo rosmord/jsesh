@@ -32,6 +32,81 @@ This file, which contains the fonts, is currently a jar file, containing the svg
 
 ## Daily log
 
+## 2026-11-30
+
+- **Simpler user interface.**
+  - The inspector is removed: it didn't bring much, it was rather clumsy, and it looked needlessly intimidating. The docked palette, which was one of its tabs, goes with it. The palette is back to its own window only. Mod-Alt-I is free again.
+  - Toolbar: Red, Shade, Cartouche, Zone, Right to Left and In Columns are removed. The first four are still in the menus; direction and orientation are in Document Settings ▸ Layout (`ToggleDocumentLayoutAction` is gone). Line alignment and the arrow key controls stay.
+  - The *Hieroglyphs* toggle (toolbar and Window menu) is renamed *Palette*.
+  - Not tried in the running app.
+
+## 2026-11-29
+
+- **UI redesign proposal**: `00_Documents/documentation/ui-design.md`. The menus were too long and too deep for small laptop screens, and `svg-include` would add five more entries. The proposal covers new menus, an inspector, a context menu, a command finder and merged dialogs, in six phases.
+- **Phase 1 done: menu reorganisation** (`JSeshMenuBuilder`, existing actions only). The menu bar is now File, Edit, View, Insert, Format, Group, Window, Help.
+  - The old "Text" menu (Group Manipulation) is split between **Insert** (cartouches, zone, lone philological markers), **Format** (red/black, shading, philological markup around the selection, fill the tab cell) and **Group** (grouping, ligatures, Edit Group, zone settings, glossary).
+  - The "Sign" menu goes into Format, with its flags and its word/grammar items in two submenus.
+  - Edit Mode (renamed *Input Mode*) and Choose Sign from List move to Insert, and Move Cursor Inside Quadrats moves to View.
+  - The copy sizes (small/large/wysiwyg) move to the end of *Copy as*, and *Copy as* now comes right after Copy.
+  - In File:
+    - Document Format gets Set as Model / Use Model preferences;
+    - the text-specific signs and the sign ids go into a *Document Resources* submenu;
+    - the text library goes into a submenu.
+  - Philological markup:
+    - the 7 × 3 submenus become Format ▸ Philological Markup (7 entries, around the selection);
+    - the lone start and end symbols and the arrows go to Insert ▸ Philological Markers, one level only.
+  - Fixed on the way: the double separator in Edit, the leading separator in Insert, and the trailing one in File on macOS (`QenherOSXApplication`).
+  - No shortcut changed.
+  - Still two levels deep: the cartouche variants, until the inspector exists.
+  - New labels in English and French only. In other languages, the new submenus fall back to English.
+  - Not tried in the running app.
+- **Phase 2 done: merged dialogs.** File is now Import ▸, Export…, Export Again, Quick PDF Export, Document Settings…, Document Resources…, Text Library ▸.
+  - *Export…* (`ExportDialogAction`, `ExportFormatChooser`, `ExportFormat`): the user chooses a format from a list, where each format has a line saying what it's good for; then the format's own dialog opens, as before. The folder of Quick PDF Export is shown and changed there.
+  - *Export Again* (`ExportAgainAction`): the last format, remembered in the preferences (`lastExportFormat`), and shown in the name of the entry. The options are still asked: exporting without any dialog would mean reworking the five exporter APIs. For the same reason, Quick PDF Export stays as it is.
+  - Export as JPEG or PNG leaves the menus, but Mod-Shift-B is now bound on the window (`JSeshApplicationModel#bindShortcutInWindow`).
+  - *Document Settings…* (`DocumentSettingsAction`, `DocumentSettingsPresenter`): three tabs, Layout, Pages and Model, built from the two existing presenters (which now expose `getPanel()`). It replaces Document Properties, Pagination, the Document Format submenu, Set as Model and Use Model preferences. "Reset to the Model" only fills the dialog, so nothing changes before Ok or Apply. `JSeshView#setJSeshStyle` fires `DOCUMENT_INFO_PROPERTY`, like the old direction and orientation setters.
+  - *Document Resources…* (`DocumentResourcesAction`, `DocumentResourcesDialog`): two tabs, Text-Specific Signs and Sign Ids. The list of the old dialog is now `EmbeddedSignsPanel` (in `jsesh`); `EmbeddedSignsDialog` keeps its API and wraps it. `addTab` is there for the pictures of `svg-include`.
+  - The old actions are still in the action maps, out of the menus. To sort out with Find Command (phase 3).
+  - Not tried in the running app.
+- **Phase 3 done: Find Command and "Where Did My Menu Go?"** (`jsesh.jhotdraw.commands`).
+  - *Edit ▸ Find Command…* (Mod-Shift-K): a field and a list. Up/Down, Enter, Escape; the last query comes back, selected.
+  - The commands are read from the menu bar of the window (`CommandCollector`), not from the action map. So the paths are the ones the user sees, and a check box item is clicked rather than called. A few actions which left the menus are added under the entry which leads to them (the export formats, the sign ids, Import new Sign...).
+  - `MenuHistory` is the old → new table of `ui-design.md` §9. Only the former paths are written (labels `menuHistory.*`); the current places come from the menu bar. Find Command searches them, and *Help ▸ Where Did My Menu Go?* lists them.
+  - Matching (`CommandMatcher`): words in any order, no case, no accents; label first, then label and path, then former paths and keywords.
+  - Document Properties, Pagination, Set as Model, Use Model preferences and Text-Specific Signs are removed (actions and classes): Document Settings and Document Resources replace them, and their former paths lead there.
+  - Tests: `CommandsTest`, on a small menu bar built in the test.
+  - Not tried in the running app.
+- **Insert ▸ Philological Markers** was too long (19 entries in one column). Now one submenu per kind of markup, with Start and End, then an Arrows submenu: 8 entries, as in JSesh 7. It's a second level of submenus, like the cartouche variants, until the inspector. The labels `insert.philologicalMarkers.start/end` are gone.
+- **Phase 4 done: context menu.**
+  - `jsesh`: new `ContextMenuProvider`, `JMDCEditor#setContextMenuProvider`, `JMDCEditorWorkflow#hasSignAtCaret`. `MDCEditorMouseAndFocusController` opens the menu on the popup trigger (press on macOS/Linux, release on Windows) when there is a provider; otherwise the right-click extends the selection, as before. Shift-click extends the selection in both cases. Shift-F10 and the context menu key open it at the cursor.
+  - A right-click outside the selection moves the cursor first; inside, the selection is kept, so that the commands act on it.
+  - `jseshAppli`: `EditorContextMenu`, installed in `JSeshApplicationModel#initView`. Sections: sign, group, zone, clipboard; all are actions of the menu bar.
+  - Tests: `JMDCEditorContextMenuTest` (provider returning null, so no screen is needed).
+  - Fixed: a right-click inside a selection *in a zone* (or a cartouche) cleared it. The test compared the click with the top-level ends of the selection, which are both the zone's position; it now works in the scope of the selection (`MDCCaret#getScope`, local positions).
+- **Phase 5, first version: the inspector** (`InspectorPanel`, View ▸ Inspector, Mod-Alt-I).
+  - On the right of the editor, in a split pane (`JSeshViewComponent#setInspector`/`setInspectorVisible`). Hidden at first; the last choice is kept in the preferences for new windows.
+  - Sections Sign, Group, Zone (only when they apply), Cartouches and Philological markup (always). Each title folds its section.
+  - Every button is an action of the view's action map; the buttons don't take the focus.
+  - Zone: `ZoneParametersPanel` gets a `stacked` layout, and is edited in place, with Revert and Apply (`setZoneParametersAtCaret`, undoable).
+  - Not yet: the current state on the buttons (todo 00157), changing the type of an existing cartouche, the Line and Picture sections, the palette and glossary tabs.
+  - Tests: `InspectorPanelTest`, with the editor's own action map.
+  - Not tried in the running app.
+- **Phase 6 done: toolbar and docked palette.**
+  - `DocumentToolBar`: input modes (follow the editor), grouping, red and shade, cartouche, zone, document direction and orientation (`ToggleDocumentLayoutAction`, new: one click again), zoom, inspector and palette. View ▸ Toolbar (`ToggleToolbarAction`), kept in the preferences.
+  - View: Zoom In / Out / Actual Size (`ZoomAction`, Mod-= / Mod-- / Mod-0), Toolbar, Inspector, *Show Marks ▸* (the five marks are now a submenu), Wrap Lines, inner cursor.
+  - `PaletteDock`: the palette window's content moves to a *Signs* tab of the active window's inspector (`InspectorContainer`), when Window ▸ Dock the Palette in the Inspector is checked. One palette for the application, as before.
+  - Find Command lists the two layout toggles (under Document Settings), and `MenuHistory` has the old View marks.
+  - Not done: the overflow button of the toolbar, the glossary tab.
+  - Tests: `ToolBarAndDockTest`.
+  - Not tried in the running app.
+  - Not tried in the running app.
+- **Approximate Unicode equivalents.** `A1B` was exported as U+13000 (`A1`). It wasn't a bug in the production of `namemdc.csv`, which agrees with Nederhof's PDF ("JSesh 7.9 to Unicode 18 conversion") for every single sign, but the PDF marks this conversion in green: an approximation. The CSV had lost the colours.
+  - New `namemdc-status.csv` (`confirmed`/`approximate`/`composite`/`unknown`), generated from the PDF by `00_Documents/tools/extract_nederhof_status.py` (labels' colours read with `pdftohtml -xml`). 4029 confirmed, 564 approximate, 935 compositions, 6 not in the PDF (treated as approximate).
+  - `MdcUnicodeTable` keeps the approximations apart: `getUnicodeFor`/`hasUnicode` use exact equivalents only; `getUnicodeFor(code, true)`, `hasUnicode(code, true)`, `isApproximate(code)`.
+  - Compositions are no longer loaded at all. The filter on format controls let 73 sign + variation selector entries through (`D52A`, `A105`, `Z31`...). 41 of them are standardized rotations, and could be generated from `rotation-variants.txt` later.
+  - New option `MdCToUnicodeConverter.setIncludeApproximations`, and clipboard preference "Use approximate equivalents..." (off by default), used by the Unicode plain text flavour and by "Copy as Unicode" (through `MDCModelTransferableBroker.isUnicodeApproximationsWanted()`).
+  - The Unicode catalogue shows the approximations in green.
+
 ## 2026-11-24
 
 - **Unicode export updated to Unicode 17** (`MdCToUnicodeConverter` with format controls): `%insert` (container, control, inserted sign, whatever the reading order), `##` as overlay (`OVERLAY MIDDLE`), mirror, rotation (variation sequences), sign and quadrat shading (damage modifiers), minimal segments by control precedence. New: `UnicodeHieroglyphControls`, `UnikemetData`, `UnicodeFormatRenderer`; data extracted from the UCD by `00_Documents/tools/extract_unikemet.py`.

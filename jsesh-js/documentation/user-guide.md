@@ -181,6 +181,8 @@ The text can even be a whole JSesh document (the content of a `.gly` file): the 
 | `orientation` | `horizontal` or `vertical` (columns). |
 | `centered` | (no value) center small signs in their quadrat. |
 | `glyphs-url` | Glyph data for this text only (see [Sharing the glyph data](#sharing-the-glyph-data-between-sites)). |
+| `sign-annotations` | Puts each sign in a `<g>` with `data-jsesh-…` attributes, usable from CSS or scripts: a space-separated list among `code`, `sid` (the sign id, `\sid`), `ending` (`word` or `sentence`), `grammar` and `zone` (each zone is a `<g data-jsesh-zone="…">`, with its MdC options, in which the groups of its signs are nested). With no value, `code sid zone`. The picture is in the element's (open) shadow root: page style sheets don't reach it, but scripts do, e.g. `el.shadowRoot.querySelector('g[data-jsesh-sid="3"]')`. For styling with CSS, use `renderMdc()` with `signAnnotations`. |
+| `sign-modifiers` | Modifiers to export as attributes, e.g. `det, ?=doubtful` (`\det` gives `data-jsesh-det="true"`; `name=attribute` chooses the attribute name). |
 
 #### Changing the style: `jseshStyle`
 
@@ -234,6 +236,17 @@ document.getElementById("target").innerHTML = svg;
 ```
 
 `renderMdc` takes the same `style` and `glyphsUrl` options as the element. It is `async` because it may have to load sign shapes.
+
+Two options describe the signs in the picture, as the Java SVG export does:
+
+- `signAnnotations`: puts each sign in a `<g>` with `data-jsesh-…` attributes. It takes `{ code, sid, ending, grammar, zone, exportedModifiers }` (`exportedModifiers` is a list such as `"det, ?=doubtful"`; `zone` makes each zone a group, in which the groups of its signs are nested), or an annotator of your own, `{ sign(h), zone?(z) }`, whose methods return the attributes of a sign or a zone;
+- `mdcMetadata`: MdC text written in the picture, as `<metadata><jsesh:mdc>…</jsesh:mdc></metadata>`.
+
+```js
+const svg = await renderMdc("A1\\sid3-r-G17", { signAnnotations: { code: true, sid: true } });
+target.innerHTML = svg;
+// then, in a style sheet: g[data-jsesh-code="G17"] path { fill: darkred; }
+```
 
 ### On a server, or in a script
 

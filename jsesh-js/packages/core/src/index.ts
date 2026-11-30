@@ -87,7 +87,16 @@ export {
 } from "./render/text.js";
 export * from "./render/style.js";
 export { signCodes } from "./render/codes.js";
-export { drawSvg, type DrawContext, type SvgOptions } from "./render/svg.js";
+export { drawSvg, JSESH_SVG_NAMESPACE, type DrawContext, type SvgOptions } from "./render/svg.js";
+export {
+  configurableSignAnnotator,
+  DEFAULT_SIGN_ANNOTATIONS,
+  parseModifierList,
+  RESERVED_ANNOTATION_NAMES,
+  SIGN_ANNOTATION_PREFIX,
+  type SignAnnotator,
+  type SvgSignAnnotationOptions,
+} from "./render/sign-annotations.js";
 export { ApproximateTextMeasurer, CanvasTextMeasurer } from "./render/measurers.js";
 export {
   drawLaidOutText,

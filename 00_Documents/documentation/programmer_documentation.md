@@ -479,6 +479,15 @@ The three-argument constructor
 `JMDCEditor(HieroglyphicTextModel, JSeshStyle, HieroglyphResources)` lets you
 share a model, apply a custom style, and supply your own fonts/signs (§11).
 
+**Context menu.** By default, a right-click extends the selection, like Shift-click.
+Give the editor a `jsesh.ui.editor.ContextMenuProvider` with
+`editor.setContextMenuProvider(e -> { JPopupMenu m = new JPopupMenu(); ...; return m; })`,
+and the right-click (Ctrl-click on a Mac, Shift-F10, the context menu key) opens the
+menu instead. When the provider is called, the cursor is already where the user
+clicked, or the selection is kept if the click was inside it.
+`editor.getWorkflow().hasSignAtCaret()` and `getCurrentZone()` tell what the commands
+would act on.
+
 Runnable example:
 [`MDCEditorDemo.java`](../../jseshTests/src/main/java/jsesh/demo/swingdemos/MDCEditorDemo.java).
 For a single-line input field, see `JMDCField`.
@@ -586,6 +595,26 @@ These classes mix rendering with some UI (option panels), so they are less
 `MDCDrawingFacade` (§3) instead. Reach for these exporters when you need the
 specific vector/clipboard format. The generic drawer walks the same
 `MDCView`/`ViewDrawer` pipeline the screen uses, so output matches the editor.
+
+**SVG: sign annotations and embedded MdC.** `SVGExporter` puts each sign in a
+`<g>` whose `data-jsesh-…` attributes describe it (code and `\sid` by default),
+and writes the exported MdC in `<metadata><jsesh:mdc>…</jsesh:mdc></metadata>`:
+
+```java
+SVGExporter exporter = new SVGExporter(null);          // no dialog is shown by export()
+exporter.setExportFile(new File("text.svg"));
+exporter.setAnnotationOptions(new SvgSignAnnotationOptions(
+        true, true, true, true, true, "det, ?=doubtful")); // code, sid, ending, grammar, zones, modifiers
+exporter.setIncludeMdC(true);
+exporter.export(new ExportData(renderContext, new MDCPosition(0), text.getLastPosition(), text, 1.0));
+```
+
+Zones are groups too (`data-jsesh-zone`), in which the groups of their signs
+are nested (`SignAnnotator.annotateZone`, empty by default for your own
+annotators). `setSignAnnotator(SignAnnotator)` replaces JSesh's annotator by your own
+(e.g. to export information from a database, using the sign id); `null` means
+no groups. When drawing directly with `ViewDrawer` on an `SVGGraphics2D`, use
+`ViewDrawer.setSignAnnotator`. The format is described in `svg-export-format.md`.
 
 The rendering pipeline underneath (should you need it directly) is:
 `ViewBuilder.buildView(text, renderContext, techContext)` → `MDCView`,

@@ -36,6 +36,7 @@ package jsesh.jhotdraw;
 import java.awt.Component;
 import java.awt.datatransfer.DataFlavor;
 import java.io.File;
+import java.util.Optional;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -43,6 +44,8 @@ import java.nio.file.Paths;
 
 import javax.swing.Action;
 import javax.swing.ActionMap;
+import javax.swing.JComponent;
+import javax.swing.KeyStroke;
 import javax.swing.JOptionPane;
 import javax.swing.filechooser.FileFilter;
 
@@ -82,13 +85,15 @@ import jsesh.jhotdraw.actions.edit.InsertShortTextAction;
 import jsesh.jhotdraw.actions.edit.JSeshClearSelectionAction;
 import jsesh.jhotdraw.actions.edit.JSeshSelectAllAction;
 import jsesh.jhotdraw.actions.edit.SelectCopyPasteConfigurationAction;
-import jsesh.jhotdraw.actions.file.ApplySavedStyleAction;
-import jsesh.jhotdraw.actions.file.EditDocumentPreferencesAction;
-import jsesh.jhotdraw.actions.file.EditPaginationAction;
 import jsesh.jhotdraw.actions.file.ExportAsBitmapAction;
 import jsesh.jhotdraw.actions.file.ExportAsHTMLAction;
 import jsesh.jhotdraw.actions.file.ExportAsPDFAction;
 import jsesh.jhotdraw.actions.file.ExportAsRTFAction;
+import jsesh.jhotdraw.actions.file.ExportFormat;
+import jsesh.jhotdraw.actions.file.ExportAgainAction;
+import jsesh.jhotdraw.actions.file.ExportDialogAction;
+import jsesh.jhotdraw.actions.file.DocumentResourcesAction;
+import jsesh.jhotdraw.actions.file.DocumentSettingsAction;
 import jsesh.jhotdraw.actions.file.ExportTextLibraryAction;
 import jsesh.jhotdraw.actions.file.TextLibraryAction;
 import jsesh.jhotdraw.actions.file.NewFromTemplateAction;
@@ -98,13 +103,18 @@ import jsesh.jhotdraw.actions.file.ImportPDFAction;
 import jsesh.jhotdraw.actions.file.ImportRTFAction;
 import jsesh.jhotdraw.actions.file.QuickPDFExportAction;
 import jsesh.jhotdraw.actions.file.QuickPDFSelectExportFolderAction;
-import jsesh.jhotdraw.actions.file.UpdateNewDocumentStyleAction;
 import jsesh.jhotdraw.actions.generic.ViewOpenerWorker;
 import jsesh.jhotdraw.actions.help.JSeshHelpAction;
 import jsesh.jhotdraw.actions.help.JSeshTutorialsAction;
+import jsesh.jhotdraw.actions.help.MenuChangesAction;
+import jsesh.jhotdraw.documentview.EditorContextMenu;
+import jsesh.jhotdraw.documentview.JSeshViewComponent;
+import jsesh.jhotdraw.actions.view.ToggleToolbarAction;
+import jsesh.jhotdraw.actions.view.ZoomAction;
+import jsesh.jhotdraw.documentview.DocumentToolBar;
+import jsesh.jhotdraw.actions.edit.FindCommandAction;
 import jsesh.jhotdraw.actions.text.AddEmbeddedSignAction;
 import jsesh.jhotdraw.actions.text.EditGroupAction;
-import jsesh.jhotdraw.actions.text.EmbeddedSignsAction;
 import jsesh.jhotdraw.actions.file.ExportEmbeddedSignsAction;
 import jsesh.jhotdraw.actions.text.EditZoneAction;
 import jsesh.jhotdraw.actions.text.ToggleCartoucheFillAction;
@@ -230,6 +240,36 @@ public class JSeshApplicationModel extends DefaultApplicationModel implements JS
         // TODO: the following should be handled by initWithResources.
         // TODO: Which means moving the corresponding data to JSeshApplicationBase.
         jSeshView.setMDCModelTransferableBroker(transferableBroker); // Might be performed by initWithResources
+        // Export as JPEG or PNG is no longer in the menus (see File ▸ Export…),
+        // but keeps its shortcut.
+        bindShortcutInWindow(a, v, ExportAsBitmapAction.ID);
+        // Right-click opens a context menu; Shift-click extends the selection.
+        jSeshView.getEditor().setContextMenuProvider(new EditorContextMenu(a, v));
+        // The toolbar (View ▸ Toolbar).
+        JSeshViewComponent<?> component = jSeshView.getViewComponent();
+        ActionMap viewActions = a.getActionMap(v);
+        DocumentToolBar.install(component.getEditingToolBar(), component.getLayoutToolBar(), viewActions, jSeshView.getEditor());
+        component.setToolBarVisible(jseshApplicationCore.isToolBarVisible());
+        if (viewActions.get(ToggleToolbarAction.ID) instanceof ToggleToolbarAction toggle) {
+            toggle.updateState();
+        }
+    }
+
+    /// Makes the shortcut of an action work in the window of a view, for an
+    /// action which is not in the menus (the shortcut of a menu item only works
+    /// through the menu).
+    ///
+    /// @param a        the application.
+    /// @param v        the view.
+    /// @param actionID the id of the action, in the action map of the view.
+    private static void bindShortcutInWindow(Application a, View v, String actionID) {
+        Action action = a.getActionMap(v).get(actionID);
+        if (action == null || !(action.getValue(Action.ACCELERATOR_KEY) instanceof KeyStroke key)) {
+            return;
+        }
+        JComponent component = v.getComponent();
+        component.getInputMap(JComponent.WHEN_IN_FOCUSED_WINDOW).put(key, actionID);
+        component.getActionMap().put(actionID, action);
     }
 
     /*
@@ -273,12 +313,13 @@ public class JSeshApplicationModel extends DefaultApplicationModel implements JS
             map.put(NewFromTemplateAction.ID, new NewFromTemplateAction(a));
             map.put(JSeshHelpAction.ID, new JSeshHelpAction(a));
             map.put(JSeshTutorialsAction.ID, new JSeshTutorialsAction(a));
+            map.put(MenuChangesAction.ID, new MenuChangesAction(a));
             // Corpus search...
             map.put(FindInFolderAction.ID,
                     new FindInFolderAction((ActiveViewAwareApplication) a));
 
-            map.put(ToggleGlyphPaletteAction.ID,
-                    new ToggleGlyphPaletteAction(a, jseshApplicationCore.palettePresenter().getDialog(), null));
+            map.put(ToggleGlyphPaletteAction.ID, new ToggleGlyphPaletteAction(a,
+                    jseshApplicationCore.palettePresenter().getDialog(), null));
 
             Action glossaryEditorAction = new ToggleGlossaryEditorAction(a);
 
@@ -304,12 +345,6 @@ public class JSeshApplicationModel extends DefaultApplicationModel implements JS
             map.put(ClearSelectionAction.ID, new JSeshClearSelectionAction(a, jseshView));
             map.put(FindNextAction.ID, new FindNextAction(a, v));
             map.put(ExportAsBitmapAction.ID, new ExportAsBitmapAction(a, v));
-            map.put(EditDocumentPreferencesAction.ID,
-                    new EditDocumentPreferencesAction(a, v));
-            map.put(EditPaginationAction.ID,
-                    new EditPaginationAction(a, v));
-            map.put(UpdateNewDocumentStyleAction.ID, new UpdateNewDocumentStyleAction(a, v));
-            map.put(ApplySavedStyleAction.ID, new ApplySavedStyleAction(a, jseshView));
             map.put(JSeshApplicationActionsID.EXPORT_WMF,
                     new GenericExportAction(a, jseshView, new WMFExporter(),
                             JSeshApplicationActionsID.EXPORT_WMF));
@@ -338,6 +373,15 @@ public class JSeshApplicationModel extends DefaultApplicationModel implements JS
                     jseshView));
             map.put(QuickPDFSelectExportFolderAction.ID,
                     new QuickPDFSelectExportFolderAction(a));
+            map.put(ExportDialogAction.ID, new ExportDialogAction(a, v));
+            map.put(ExportAgainAction.ID, new ExportAgainAction(a, v));
+            map.put(DocumentSettingsAction.ID, new DocumentSettingsAction(a, v));
+            map.put(DocumentResourcesAction.ID, new DocumentResourcesAction(a, v));
+            map.put(FindCommandAction.ID, new FindCommandAction(a, v));
+            map.put(ToggleToolbarAction.ID, new ToggleToolbarAction(a, v));
+            map.put(ZoomAction.ZOOM_IN_ID, ZoomAction.zoomIn(a, v));
+            map.put(ZoomAction.ZOOM_OUT_ID, ZoomAction.zoomOut(a, v));
+            map.put(ZoomAction.ACTUAL_SIZE_ID, ZoomAction.actualSize(a, v));
 
             map.put(AddToGlossaryAction.ID, new AddToGlossaryAction(a, jseshView, jseshApplicationCore.getMdcIconFactory()));
             map.put(NumberSignsAction.ID, new NumberSignsAction(a, jseshView));
@@ -351,7 +395,6 @@ public class JSeshApplicationModel extends DefaultApplicationModel implements JS
             }
 
             map.put(EditGroupAction.ID, new EditGroupAction(a, v));
-            map.put(EmbeddedSignsAction.ID, new EmbeddedSignsAction(a, v));
             map.put(AddEmbeddedSignAction.ID, new AddEmbeddedSignAction(a, v));
             map.put(ExportEmbeddedSignsAction.ID, new ExportEmbeddedSignsAction(a, v));
             map.put(InsertZoneWithOptionsAction.ID, new InsertZoneWithOptionsAction(a, v));
@@ -492,6 +535,27 @@ public class JSeshApplicationModel extends DefaultApplicationModel implements JS
         jseshApplicationCore.setQuickPDFExportFolder(folder);
     }
 
+    /// Name of the property fired when the format of the last export changes.
+    public static final String LAST_EXPORT_FORMAT_PROPERTY = "lastExportFormat";
+
+    /// The format of the last export done with the Export dialog.
+    ///
+    /// @return the format, or nothing if no export was done yet.
+    public Optional<ExportFormat> getLastExportFormat() {
+        return ExportFormat.fromName(jseshApplicationCore.getLastExportFormat());
+    }
+
+    /// Remembers the format of the last export (it's saved with the
+    /// preferences), and tells the listeners of
+    /// [#LAST_EXPORT_FORMAT_PROPERTY].
+    ///
+    /// @param format the format.
+    public void setLastExportFormat(ExportFormat format) {
+        ExportFormat old = getLastExportFormat().orElse(null);
+        jseshApplicationCore.setLastExportFormat(format.name());
+        firePropertyChange(LAST_EXPORT_FORMAT_PROPERTY, old, format);
+    }
+
     @Override
     public void setMessage(String string) {
         JSeshView view = (JSeshView) application.getActiveView();
@@ -568,7 +632,13 @@ public class JSeshApplicationModel extends DefaultApplicationModel implements JS
             return buildTransferable(top, renderContext,
                     getClipboardPreferences().getTransferDataFlavors())
                     .withUnicodeText(getClipboardPreferences().isUnicodeText())
-                    .withUnicodeFormatControls(getClipboardPreferences().isUnicodeFormatControls());
+                    .withUnicodeFormatControls(getClipboardPreferences().isUnicodeFormatControls())
+                    .withUnicodeApproximations(getClipboardPreferences().isUnicodeApproximations());
+        }
+
+        @Override
+        public boolean isUnicodeApproximationsWanted() {
+            return getClipboardPreferences().isUnicodeApproximations();
         }
 
         @Override

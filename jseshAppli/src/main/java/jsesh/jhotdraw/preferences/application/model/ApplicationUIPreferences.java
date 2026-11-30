@@ -13,7 +13,7 @@ import jsesh.utils.preferences.JSeshPreferencesRoot;
 /**
  * Application preferences linked to the UI.
  * <p>
- * Currently, user interface locale and scale.
+ * Currently, user interface locale, scale and theme.
  * <p>
  * TODO: unify with other preferences ??? propose a better mechanism ??
  *
@@ -38,11 +38,17 @@ public class ApplicationUIPreferences {
     /// Scale factors proposed to the user. 0 stands for "automatic".
     public static final float[] AVAILABLE_UI_SCALES = {0f, 1f, 1.25f, 1.5f, 1.75f, 2f, 2.25f, 2.5f, 2.75f, 3f};
 
+    /// Preference key for the theme of the user interface (a [UiTheme] name).
+    public static final String UI_THEME = "UI_THEME";
+
     /**
      * The chosen user interface locale, or {@code null} to use the system
      * default.
      */
     private Locale locale = null;
+
+    /// Theme of the user interface.
+    private UiTheme theme = UiTheme.LIGHT;
 
     /// Scale of the user interface; 0 means "automatic".
     private float uiScale = 0f;
@@ -81,9 +87,22 @@ public class ApplicationUIPreferences {
         this.uiScale = uiScale;
     }
 
+    /// Returns the theme of the user interface.
+    public UiTheme getTheme() {
+        return theme;
+    }
+
+    /// Sets the theme of the user interface.
+    ///
+    /// @param theme the theme, not null.
+    public void setTheme(UiTheme theme) {
+        this.theme = theme;
+    }
+
     public void savetoPreferences() {
         Preferences preferences = JSeshPreferencesRoot.getPreferences();
         preferences.putFloat(UI_SCALE, uiScale);
+        preferences.put(UI_THEME, theme.name());
         preferences.put(LOCALE, locale == null ? "" : locale.toLanguageTag());
     }
 
@@ -93,6 +112,9 @@ public class ApplicationUIPreferences {
         float storedScale = preferences.getFloat(UI_SCALE, 0f);
         // Ignore absurd values (hand-edited preferences...).
         applicationPreferences.setUiScale(storedScale >= 0.5f && storedScale <= 4f ? storedScale : 0f);
+        // An unknown name (hand-edited preferences...) gives the light theme.
+        applicationPreferences.setTheme(
+                UiTheme.DARK.name().equals(preferences.get(UI_THEME, "")) ? UiTheme.DARK : UiTheme.LIGHT);
         String languageTag = preferences.get(LOCALE, "");
         applicationPreferences.setLocale(
                 languageTag.isEmpty() ? null : Locale.forLanguageTag(languageTag));
@@ -125,6 +147,18 @@ public class ApplicationUIPreferences {
         float scale = getFromPreferences().getUiScale();
         if (scale > 0 && System.getProperty("flatlaf.uiScale") == null) {
             System.setProperty("flatlaf.uiScale", Float.toString(scale));
+        }
+    }
+
+    /// Prepares the system for the theme stored in the preferences.
+    ///
+    /// The look and feel itself is installed later; this only makes macOS draw
+    /// the window title bars in the same theme. It must be called before AWT is
+    /// initialised.
+    public static void applyStoredTheme() {
+        if (getFromPreferences().getTheme() == UiTheme.DARK
+                && System.getProperty("apple.awt.application.appearance") == null) {
+            System.setProperty("apple.awt.application.appearance", "NSAppearanceNameDarkAqua");
         }
     }
 }

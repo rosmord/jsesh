@@ -38,6 +38,14 @@ public class ZoneContent extends EmbeddedModelElement implements ItemSequence {
         return getParent() instanceof Zone z && z.getParameters().free();
     }
 
+    /// Is an item placed directly in a free zone, where it has a position?
+    ///
+    /// @param item a top item.
+    /// @return true if its parent is the content of a free zone.
+    public static boolean isInFreeZone(TopItem item) {
+        return item.getParent() instanceof ZoneContent c && c.isFree();
+    }
+
     /// A zone accepts all top items; a free zone only accepts zones and
     /// pictures.
     @Override

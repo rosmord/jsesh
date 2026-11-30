@@ -101,6 +101,8 @@ public class ZoneParametersPanel extends JPanel {
     private final boolean inFreeZone;
 
     /// A panel for a zone which is not in a free zone.
+    ///
+    /// @param parameters the settings shown first.
     public ZoneParametersPanel(ZoneParameters parameters) {
         this(parameters, false);
     }

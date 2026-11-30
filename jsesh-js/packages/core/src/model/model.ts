@@ -20,7 +20,7 @@
 /// Elements are mutable and own their children. Every change is reported as a
 /// [ModelOperation], which bubbles up to the [HieroglyphicText]'s observers.
 
-import type { TextLayoutSettings } from "./layout-settings.js";
+import { formatLayoutSetting, layoutSettingKind, setLayoutSettings, type TextLayoutSettings } from "./layout-settings.js";
 import {
   ShadingCode,
   SymbolCodes,
@@ -1797,6 +1797,37 @@ export function zoneFills(p: ZoneParameters, parentHorizontal: boolean): boolean
   return p.fill && !p.free && (parentHorizontal ? p.width : p.height) === ZONE_UNSET;
 }
 
+/// The options of a zone, as written between brackets in MdC
+/// (`layout=columns,dir=rl`), without the brackets; empty when no option is
+/// set (port of `ZoneParameters.toMdcOptions`).
+///
+/// @param inFreeZone is the zone placed in a free zone (see [isInFreeZone])?
+/// Its position, `x` and `y`, is only written there.
+export function zoneMdcOptions(p: ZoneParameters, inFreeZone: boolean): string {
+  const options: string[] = [];
+  if (p.free) options.push("layout=free");
+  for (const [name, value] of setLayoutSettings(p.settings)) {
+    // The lexer only reads integer option values.
+    const written = layoutSettingKind(name) === "LENGTH" ? Math.round(value as number) : value;
+    options.push(name + "=" + formatLayoutSetting(name, written));
+  }
+  const lengths: [string, number][] = [
+    ["scale", p.scale],
+    ["width", p.width],
+    ["height", p.height],
+    ["tabgap", p.tabGap],
+    ["separator", p.separator],
+  ];
+  for (const [name, value] of lengths) if (value !== ZONE_UNSET) options.push(name + "=" + value);
+  if (p.frame) options.push("frame");
+  if (p.fill) options.push("fill=yes");
+  if (inFreeZone) {
+    if (p.x !== ZONE_UNSET) options.push("x=" + p.x);
+    if (p.y !== ZONE_UNSET) options.push("y=" + p.y);
+  }
+  return options.join(",");
+}
+
 /// The scale of the content of a zone, as a factor (1 for none).
 export function zoneScaleFactor(p: ZoneParameters): number {
   return p.scale === ZONE_UNSET ? 1 : p.scale / 100;
@@ -1896,6 +1927,13 @@ export class ZoneContent extends ModelElement {
   override followsQuadratDirection(): boolean {
     return false;
   }
+}
+
+/// Is an item placed directly in a free zone, where it has a position? (port
+/// of `ZoneContent.isInFreeZone`).
+export function isInFreeZone(item: ModelElement): boolean {
+  const parent = item.parent;
+  return parent instanceof ZoneContent && parent.isFree;
 }
 
 /// The value of an unset length in [PictureParameters].

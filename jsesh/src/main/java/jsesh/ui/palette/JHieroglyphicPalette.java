@@ -17,6 +17,11 @@
 
 package jsesh.ui.palette;
 
+import java.awt.image.BufferedImage;
+import java.io.IOException;
+import java.io.UncheckedIOException;
+
+import javax.imageio.ImageIO;
 import javax.swing.BorderFactory;
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
@@ -37,6 +42,7 @@ import org.qenherkhopeshef.swingUtils.lists.ListItem;
 import jsesh.glyphs.signdata.HieroglyphFamily;
 import jsesh.resources.JSeshMessages;
 import jsesh.utils.swing.OrientationUtils;
+import jsesh.utils.swing.ThemeColors;
 import net.miginfocom.swing.MigLayout;
 
 /**
@@ -109,13 +115,13 @@ public class JHieroglyphicPalette extends JPanel {
         smallSignSizeLabel = new JLabel();
         largeSignSizeLabel = new JLabel();
 
-        showContainingButtons.setIcon(new ImageIcon(getClass().getResource("/jsesh/ui/palette/partof.png"))); // NOI18N
+        showContainingButtons.setIcon(loadBlackIcon("/jsesh/ui/palette/partof.png")); // NOI18N
         showContainingButtons.setToolTipText("Display signs which contain the selected sign");
 
         inUserPaletteCheckBox.setText("user Pal.");
         inUserPaletteCheckBox.setToolTipText("sign should appear in user palette.");
 
-        showVariantsButton.setIcon(new ImageIcon(getClass().getResource("/jsesh/ui/palette/var.png"))); // NOI18N
+        showVariantsButton.setIcon(loadBlackIcon("/jsesh/ui/palette/var.png")); // NOI18N
         showVariantsButton.setToolTipText("Display variants of sign");
 
         glyphInfoText.setEditable(false);
@@ -193,6 +199,16 @@ public class JHieroglyphicPalette extends JPanel {
         add(showContainingButtons, "gapleft unrel");
         
         OrientationUtils.fixComponentOrientation(this);
+    }
+
+    /// Loads one of the black pictures of the palette, adapted to the theme.
+    private ImageIcon loadBlackIcon(String resource) {
+        try {
+            BufferedImage picture = ImageIO.read(getClass().getResource(resource));
+            return new ImageIcon(ThemeColors.adaptBlackPicture(picture));
+        } catch (IOException e) {
+            throw new UncheckedIOException("Can't read " + resource, e);
+        }
     }
 
     public JComboBox<ListItem<HieroglyphFamily>> getCategoryChooserCB() {

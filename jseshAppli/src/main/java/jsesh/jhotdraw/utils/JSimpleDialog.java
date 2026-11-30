@@ -171,7 +171,9 @@ public class JSimpleDialog {
         }
     }
 
-    void ok() {
+    /// Validates the dialog, as if OK had been clicked (e.g. on a double-click
+    /// in a list of the form).
+    public void ok() {
         okSelected = true;
         commitFocusedField();
         dialog.setVisible(false);

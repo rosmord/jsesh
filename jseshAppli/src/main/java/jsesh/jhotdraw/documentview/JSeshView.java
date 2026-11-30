@@ -33,6 +33,7 @@ knowledge of the CeCILL license and that you accept its terms.
  */
 package jsesh.jhotdraw.documentview;
 
+import jsesh.render.style.JSeshStyle;
 import java.awt.BorderLayout;
 import java.awt.Window;
 import java.awt.event.WindowAdapter;
@@ -204,8 +205,27 @@ public class JSeshView extends AbstractView {
         }
     }
 
+    /// Zooms in or out by steps of the zoom menu (see [JSeshViewCore#zoomBy(int)]).
+    public void zoomBy(int steps) {
+        viewCore.zoomBy(steps);
+    }
+
+    /// Zooms to 100 %.
+    public void zoomToActualSize() {
+        viewCore.zoomToActualSize();
+    }
+
+    /// The Swing component of the view (editor and bars).
+    ///
+    /// @return null before [#initWithResources(JSeshApplicationCore)] (jhotdraw fires property changes, such as
+    ///         `application`, before it).
+    public JSeshViewComponent<?> getViewComponent() {
+        return viewCore == null ? null : viewCore.getViewComponent();
+    }
+
+    /// @return the editor, or null before [#initWithResources(JSeshApplicationCore)].
     public JMDCEditor getEditor() {
-        return viewCore.getEditor();
+        return viewCore == null ? null : viewCore.getEditor();
     }
 
     @Override
@@ -601,6 +621,15 @@ public class JSeshView extends AbstractView {
 
     public void setTextDirection(TextDirection textDirection) {
         viewCore.setTextDirection(textDirection);
+        firePropertyChange(DOCUMENT_INFO_PROPERTY, false, true);
+    }
+
+    /// Changes the whole style of the document, and tells the actions which
+    /// show its settings (direction, orientation...).
+    ///
+    /// @param style the new style.
+    public void setJSeshStyle(JSeshStyle style) {
+        viewCore.setJSeshStyle(style);
         firePropertyChange(DOCUMENT_INFO_PROPERTY, false, true);
     }
 

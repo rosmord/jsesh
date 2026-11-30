@@ -79,6 +79,8 @@ public class MDCClipboardPreferences {
 	private boolean unicodeText = false;
 	/** If true (and unicodeText is true), Unicode 17 format controls are used. */
 	private boolean unicodeFormatControls = false;
+	/** If true (and unicodeText is true), approximate Unicode equivalents are used. */
+	private boolean unicodeApproximations = false;
 
 	public MDCClipboardPreferences() {
 	}
@@ -91,6 +93,7 @@ public class MDCClipboardPreferences {
 		this.emfWanted = orig.emfWanted;
 		this.unicodeText = orig.unicodeText;
 		this.unicodeFormatControls = orig.unicodeFormatControls;
+		this.unicodeApproximations = orig.unicodeApproximations;
 	}
 
 	public boolean isImageWanted() {
@@ -165,6 +168,18 @@ public class MDCClipboardPreferences {
 		return result;
 	}
 
+	/// Does the Unicode text use approximate equivalents for the signs which have no
+	/// Unicode character of their own? See [jsesh.model.unicode.MdcUnicodeTable].
+	public boolean isUnicodeApproximations() {
+		return unicodeApproximations;
+	}
+
+	public MDCClipboardPreferences withUnicodeApproximations(boolean unicodeApproximations) {
+		MDCClipboardPreferences result = new MDCClipboardPreferences(this);
+		result.unicodeApproximations = unicodeApproximations;
+		return result;
+	}
+
 	public void saveToPrefs(Preferences prefs) {
 		prefs.putBoolean("rtfWanted", rtfWanted);
 		prefs.putBoolean("pdfWanted", pdfWanted);
@@ -173,6 +188,7 @@ public class MDCClipboardPreferences {
 		prefs.putBoolean("emfWanted", this.emfWanted);
 		prefs.putBoolean("unicodeText", this.unicodeText);
 		prefs.putBoolean("unicodeFormatControls", this.unicodeFormatControls);
+		prefs.putBoolean("unicodeApproximations", this.unicodeApproximations);
 	}
 
 	public static MDCClipboardPreferences getFromPreferences(Preferences prefs) {
@@ -186,7 +202,8 @@ public class MDCClipboardPreferences {
 				.withImageWanted(prefs.getBoolean("imageWanted", false))
 				.withTextWanted(prefs.getBoolean("textWanted", false))
 				.withUnicodeText(prefs.getBoolean("unicodeText", false))
-				.withUnicodeFormatControls(prefs.getBoolean("unicodeFormatControls", false));
+				.withUnicodeFormatControls(prefs.getBoolean("unicodeFormatControls", false))
+				.withUnicodeApproximations(prefs.getBoolean("unicodeApproximations", false));
 	}
 
 	/**

@@ -6,7 +6,6 @@
 /// Writes the document model as Manuel de Codage: port of
 /// `jsesh.io.mdc.MdCModelWriter` (JSESH1 dialect).
 
-import { formatLayoutSetting, layoutSettingKind, setLayoutSettings } from "../model/layout-settings.js";
 import {
   cartoucheTypeCode,
   closeCodeForPhilology,
@@ -24,9 +23,9 @@ import {
   PageBreak,
   TopItemState,
   Zone,
-  ZONE_UNSET,
-  ZoneContent,
   PICTURE_UNSET,
+  isInFreeZone,
+  zoneMdcOptions,
   type Picture,
   type AbsoluteGroup,
   type BasicItemList,
@@ -53,13 +52,8 @@ import {
   type AbsoluteTab,
   type Tab,
   type RunningAnnotation,
+  type ZoneContent,
 } from "../model/model.js";
-
-/// Is an item placed directly in a free zone (where it has a position)?
-function isInFreeZone(item: ModelElement): boolean {
-  const parent = item.parent;
-  return parent instanceof ZoneContent && parent.isFree;
-}
 
 export interface MdcWriterOptions {
   /// First top item to write (default 0).
@@ -303,30 +297,9 @@ class ModelWriter implements ModelElementVisitor<void> {
 
   /// Writes `%zone[options](content)`, with only the options which are set.
   visitZone(zone: Zone): void {
-    const p = zone.parameters;
-    const options: string[] = [];
-    if (p.free) options.push("layout=free");
-    for (const [name, value] of setLayoutSettings(p.settings)) {
-      // The lexer only reads integer option values.
-      const written = layoutSettingKind(name) === "LENGTH" ? Math.round(value as number) : value;
-      options.push(name + "=" + formatLayoutSetting(name, written));
-    }
-    const lengths: [string, number][] = [
-      ["scale", p.scale],
-      ["width", p.width],
-      ["height", p.height],
-      ["tabgap", p.tabGap],
-      ["separator", p.separator],
-    ];
-    for (const [name, value] of lengths) if (value !== ZONE_UNSET) options.push(name + "=" + value);
-    if (p.frame) options.push("frame");
-    if (p.fill) options.push("fill=yes");
-    if (isInFreeZone(zone)) {
-      if (p.x !== ZONE_UNSET) options.push("x=" + p.x);
-      if (p.y !== ZONE_UNSET) options.push("y=" + p.y);
-    }
+    const options = zoneMdcOptions(zone.parameters, isInFreeZone(zone));
     this.write("%zone");
-    if (options.length > 0) this.write("[" + options.join(",") + "]");
+    if (options !== "") this.write("[" + options + "]");
     this.write("(");
     zone.content.accept(this);
     this.write(")");

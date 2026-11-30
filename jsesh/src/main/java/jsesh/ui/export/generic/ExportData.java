@@ -62,8 +62,10 @@ public class ExportData {
 			start= new MDCPosition(0);
 			end= text.getLastPosition();
 		} else {
-			start= caret.getInsert().getTopLevelPosition();
-			end= caret.getMark().getTopLevelPosition();
+			// Only top items can be exported: ends inside a top item (a zone,
+			// a cartouche...) are rounded outwards, so the item is exported.
+			start = caret.getMinPosition();
+			end = caret.getMaxPosition();
 		}
 		init(renderContext, start, end, text, scale);
 	}

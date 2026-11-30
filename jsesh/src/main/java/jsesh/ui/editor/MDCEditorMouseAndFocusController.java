@@ -45,6 +45,7 @@ import java.awt.event.MouseEvent;
 import java.awt.geom.AffineTransform;
 import java.awt.geom.Point2D;
 
+import javax.swing.SwingUtilities;
 import javax.swing.event.MouseInputAdapter;
 
 import jsesh.render.draw.FreeItemLocator.FreeItem;
@@ -122,6 +123,10 @@ final class MDCEditorMouseAndFocusController extends MouseInputAdapter implement
 		if (moveCancelled) {
 			return;
 		}
+		// With a context menu, only the left button selects (or moves) by dragging.
+		if (hasContextMenu() && !SwingUtilities.isLeftMouseButton(e)) {
+			return;
+		}
 		if (freeItem != null) {
 			dragFreeItem(e.getPoint());
 			return;
@@ -135,12 +140,27 @@ final class MDCEditorMouseAndFocusController extends MouseInputAdapter implement
 		dragging = true;
 	}
 
-	
+	/// A click moves the cursor; Shift-click extends the selection.
+	///
+	/// The right button (or Ctrl-click on a Mac) opens the context menu, if
+	/// the editor has one ([JMDCEditor#setContextMenuProvider]); otherwise it
+	/// extends the selection, as in older versions. The popup trigger is the
+	/// press on macOS and Linux, and the release on Windows: both are tested.
 	public void mousePressed(MouseEvent e) {
 		int action = 0;
 		// A selection made by dragging ends when the mouse is released (the
 		// next press used to be ignored instead).
 		dragging = false;
+		if (hasContextMenu()) {
+			if (e.isPopupTrigger()) {
+				editor.showContextMenu(e.getPoint());
+				return;
+			}
+			if (!SwingUtilities.isLeftMouseButton(e)) {
+				// The menu may come at the release (Windows).
+				return;
+			}
+		}
 		if (e.getButton() == MouseEvent.BUTTON1) {
 			action = 1;
 			if ((e.isShiftDown()))
@@ -166,20 +186,34 @@ final class MDCEditorMouseAndFocusController extends MouseInputAdapter implement
 	}
 	
 	public void mouseReleased(MouseEvent e) {
+		if (hasContextMenu() && e.isPopupTrigger()) {
+			// A move in progress, if any, goes on.
+			editor.showContextMenu(e.getPoint());
+			return;
+		}
 		if (moving && freeItem != null) {
-			Point2D delta = freeItem.layoutDelta(editor.toViewPoint(pressPoint), editor.toViewPoint(e.getPoint()));
-			double unit = editor.getJSeshStyle().geometry().percentUnit();
-			int dx = (int) Math.round(delta.getX() / unit);
-			int dy = (int) Math.round(delta.getY() / unit);
-			editor.setFreeMoveOutline(null);
-			if (dx != 0 || dy != 0) {
-				getWorkflow().moveFreeItem(freeItem.position(), dx, dy);
-			}
+			dropFreeItem(e.getPoint());
 		}
 		freeItem = null;
 		moving = false;
 		moveCancelled = false;
 		dragging = false;
+	}
+
+	private boolean hasContextMenu() {
+		return editor.getContextMenuProvider() != null;
+	}
+
+	/// Moves [#freeItem] to the place where the mouse was released.
+	private void dropFreeItem(Point p) {
+		Point2D delta = freeItem.layoutDelta(editor.toViewPoint(pressPoint), editor.toViewPoint(p));
+		double unit = editor.getJSeshStyle().geometry().percentUnit();
+		int dx = (int) Math.round(delta.getX() / unit);
+		int dy = (int) Math.round(delta.getY() / unit);
+		editor.setFreeMoveOutline(null);
+		if (dx != 0 || dy != 0) {
+			getWorkflow().moveFreeItem(freeItem.position(), dx, dy);
+		}
 	}
 
 	/// Follows the mouse with the outline of the item being moved. The text
