@@ -301,6 +301,20 @@ U+13430-U+1345F), it writes:
 If a sign has no Unicode equivalent, no control is written around it. Cartouches are not encoded
 yet, and the JS port has no Unicode export.
 
+The sign table is `jsesh.model.unicode.MdcUnicodeTable`. It distinguishes:
+
+- **exact equivalent**: from our own `mdc2unicode.txt`, or a conversion M.-J. Nederhof considers
+  confirmed (blue in his tables);
+- **approximate equivalent**: a JSesh sign with no Unicode character of its own, mapped onto the
+  nearest one (green in Nederhof's tables; e.g. `A1B`, a linear `A1`, → U+13000, `A1`). Only used if
+  asked for (`MdCToUnicodeConverter.setIncludeApproximations`, clipboard preference); otherwise the
+  sign is written as its MdC code;
+- **composition** (purple in Nederhof's tables): a sign plus format controls or a variation selector.
+  Never taken from `namemdc.csv`: rotations and layout are to be generated from the model.
+
+The status of each entry of `namemdc.csv` is in `namemdc-status.csv`, generated from Nederhof's
+PDF by `00_Documents/tools/extract_nederhof_status.py`.
+
 ### Philology
 
 `Philology`: philological brackets. In current JSesh each mark (`[[`, `]]`...) is **a sign**;

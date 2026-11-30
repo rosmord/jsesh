@@ -558,7 +558,13 @@ public class JSeshApplicationModel extends DefaultApplicationModel implements JS
             return buildTransferable(top, renderContext,
                     getClipboardPreferences().getTransferDataFlavors())
                     .withUnicodeText(getClipboardPreferences().isUnicodeText())
-                    .withUnicodeFormatControls(getClipboardPreferences().isUnicodeFormatControls());
+                    .withUnicodeFormatControls(getClipboardPreferences().isUnicodeFormatControls())
+                    .withUnicodeApproximations(getClipboardPreferences().isUnicodeApproximations());
+        }
+
+        @Override
+        public boolean isUnicodeApproximationsWanted() {
+            return getClipboardPreferences().isUnicodeApproximations();
         }
 
         @Override

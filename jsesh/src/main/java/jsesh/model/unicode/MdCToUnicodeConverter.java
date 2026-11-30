@@ -33,6 +33,7 @@ public class MdCToUnicodeConverter {
 
     private boolean includeFormatControlChars = false;
     private TextDirection textDirection = TextDirection.LEFT_TO_RIGHT;
+    private boolean includeApproximations = false;
 
     /// Select (or deselect) insertion of Unicode format controls. Most fonts
     /// won't handle them.
@@ -59,6 +60,22 @@ public class MdCToUnicodeConverter {
 
     public boolean isIncludeFormatControlChars() {
         return includeFormatControlChars;
+    }
+
+    /// Use (or not) the approximate equivalences of [MdcUnicodeTable].
+    ///
+    /// Some JSesh signs have no Unicode character of their own, but a close one
+    /// (for instance `A1B`, a linear form of `A1`, is approximated by `A1`).
+    /// By default, such signs are written as their MdC code, like signs which
+    /// have no Unicode equivalent at all.
+    ///
+    /// @param includeApproximations true to write the approximate equivalent.
+    public void setIncludeApproximations(boolean includeApproximations) {
+        this.includeApproximations = includeApproximations;
+    }
+
+    public boolean isIncludeApproximations() {
+        return includeApproximations;
     }
 
     /// The direction of the text. It matters for rotations only: Unicode rotates
@@ -93,7 +110,7 @@ public class MdCToUnicodeConverter {
             int codeType = h.getType();
             switch (codeType) {
                 case SymbolCodes.MDCCODE:
-                    String unicode = MdcUnicodeTable.INSTANCE.getUnicodeFor(h.getCode());
+                    String unicode = MdcUnicodeTable.INSTANCE.getUnicodeFor(h.getCode(), includeApproximations);
                     stringBuilder.append(unicode);
                     break;
                 case SymbolCodes.SMALLTEXT:
@@ -107,7 +124,7 @@ public class MdCToUnicodeConverter {
         @Override
         public void visitCadrat(Cadrat elt) {
             if (includeFormatControlChars) {
-                UnicodeFormatRenderer renderer = new UnicodeFormatRenderer(textDirection,
+                UnicodeFormatRenderer renderer = new UnicodeFormatRenderer(textDirection, includeApproximations,
                         // Nested non-quadrat material (text...) is converted the plain way.
                         e -> {
                             InnerUnicodeConverter inner = new InnerUnicodeConverter();

@@ -32,6 +32,15 @@ This file, which contains the fonts, is currently a jar file, containing the svg
 
 ## Daily log
 
+## 2026-11-30
+
+- **Approximate Unicode equivalents.** `A1B` was exported as U+13000 (`A1`). It wasn't a bug in the production of `namemdc.csv`, which agrees with Nederhof's PDF ("JSesh 7.9 to Unicode 18 conversion") for every single sign, but the PDF marks this conversion in green: an approximation. The CSV had lost the colours.
+  - New `namemdc-status.csv` (`confirmed`/`approximate`/`composite`/`unknown`), generated from the PDF by `00_Documents/tools/extract_nederhof_status.py` (labels' colours read with `pdftohtml -xml`). 4029 confirmed, 564 approximate, 935 compositions, 6 not in the PDF (treated as approximate).
+  - `MdcUnicodeTable` keeps the approximations apart: `getUnicodeFor`/`hasUnicode` use exact equivalents only; `getUnicodeFor(code, true)`, `hasUnicode(code, true)`, `isApproximate(code)`.
+  - Compositions are no longer loaded at all. The filter on format controls let 73 sign + variation selector entries through (`D52A`, `A105`, `Z31`...). 41 of them are standardized rotations, and could be generated from `rotation-variants.txt` later.
+  - New option `MdCToUnicodeConverter.setIncludeApproximations`, and clipboard preference "Use approximate equivalents..." (off by default), used by the Unicode plain text flavour and by "Copy as Unicode" (through `MDCModelTransferableBroker.isUnicodeApproximationsWanted()`).
+  - The Unicode catalogue shows the approximations in green.
+
 ## 2026-11-24
 
 - **Unicode export updated to Unicode 17** (`MdCToUnicodeConverter` with format controls): `%insert` (container, control, inserted sign, whatever the reading order), `##` as overlay (`OVERLAY MIDDLE`), mirror, rotation (variation sequences), sign and quadrat shading (damage modifiers), minimal segments by control precedence. New: `UnicodeHieroglyphControls`, `UnikemetData`, `UnicodeFormatRenderer`; data extracted from the UCD by `00_Documents/tools/extract_unikemet.py`.

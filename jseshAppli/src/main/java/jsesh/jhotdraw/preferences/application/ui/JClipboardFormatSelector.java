@@ -55,6 +55,8 @@ public class JClipboardFormatSelector {
     private JEditorPane messageArea;
     private JCheckBox rtfCheckBox, pdfCheckBox, emfCheckBox, bitmapCheckBox, plainTextBox;
     private JRadioButton mdcTextButton, unicodeTextButton, unicode12TextButton;
+    /// Use the approximate Unicode equivalents (only for Unicode text).
+    private JCheckBox unicodeApproximationsBox;
 
     public JClipboardFormatSelector() {
         init();
@@ -78,6 +80,8 @@ public class JClipboardFormatSelector {
                 JSeshMessages.getString("clipboardFormat.plaintext.unicode"));
         unicode12TextButton = new JRadioButton(
                 JSeshMessages.getString("clipboardFormat.plaintext.unicode17"));
+        unicodeApproximationsBox = new JCheckBox(
+                JSeshMessages.getString("clipboardFormat.plaintext.unicodeApproximations"));
         ButtonGroup textFormats = new ButtonGroup();
         textFormats.add(mdcTextButton);
         textFormats.add(unicodeTextButton);
@@ -85,6 +89,9 @@ public class JClipboardFormatSelector {
         mdcTextButton.setSelected(true);
         // The choice only makes sense if plain text is copied.
         plainTextBox.addActionListener(e -> updateTextFormatEnabled());
+        mdcTextButton.addActionListener(e -> updateTextFormatEnabled());
+        unicodeTextButton.addActionListener(e -> updateTextFormatEnabled());
+        unicode12TextButton.addActionListener(e -> updateTextFormatEnabled());
         messageArea = new JEditorPane("text/html",
                 JSeshMessages.getString("clipboardFormat.explanation.text"));
 
@@ -96,6 +103,7 @@ public class JClipboardFormatSelector {
         mdcTextButton.setEnabled(plainTextBox.isSelected());
         unicodeTextButton.setEnabled(plainTextBox.isSelected());
         unicode12TextButton.setEnabled(plainTextBox.isSelected());
+        unicodeApproximationsBox.setEnabled(plainTextBox.isSelected() && !mdcTextButton.isSelected());
     }
 
     public JCheckBox getBitmapCheckBox() {
@@ -126,6 +134,7 @@ public class JClipboardFormatSelector {
         helper.add(mdcTextButton, "gapleft 25, wrap");
         helper.add(unicodeTextButton, "gapleft 25, wrap");
         helper.add(unicode12TextButton, "gapleft 25, wrap");
+        helper.add(unicodeApproximationsBox, "gapleft 50, wrap");
     }
 
     public JPanel getPanel() {
@@ -158,6 +167,7 @@ public class JClipboardFormatSelector {
         this.mdcTextButton.setSelected(!unicode);
         this.unicodeTextButton.setSelected(unicode && !controls);
         this.unicode12TextButton.setSelected(unicode && controls);
+        this.unicodeApproximationsBox.setSelected(clipboardPreferences.isUnicodeApproximations());
         updateTextFormatEnabled();
     }
 
@@ -169,7 +179,8 @@ public class JClipboardFormatSelector {
                 .withImageWanted(bitmapCheckBox.isSelected())
                 .withTextWanted(plainTextBox.isSelected())
                 .withUnicodeText(unicodeTextButton.isSelected() || unicode12TextButton.isSelected())
-                .withUnicodeFormatControls(unicode12TextButton.isSelected());
+                .withUnicodeFormatControls(unicode12TextButton.isSelected())
+                .withUnicodeApproximations(unicodeApproximationsBox.isSelected());
         app.setClipboardPreferences(prefs);
     }
 }

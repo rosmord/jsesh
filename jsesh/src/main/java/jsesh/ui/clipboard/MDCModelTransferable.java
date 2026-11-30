@@ -65,6 +65,7 @@ public class MDCModelTransferable implements Transferable {
 
     private boolean unicodeText = false;
     private boolean unicodeFormatControls = false;
+    private boolean unicodeApproximations = false;
 
     /**
      * Create a MDCModelTransferable.
@@ -118,6 +119,17 @@ public class MDCModelTransferable implements Transferable {
      */
     public MDCModelTransferable withUnicodeFormatControls(boolean unicodeFormatControls) {
         this.unicodeFormatControls = unicodeFormatControls;
+        return this;
+    }
+
+    /// Choose whether the Unicode plain text uses approximate equivalents
+    /// (see [jsesh.model.unicode.MdcUnicodeTable]). Only used if Unicode text was
+    /// requested.
+    ///
+    /// @param unicodeApproximations true to use them.
+    /// @return this transferable.
+    public MDCModelTransferable withUnicodeApproximations(boolean unicodeApproximations) {
+        this.unicodeApproximations = unicodeApproximations;
         return this;
     }
 
@@ -241,6 +253,7 @@ public class MDCModelTransferable implements Transferable {
         if (unicodeText) {
             MdCToUnicodeConverter converter = new MdCToUnicodeConverter();
             converter.setIncludeFormatControlChars(unicodeFormatControls);
+            converter.setIncludeApproximations(unicodeApproximations);
             return converter.convertToPlainUnicode(text);
         }
         MdCModelWriter mdCModelWriter = new MdCModelWriter();

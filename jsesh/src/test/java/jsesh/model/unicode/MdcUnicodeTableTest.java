@@ -62,4 +62,35 @@ public class MdcUnicodeTableTest {
         // A80A is a group made with format controls in namemdc.csv: layout, not handled yet.
         assertFalse(MdcUnicodeTable.INSTANCE.hasUnicode("A80A"));
     }
+
+    @Test
+    public void testApproximationsAreNotUsedByDefault() {
+        // A1B (a linear A1) is approximated by A1 in namemdc.csv (green in Nederhof's tables).
+        assertFalse(MdcUnicodeTable.INSTANCE.hasUnicode("A1B"));
+        assertEquals("A1B", MdcUnicodeTable.INSTANCE.getUnicodeFor("A1B"));
+        assertTrue(MdcUnicodeTable.INSTANCE.isApproximate("A1B"));
+    }
+
+    @Test
+    public void testApproximationsOnRequest() {
+        assertTrue(MdcUnicodeTable.INSTANCE.hasUnicode("A1B", true));
+        assertEquals(unicodeFor(0x13000), MdcUnicodeTable.INSTANCE.getUnicodeFor("A1B", true));
+        assertTrue(MdcUnicodeTable.INSTANCE.getApproximateCount() > 500);
+    }
+
+    @Test
+    public void testConfirmedEntriesAreExact() {
+        // A1C is blue in Nederhof's tables.
+        assertFalse(MdcUnicodeTable.INSTANCE.isApproximate("A1C"));
+        assertEquals(unicodeFor(0x13483), MdcUnicodeTable.INSTANCE.getUnicodeFor("A1C"));
+        // Exact equivalences are returned whatever the option.
+        assertEquals(unicodeFor(0x13483), MdcUnicodeTable.INSTANCE.getUnicodeFor("A1C", true));
+    }
+
+    @Test
+    public void testCompositionsWithVariationSelectorsAreNotLoaded() {
+        // D52A is D52 + a rotation (variation selector) in namemdc.csv: a composition.
+        assertFalse(MdcUnicodeTable.INSTANCE.hasUnicode("D52A", true));
+        assertEquals("D52A", MdcUnicodeTable.INSTANCE.getUnicodeFor("D52A", true));
+    }
 }
