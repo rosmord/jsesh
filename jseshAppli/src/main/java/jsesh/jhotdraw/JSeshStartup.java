@@ -18,7 +18,9 @@ import org.qenherkhopeshef.jhotdrawChanges.QenherOSXApplication;
 import org.qenherkhopeshef.jhotdrawChanges.QenherOSXLikeApplication;
 import org.qenherkhopeshef.utils.PlatformDetection;
 
+import com.formdev.flatlaf.FlatDarkLaf;
 import com.formdev.flatlaf.FlatLightLaf;
+import com.formdev.flatlaf.themes.FlatMacDarkLaf;
 import com.formdev.flatlaf.themes.FlatMacLightLaf;
 import com.formdev.flatlaf.util.UIScale;
 
@@ -31,6 +33,7 @@ import jsesh.glyphs.signdata.HieroglyphDatabase;
 import jsesh.glyphs.signdata.HieroglyphFamily;
 import jsesh.jhotdraw.documentview.JSeshView;
 import jsesh.jhotdraw.preferences.application.model.ApplicationUIPreferences;
+import jsesh.jhotdraw.preferences.application.model.UiTheme;
 import jsesh.render.draw.MDCIconFactory;
 import jsesh.signcodes.ManuelDeCodage;
 import jsesh.ui.editor.actions.text.EditorCartoucheAction;
@@ -82,12 +85,18 @@ public class JSeshStartup extends AppStartup<JSeshApplicationStartingData> {
             UIManager.put("OptionPane.css", "");
         }
 
+        boolean dark = ApplicationUIPreferences.getFromPreferences().getTheme() == UiTheme.DARK;
         if (PlatformDetection.getPlatform() == PlatformDetection.MACOSX) {
-            FlatMacLightLaf.setup();
+            if (dark) {
+                FlatMacDarkLaf.setup();
+            } else {
+                FlatMacLightLaf.setup();
+            }
+        } else if (dark) {
+            FlatDarkLaf.setup();
         } else {
             FlatLightLaf.setup();
         }
-        // FlatDarculaLaf.setup(); // used to test if L&F is set
 
         // MigLayout sizes without unit are "logical pixels": make them follow an
         // explicit interface scale, as FlatLaf does for fonts and margins.

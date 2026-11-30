@@ -7,6 +7,7 @@
  */
 package jsesh.jhotdraw.documentview;
 
+import java.awt.Color;
 import java.awt.Component;
 import java.awt.Dimension;
 import java.awt.Font;
@@ -27,6 +28,8 @@ import javax.swing.JToolBar;
 import javax.swing.KeyStroke;
 
 import com.formdev.flatlaf.extras.FlatSVGIcon;
+
+import jsesh.utils.swing.ThemeColors;
 
 import jsesh.jhotdraw.actions.BundleHelper;
 import jsesh.jhotdraw.actions.text.InsertZoneWithOptionsAction;
@@ -86,7 +89,7 @@ public final class DocumentToolBar {
         index = add(toolBar, index, svgButton(ActionsID.GROUP_HORIZONTAL, "grouph", "toolbar.short.groupHorizontally"));
         index = add(toolBar, index, svgButton(ActionsID.GROUP_VERTICAL, "groupv", "toolbar.short.groupVertically"));
         index = add(toolBar, index, svgButton(ActionsID.GROUP_AS_INSERTION, "lig", "toolbar.short.ligature"));
-        index = add(toolBar, index, iconButton(ActionsID.EXPLODE_GROUP, null, "toolbar.short.explode"));
+        index = add(toolBar, index, svgButton(ActionsID.EXPLODE_GROUP, "ungroup", "toolbar.short.explode"));
         toolBar.add(new JToolBar.Separator(), index++);
         index = add(toolBar, index, iconButton(ActionsID.RED_ZONE, null, "toolbar.short.red"));
         index = add(toolBar, index, iconButton(ActionsID.SHADE_ZONE, "A1#1234", "toolbar.short.shade"));
@@ -139,8 +142,13 @@ public final class DocumentToolBar {
             JToggleButton b = new JToggleButton();
             b.setText(bundle.getLabel((String) m[2]));
             b.setFont(b.getFont().deriveFont((Integer) m[3]));
+            if (m[0] == InputMode.ITALIC) {
+                // Without serifs, an italic capital I looks like a slash. The
+                // serif font is also a bit smaller, hence the extra points.
+                b.setFont(new Font(Font.SERIF, Font.ITALIC, b.getFont().getSize() + 2));
+            }
             if (m[0] == InputMode.HIEROGLYPHS) {
-                Icon icon = mdcIcon("A1");
+                Icon icon = svgIcon("hiero");
                 if (icon != null) {
                     b.setText(null);
                     b.setIcon(icon);
@@ -191,18 +199,37 @@ public final class DocumentToolBar {
     /// A button for an action, with an SVG icon of the application (or a short
     /// text if the picture is missing).
     ///
-    /// @param svg the name of the file in `/jsesh/jhotdraw/icons`, without
-    ///            extension.
+    /// @param svg the name of the icon, as for [#svgIcon(String)].
     /// @return null if the action doesn't exist.
     private AbstractButton svgButton(String id, String svg, String shortKey) {
         AbstractButton b = iconButton(id, null, shortKey);
-        URL url = DocumentToolBar.class.getResource("/jsesh/jhotdraw/icons/" + svg + ".svg");
-        if (b != null && url != null) {
+        Icon icon = svgIcon(svg);
+        if (b != null && icon != null) {
             b.setText(null);
-            // FlatLaf greys the icon by itself when the button is disabled.
-            b.setIcon(new FlatSVGIcon(url).derive(SVG_SCALE));
+            b.setIcon(icon);
         }
         return b;
+    }
+
+    /// An SVG icon of the application, adapted to the theme.
+    ///
+    /// @param svg the name of the file in `/jsesh/jhotdraw/icons`, without
+    ///            extension.
+    /// @return null if the picture is missing.
+    private static Icon svgIcon(String svg) {
+        URL url = DocumentToolBar.class.getResource("/jsesh/jhotdraw/icons/" + svg + ".svg");
+        if (url == null) {
+            return null;
+        }
+        // FlatLaf greys the icon by itself when the button is disabled.
+        FlatSVGIcon icon = new FlatSVGIcon(url).derive(SVG_SCALE);
+        if (ThemeColors.isDarkTheme()) {
+            // Only the black parts need to change. FlatLaf adapts the
+            // colors of its own icon palette (grey, green...) by itself.
+            icon.setColorFilter(new FlatSVGIcon.ColorFilter(
+                    color -> Color.BLACK.equals(color) ? ThemeColors.inkColor() : color));
+        }
+        return icon;
     }
 
     /// A toggle button for an action with a selected state.

@@ -52,6 +52,8 @@ public class Main {
         ApplicationUIPreferences.applyStoredLocale();
         // Same for the interface scale, before any Swing component exists.
         ApplicationUIPreferences.applyStoredUiScale();
+        // And for the theme of the window title bars (macOS).
+        ApplicationUIPreferences.applyStoredTheme();
         JSeshStartup startup = new JSeshStartup();
         startup.main(args);
     }
