@@ -6,6 +6,7 @@ description = """
 
 plugins {
     id("jsesh.java-conventions")
+    application
 }
 
 dependencies {
@@ -21,12 +22,12 @@ val defaultFont = listOf("NewGardinerOmni4.ttf", "NewGardinerOmni.ttf", "NewGard
     .map { File(userFonts, it) }
     .firstOrNull { it.isFile } ?: File(userFonts, "NewGardinerOmni4.ttf")
 
-tasks.register<JavaExec>("unicodeCatalogue") {
-    group = "jsesh"
-    description = "Writes a PDF catalogue comparing JSesh signs with their Unicode equivalents. " +
-        "Options: -Pfont=<path to a .ttf/.otf font> -Poutput=<pdf file>."
-    classpath = sourceSets["main"].runtimeClasspath
+application {
     mainClass.set("jsesh.unicodecatalogue.UnicodeCatalogue")
+}
+
+// `./gradlew :jseshUnicodeCatalogue:run -Pfont=... -Poutput=...`
+tasks.named<JavaExec>("run") {
     systemProperty("java.awt.headless", "true")
     val font = providers.gradleProperty("font").orElse(defaultFont.absolutePath)
     val output = providers.gradleProperty("output")

@@ -50,7 +50,7 @@ import jsesh.signcodes.ManuelDeCodage;
 /// green.
 ///
 /// Usage: `UnicodeCatalogue <font file> <output pdf>`. Normally run with
-/// `./gradlew :jseshUnicodeCatalogue:unicodeCatalogue`.
+/// `./gradlew :jseshUnicodeCatalogue:run`.
 public final class UnicodeCatalogue {
 
     private static final Rectangle PAGE = PageSize.A4;
