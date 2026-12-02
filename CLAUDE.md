@@ -37,7 +37,7 @@ of `jsesh.parser.lexer.MdcLexer`/`MdcLexicon`.
 
 ## Module Structure
 
-Modules are listed in `settings.gradle.kts`. Entry points: `jsesh.jhotdraw.Main` (`jseshAppli`), `jsesh.utilitysoftwares.signinfoeditor.Main` (`signInfoAppli`). `mdwlexer` is the generic scanner framework `jsesh.parser.lexer` is built on. `jseshTests` holds demo programs, not unit tests. `jseshJsExport` exports fixtures for `jsesh-js/` (`./gradlew :jseshJsExport:exportAll`). `jseshUnicodeCatalogue` writes a PDF comparing JSesh signs with their Unicode equivalents, to check the MdC → Unicode table (`./gradlew :jseshUnicodeCatalogue:unicodeCatalogue`, option `-Pfont=`).
+Modules are listed in `settings.gradle.kts`. Entry points: `jsesh.jhotdraw.Main` (`jseshAppli`), `jsesh.utilitysoftwares.signinfoeditor.Main` (`signInfoAppli`). `mdwlexer` is the generic scanner framework `jsesh.parser.lexer` is built on. `jseshTests` holds demo programs, not unit tests. `jseshJsExport` exports fixtures for `jsesh-js/` (`./gradlew :jseshJsExport:exportAll`). `jseshUnicodeCatalogue` writes a PDF comparing JSesh signs with their Unicode equivalents, to check the MdC → Unicode table (`./gradlew :jseshUnicodeCatalogue:run`, option `-Pfont=`).
 
 ## JavaScript port (`jsesh-js/`)
 
