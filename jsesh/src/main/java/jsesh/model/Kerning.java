@@ -24,6 +24,10 @@ import jsesh.sharedvocabulary.KerningAxis;
 ///
 /// The options (`%hkern[...]`) are not used yet; they are kept as written, so
 /// that they are saved back.
+/// 
+/// The Kerning operator is inspired by the "fit" option of Mark-Jan Nederhof's 
+/// *Revised Encoding Scheme*
+/// 
 public class Kerning extends InnerGroup {
 
     private static final long serialVersionUID = -3021561987414372204L;
