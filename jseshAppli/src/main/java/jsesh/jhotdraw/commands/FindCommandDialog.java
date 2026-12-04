@@ -70,6 +70,12 @@ public final class FindCommandDialog {
 
         list.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
         list.setCellRenderer(new MatchRenderer());
+        // All the cells have two lines: with a fixed size, the list only
+        // renders the visible ones (rendering HTML is slow).
+        if (!commands.isEmpty()) {
+            list.setPrototypeCellValue(new CommandMatcher.Match(commands.get(0), 0, null));
+            list.setFixedCellWidth(560);
+        }
         list.setFocusable(false);
         list.addMouseListener(new MouseAdapter() {
             @Override
@@ -150,7 +156,9 @@ public final class FindCommandDialog {
     private void refresh() {
         model.clear();
         List<CommandMatcher.Match> matches = CommandMatcher.match(commands, field.getText());
-        matches.forEach(model::addElement);
+        // All at once: with one addElement per match, the list recomputes the
+        // size of all its (HTML) cells each time, which is quadratic.
+        model.addAll(matches);
         int first = 0;
         while (first < matches.size() && !matches.get(first).command().isEnabled()) {
             first++;
