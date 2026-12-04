@@ -27,6 +27,7 @@ import com.lowagie.text.Document;
 import com.lowagie.text.DocumentException;
 import com.lowagie.text.PageSize;
 import com.lowagie.text.Rectangle;
+import com.lowagie.text.pdf.BaseFont;
 import com.lowagie.text.pdf.PdfContentByte;
 import com.lowagie.text.pdf.PdfWriter;
 
@@ -66,9 +67,10 @@ public final class UnicodeCatalogue {
     private static final float CODE_WIDTH = 46;
     private static final float CELL_PADDING = 6;
 
-    private static final Font LABEL_FONT = new Font(Font.SANS_SERIF, Font.PLAIN, 8);
-    private static final Font CODE_FONT = new Font(Font.SANS_SERIF, Font.BOLD, 9);
-    private static final Font SMALL_FONT = new Font(Font.MONOSPACED, Font.PLAIN, 6);
+    private static final float LABEL_SIZE = 8;
+    private static final float CODE_SIZE = 9;
+    private static final float SMALL_SIZE = 6;
+
     private static final Color MISSING_COLOR = new Color(200, 0, 0);
     /// Approximate equivalents, in green as in M.-J. Nederhof's tables.
     private static final Color APPROXIMATE_COLOR = new Color(0, 128, 0);
@@ -82,11 +84,20 @@ public final class UnicodeCatalogue {
 
     private final HieroglyphShapeRepository repository;
     private final Font unicodeFont;
+    /// Fonts of the alphabetic texts. These are standard PDF fonts: the texts
+    /// are written as real PDF text, which can be selected and copied.
+    private final BaseFont labelFont;
+    private final BaseFont codeFont;
+    private final BaseFont smallFont;
     /// Scale of the JSesh glyphs (A1 is [#SIGN_HEIGHT] high).
     private final double jseshScale;
 
-    private UnicodeCatalogue(HieroglyphShapeRepository repository, Font unicodeFont) {
+    private UnicodeCatalogue(HieroglyphShapeRepository repository, Font unicodeFont)
+            throws IOException, DocumentException {
         this.repository = repository;
+        this.labelFont = standardFont(BaseFont.HELVETICA);
+        this.codeFont = standardFont(BaseFont.HELVETICA_BOLD);
+        this.smallFont = standardFont(BaseFont.COURIER);
         ShapeChar a1 = repository.get(ManuelDeCodage.getInstance().getA1Code());
         this.jseshScale = SIGN_HEIGHT / a1.getBbox().getHeight();
         // Font size such that A1 (U+13000) is SIGN_HEIGHT high.
@@ -96,6 +107,10 @@ public final class UnicodeCatalogue {
             a1Height = 100; // The font has no A1: use its em size.
         }
         this.unicodeFont = unicodeFont.deriveFont((float) (100 * SIGN_HEIGHT / a1Height));
+    }
+
+    private static BaseFont standardFont(String name) throws IOException, DocumentException {
+        return BaseFont.createFont(name, BaseFont.CP1252, BaseFont.NOT_EMBEDDED);
     }
 
     public static void main(String[] args) throws IOException, FontFormatException, DocumentException {
@@ -179,7 +194,7 @@ public final class UnicodeCatalogue {
             }
             Graphics2D g = cb.createGraphicsShapes(pageWidth, pageHeight);
             try {
-                drawHeader(g, page + 1, pageCount, pageWidth);
+                drawHeader(cb, g, page + 1, pageCount, pageWidth);
                 int first = page * perPage;
                 int last = Math.min(entries.size(), first + perPage);
                 for (int i = first; i < last; i++) {
@@ -188,7 +203,7 @@ public final class UnicodeCatalogue {
                     int row = index % rowsPerColumn;
                     float x = MARGIN + column * (columnWidth + COLUMN_GAP);
                     float y = MARGIN + HEADER_HEIGHT + row * ROW_HEIGHT;
-                    drawEntry(g, entries.get(i), x, y, columnWidth);
+                    drawEntry(cb, g, entries.get(i), x, y, columnWidth);
                 }
             } finally {
                 g.dispose();
@@ -197,31 +212,25 @@ public final class UnicodeCatalogue {
         document.close();
     }
 
-    private void drawHeader(Graphics2D g, int page, int pageCount, float pageWidth) {
-        g.setColor(Color.BLACK);
-        g.setFont(LABEL_FONT);
+    private void drawHeader(PdfContentByte cb, Graphics2D g, int page, int pageCount, float pageWidth) {
         float baseline = MARGIN + 10;
-        g.drawString("JSesh signs and their Unicode equivalents — Unicode font: "
-                + unicodeFont.getFontName(), MARGIN, baseline);
+        drawText(cb, labelFont, LABEL_SIZE, Color.BLACK, MARGIN, baseline,
+                "JSesh signs and their Unicode equivalents — Unicode font: " + unicodeFont.getFontName());
         String pageLabel = page + " / " + pageCount;
-        float w = (float) g.getFontMetrics().getStringBounds(pageLabel, g).getWidth();
-        g.drawString(pageLabel, pageWidth - MARGIN - w, baseline);
+        float w = labelFont.getWidthPoint(pageLabel, LABEL_SIZE);
+        drawText(cb, labelFont, LABEL_SIZE, Color.BLACK, pageWidth - MARGIN - w, baseline, pageLabel);
         g.setColor(RULE_COLOR);
         g.draw(new Line2D.Float(MARGIN, MARGIN + HEADER_HEIGHT - 4, pageWidth - MARGIN, MARGIN + HEADER_HEIGHT - 4));
     }
 
-    private void drawEntry(Graphics2D g, Entry entry, float x, float y, float width) {
+    private void drawEntry(PdfContentByte cb, Graphics2D g, Entry entry, float x, float y, float width) {
         float middle = y + ROW_HEIGHT / 2;
         Color textColor = !entry.displayable() ? MISSING_COLOR
                 : entry.approximate() ? APPROXIMATE_COLOR : Color.BLACK;
 
-        g.setColor(textColor);
-        g.setFont(CODE_FONT);
-        double codeWidth = g.getFontMetrics().getStringBounds(entry.code(), g).getWidth();
-        if (codeWidth > CODE_WIDTH - CELL_PADDING) {
-            g.setFont(CODE_FONT.deriveFont((float) (CODE_FONT.getSize2D() * (CODE_WIDTH - CELL_PADDING) / codeWidth)));
-        }
-        g.drawString(entry.code(), x, middle + 3);
+        float codeWidth = codeFont.getWidthPoint(entry.code(), CODE_SIZE);
+        float codeSize = CODE_SIZE * Math.min(1, (CODE_WIDTH - CELL_PADDING) / codeWidth);
+        drawText(cb, codeFont, codeSize, textColor, x, middle + 3, entry.code());
 
         float jseshX = x + CODE_WIDTH;
         float unicodeX = jseshX + SIGN_BOX_WIDTH + CELL_PADDING;
@@ -243,19 +252,33 @@ public final class UnicodeCatalogue {
         }
 
         float textX = unicodeX + SIGN_BOX_WIDTH + CELL_PADDING;
-        g.setColor(textColor);
-        g.setFont(SMALL_FONT);
         List<String> codePoints = entry.unicode().codePoints()
                 .mapToObj(c -> String.format("U+%04X", c))
                 .collect(Collectors.toList());
         float lineY = middle - (codePoints.size() - 1) * 3.5f + 2;
         for (String cp : codePoints) {
-            g.drawString(cp, textX, lineY);
+            drawText(cb, smallFont, SMALL_SIZE, textColor, textX, lineY, cp);
             lineY += 7;
         }
 
         g.setColor(RULE_COLOR);
         g.draw(new Line2D.Float(x, y + ROW_HEIGHT, x + width, y + ROW_HEIGHT));
+    }
+
+    /// Writes selectable text. The coordinates are those of the Graphics2D
+    /// (origin at the top left of the page), `y` being the baseline.
+    private static void drawText(PdfContentByte cb, BaseFont font, float size, Color color,
+            float x, float y, String text) {
+        // The graphics state is shared with the Graphics2D, which would not
+        // know that the fill colour has changed.
+        cb.saveState();
+        cb.beginText();
+        cb.setFontAndSize(font, size);
+        cb.setColorFill(color);
+        cb.setTextMatrix(x, PAGE.getHeight() - y);
+        cb.showText(text);
+        cb.endText();
+        cb.restoreState();
     }
 
     /// Draws a shape whose top-left corner is moved to (x, top). It is scaled
