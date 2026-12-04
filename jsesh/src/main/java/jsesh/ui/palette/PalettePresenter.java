@@ -24,19 +24,13 @@ import java.util.stream.Collectors;
 
 import javax.swing.AbstractAction;
 import javax.swing.ActionMap;
-import javax.swing.BorderFactory;
-import javax.swing.BoxLayout;
 import javax.swing.DefaultComboBoxModel;
 import javax.swing.DefaultListModel;
+import javax.swing.Icon;
 import javax.swing.InputMap;
 import javax.swing.JComponent;
-import javax.swing.JEditorPane;
-import javax.swing.JLabel;
 import javax.swing.JList;
-import javax.swing.JPanel;
 import javax.swing.JScrollPane;
-import javax.swing.JTabbedPane;
-import javax.swing.JTextArea;
 import javax.swing.KeyStroke;
 import javax.swing.ListModel;
 import javax.swing.SwingUtilities;
@@ -49,7 +43,6 @@ import org.qenherkhopeshef.swingUtils.lists.DataListItem;
 import org.qenherkhopeshef.swingUtils.lists.LabelListItem;
 import org.qenherkhopeshef.swingUtils.lists.ListItem;
 
-import jsesh.ui.editor.JMDCEditor;
 import jsesh.utils.preferences.JSeshPreferencesRoot;
 import jsesh.glyphs.fonts.HieroglyphShapeRepository;
 import jsesh.glyphs.fonts.HieroglyphShapeRepositoryChangedEvent;
@@ -57,17 +50,21 @@ import jsesh.glyphs.shape.ShapeChar;
 import jsesh.glyphs.signdata.HieroglyphDatabase;
 import jsesh.glyphs.signdata.HieroglyphFamily;
 import jsesh.glyphs.signdata.SignDescriptionConstants;
+import jsesh.glyphs.signdata.SignVariant;
 import jsesh.glyphs.signpicture.HieroglyphIconBuilder;
 import jsesh.glyphs.signpicture.IconRenderOptions;
 import jsesh.signcodes.CanonicalCode;
 import jsesh.signcodes.GardinerCode;
 import jsesh.signcodes.ManuelDeCodage;
+import jsesh.resources.JSeshMessages;
+import jsesh.ui.palette.SignInfoPanel.CodeLink;
 
 /**
  * Control and data feed for the simple palette.
  *
- * Currently, one might prefer to use HieroglyphicPaletteDialog, which provides
- * also a glyph information tab. (See, however, method createFullPalette).
+ * The palette ({@link #getSimplePalette()}) contains the list of signs and a
+ * card which describes the selected sign; HieroglyphicPaletteDialog places it in
+ * a window.
  *
  *
  * TODO : use a MultiLingual label instead of the plain tag name...
@@ -101,6 +98,26 @@ public class PalettePresenter {
     /// Step used when the size is changed with the mouse wheel.
     private static final int SIGN_HEIGHT_STEP = 4;
 
+    /// Preference keys for the layout of the sign card ([SignInfoPanel]), for
+    /// each of its placements (beside the list, under the list).
+    private static final String NOTICE_EXPANDED_SIDE_BY_SIDE_PREF = "hieroglyphicPalette.noticeExpanded.sideBySide";
+    private static final String NOTICE_EXPANDED_STACKED_PREF = "hieroglyphicPalette.noticeExpanded.stacked";
+    private static final String INFO_SIZE_SIDE_BY_SIDE_PREF = "hieroglyphicPalette.infoSize.sideBySide";
+    private static final String INFO_SIZE_STACKED_PREF = "hieroglyphicPalette.infoSize.stacked";
+
+    /// Height of the sign picture in the sign card, at 100 %.
+    private static final int CARD_SIGN_HEIGHT = 70;
+    /// Height of the signs in the variant and part links of the sign card, at 100 %.
+    private static final int LINK_SIGN_HEIGHT = 22;
+    /// Scale of the notice text, at 100 %.
+    private static final double NOTICE_SCALE = 1.4;
+
+    /// Is the notice unfolded, when the sign card is beside the list? (by default, yes).
+    private boolean noticeExpandedSideBySide = true;
+    /// Is the notice unfolded, when the sign card is under the list? (by default, no:
+    /// there is little room).
+    private boolean noticeExpandedStacked = false;
+
     /// Current height of the signs in the list, in pixels, at 100 %.
     private int signHeight = DEFAULT_SIGN_HEIGHT;
 
@@ -133,15 +150,6 @@ public class PalettePresenter {
      * The graphic component.
      */
     private final JHieroglyphicPalette simplePalette;
-    /**
-     * Field for detailled sign information.
-     */
-    private final JMDCEditor signDescriptionField;
-    /**
-     * Field for glyph information.
-     */
-    private final JTextArea glyphDescriptionField;
-
     /**
      * The object which will receive events from this palette.
      */
@@ -196,16 +204,8 @@ public class PalettePresenter {
         this.hieroglyphicFontManager = hieroglyphicFontManager;
         simplePalette = new JHieroglyphicPalette();
 
-        signDescriptionField = new JMDCEditor();
-        signDescriptionField.setScale(2.0);
-        signDescriptionField.setEditable(false);
-        // The description follows the width of the palette.
-        signDescriptionField.setWrapToComponentWidth(true);
-
-        glyphDescriptionField = new JTextArea();
-        glyphDescriptionField.setEditable(false);
-
         preparePalette();
+        prepareSignCard();
         loadPalette();
         hieroglyphicFontManager.addListener(shapeRepositoryListener);
     }
@@ -283,6 +283,8 @@ public class PalettePresenter {
             updateLegendIcons();
             containsRenderer.setBitmapHeight(scaled(CONTAINS_SIGN_HEIGHT));
             simplePalette.getContainsCB().revalidate();
+            simplePalette.getSignInfoPanel().setNoticeScale(NOTICE_SCALE * displayScale);
+            displaySelectedSignInfo();
         }
     }
 
@@ -362,19 +364,6 @@ public class PalettePresenter {
         simplePalette.getCategoryChooserCB().setModel(familyCBModel);
         simplePalette.getCategoryChooserCB().setMaximumRowCount(28);
 
-        // activate buttons.
-        simplePalette.getShowContainingButtons().addActionListener(e -> {
-            selectContaining();
-        });
-
-        simplePalette.getBackButton().addActionListener(e -> {
-            selectPreviousSign();
-        });
-
-        simplePalette.getShowVariantsButton().addActionListener(e -> {
-            selectVariants();
-        });
-
         simplePalette.getTransliterationFilterField().addActionListener(e -> {
             selectFromTransliterationOrCode();
         });
@@ -420,11 +409,6 @@ public class PalettePresenter {
             updateAccordingToSelectedCategory();
         };
 
-        // Control for user palette:
-        simplePalette.getInUserPaletteCheckBox().addActionListener(e -> {
-            toggleSignInUserPalette();
-        });
-
         // Control for tags
         simplePalette.getTagChooserCB().addActionListener(e -> {
             selectTag();
@@ -446,6 +430,74 @@ public class PalettePresenter {
 
         updateAccordingToSelectedCategory();
 
+    }
+
+    /// Links the sign card (commands, links, notice) to its logic, and restores
+    /// its layout from the preferences.
+    private void prepareSignCard() {
+        SignInfoPanel info = simplePalette.getSignInfoPanel();
+        info.getInsertButton().addActionListener(e -> {
+            String code = getSelectedCode();
+            if (!"".equals(code)) {
+                sendCode(code);
+            }
+        });
+        info.getShowContainingButton().addActionListener(e -> selectContaining());
+        info.getBackButton().addActionListener(e -> selectPreviousSign());
+        info.getShowVariantsButton().addActionListener(e -> selectVariants());
+        info.getInUserPaletteCheckBox().addActionListener(e -> toggleSignInUserPalette());
+        info.setLinkListener(this::revealSign);
+        info.setNoticeScale(NOTICE_SCALE * displayScale);
+
+        Preferences prefs = JSeshPreferencesRoot.getPreferences();
+        noticeExpandedSideBySide = prefs.getBoolean(NOTICE_EXPANDED_SIDE_BY_SIDE_PREF, true);
+        noticeExpandedStacked = prefs.getBoolean(NOTICE_EXPANDED_STACKED_PREF, false);
+        simplePalette.setInfoSize(true, prefs.getInt(INFO_SIZE_SIDE_BY_SIDE_PREF, -1));
+        simplePalette.setInfoSize(false, prefs.getInt(INFO_SIZE_STACKED_PREF, -1));
+
+        // The user's choice is remembered for the current placement of the card.
+        info.setNoticeToggleListener(expanded -> {
+            if (simplePalette.isSideBySide()) {
+                noticeExpandedSideBySide = expanded;
+            } else {
+                noticeExpandedStacked = expanded;
+            }
+        });
+        simplePalette.addPropertyChangeListener(JHieroglyphicPalette.SIDE_BY_SIDE_PROPERTY,
+                e -> info.setNoticeExpanded(
+                        simplePalette.isSideBySide() ? noticeExpandedSideBySide : noticeExpandedStacked));
+        info.setNoticeExpanded(simplePalette.isSideBySide() ? noticeExpandedSideBySide : noticeExpandedStacked);
+    }
+
+    /// Saves the layout of the palette (placement of the sign card, folding of
+    /// the notice) in the preferences.
+    public void savePreferences() {
+        Preferences prefs = JSeshPreferencesRoot.getPreferences();
+        prefs.putBoolean(NOTICE_EXPANDED_SIDE_BY_SIDE_PREF, noticeExpandedSideBySide);
+        prefs.putBoolean(NOTICE_EXPANDED_STACKED_PREF, noticeExpandedStacked);
+        prefs.putInt(INFO_SIZE_SIDE_BY_SIDE_PREF, simplePalette.getInfoSize(true));
+        prefs.putInt(INFO_SIZE_STACKED_PREF, simplePalette.getInfoSize(false));
+    }
+
+    /// Selects a sign reached by a link of the sign card (variant, part).
+    ///
+    /// If the sign is not in the list, it is added at its start.
+    ///
+    /// @param code the code of the sign.
+    private void revealSign(String code) {
+        JList<String> signTable = simplePalette.getSignTable();
+        ListModel<String> model = signTable.getModel();
+        List<String> displayed = new ArrayList<>();
+        for (int i = 0; i < model.getSize(); i++) {
+            displayed.add(model.getElementAt(i));
+        }
+        if (!displayed.contains(code)) {
+            displayed.add(0, code);
+            selectNoFamily();
+            setDisplayedSigns(displayed);
+        }
+        // Selecting the sign in the list displays it (see selectedCellChanged).
+        signTable.setSelectedValue(code, true);
     }
 
     /**
@@ -589,7 +641,7 @@ public class PalettePresenter {
     protected void toggleSignInUserPalette() {
         String code = getSelectedCode();
         if (code != null) {
-            if (simplePalette.getInUserPaletteCheckBox().isSelected()) {
+            if (simplePalette.getSignInfoPanel().getInUserPaletteCheckBox().isSelected()) {
                 userPalette.add(code);
             } else {
                 userPalette.remove(code);
@@ -877,33 +929,6 @@ public class PalettePresenter {
     }
 
     /**
-     * Create a panel with this palette and a tab to display sign informations.
-     *
-     * @return a panel containing the palette panel, plus sign info.
-     */
-    public JTabbedPane createComplexPalette() {
-        JTabbedPane tabbedPane = new JTabbedPane();
-
-        // This part should probably be handled by using another prepared
-        // element.
-        tabbedPane.addTab("Palette", getSimplePalette());
-
-        JPanel infoPanel = new JPanel();
-
-        infoPanel.setLayout(new BoxLayout(infoPanel, BoxLayout.Y_AXIS));
-        JScrollPane sp1 = new JScrollPane(getGlyphDescriptionField());
-        sp1.setBorder(BorderFactory.createTitledBorder("Glyph info"));
-
-        JScrollPane sp2 = new JScrollPane(getSignDescriptionField());
-        sp2.setBorder(BorderFactory.createTitledBorder("Sign Info"));
-        infoPanel.add(sp2);
-        infoPanel.add(sp1);
-
-        tabbedPane.addTab("Sign Description", infoPanel);
-        return tabbedPane;
-    }
-
-    /**
      * Returns a dialog suitable for displaying this palette.
      * <p>
      * Creates the dialog if needed.
@@ -993,59 +1018,62 @@ public class PalettePresenter {
      */
     private void displaySelectedSignInfo() {
         String code = getSelectedCode();
+        SignInfoPanel info = simplePalette.getSignInfoPanel();
 
-        JLabel iconLabel = simplePalette.getGlyphPictureLabel();
-        JLabel codeLabel = simplePalette.getGlyphCodeLabel();
-        JEditorPane infoView = simplePalette.getGlyphInfoText();
-
-        codeLabel.setText(code);
         if ("".equals(code)) {
-            iconLabel.setIcon(null);
-            infoView.setText("");
+            info.clear();
         } else {
-            HieroglyphIconBuilder hieroglyphIconBuilder = new HieroglyphIconBuilder(hieroglyphicFontManager,
+            HieroglyphIconBuilder iconBuilder = new HieroglyphIconBuilder(hieroglyphicFontManager,
                     simplePalette);
             CanonicalCode canonicalCode = ManuelDeCodage.getInstance().getCanonicalCode(code);
-            hieroglyphIconBuilder.drawIconInLabel(iconLabel, canonicalCode, 4);
+            info.getPictureLabel().setIcon(signIcon(iconBuilder, code, scaled(CARD_SIGN_HEIGHT), 4));
+
             List<String> values = hieroglyphsDatabase.getValuesFor(code);
             if (values == null) {
                 values = new ArrayList<>();
             }
 
-            infoView.setContentType("text/html");
-            StringBuilder content = new StringBuilder();
-            content.append("<dl><dt><b>values</b></dt><dd>");
-            for (int i = 0; i < values.size(); i++) {
-                content.append(values.get(i));
-                if (i != values.size() - 1) {
-                    content.append(", ");
-                }
-
+            List<CodeLink> variants = new ArrayList<>();
+            List<SignVariant> sortedVariants = new ArrayList<>(hieroglyphsDatabase.getVariants(code));
+            Collections.sort(sortedVariants);
+            for (SignVariant variant : sortedVariants) {
+                variants.add(new CodeLink(variant.getCode(), variantTypeLabel(variant),
+                        signIcon(iconBuilder, variant.getCode(), scaled(LINK_SIGN_HEIGHT), 1)));
             }
-            content.append("</dd></dl>");
-            infoView.setText(content.toString());
 
-            simplePalette.getInUserPaletteCheckBox().setSelected(
-                    userPalette.contains(code));
-            String fullDescription = hieroglyphsDatabase.getDescriptionFor(code);
-
-            try {
-                signDescriptionField.setMDCText(fullDescription);
-            } catch (RuntimeException e) {
-                // e.printStackTrace();
-                signDescriptionField.setMDCText("+lErroneous code for +s"
-                        + code + "+l " + code
-                        + " description. Please notice or correct.");
+            List<CodeLink> parts = new ArrayList<>();
+            List<String> sortedParts = new ArrayList<>(hieroglyphsDatabase.getSignsIn(code));
+            sortedParts.sort(ManuelDeCodage.getCodeComparator());
+            String partLabel = JSeshMessages.getString("palette.info.part");
+            for (String part : sortedParts) {
+                parts.add(new CodeLink(part, partLabel,
+                        signIcon(iconBuilder, part, scaled(LINK_SIGN_HEIGHT), 1)));
             }
+
             ShapeChar shape = hieroglyphicFontManager.get(canonicalCode);
-            if (shape != null) {
-                glyphDescriptionField.setText(shape.getDocumentation());
-            } else {
-                glyphDescriptionField.setText("");
-            }
+            String glyphDocumentation = shape == null ? "" : shape.getDocumentation();
+
+            info.display(code, values, hieroglyphsDatabase.getTagsForSign(code), variants, parts,
+                    hieroglyphsDatabase.getDescriptionFor(code), glyphDocumentation);
+            info.getInUserPaletteCheckBox().setSelected(userPalette.contains(code));
         }
         variantSet = null;
         partSet = null;
+    }
+
+    /// The picture of a sign, for the sign card.
+    private Icon signIcon(HieroglyphIconBuilder iconBuilder, String code, int height, int padding) {
+        IconRenderOptions options = IconRenderOptions.DEFAULT.copy()
+                .transparent(true)
+                .fit(true)
+                .dimension(Math.ceilDiv(height * 13, 10), height)
+                .padding(padding).build();
+        return iconBuilder.createHieroglyphIcon(ManuelDeCodage.getInstance().getCanonicalCode(code), options);
+    }
+
+    /// The name of the relation between a sign and one of its variants.
+    private static String variantTypeLabel(SignVariant variant) {
+        return JSeshMessages.getString("palette.info.variantType." + variant.getType().toString());
     }
 
     /**
@@ -1092,14 +1120,6 @@ public class PalettePresenter {
         DefaultComboBoxModel<String> secondaryCBModel = new DefaultComboBoxModel<>(
                 tags.toArray(new String[tags.size()]));
         simplePalette.getSecondaryTagCB().setModel(secondaryCBModel);
-    }
-
-    private JMDCEditor getSignDescriptionField() {
-        return signDescriptionField;
-    }
-
-    private JTextArea getGlyphDescriptionField() {
-        return glyphDescriptionField;
     }
 
     private String getMainTag() {

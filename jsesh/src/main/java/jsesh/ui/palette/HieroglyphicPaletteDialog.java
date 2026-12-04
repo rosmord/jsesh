@@ -10,7 +10,7 @@ import javax.swing.JFrame;
 import jsesh.utils.preferences.JSeshPreferencesRoot;
 
 /**
- * A full palette display, with glyph informations. Should be integrated and
+ * A window for the palette (sign list and sign card). Should be integrated and
  * created by PalettePresenter.
  * 
  * @author Serge Rosmorduc (serge.rosmorduc@qenherkhopeshef.org)
@@ -27,7 +27,7 @@ public class HieroglyphicPaletteDialog extends JFrame {
 	public HieroglyphicPaletteDialog(PalettePresenter presenter) {
 		super("Hieroglyphic Palette");
 		this.presenter = presenter;
-		getContentPane().add(presenter.createComplexPalette());
+		getContentPane().add(presenter.getSimplePalette());
 		setAlwaysOnTop(false);
 		pack();
 		initFromPreferences();
@@ -92,5 +92,6 @@ public class HieroglyphicPaletteDialog extends JFrame {
 		prefs.putInt("hieroglyphicPalette.width", getWidth());
 		prefs.putInt("hieroglyphicPalette.height", getHeight());
 		prefs.putBoolean("hieroglyphicPalette.visible", isVisible());
+		presenter.savePreferences();
 	}
 }
