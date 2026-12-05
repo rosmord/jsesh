@@ -228,6 +228,9 @@ platform.
 longer knows the sign database (`model <-> glyphs` is gone); both now go
 through `jsesh.signcodes`.
 The whole UI lives under `jsesh.ui.*`, and nothing below it imports it.
+`jsesh.ui.palette` is not part of the `jsesh` module any more: it has its own
+Gradle module, `jseshPalette`, which depends on `jsesh` (never the other way
+round). It is kept in the diagrams to show what it uses.
 
 ## 2. Top-level view
 

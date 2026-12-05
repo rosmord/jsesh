@@ -7,6 +7,7 @@ plugins {
 
 dependencies {
     implementation(project(":jsesh"))
+    implementation(project(":jseshPalette"))
     implementation(project(":jseshGlyphs"))
     implementation(project(":jhotdrawfw"))
     implementation(project(":jseshSearch"))
