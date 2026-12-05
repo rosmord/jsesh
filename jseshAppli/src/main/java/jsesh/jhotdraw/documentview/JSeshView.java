@@ -591,31 +591,12 @@ public class JSeshView extends AbstractView {
     }
 
     public void setSmallSignsCentered(boolean selected) {
-        // Rather bad design: the info is kept both in drawingspecs
-        // and in the document.
-        /*
-         * TODO CLEANUP THIS MESS (well we do have this mess since we introduced
-         * this capability in JSesh and we still have it now, including the
-         * "bad design" comment...
-         * 
-         * There should be some kind of "document event" system there... (better
-         * still, have a look at Buoy, and propose something on the lines of...
-         * document.addEventLink(FormatEvent.class, menuManager,
-         * updateMenuItems); )
-         */
         viewCore.setJSeshStyle(viewCore.getJSeshStyle().copy().options(o -> o.smallSignCentered(selected)).build());
-        // getEditor().setSmallSignsCentered(selected);
-        /*
-         * getMdcDocument().setDocumentPreferences(
-         * getMdcDocument().getDocumentPreferences()
-         * .withSmallSignCentered(selected)); getEditor().invalidateView();
-         */
         firePropertyChange(DOCUMENT_INFO_PROPERTY, false, true);
     }
 
     public void setTextOrientation(TextOrientation textOrientation) {
         viewCore.setTextOrientation(textOrientation);
-        // getEditor().setTextOrientation(textOrientation);
         firePropertyChange(DOCUMENT_INFO_PROPERTY, false, true);
     }
 
