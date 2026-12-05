@@ -6,20 +6,22 @@
 # Usage: ./done.sh <todo-file>
 #   todo-file is either a path to a file in any TODO/ sub-folder (wip, easy,
 #   important, longterm, maybe; e.g. TODO/01_easy/todo....md),
-#   named todoYYYYMMDD-NNNNN.md, or just its NNNNN sequence number (e.g. 00042),
-#   in which case the matching file is looked up under TODO/ and confirmed
+#   named todoYYYYMMDD-NNNNN.md, or just its sequence number, with or without
+#   the leading zeros (e.g. 42 or 00042), in which case the matching file is looked up under TODO/ and confirmed
 #   before being marked done.
 
 set -euo pipefail
 
 if [ $# -ne 1 ]; then
-    echo "Usage: $0 <todo-file>|<NNNNN>" >&2
+    echo "Usage: $0 <todo-file>|<number>" >&2
     exit 1
 fi
 
 SRC="$1"
 
-if [[ "$SRC" =~ ^[0-9]{5}$ ]]; then
+if [[ "$SRC" =~ ^[0-9]{1,5}$ ]]; then
+    # Pad to 5 digits; 10# prevents 00019 from being read as octal.
+    SRC="$(printf '%05d' "$((10#$SRC))")"
     SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
     MATCHES=()
     while IFS= read -r -d '' f; do
