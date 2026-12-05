@@ -17,24 +17,20 @@
 
 package jsesh.ui.palette;
 
-import java.awt.image.BufferedImage;
-import java.io.IOException;
-import java.io.UncheckedIOException;
+import java.awt.Dimension;
+import java.awt.event.ComponentAdapter;
+import java.awt.event.ComponentEvent;
 
-import javax.imageio.ImageIO;
-import javax.swing.BorderFactory;
-import javax.swing.ImageIcon;
-import javax.swing.JButton;
 import javax.swing.JCheckBox;
 import javax.swing.JComboBox;
-import javax.swing.JEditorPane;
 import javax.swing.JLabel;
 import javax.swing.JList;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
-import javax.swing.JSeparator;
 import javax.swing.JSlider;
+import javax.swing.JSplitPane;
 import javax.swing.JTextField;
+import javax.swing.SwingUtilities;
 import javax.swing.UIManager;
 
 import org.qenherkhopeshef.swingUtils.lists.ListItem;
@@ -42,42 +38,57 @@ import org.qenherkhopeshef.swingUtils.lists.ListItem;
 import jsesh.glyphs.signdata.HieroglyphFamily;
 import jsesh.resources.JSeshMessages;
 import jsesh.utils.swing.OrientationUtils;
-import jsesh.utils.swing.ThemeColors;
 import net.miginfocom.swing.MigLayout;
 
-/**
- * Simple palette window.
- * 
- * @author rosmord
- */
+/// Simple palette window: sign filters, list of signs, and a card describing
+/// the selected sign ([SignInfoPanel]), beside the list or under it according to
+/// the width of the window.
+///
+/// @author rosmord
 @SuppressWarnings("serial")
 public class JHieroglyphicPalette extends JPanel {
 
-    private JButton backButton;
+    /// Value of [#isSideBySide()], as a bound property.
+    public static final String SIDE_BY_SIDE_PROPERTY = "sideBySide";
+
+    /// Default width of the sign card, when it is beside the list, in "rem"
+    /// (height of the interface font). The Swing fonts are smaller than the
+    /// browser's, hence larger values than in the JavaScript palette.
+    private static final double INFO_WIDTH_REM = 22;
+    /// Below this width (in "rem"), the sign card is placed under the list.
+    private static final double SIDE_BY_SIDE_MIN_WIDTH_REM = 48;
+    /// Default height of the sign card, when it is under the list, as a fraction
+    /// of the height of the split pane.
+    private static final double INFO_HEIGHT_RATIO = 0.45;
+
     private JComboBox<ListItem<HieroglyphFamily>> categoryChooserCB;
     private JComboBox<ListItem<String>> containsCB;
-    private JLabel glyphCodeLabel;
-    private JEditorPane glyphInfoText;
-    private JLabel glyphPictureLabel;
-    private JCheckBox inUserPaletteCheckBox;
     private JLabel jLabel1;
     private JLabel jLabel2;
     private JLabel jLabel3;
     private JLabel jLabel4;
-    private JPanel jPanel1;
-    private JScrollPane jScrollPane1;
     private JScrollPane jScrollPane2;
-    private JSeparator jSeparator1;
     private JComboBox<String> secondaryTagCB;
     private JCheckBox showAllCheckBox;
-    private JButton showContainingButtons;
-    private JButton showVariantsButton;
     private JList<String> signTable;
     private JComboBox<String> tagChooserCB;
     private JTextField translitterationFilterField;
     private JSlider signSizeSlider;
     private JLabel smallSignSizeLabel;
     private JLabel largeSignSizeLabel;
+
+    private SignInfoPanel signInfoPanel;
+    private JScrollPane infoScrollPane;
+    private JSplitPane splitPane;
+
+    /// Is the sign card beside the list (or under it)?
+    private boolean sideBySide = true;
+    /// Has the orientation of the split pane been chosen yet?
+    private boolean orientationChosen = false;
+    /// Size of the sign card (width when side by side, height when under the
+    /// list), in pixels, or -1 for the default size.
+    private int sideBySideInfoSize = -1;
+    private int stackedInfoSize = -1;
 
     /** Creates new form JSimplePalette */
     public JHieroglyphicPalette() {
@@ -89,17 +100,9 @@ public class JHieroglyphicPalette extends JPanel {
      * initialize the form.
      */
     private void initComponents() {
-        showContainingButtons = new JButton();
-        inUserPaletteCheckBox = new JCheckBox();
-        showVariantsButton = new JButton();
         categoryChooserCB = new JComboBox<>();
-        jScrollPane1 = new JScrollPane();
-        glyphInfoText = new JEditorPane();
         showAllCheckBox = new JCheckBox();
         jLabel1 = new JLabel();
-        jPanel1 = new JPanel();
-        glyphCodeLabel = new JLabel();
-        glyphPictureLabel = new JLabel();
         translitterationFilterField = new JTextField();
         tagChooserCB = new JComboBox<>();
         jLabel2 = new JLabel();
@@ -108,43 +111,15 @@ public class JHieroglyphicPalette extends JPanel {
         signTable = new JList<>();
         jLabel4 = new JLabel();
         secondaryTagCB = new JComboBox<>();
-        jSeparator1 = new JSeparator();
-        backButton = new JButton();
         containsCB = new JComboBox<>();
         signSizeSlider = new JSlider();
         smallSignSizeLabel = new JLabel();
         largeSignSizeLabel = new JLabel();
 
-        showContainingButtons.setIcon(loadBlackIcon("/jsesh/ui/palette/partof.png")); // NOI18N
-        showContainingButtons.setToolTipText("Display signs which contain the selected sign");
-
-        inUserPaletteCheckBox.setText("user Pal.");
-        inUserPaletteCheckBox.setToolTipText("sign should appear in user palette.");
-
-        showVariantsButton.setIcon(loadBlackIcon("/jsesh/ui/palette/var.png")); // NOI18N
-        showVariantsButton.setToolTipText("Display variants of sign");
-
-        glyphInfoText.setEditable(false);
-        jScrollPane1.setViewportView(glyphInfoText);
-
         showAllCheckBox.setText("Show all");
         showAllCheckBox.setToolTipText("Display all signs in the category, including variants");
 
         jLabel1.setText("Search");
-
-        // Derived from the look and feel's font, so that it follows the interface scale.
-        java.awt.Font labelFont = UIManager.getFont("Label.font");
-        if (labelFont != null) {
-            glyphCodeLabel.setFont(labelFont.deriveFont(labelFont.getSize2D() * 1.4f));
-        }
-        glyphCodeLabel.setText("        ");
-
-        glyphPictureLabel.setBackground(java.awt.Color.WHITE);
-        glyphPictureLabel.setBorder(BorderFactory.createEtchedBorder());
-
-        jPanel1.setLayout(new MigLayout("insets 0", "[grow, fill]", ""));
-        jPanel1.add(glyphPictureLabel, "growx, w 200!, h 74!, wrap");
-        jPanel1.add(glyphCodeLabel);
 
         translitterationFilterField.setColumns(5);
         translitterationFilterField.setToolTipText("Filter for translitteration\n");
@@ -158,10 +133,24 @@ public class JHieroglyphicPalette extends JPanel {
         signTable.setLayoutOrientation(JList.HORIZONTAL_WRAP);
         signTable.setVisibleRowCount(-1);
         jScrollPane2.setViewportView(signTable);
+        jScrollPane2.setMinimumSize(new Dimension(0, 0));
 
-        backButton.setIcon(new ImageIcon(getClass().getResource("/jsesh/ui/palette/stock_left-16.png"))); // NOI18N
-        backButton
-                .setToolTipText("<html>previously selected glyphs\n(JSesh remembers the last three selected signs).\n");
+        signInfoPanel = new SignInfoPanel();
+        infoScrollPane = new JScrollPane(signInfoPanel,
+                JScrollPane.VERTICAL_SCROLLBAR_AS_NEEDED, JScrollPane.HORIZONTAL_SCROLLBAR_NEVER);
+        infoScrollPane.setMinimumSize(new Dimension(0, 0));
+
+        splitPane = new JSplitPane(JSplitPane.HORIZONTAL_SPLIT, jScrollPane2, infoScrollPane);
+        splitPane.setOneTouchExpandable(true);
+        splitPane.setContinuousLayout(true);
+        // The sign card keeps its size: the list takes the extra space.
+        splitPane.setResizeWeight(1.0);
+        splitPane.addComponentListener(new ComponentAdapter() {
+            @Override
+            public void componentResized(ComponentEvent e) {
+                updateOrientation();
+            }
+        });
 
         setLayout(new MigLayout("insets dialog", "[trailing][grow, fill]", ""));
 
@@ -179,52 +168,117 @@ public class JHieroglyphicPalette extends JPanel {
         add(jLabel1);
         add(translitterationFilterField, "wrap");
 
-        add(jScrollPane2, "span 2, grow, push, wrap");
-
-        add(jSeparator1, "span 2, growx, wrap");
-
-        add(jPanel1, "aligny top");
-        add(jScrollPane1, "grow, h 108!, wrap");
+        add(splitPane, "span 2, grow, push, wrap");
 
         // The range and value of the slider are set by the presenter.
         signSizeSlider.setFocusable(false);
         signSizeSlider.setToolTipText(JSeshMessages.getString("palette.signSize.tooltip"));
 
-        add(showVariantsButton, "span 2, split 7");
-        add(inUserPaletteCheckBox);
-        add(backButton);
-        add(smallSignSizeLabel, "gapleft push, gapright 0");
+        add(smallSignSizeLabel, "span 2, split 3, gapleft push, gapright 0");
         add(signSizeSlider, "w 60:100:140, gapleft 0, gapright 0");
         add(largeSignSizeLabel, "gapleft 0");
-        add(showContainingButtons, "gapleft unrel");
-        
+
         OrientationUtils.fixComponentOrientation(this);
     }
 
-    /// Loads one of the black pictures of the palette, adapted to the theme.
-    private ImageIcon loadBlackIcon(String resource) {
-        try {
-            BufferedImage picture = ImageIO.read(getClass().getResource(resource));
-            return new ImageIcon(ThemeColors.adaptBlackPicture(picture));
-        } catch (IOException e) {
-            throw new UncheckedIOException("Can't read " + resource, e);
+    /// The size of a "rem" (height of the interface font), in pixels.
+    private static double rem() {
+        java.awt.Font font = UIManager.getFont("Label.font");
+        return font == null ? 13 : font.getSize2D();
+    }
+
+    /// Places the sign card beside the list or under it, according to the width
+    /// of the split pane.
+    private void updateOrientation() {
+        if (splitPane.getWidth() <= 0 || splitPane.getHeight() <= 0) {
+            return;
         }
+        boolean wide = splitPane.getWidth() >= SIDE_BY_SIDE_MIN_WIDTH_REM * rem();
+        if (orientationChosen && wide == sideBySide) {
+            return;
+        }
+        if (orientationChosen) {
+            rememberInfoSize();
+        }
+        orientationChosen = true;
+        sideBySide = wide;
+        splitPane.setOrientation(wide ? JSplitPane.HORIZONTAL_SPLIT : JSplitPane.VERTICAL_SPLIT);
+        // Wait for the split pane to be laid out in its new orientation.
+        SwingUtilities.invokeLater(this::applyInfoSize);
+        // Also sent for the first choice, so that listeners can adapt to it.
+        firePropertyChange(SIDE_BY_SIDE_PROPERTY, !wide, wide);
+    }
+
+    /// Records the current size of the sign card, for the current orientation.
+    private void rememberInfoSize() {
+        if (sideBySide) {
+            if (infoScrollPane.getWidth() > 0) {
+                sideBySideInfoSize = infoScrollPane.getWidth();
+            }
+        } else if (infoScrollPane.getHeight() > 0) {
+            stackedInfoSize = infoScrollPane.getHeight();
+        }
+    }
+
+    /// Moves the divider so that the sign card has its size for the current orientation.
+    private void applyInfoSize() {
+        int total = sideBySide ? splitPane.getWidth() : splitPane.getHeight();
+        if (total <= 0) {
+            return;
+        }
+        int infoSize;
+        if (sideBySide) {
+            infoSize = sideBySideInfoSize > 0 ? sideBySideInfoSize : (int) Math.round(INFO_WIDTH_REM * rem());
+        } else {
+            infoSize = stackedInfoSize > 0 ? stackedInfoSize : (int) Math.round(total * INFO_HEIGHT_RATIO);
+        }
+        int location = total - infoSize - splitPane.getDividerSize();
+        // Leave some room to the list.
+        location = Math.max(location, Math.min(total / 4, (int) (6 * rem())));
+        splitPane.setDividerLocation(location);
+    }
+
+    /// Is the sign card beside the list (true) or under it (false)?
+    ///
+    /// Changes are notified as the [#SIDE_BY_SIDE_PROPERTY] property.
+    public boolean isSideBySide() {
+        return sideBySide;
+    }
+
+    /// The size of the sign card for one placement, in pixels: its width when
+    /// it is beside the list, its height when it is under the list.
+    ///
+    /// @param sideBySide the placement.
+    /// @return the size, or -1 if it is the default one.
+    public int getInfoSize(boolean sideBySide) {
+        if (orientationChosen && sideBySide == this.sideBySide) {
+            rememberInfoSize();
+        }
+        return sideBySide ? sideBySideInfoSize : stackedInfoSize;
+    }
+
+    /// Sets the size of the sign card for one placement (see [#getInfoSize(boolean)]).
+    ///
+    /// @param sideBySide the placement.
+    /// @param size the size in pixels, or -1 for the default size.
+    public void setInfoSize(boolean sideBySide, int size) {
+        if (sideBySide) {
+            sideBySideInfoSize = size;
+        } else {
+            stackedInfoSize = size;
+        }
+        if (orientationChosen && sideBySide == this.sideBySide) {
+            SwingUtilities.invokeLater(this::applyInfoSize);
+        }
+    }
+
+    /// The card which describes the selected sign.
+    public SignInfoPanel getSignInfoPanel() {
+        return signInfoPanel;
     }
 
     public JComboBox<ListItem<HieroglyphFamily>> getCategoryChooserCB() {
         return categoryChooserCB;
-    }
-
-    public JLabel getGlyphCodeLabel() {
-        return glyphCodeLabel;
-    }
-
-    public JEditorPane getGlyphInfoText() {
-        return glyphInfoText;
-    }
-
-    public JLabel getGlyphPictureLabel() {
-        return glyphPictureLabel;
     }
 
     public JList<String> getSignTable() {
@@ -235,20 +289,8 @@ public class JHieroglyphicPalette extends JPanel {
         return showAllCheckBox;
     }
 
-    public JButton getShowContainingButtons() {
-        return showContainingButtons;
-    }
-
-    public JButton getShowVariantsButton() {
-        return showVariantsButton;
-    }
-
     public JTextField getTransliterationFilterField() {
         return translitterationFilterField;
-    }
-
-    public JCheckBox getInUserPaletteCheckBox() {
-        return inUserPaletteCheckBox;
     }
 
     public JComboBox<String> getTagChooserCB() {
@@ -257,10 +299,6 @@ public class JHieroglyphicPalette extends JPanel {
 
     public JComboBox<String> getSecondaryTagCB() {
         return secondaryTagCB;
-    }
-
-    public JButton getBackButton() {
-        return backButton;
     }
 
     public JComboBox<ListItem<String>> getContainsCB() {
