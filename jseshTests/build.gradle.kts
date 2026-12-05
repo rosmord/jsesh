@@ -6,6 +6,7 @@ plugins {
 
 dependencies {
     implementation(project(":jsesh"))
+    implementation(project(":jseshGlossaryEditor"))
     // The standard JSesh font: `jsesh` itself only embeds Gnutrace, and tests depending on the real signs live here.
     implementation(project(":jseshGlyphs"))
     implementation(project(":jseshSearch"))

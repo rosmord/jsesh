@@ -231,6 +231,9 @@ The whole UI lives under `jsesh.ui.*`, and nothing below it imports it.
 `jsesh.ui.palette` is not part of the `jsesh` module any more: it has its own
 Gradle module, `jseshPalette`, which depends on `jsesh` (never the other way
 round). It is kept in the diagrams to show what it uses.
+The same holds for `jsesh.ui.glossary` (the glossary editor), now in the
+`jseshGlossaryEditor` module; the glossary itself (`jsesh.glossary`) stays in
+`jsesh`.
 
 ## 2. Top-level view
 

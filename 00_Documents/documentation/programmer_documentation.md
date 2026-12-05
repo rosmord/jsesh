@@ -701,7 +701,7 @@ editor, pass the `HieroglyphResources` to the `JMDCEditor` constructor (§6).
 
 ### 15.2. Glossary
 
-If you need to manage the glossary (i.e. to be able to edit it using the glossary editor), you need to get it from the `GlossaryManager`. In this case, don't forget to pass it to the `HieroglyphResourcesBuilder` when you build your resources.
+If you need to manage the glossary (i.e. to be able to edit it using the glossary editor, `jsesh.ui.glossary.JGlossaryEditor`, which lives in the separate `jseshGlossaryEditor` module), you need to get it from the `GlossaryManager`. In this case, don't forget to pass it to the `HieroglyphResourcesBuilder` when you build your resources.
 
 ~~~java
 // Create a glossary manager
