@@ -122,8 +122,8 @@ class JGlossaryEditorTest {
     }
 
     @Test
-    void theAddButtonIsTheDefaultFocusComponent() {
-        assertSame(addButton(), editor.getFocusTraversalPolicy().getDefaultComponent(editor));
+    void theKeyFieldIsTheDefaultFocusComponent() {
+        assertSame(codeField(), editor.getFocusTraversalPolicy().getDefaultComponent(editor));
     }
 
     /// Adding an entry resets the table columns, which must be set up again.

@@ -168,7 +168,11 @@ public class JGlossaryEditor extends JPanel {
 		add(new JScrollPane(table), "span 3, grow, push");
 
 		setFocusCycleRoot(true);
-		setFocusTraversalPolicy(new ExplicitFocusPolicy(okButton,
+		// The "Add" button comes before the hieroglyphic field on purpose: when
+		// "add selection to glossary" is used, the field is already filled, so
+		// one types the key, tabs once and validates. When an entry is typed by
+		// hand, the order matters less.
+		setFocusTraversalPolicy(new ExplicitFocusPolicy(codeField,
 				new Component[] { codeField, okButton, mdcField, table }));
 		OrientationUtils.fixComponentOrientation(this);
 	}
