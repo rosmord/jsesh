@@ -50,6 +50,11 @@ import jsesh.signcodes.ManuelDeCodage;
 /// red. Approximate equivalents (exported by JSesh only on request) are in
 /// green.
 ///
+/// The sources for Unicode equivalence are :
+/// 
+/// - the original file which was built a few years ago for the first batch of Unicode hieroglyphs
+/// - a file provided by Mark-Jan Nederhof
+/// 
 /// Usage: `UnicodeCatalogue <font file> <output pdf>`. Normally run with
 /// `./gradlew :jseshUnicodeCatalogue:run`.
 public final class UnicodeCatalogue {

@@ -6,6 +6,7 @@ rootProject.name = "jsesh-all"
 
 include("qenherkhopeshefUtils")
 include("jsesh")
+include("jseshPalette")
 include("jsesh-installer")
 include("jseshGlyphs")
 include("jhotdrawfw")
