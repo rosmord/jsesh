@@ -75,6 +75,9 @@ public class JGlossaryEditor extends JPanel {
 
 	private static final Logger LOGGER = Logger.getLogger(JGlossaryEditor.class.getName());
 
+	/// Preferred width of the hieroglyphic field, in pixels.
+	private static final int MDC_FIELD_WIDTH = 100;
+
 
 	private JTextField codeField;
 	private JMDCField mdcField;
@@ -108,7 +111,7 @@ public class JGlossaryEditor extends JPanel {
 			HieroglyphResources hieroglyphResources, MDCIconFactory mdcIconFactory) {
 		model = new GlossaryTableModel(glossaryManager);
 		codeField = new JTextField(10);
-		mdcField = new JMDCField(WIDTH, styleRef, hieroglyphResources);
+		mdcField = new JMDCField(MDC_FIELD_WIDTH, styleRef, hieroglyphResources);
 
 		table = new JTable(model);
 		table.setTableHeader(null);

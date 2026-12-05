@@ -22,6 +22,7 @@ public class ExplicitFocusPolicy extends FocusTraversalPolicy {
 
 	public ExplicitFocusPolicy(Component defaultComponent, Component[] components) {
 		this.components = components;
+		this.defaultComponent = defaultComponent;
 	}
 
 	@Override
