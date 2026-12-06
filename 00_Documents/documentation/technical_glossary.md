@@ -727,7 +727,7 @@ elsewhere (`JSeshMenuBuilder`, in `jseshAppli`).
 
 ### Active view
 
-`Application.getActiveView()` (jhotdrawfw): the document window the menu actions act on,
+`Application.getActiveView()` (jhdfw): the document window the menu actions act on,
 set when a document window gets the focus (`setActiveView`). It is *not* "the window in
 front": a palette or a dialog in front leaves it unchanged, and minimising a window sets
 it to `null`, which disables every [view action](#enabled-state).

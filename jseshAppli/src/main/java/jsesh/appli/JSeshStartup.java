@@ -80,7 +80,7 @@ public class JSeshStartup extends AppStartup<JSeshApplicationStartingData> {
         //             + "</style>" + "</head>");
         // }
 
-        // Several jhotdrawfw dialogs prepend UIManager.getString("OptionPane.css")
+        // Several jhdfw dialogs prepend UIManager.getString("OptionPane.css")
         // to their message. FlatLaf doesn't define it, which printed "null".
         if (UIManager.getString("OptionPane.css") == null) {
             UIManager.put("OptionPane.css", "");

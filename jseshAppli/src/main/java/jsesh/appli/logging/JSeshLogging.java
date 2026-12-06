@@ -21,7 +21,7 @@ import java.util.logging.Logger;
 
 /// Configuration of the logging system for the JSesh *application*.
 ///
-/// The library code (`jsesh`, `jhotdrawfw`...) only writes through
+/// The library code (`jsesh`, `jhdfw`...) only writes through
 /// [System.Logger] and never configures anything: an application which embeds
 /// JSesh keeps its own logging setup. This class, called first thing by
 /// [jsesh.appli.Main], is the configuration of the standalone application,

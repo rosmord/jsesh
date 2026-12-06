@@ -778,7 +778,7 @@ Runnable examples for several of these live in the `jseshTests` module under
 
 ## 17. Logging
 
-The library (`jsesh`, `jhotdrawfw` and the other modules) writes its messages
+The library (`jsesh`, `jhdfw` and the other modules) writes its messages
 through `System.Logger`, the logging API of the JDK, and **configures
 nothing**. By default, `System.Logger` goes to `java.util.logging`; if your
 application uses SLF4J or Log4j, add their `System.Logger` bridge

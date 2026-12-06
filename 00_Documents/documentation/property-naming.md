@@ -6,7 +6,7 @@ How to name a new i18n property key in JSesh, or fix one you're touching.
 
 New labels go in `jseshLabels/src/main/resources/jsesh/resources/labels.properties`
 (and its per-locale siblings, `labels_xx.properties`). Don't add new labels to
-`jhotdrawfw`'s vendored JHotDraw bundles (`jhd/applicationframework/app/*.properties`)
+`jhdfw`'s vendored JHotDraw bundles (`jhd/applicationframework/app/*.properties`)
 — those are upstream JHotDraw's own generic-action files, only useful if you're adding a new **locale**, not a new **label**.
 
 `mdi8n.properties`, `demoI8n.properties` (in `qenherkhopeshefUtils`) and
