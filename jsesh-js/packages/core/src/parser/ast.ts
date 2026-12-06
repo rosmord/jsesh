@@ -252,6 +252,13 @@ export interface AstZone {
   list: AstTopItemList;
 }
 
+/// A margin note, `%inmargin[...](...)`.
+export interface AstMarginNote {
+  nodeType: "MarginNote";
+  options: AstOptionList;
+  list: AstTopItemList;
+}
+
 export type AstTopItem =
   | AstBasicItem
   | AstSuperscript
@@ -261,6 +268,7 @@ export type AstTopItem =
   | AstTab
   | AstHRule
   | AstZone
+  | AstMarginNote
   | AstRunningAnnotation;
 
 export interface AstTopItemList {

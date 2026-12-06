@@ -29,6 +29,7 @@ import {
   TopItemState,
   Zone,
   ZoneContent,
+  isTextBlock,
   ZONE_UNSET,
   zoneScaleFactor,
 } from "../model/model.js";
@@ -200,7 +201,7 @@ class SvgViewDrawer {
     // The content of a zone is drawn in the style it was laid out in (its sign height, its
     // cartouche lines...).
     const outerStyle = this.style;
-    if (v.model instanceof ZoneContent && v.model.parent instanceof Zone) {
+    if (v.model instanceof ZoneContent && isTextBlock(v.model.parent)) {
       this.style = zoneStyle(outerStyle, v.model.parent.parameters);
     }
     try {

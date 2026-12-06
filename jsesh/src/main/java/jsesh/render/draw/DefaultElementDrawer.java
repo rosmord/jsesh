@@ -25,6 +25,7 @@ import jsesh.render.style.JSeshStyle;
 import jsesh.render.style.ShadingMode;
 import jsesh.sharedvocabulary.KerningAxis;
 import jsesh.sharedvocabulary.RunningAnnotationKind;
+import jsesh.model.MarginNote;
 import jsesh.model.constants.LexicalSymbolsUtils;
 import jsesh.model.constants.ScriptCode;
 import jsesh.model.constants.SymbolCodes;
@@ -617,6 +618,21 @@ public class DefaultElementDrawer extends ElementDrawer {
                     0.0f));
             g.draw(new Rectangle2D.Double(0, 0, currentView.getWidth(), currentView.getHeight()));
         }
+    }
+
+    /// Nothing is drawn for a margin note itself, except its limits (for
+    /// editors).
+    @Override
+    public void visitMarginNote(MarginNote marginNote) {
+        if (!postfix || !isShowZoneLimits()) {
+            return;
+        }
+        JSeshStyle jseshStyle = getJSeshStyle();
+        double dash = jseshStyle.geometry().maxCadratHeight() / 6.0;
+        g.setColor(jseshStyle.painting().cursorColor());
+        g.setStroke(new BasicStroke((float) jseshStyle.geometry().fineLineWidth(), BasicStroke.CAP_BUTT,
+                BasicStroke.JOIN_MITER, 10.0f, new float[] { (float) dash, (float) dash }, 0.0f));
+        g.draw(new Rectangle2D.Double(0, 0, currentView.getWidth(), currentView.getHeight()));
     }
 
     /// Draws the rules between the lines (or columns) of a zone, over its

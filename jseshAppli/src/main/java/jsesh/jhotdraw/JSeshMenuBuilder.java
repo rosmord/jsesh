@@ -81,6 +81,7 @@ import jsesh.jhotdraw.actions.edit.FindCommandAction;
 import jsesh.jhotdraw.actions.text.EditGroupAction;
 import jsesh.jhotdraw.actions.text.EditZoneAction;
 import jsesh.jhotdraw.actions.text.ToggleCartoucheFillAction;
+import jsesh.jhotdraw.actions.text.InsertMarginNoteAction;
 import jsesh.jhotdraw.actions.text.InsertRunningAnnotationAction;
 import jsesh.jhotdraw.actions.text.InsertZoneWithOptionsAction;
 import jsesh.jhotdraw.actions.view.ToggleKerningMarksAction;
@@ -205,6 +206,7 @@ public class JSeshMenuBuilder extends DefaultMenuBuilder {
 
                 insertMenu.add(buildCartoucheMenu(app, view));
                 addToMenu(insertMenu, app, view, InsertZoneWithOptionsAction.ID);
+                addToMenu(insertMenu, app, view, InsertMarginNoteAction.ID);
                 insertMenu.add(buildPhilologicalMarkersMenu(app, view));
                 insertMenu.addSeparator();
 

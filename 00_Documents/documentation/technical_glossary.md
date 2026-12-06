@@ -28,7 +28,7 @@ is *not* when there is a trap. Entries are alphabetical inside each section.
   wrap in zone
 - [Text and model](#text-and-model): quadrat, hbox, inner group, ligature, insert,
   overwrite (overlay), stack, Unicode export, absolute group, philology, kerning, absolute tab, tab (tab stop, tab cell, tab
-  column), running annotation, retrograde writing, quadrat direction, zone, layout settings, unit, document header, scope, position, range,
+  column), running annotation, margin note, text block, retrograde writing, quadrat direction, zone, layout settings, unit, document header, scope, position, range,
   mark, caret granularity, alphabetic text, superscript, sign id
 - [Parsing and writing MdC](#parsing-and-writing-mdc): MdC, literal AST, model builder, lexer
 - [Signs and fonts](#signs-and-fonts): embedded sign, Gardiner code, phonetic code, shape
@@ -527,6 +527,18 @@ without loss; the old keys are also written for older versions of JSesh
 (`DocumentHeaderCodec.WRITE_LEGACY_KEYS`). The user's default preferences use the same
 format. The [embedded signs](#embedded-sign-text-specific-sign) are header properties too
 (`EmbeddedSignsHeaderCodec`), but they live in `MDCDocument`, not in the preferences.
+
+### margin note
+
+`%inmargin[...](...)` (`MarginNote`): a text (also called *marginalia*) written outside a line or column, anchored
+on a point of it. It is *out of flow*: no advance, ignored by wrapping and justification
+(`MarginNotePlacer`); lines only move apart when it doesn't fit between them. Not a
+*superscript* (`|text-`, a small text *in* the line), and not the page margins.
+
+### text block
+
+A top item holding a text of its own (`TextBlock`): a zone or a margin note. Its child is a
+`ZoneContent`, which is therefore *not* always the content of a zone.
 
 ---
 

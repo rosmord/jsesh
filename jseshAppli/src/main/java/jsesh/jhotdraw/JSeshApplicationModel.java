@@ -118,6 +118,7 @@ import jsesh.jhotdraw.actions.text.EditGroupAction;
 import jsesh.jhotdraw.actions.file.ExportEmbeddedSignsAction;
 import jsesh.jhotdraw.actions.text.EditZoneAction;
 import jsesh.jhotdraw.actions.text.ToggleCartoucheFillAction;
+import jsesh.jhotdraw.actions.text.InsertMarginNoteAction;
 import jsesh.jhotdraw.actions.text.InsertRunningAnnotationAction;
 import jsesh.jhotdraw.actions.text.InsertZoneWithOptionsAction;
 import jsesh.jhotdraw.actions.text.InsertElementAction;
@@ -393,6 +394,7 @@ public class JSeshApplicationModel extends DefaultApplicationModel implements JS
             map.put(AddEmbeddedSignAction.ID, new AddEmbeddedSignAction(a, v));
             map.put(ExportEmbeddedSignsAction.ID, new ExportEmbeddedSignsAction(a, v));
             map.put(InsertZoneWithOptionsAction.ID, new InsertZoneWithOptionsAction(a, v));
+            map.put(InsertMarginNoteAction.ID, new InsertMarginNoteAction(a, v));
             map.put(InsertRunningAnnotationAction.HAPLOGRAPHY_ID,
                     InsertRunningAnnotationAction.haplography(a, v));
             map.put(InsertRunningAnnotationAction.LACUNA_ID, InsertRunningAnnotationAction.lacuna(a, v));

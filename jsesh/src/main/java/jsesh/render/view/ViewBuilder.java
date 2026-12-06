@@ -12,7 +12,7 @@ import jsesh.model.ModelElement;
 import jsesh.model.ModelElementAdapter;
 import jsesh.model.Modifier;
 import jsesh.model.ModifiersList;
-import jsesh.model.Zone;
+import jsesh.model.TextBlock;
 import jsesh.model.ZoneContent;
 import jsesh.model.operations.ChildOperation;
 import jsesh.model.operations.Deletion;
@@ -154,8 +154,8 @@ public class ViewBuilder {
 
     /// Can [#updateZone] deal with an operation on a zone?
     private static boolean canUpdateZone(MDCView zoneView, ModelOperation operation) {
-        if (!(zoneView.getModel() instanceof Zone zone)
-                || operation.getElement() != zone
+        if (!(zoneView.getModel() instanceof TextBlock zone)
+                || operation.getElement() != zoneView.getModel()
                 || !(operation instanceof ChildOperation zoneOperation)
                 || zoneView.getNumberOfSubviews() != 1
                 || zoneView.getFirstSubView().getModel() != zone.getContent()) {

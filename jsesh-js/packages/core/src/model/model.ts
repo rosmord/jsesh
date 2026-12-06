@@ -78,6 +78,7 @@ export interface ModelElementVisitor<R = void> {
   visitRunningAnnotation(e: RunningAnnotation): R;
   visitZone(e: Zone): R;
   visitZoneContent(e: ZoneContent): R;
+  visitMarginNote(e: MarginNote): R;
 }
 
 /// A visitor whose methods all call [ModelElementAdapter.visitDefault]
@@ -166,6 +167,9 @@ export class ModelElementAdapter implements ModelElementVisitor<void> {
     this.visitDefault(e);
   }
   visitZoneContent(e: ZoneContent): void {
+    this.visitDefault(e);
+  }
+  visitMarginNote(e: MarginNote): void {
     this.visitDefault(e);
   }
 }
@@ -1849,6 +1853,74 @@ export class Zone extends TopItem {
   override followsQuadratDirection(): boolean {
     return false;
   }
+}
+
+/// The side of the line (or column) where a [MarginNote] is written.
+export type MarginNotePosition = "start" | "end";
+
+/// The settings of a [MarginNote] (port of `jsesh.model.MarginNoteParameters`): `scale` is in
+/// percent of the main text, `sep` in percent of the height of a quadrat of the main text.
+export interface MarginNoteParameters {
+  readonly position: MarginNotePosition;
+  readonly scale: number;
+  readonly sep: number;
+}
+
+export const DEFAULT_MARGIN_NOTE_PARAMETERS: MarginNoteParameters = { position: "start", scale: 50, sep: 10 };
+
+/// The options of a margin note which differ from the default, as written between brackets.
+export function marginNoteMdcOptions(p: MarginNoteParameters): string {
+  const options: string[] = [];
+  if (p.position !== DEFAULT_MARGIN_NOTE_PARAMETERS.position) options.push("pos=" + p.position);
+  if (p.scale !== DEFAULT_MARGIN_NOTE_PARAMETERS.scale) options.push("scale=" + p.scale);
+  if (p.sep !== DEFAULT_MARGIN_NOTE_PARAMETERS.sep) options.push("sep=" + p.sep);
+  return options.join(",");
+}
+
+/// A margin note, `%inmargin[options](content)`: written outside the line (or column), next
+/// to the point where it stands. Its only child is its [ZoneContent].
+export class MarginNote extends TopItem {
+  constructor(
+    public marginNoteParameters: MarginNoteParameters = DEFAULT_MARGIN_NOTE_PARAMETERS,
+    content: ZoneContent = new ZoneContent(),
+  ) {
+    super();
+    this.addChild(content);
+  }
+
+  accept<R>(v: ModelElementVisitor<R>): R {
+    return v.visitMarginNote(this);
+  }
+
+  get content(): ZoneContent {
+    return this.getChildAt(0) as ZoneContent;
+  }
+
+  /// The content is laid out as the one of a zone which only has a scale.
+  get parameters(): ZoneParameters {
+    return zoneParameters({ scale: this.marginNoteParameters.scale });
+  }
+
+  override containsOnlyOneSign(): boolean {
+    return false;
+  }
+
+  deepCopy(): MarginNote {
+    const copy = new MarginNote(this.marginNoteParameters, this.content.deepCopy());
+    this.copyStateTo(copy);
+    return copy;
+  }
+
+  override followsQuadratDirection(): boolean {
+    return false;
+  }
+}
+
+/// A top item which holds a text of its own.
+export type TextBlock = Zone | MarginNote;
+
+export function isTextBlock(e: unknown): e is TextBlock {
+  return e instanceof Zone || e instanceof MarginNote;
 }
 
 /// The content of a [Zone]: a text of its own, laid out in lines or columns.

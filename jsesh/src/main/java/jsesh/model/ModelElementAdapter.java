@@ -170,6 +170,10 @@ public class ModelElementAdapter implements ModelElementVisitor {
 		visitDefault(zone);
 	}
 
+	public void visitMarginNote(MarginNote marginNote) {
+		visitDefault(marginNote);
+	}
+
 	public void visitZoneContent(ZoneContent content) {
 		visitDefault(content);
 	}

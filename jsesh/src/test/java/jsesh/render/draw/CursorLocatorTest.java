@@ -76,6 +76,26 @@ class CursorLocatorTest {
     }
 
     @Test
+    void cursorIgnoresMarginNote() {
+        // Views: 0 A1, 1 margin note, 2 N5.
+        Line2D before = locate("A1-%inmargin(D21)-N5", new MDCPosition(1)).orElseThrow().lines().get(0);
+        Line2D after = locate("A1-%inmargin(D21)-N5", new MDCPosition(2)).orElseThrow().lines().get(0);
+        assertEquals(before.getX1(), after.getX1(), EPSILON);
+        assertEquals(before.getY1(), after.getY1(), EPSILON);
+    }
+
+    @Test
+    void clickInAMarginNoteEntersIt() {
+        editor.setMDCText("A1-%inmargin(D21)-N5");
+        MDCView marginNote = editor.getView().getSubView(1);
+        MDCPosition position = new TextGeometry(editor.getView(), editor.getJSeshStyle()).positionAt(
+                new java.awt.geom.Point2D.Double(marginNote.getPosition().x + marginNote.getWidth() / 4,
+                        marginNote.getPosition().y + marginNote.getHeight() / 2));
+        assertEquals(3, position.getPath().length);
+        assertEquals(1, position.getPath()[0]);
+    }
+
+    @Test
     void cursorInEmptyText() {
         Optional<CursorShape> location = locate("", new MDCPosition(0));
         assertTrue(location.isPresent());

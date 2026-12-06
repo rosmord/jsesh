@@ -43,6 +43,10 @@ import {
   AbsoluteTab,
   Tab,
   Zone,
+  MarginNote,
+  type MarginNoteParameters,
+  isTextBlock,
+  type TextBlock,
   ZoneContent,
   ZONE_UNSET,
   zoneFills,
@@ -219,7 +223,7 @@ class Layout {
   private readonly aux = new LayoutAux(this);
   /// The lengths given by their parents to the zones which fill their line, while they are laid
   /// out again (see [fillZone]): the outer length (frame included) along the lines of the parent.
-  private readonly forcedLengths = new Map<Zone, number>();
+  private readonly forcedLengths = new Map<TextBlock, number>();
   /// Builds the view of a model element and of its descendants with this layout, in its current
   /// state (see [setSubViewBuilder]).
   private subViewBuilder: ((element: ModelElement) => MDCView) | undefined;
@@ -259,7 +263,7 @@ class Layout {
   preLayoutHook(view: MDCView): void {
     if (view.model instanceof Cartouche) this.centerSigns = true;
     else if (view.model instanceof AbsoluteGroup) this.inAbsoluteGroup = true;
-    else if (view.model instanceof ZoneContent && view.model.parent instanceof Zone) {
+    else if (view.model instanceof ZoneContent && isTextBlock(view.model.parent)) {
       // The content of a zone, and everything in it, is laid out with the
       // zone's own settings, until postLayoutHook.
       const zone = view.model.parent;
@@ -1063,6 +1067,28 @@ class LayoutAux extends ModelElementAdapter {
     }
   }
 
+  /// A margin note is its content, scaled. Its place outside the line is given by the layout of
+  /// its parent (see [MarginNotePlacer]).
+  override visitMarginNote(marginNote: MarginNote): void {
+    const v = this.l.v;
+    const content = v.firstSubView;
+    let width = content.width;
+    let height = content.height;
+    if (marginNote.content.numberOfChildren === 0) {
+      // An empty margin note can be clicked into.
+      width = Math.max(width, this.l.s.geometry.maxCadratHeight);
+      height = Math.max(height, this.l.s.geometry.maxCadratHeight);
+    }
+    content.width = width;
+    content.height = height;
+    content.reScale(zoneScaleFactor(marginNote.parameters));
+    content.resetPos();
+    v.width = content.width;
+    v.height = content.height;
+    v.deltaBaseX = 0;
+    v.deltaBaseY = 0;
+  }
+
   /// The minimal space between a tab cell and the next tab stop, in a zone: its `tabgap`, or
   /// else the space between two quadrats.
   ///
@@ -1084,7 +1110,7 @@ class LayoutAux extends ModelElementAdapter {
         : new ColumnLayout(v, style, this.l.kerner());
     const runs = TextRun.layoutRuns(v, style.fonts, this.l.textMeasurer);
     const parentStyle = this.l.parentStyle;
-    if (v.model instanceof ZoneContent && v.model.parent instanceof Zone && parentStyle !== undefined) {
+    if (v.model instanceof ZoneContent && isTextBlock(v.model.parent) && parentStyle !== undefined) {
       topItemLayout.enableTabs(this.tabGap(v.model.parent.parameters, parentStyle, style));
     }
     // Lines are not stretched when their alignment is ignored; columns always keep their alignment.
@@ -1459,6 +1485,10 @@ class LineAccumulator {
     this.zoneArea.add(new Rect(view.position.x, view.position.y, view.width, view.height));
     this.views.push(view);
     this.columnEnd = view;
+  }
+
+  get lastView(): MDCView | undefined {
+    return this.views[this.views.length - 1];
   }
 
   /// Adds a view kerned with the previous one: they will be moved together when the zone is
@@ -2167,6 +2197,129 @@ interface PlacedLine {
   height: number;
 }
 
+/// A margin note of a line (see [MarginNotePlacer]).
+interface MarginNoteEntry {
+  view: MDCView;
+  /// The view it is anchored on, or undefined for the start of the line.
+  anchor: MDCView | undefined;
+  afterAnchor: boolean;
+  /// Its position across the line.
+  across: number;
+  /// Its position along the line, if it has no anchor.
+  lineStart: number;
+}
+
+/// Port of `MarginNotePlacer`: places the margin notes of the lines or columns of a text, which
+/// take no room in them. *Along* is the axis of the lines, *across* the other one.
+class MarginNotePlacer {
+  private readonly pending: MDCView[] = [];
+  private line: MarginNoteEntry[] = [];
+  private readonly placed: MarginNoteEntry[] = [];
+  private lastLineEnd = 0;
+  private marginNoteEnd = 0;
+
+  constructor(
+    private readonly vertical: boolean,
+    private readonly unit: number,
+  ) {}
+
+  add(view: MDCView): void {
+    this.pending.push(view);
+  }
+
+  get hasPending(): boolean {
+    return this.pending.length > 0;
+  }
+
+  anchor(anchor: MDCView | undefined, after = false): void {
+    for (const view of this.pending) {
+      this.line.push({ view, anchor, afterAnchor: after && anchor !== undefined, across: 0, lineStart: 0 });
+    }
+    this.pending.length = 0;
+  }
+
+  /// Places the margin notes of the current line across it, stacking those which would overlap,
+  /// and returns the room they need before and after the line.
+  arrange(start: number, end: number): { before: number; after: number } {
+    let before = 0;
+    let after = 0;
+    const done: MarginNoteEntry[] = [];
+    for (const e of this.line) {
+      const p = parametersOf(e.view);
+      const first = p.position === "start";
+      const sep = p.sep * this.unit;
+      const size = this.acrossSize(e.view);
+      const along = this.along(e, 0);
+      let edge = first ? start : end;
+      for (const other of done) {
+        if (parametersOf(other.view).position !== p.position) continue;
+        const otherAlong = this.along(other, 0);
+        if (along < otherAlong + this.length(other.view) && otherAlong < along + this.length(e.view)) {
+          edge = first ? Math.min(edge, other.across) : Math.max(edge, other.across + this.acrossSize(other.view));
+        }
+      }
+      if (first) {
+        e.across = edge - sep - size;
+        before = Math.max(before, start - e.across);
+      } else {
+        e.across = edge + sep;
+        after = Math.max(after, e.across + size - end);
+      }
+      done.push(e);
+    }
+    return { before, after };
+  }
+
+  /// Where the current line must start, across the lines.
+  lineStart(start: number, before: number, pageStart: number): number {
+    let result = Math.max(start, this.marginNoteEnd);
+    if (before > 0) result = Math.max(result, Math.max(this.lastLineEnd, this.marginNoteEnd, pageStart) + before);
+    return result;
+  }
+
+  commit(start: number, size: number, after: number, offset: number, alongOffset: number): void {
+    this.lastLineEnd = start + size;
+    if (after > 0) this.marginNoteEnd = Math.max(this.marginNoteEnd, this.lastLineEnd + after);
+    for (const e of this.line) {
+      e.across += offset;
+      e.lineStart = alongOffset;
+      this.placed.push(e);
+    }
+    this.line = [];
+  }
+
+  /// Sets the final positions, once the elements of the lines are at their own.
+  finish(documentArea: Rect): void {
+    for (const e of this.placed) {
+      const along = this.along(e, e.lineStart);
+      const x = this.vertical ? e.across : along;
+      const y = this.vertical ? along : e.across;
+      e.view.position = { x, y };
+      documentArea.add(new Rect(x, y, e.view.width, e.view.height));
+    }
+    this.placed.length = 0;
+  }
+
+  private along(e: MarginNoteEntry, defaultValue: number): number {
+    const a = e.anchor;
+    if (a === undefined) return defaultValue;
+    const result = this.vertical ? a.position.y - a.deltaBaseY : a.position.x - a.deltaBaseX;
+    return e.afterAnchor ? result + this.length(a) : result;
+  }
+
+  private length(v: MDCView): number {
+    return this.vertical ? v.height : v.width;
+  }
+
+  private acrossSize(v: MDCView): number {
+    return this.vertical ? v.width : v.height;
+  }
+}
+
+function parametersOf(view: MDCView): MarginNoteParameters {
+  return (view.model as MarginNote).marginNoteParameters;
+}
+
 class LineLayout extends ModelElementAdapter implements TopItemLayout {
   readonly documentArea = new Rect();
   private zone: LineAccumulator = new LineAccumulator(0, 0);
@@ -2186,6 +2339,7 @@ class LineLayout extends ModelElementAdapter implements TopItemLayout {
   private zoneOriginPosition: Point = { x: 0, y: 0 };
   private readonly currentTextDirection: TextDirection;
   private subView!: MDCView;
+  private marginNote!: MarginNotePlacer;
   /// True for the first line of a page, which gets the top margin.
   private addTopMargin = true;
   /// The page of the last line placed, when the text is paginated.
@@ -2226,6 +2380,12 @@ class LineLayout extends ModelElementAdapter implements TopItemLayout {
   }
 
   layoutElement(subView: MDCView): void {
+    if (subView.model instanceof MarginNote) {
+      // Out of the line.
+      subView.position = { x: 0, y: 0 };
+      this.marginNote.add(subView);
+      return;
+    }
     this.subView = subView;
     this.fillLayout?.prepare(subView);
     subView.position = { x: 0, y: 0 };
@@ -2263,6 +2423,7 @@ class LineLayout extends ModelElementAdapter implements TopItemLayout {
   /// Adds the characters `from` to `to - 1` of a run to the current line.
   private placeRunPart(run: TextRun, views: MDCView[], from: number, to: number, mirrored: boolean): void {
     this.zone.addRun(views.slice(from, to), run.layoutOffsets(mirrored, from, to));
+    this.marginNote.anchor(views[from]);
     const width = run.partWidth(from, to);
     if (width !== 0) this.zone.moveCurrentPoint(width + this.style.geometry.smallSkip, 0);
   }
@@ -2308,12 +2469,16 @@ class LineLayout extends ModelElementAdapter implements TopItemLayout {
 
   endLayout(): void {
     const g = this.style.geometry;
-    if (!this.zone.isEmpty()) this.flushZone();
+    if (!this.zone.isEmpty() || this.marginNote.hasPending) {
+      this.marginNote.anchor(this.zone.lastView, true);
+      this.flushZone();
+    }
     this.endLogicalLine(this.previousAlignment);
     this.fitRules();
     this.layoutTabs();
     this.fillZones();
     if (!this.style.options.ignoreLineAlignment) this.alignLines();
+    this.marginNote.finish(this.documentArea);
     if (isPaginated(g.page)) {
       // The view covers all the pages.
       this.documentArea.add(new Rect(0, 0, g.page.pageWidth, this.pageIndex * pageStride(g.page) + g.page.pageHeight));
@@ -2501,6 +2666,7 @@ class LineLayout extends ModelElementAdapter implements TopItemLayout {
     this.wrappedLogicalLine = false;
     this.previousAlignment = "START";
     this.pageIndex = 0;
+    this.marginNote = new MarginNotePlacer(false, percentUnit(this.style.geometry));
     this.lineExtents.length = 0;
     this.addTopMargin = true;
     this.documentView.reset();
@@ -2515,16 +2681,24 @@ class LineLayout extends ModelElementAdapter implements TopItemLayout {
 
   /// Moves the current line to the top of the next page if it doesn't fit in the current one.
   /// A line which is alone on its page stays, however tall (`LineLayout.avoidPageBottom`).
-  private avoidPageBottom(marginy: number): void {
+  private avoidPageBottom(marginy: number, after: number): void {
     const page = this.style.geometry.page;
     const pageTop = this.pageIndex * pageStride(page);
     const top = this.zoneOriginPosition.y + marginy;
-    const bottom = top + this.zone.height;
+    const bottom = top + this.zone.height + Math.max(0, after - page.marginBottom);
     const limit = pageTop + page.pageHeight - page.marginBottom;
     if (bottom > limit && top > pageTop + page.marginTop + 1e-3) {
       this.pageIndex++;
       this.zoneOriginPosition.y = this.pageIndex * pageStride(page) + page.marginTop - marginy;
     }
+  }
+
+  /// Moves the current line down if its margin notes need more room.
+  private makeRoomForMarginNote(marginy: number, before: number): void {
+    const page = this.style.geometry.page;
+    const pageTop = isPaginated(page) ? this.pageIndex * pageStride(page) : 0;
+    const top = this.zoneOriginPosition.y + marginy;
+    this.zoneOriginPosition.y += this.marginNote.lineStart(top, before, pageTop) - top;
   }
 
   /// Adds the current zone to the page. `textLine`: is the zone a line of
@@ -2537,7 +2711,16 @@ class LineLayout extends ModelElementAdapter implements TopItemLayout {
     const marginy = this.addTopMargin ? g.topMargin : 0;
     const minx = this.zone.minX;
     const miny = this.zone.minY;
-    if (textLine && isPaginated(g.page)) this.avoidPageBottom(marginy);
+    let overhang = { before: 0, after: 0 };
+    if (textLine) {
+      overhang = this.marginNote.arrange(miny, miny + this.zone.height);
+      this.makeRoomForMarginNote(marginy, overhang.before);
+      if (isPaginated(g.page)) {
+        const page = this.pageIndex;
+        this.avoidPageBottom(marginy, overhang.after);
+        if (page !== this.pageIndex) this.makeRoomForMarginNote(marginy, overhang.before);
+      }
+    }
     this.zoneOriginPosition.y = this.zoneOriginPosition.y + marginy - miny;
     this.zoneOriginPosition.x = marginx - minx;
     this.zone.translateBy(this.zoneOriginPosition);
@@ -2545,7 +2728,17 @@ class LineLayout extends ModelElementAdapter implements TopItemLayout {
       new Rect(this.zoneOriginPosition.x + minx, this.zoneOriginPosition.y + miny, this.zone.width, this.zone.height),
     );
     if (textLine) {
-      this.lineExtents.push([this.zoneOriginPosition.y + miny, this.zoneOriginPosition.y + miny + this.zone.height]);
+      this.lineExtents.push([
+        this.zoneOriginPosition.y + miny - overhang.before,
+        this.zoneOriginPosition.y + miny + this.zone.height + overhang.after,
+      ]);
+      this.marginNote.commit(
+        this.zoneOriginPosition.y + miny,
+        this.zone.height,
+        overhang.after,
+        this.zoneOriginPosition.y,
+        marginx,
+      );
       this.currentLogicalLine.push({ line: this.zone, top: this.zoneOriginPosition.y + miny, height: this.zone.height });
     }
   }
@@ -2557,6 +2750,7 @@ class LineLayout extends ModelElementAdapter implements TopItemLayout {
     let verticalSkip = this.zone.height + this.zone.minY + g.lineSkip;
     if (b.spacing !== 100) verticalSkip = (verticalSkip * b.spacing) / 100;
     this.zone.add(this.subView);
+    this.marginNote.anchor(this.subView);
     this.flushZone();
     this.endLogicalLine(b.alignment);
     this.previousAlignment = b.alignment;
@@ -2569,7 +2763,12 @@ class LineLayout extends ModelElementAdapter implements TopItemLayout {
     const g = this.style.geometry;
     const dh = this.zone.height;
     // Paginated: the (empty) view of the break is placed at the end of its line.
-    if (isPaginated(g.page)) this.zone.add(this.subView);
+    if (isPaginated(g.page)) {
+      this.zone.add(this.subView);
+      this.marginNote.anchor(this.subView);
+    } else {
+      this.marginNote.anchor(this.zone.lastView, true);
+    }
     this.flushZone();
     this.endLogicalLine(b.alignment);
     this.previousAlignment = b.alignment;
@@ -2629,7 +2828,10 @@ class LineLayout extends ModelElementAdapter implements TopItemLayout {
     ) {
       this.wrapLine();
     }
-    if (this.kerning.add(this.zone, this.subView)) this.zone.moveCurrentPoint(dx, 0);
+    const advance = this.kerning.add(this.zone, this.subView);
+    // A kerning operator is not an anchor.
+    if (kerningOf(this.subView) === undefined) this.marginNote.anchor(this.subView);
+    if (advance) this.zone.moveCurrentPoint(dx, 0);
   }
 }
 
@@ -2641,6 +2843,7 @@ class ColumnLayout extends ModelElementAdapter implements TopItemLayout {
   private style: JSeshStyle;
   private readonly currentTextDirection: TextDirection;
   private subView!: MDCView;
+  private marginNote!: MarginNotePlacer;
   /// In columns, only `%vkern` is meaningful.
   private readonly kerning: TopLevelKerning;
   /// The horizontal extent (left, right) of each column, for the separators.
@@ -2685,6 +2888,12 @@ class ColumnLayout extends ModelElementAdapter implements TopItemLayout {
   }
 
   layoutElement(subView: MDCView): void {
+    if (subView.model instanceof MarginNote) {
+      // Out of the column.
+      subView.position = { x: 0, y: 0 };
+      this.marginNote.add(subView);
+      return;
+    }
     this.subView = subView;
     this.fillLayout?.prepare(subView);
     subView.model.accept(this);
@@ -2701,14 +2910,19 @@ class ColumnLayout extends ModelElementAdapter implements TopItemLayout {
       height = Math.max(height, v.height);
     }
     this.zone.addRun(views, run.layoutOffsets(mirrored));
+    this.marginNote.anchor(views[0]);
     if (height !== 0) this.zone.moveCurrentPoint(0, height + this.style.geometry.columnQuadratSkip);
   }
 
   endLayout(): void {
-    if (!this.zone.isEmpty()) this.flushZone(this.previousAlignment);
+    if (!this.zone.isEmpty() || this.marginNote.hasPending) {
+      this.marginNote.anchor(this.zone.lastView, true);
+      this.flushZone(this.previousAlignment);
+    }
     this.layoutTabs();
     this.fillZones();
     this.alignColumns();
+    this.marginNote.finish(this.documentArea);
     this.documentArea.addPoint(
       documentRight(this.style.geometry, this.documentArea.maxX, this.currentTextDirection),
       this.documentArea.minY,
@@ -2725,6 +2939,7 @@ class ColumnLayout extends ModelElementAdapter implements TopItemLayout {
     this.alignments.length = 0;
     this.tabbedColumns.clear();
     this.previousAlignment = "START";
+    this.marginNote = new MarginNotePlacer(true, percentUnit(this.style.geometry));
     this.documentView.reset();
     this.style = withStyle(this.style, { options: { textOrientation: "VERTICAL" } });
     this.documentView.direction = this.currentTextDirection;
@@ -2814,11 +3029,20 @@ class ColumnLayout extends ModelElementAdapter implements TopItemLayout {
   }
 
   private flushZone(alignment: LineAlignment): void {
+    const overhang = this.marginNote.arrange(this.zone.minX, this.zone.minX + this.zone.width);
+    this.zoneStart.x = this.marginNote.lineStart(this.zoneStart.x, overhang.before, 0);
     // The zone's top left is normally 0,0, unless it's higher than expected.
     this.zoneStart.y += -this.zone.minY;
     this.zoneStart.x += -this.zone.minX;
     this.zone.translateBy(this.zoneStart);
-    this.columnExtents.push([this.zoneStart.x, this.zoneStart.x + this.zone.width]);
+    this.columnExtents.push([this.zoneStart.x - overhang.before, this.zoneStart.x + this.zone.width + overhang.after]);
+    this.marginNote.commit(
+      this.zoneStart.x + this.zone.minX,
+      this.zone.width,
+      overhang.after,
+      this.zoneStart.x,
+      this.zoneStart.y,
+    );
     this.placedColumns.push({
       column: this.zone,
       top: this.zoneStart.y + this.style.geometry.topMargin,
@@ -2840,6 +3064,7 @@ class ColumnLayout extends ModelElementAdapter implements TopItemLayout {
     this.subView.height = 0.1;
     this.subView.width = this.style.geometry.maxCadratWidth;
     this.zone.addColumnEnd(this.subView);
+    this.marginNote.anchor(this.subView);
     this.flushZone(alignment);
     this.previousAlignment = alignment;
     this.zoneStart.x += this.zone.width + this.style.geometry.columnSkip;
@@ -2863,7 +3088,9 @@ class ColumnLayout extends ModelElementAdapter implements TopItemLayout {
   }
 
   override visitDefault(_t: ModelElement): void {
-    if (!this.kerning.add(this.zone, this.subView)) return;
+    const advance = this.kerning.add(this.zone, this.subView);
+    if (kerningOf(this.subView) === undefined) this.marginNote.anchor(this.subView);
+    if (!advance) return;
     // A view which fills has no height yet (a running annotation), but takes its gap.
     if (this.subView.height !== 0 || this.subView.isFilling) {
       this.zone.moveCurrentPoint(0, this.subView.height + this.style.geometry.columnQuadratSkip);

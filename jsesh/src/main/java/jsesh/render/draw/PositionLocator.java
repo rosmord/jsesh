@@ -12,6 +12,7 @@ import java.awt.geom.Rectangle2D;
 import java.util.Optional;
 import java.util.OptionalInt;
 
+import jsesh.model.MarginNote;
 import jsesh.model.AlphabeticCharacter;
 import jsesh.model.CaretGranularity;
 import jsesh.model.ItemSequence;
@@ -91,8 +92,21 @@ final class PositionLocator {
         OptionalInt inColumn = nested || orientation.isHorizontal()
                 ? OptionalInt.empty()
                 : columnGap(sequence, local);
+        // Margin notes are out of the lines: first, those under the point.
+        for (int i = 0; i < count; i++) {
+            if (sequence.subView(i).getModel() instanceof MarginNote
+                    && sequence.childBounds(i).contains(local)) {
+                Optional<PlacedView> inner = sequence.child(i).flatMap(item -> scopeAt(item, rootPoint));
+                if (inner.isPresent()) {
+                    return locateIn(inner.get(), rootPoint);
+                }
+            }
+        }
         for (int i = 0; i < count; i++) {
             MDCView subv = sequence.subView(i);
+            if (subv.getModel() instanceof MarginNote) {
+                continue;
+            }
             Rectangle2D bounds = sequence.childBounds(i);
             double x = bounds.getMinX();
             double y = bounds.getMinY();
@@ -153,14 +167,17 @@ final class PositionLocator {
             double maxX = -Double.MAX_VALUE;
             // The column ends on a break, which is not part of its content.
             while (end < count && !sequence.model().getChildAt(end).isBreak()) {
-                Rectangle2D b = sequence.childBounds(end);
-                minX = Math.min(minX, b.getMinX());
-                maxX = Math.max(maxX, b.getMinX() + sequence.subView(end).getWidth() + skip);
+                if (!(sequence.subView(end).getModel() instanceof MarginNote)) {
+                    Rectangle2D b = sequence.childBounds(end);
+                    minX = Math.min(minX, b.getMinX());
+                    maxX = Math.max(maxX, b.getMinX() + sequence.subView(end).getWidth() + skip);
+                }
                 end++;
             }
             if (end > start && local.getX() >= minX && local.getX() < maxX) {
                 for (int j = start; j < end; j++) {
-                    if (sequence.childBounds(j).getMinY() > local.getY()) {
+                    if (!(sequence.subView(j).getModel() instanceof MarginNote)
+                            && sequence.childBounds(j).getMinY() > local.getY()) {
                         return OptionalInt.of(j);
                     }
                 }

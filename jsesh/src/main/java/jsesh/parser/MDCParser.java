@@ -33,6 +33,7 @@ import static jsesh.parser.lexer.symbols.MdcSymbolCode.INSERT;
 import static jsesh.parser.lexer.symbols.MdcSymbolCode.STACK;
 import static jsesh.parser.lexer.symbols.MdcSymbolCode.INTEGER;
 import static jsesh.parser.lexer.symbols.MdcSymbolCode.LACUNA;
+import static jsesh.parser.lexer.symbols.MdcSymbolCode.MARGIN_NOTE;
 import static jsesh.parser.lexer.symbols.MdcSymbolCode.LIG_AFTER;
 import static jsesh.parser.lexer.symbols.MdcSymbolCode.LIG_BEFORE;
 import static jsesh.parser.lexer.symbols.MdcSymbolCode.LPAREN;
@@ -77,6 +78,7 @@ import jsesh.parser.ast.AstLigature;
 import jsesh.parser.ast.AstLineBreak;
 import jsesh.parser.ast.AstModifier;
 import jsesh.parser.ast.AstModifierList;
+import jsesh.parser.ast.AstMarginNote;
 import jsesh.parser.ast.AstOption;
 import jsesh.parser.ast.AstOptionList;
 import jsesh.parser.ast.AstOverwrite;
@@ -269,6 +271,7 @@ public class MDCParser {
      *           | LINEEND optionList? | PAGEEND optionList? | TABSTOP
      *           | HRULE | zone | TAB optionList?
      *           | (HAPLOGRAPHY | LACUNA) optionList?
+     *           | MARGIN_NOTE optionList? '(' topitems ')'
      * </pre>
      * 
      * The final optSeparator is the one consumed by the last loop iteration,
@@ -326,6 +329,9 @@ public class MDCParser {
                 }
                 case ZONE:
                     item = parseZone();
+                    break;
+                case MARGIN_NOTE:
+                    item = parseMarginNote();
                     break;
                 case TAB:
                     advance();
@@ -399,6 +405,18 @@ public class MDCParser {
         List<AstTopItem> items = parseTopItems();
         expect(RPAREN, "')'");
         return new AstZone(options, items);
+    }
+
+    /// ```
+    /// marginNote ::= MARGIN_NOTE optionList? '(' topitems ')'
+    /// ```
+    private AstMarginNote parseMarginNote() throws MDCSyntaxError {
+        expect(MARGIN_NOTE, "marginNote");
+        AstOptionList options = parseOptOptionList();
+        expect(LPAREN, "'('");
+        List<AstTopItem> items = parseTopItems();
+        expect(RPAREN, "')'");
+        return new AstMarginNote(options, items);
     }
 
     /// An option list if there is one here, else an empty one.

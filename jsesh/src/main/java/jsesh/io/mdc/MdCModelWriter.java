@@ -57,6 +57,8 @@ import jsesh.model.Tab;
 import jsesh.model.TopItem;
 import jsesh.model.HieroglyphicText;
 import jsesh.model.TopItemState;
+import jsesh.model.MarginNote;
+import jsesh.model.TextBlock;
 import jsesh.model.Zone;
 import jsesh.model.ZoneContent;
 import jsesh.model.ZoneParameters;
@@ -522,7 +524,7 @@ public class MdCModelWriter {
 				// For reasons of compatibility with HieroTeX, we close all
 				// toggles at line or page breaks. A zone has no state of its
 				// own (its content has), so toggles are closed before it too.
-				if (sub instanceof LineBreak || sub instanceof PageBreak || sub instanceof Zone)
+				if (sub instanceof LineBreak || sub instanceof PageBreak || sub instanceof TextBlock)
 					newState = new TopItemState();
 
 				redCloser = fixToggles(state, newState, redCloser);
@@ -654,6 +656,20 @@ public class MdCModelWriter {
 			}
 			write("(");
 			zone.getContent().accept(this);
+			write(")");
+			wantsMinus = true;
+		}
+
+		/// Writes `%inmargin[options](content)`.
+		@Override
+		public void visitMarginNote(MarginNote marginNote) {
+			String options = marginNote.getMarginNoteParameters().toMdcOptions();
+			write("%inmargin");
+			if (!options.isEmpty()) {
+				write("[" + options + "]");
+			}
+			write("(");
+			marginNote.getContent().accept(this);
 			write(")");
 			wantsMinus = true;
 		}

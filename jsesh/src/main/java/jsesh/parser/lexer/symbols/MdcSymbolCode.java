@@ -18,6 +18,7 @@ public enum MdcSymbolCode {
     ABSOLUTE_TAB,
     HRULE,
     ZONE,
+    MARGIN_NOTE,
     TAB,
     QUADRAT,
     INSERT,

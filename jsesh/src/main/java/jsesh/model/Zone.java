@@ -16,7 +16,7 @@ package jsesh.model;
 ///
 /// The whole text plays the role of the outermost zone; its settings are
 /// the document preferences.
-public class Zone extends TopItem {
+public class Zone extends TopItem implements TextBlock {
 
     private static final long serialVersionUID = -2717062434583104163L;
 
@@ -34,10 +34,12 @@ public class Zone extends TopItem {
         addChildAt(0, content);
     }
 
+    @Override
     public ZoneContent getContent() {
         return (ZoneContent) getChildAt(0);
     }
 
+    @Override
     public ZoneParameters getParameters() {
         return parameters;
     }

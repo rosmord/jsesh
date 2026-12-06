@@ -103,6 +103,9 @@ import jsesh.model.Superscript;
 import jsesh.model.TopItem;
 import jsesh.model.HieroglyphicText;
 import jsesh.model.TextScope;
+import jsesh.model.MarginNote;
+import jsesh.model.MarginNoteParameters;
+import jsesh.model.TextBlock;
 import jsesh.model.Zone;
 import jsesh.model.ZoneContent;
 import jsesh.model.ZoneParameters;
@@ -323,6 +326,34 @@ public class JMDCEditorWorkflow implements MDCCaretChangeListener {
         int[] path = Arrays.copyOf(zonePath, zonePath.length + 2);
         path[zonePath.length] = 0;
         path[zonePath.length + 1] = content.size();
+        caret.setInsertPosition(MDCPosition.of(path));
+        clearSeparator();
+        return true;
+    }
+
+    /// Puts the selection in a new margin note, or inserts an empty one if
+    /// nothing is selected. The cursor is then placed at the end of its
+    /// content.
+    ///
+    /// Margin notes can't be placed in a cartouche: there, nothing is done.
+    ///
+    /// @param parameters the settings of the new margin note.
+    /// @return true if the margin note was created.
+    public boolean addMarginNote(MarginNoteParameters parameters) {
+        EditingScope scope = scope();
+        MDCPosition minPos = caret.getLocalMinPosition();
+        MDCPosition maxPos = caret.getLocalMaxPosition();
+        List<TopItem> content = getSelection();
+        MarginNote marginNote = new MarginNote(parameters, new ZoneContent(content));
+        if (!scope.accepts(List.of(marginNote))) {
+            return false;
+        }
+        clearMark();
+        scope.replaceElement(minPos, maxPos, marginNote);
+        int[] blockPath = scope.toTextPosition(minPos).getPath();
+        int[] path = Arrays.copyOf(blockPath, blockPath.length + 2);
+        path[blockPath.length] = 0;
+        path[blockPath.length + 1] = content.size();
         caret.setInsertPosition(MDCPosition.of(path));
         clearSeparator();
         return true;
@@ -2714,7 +2745,7 @@ public class JMDCEditorWorkflow implements MDCCaretChangeListener {
     private TextScope innermostZoneContentScope() {
         HieroglyphicText text = caret.getModel();
         TextScope contentScope = TextScope.containing(text, caret.getInsertExactPosition());
-        while (!(contentScope.resolve(text) instanceof ZoneContent)) {
+        while (!(contentScope.resolve(text) instanceof ZoneContent content && content.getParent() instanceof Zone)) {
             contentScope = contentScope.enclosing(text);
         }
         return contentScope;
@@ -2807,8 +2838,8 @@ public class JMDCEditorWorkflow implements MDCCaretChangeListener {
     /// the state of the items it contains.
     private static void forEachItemInZones(TopItem item, Consumer<TopItem> action) {
         action.accept(item);
-        if (item instanceof Zone zone) {
-            ZoneContent content = zone.getContent();
+        if (item instanceof TextBlock block) {
+            ZoneContent content = block.getContent();
             for (int i = 0; i < content.getNumberOfChildren(); i++) {
                 forEachItemInZones(content.getItemAt(i), action);
             }

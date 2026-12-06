@@ -243,6 +243,11 @@ public class ModelElementDeepAdapter implements ModelElementVisitor {
 		visitTopItem(zone);
 	}
 
+	@Override
+	public void visitMarginNote(MarginNote marginNote) {
+		visitTopItem(marginNote);
+	}
+
         @Override
 	public void visitZoneContent(ZoneContent content) {
 		visitDefault(content);

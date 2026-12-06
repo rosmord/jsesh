@@ -12,6 +12,7 @@ export enum MdcSymbolCode {
   TAB = "TAB",
   HRULE = "HRULE",
   ZONE = "ZONE",
+  MARGIN_NOTE = "MARGIN_NOTE",
   QUADRAT = "QUADRAT",
   INSERT = "INSERT",
   STACK = "STACK",

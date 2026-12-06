@@ -34,6 +34,7 @@ import type {
   AstSubCadrat,
   AstTopItem,
   AstZone,
+  AstMarginNote,
   CartouchePart,
   CartoucheType,
   InsertDirection,
@@ -270,6 +271,9 @@ export class MdcParser {
         case S.ZONE:
           item = this.parseZone();
           break;
+        case S.MARGIN_NOTE:
+          item = this.parseMarginNote();
+          break;
         case S.TAB:
           this.advance();
           item = { nodeType: "Tab", options: this.parseOptOptionList() };
@@ -323,6 +327,17 @@ export class MdcParser {
     const items = this.parseTopItems();
     this.expect(S.RPAREN, "')'");
     return { nodeType: "Zone", options, list: { nodeType: "TopItemList", items } };
+  }
+
+  /// `marginNote ::= MARGIN_NOTE optionList? '(' topitems ')'`
+  private parseMarginNote(): AstMarginNote {
+    this.expect(S.MARGIN_NOTE, "marginNote");
+    let options: AstOptionList = { nodeType: "OptionList", options: [] };
+    if (this.at(S.OPEN_BRACE)) options = this.parseOptionList();
+    this.expect(S.LPAREN, "'('");
+    const items = this.parseTopItems();
+    this.expect(S.RPAREN, "')'");
+    return { nodeType: "MarginNote", options, list: { nodeType: "TopItemList", items } };
   }
 
   /// ```

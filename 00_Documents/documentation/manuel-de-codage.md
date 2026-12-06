@@ -515,6 +515,22 @@ Both cartouches end up as wide as the larger one, and the signs of the shorter a
 - The cartouche must be the only thing in its quadrat: `<-ra->*A1` is never stretched. In lines whose alignment is ignored (main text when the editor wraps lines to its window), it keeps its natural width.
 - The option exists in the modern and in the old form of the cartouche (`<-...->`, `<1-...-0>`...), not in the other places where `[...]` already means something (philology brackets `[[`, `[{`...).
 
+### 10.5. Margin notes
+
+`%inmargin[options](content)` writes a text outside the line (or column), next to the point where it stands: `A1-%inmargin(+lAn example text+s)-B1`.
+
+| Option | Values | Default | Meaning |
+|---|---|---|---|
+| `pos` | `start`, `end` | `start` | `start`: above a line; in columns, on the side where the columns start (left when writing left to right). `end`: the other side. |
+| `scale` | integer | 50 | Size of the text, in percent of the main text. |
+| `sep` | integer | 10 | Distance to the line, in percent of the height of a quadrat. |
+
+- A margin note takes no room in its line: it is not counted for wrapping, alignment or justification. It is anchored on the element which follows it (or on the end of its line).
+- The space between lines (or columns) is a minimum: they are only moved apart if the margin notes between them don't fit. The page or document margins are used first.
+- Margin notes of the same side which would overlap are stacked.
+- Its text doesn't wrap; use a zone with a `width` inside it for that.
+- The content inherits the orientation and direction of the text, and may contain anything a zone does.
+
 ## 11. Forms accepted without effect
 
 These forms are not legacy, but they do nothing yet.

@@ -9,6 +9,7 @@ import java.awt.geom.Rectangle2D;
 import java.util.Map;
 
 import jsesh.document.caret.MDCCaret;
+import jsesh.model.TextBlock;
 import jsesh.model.Cadrat;
 import jsesh.model.HieroglyphicText;
 import jsesh.model.MDCPosition;
@@ -379,9 +380,9 @@ public class ViewDrawer {
         // The content of a zone is drawn in the context it was laid out in
         // (its sign height, its cartouche lines...).
         JSeshRenderContext outerContext = null;
-        if (v.getModel() instanceof ZoneContent content && content.getParent() instanceof Zone zone) {
+        if (v.getModel() instanceof ZoneContent content && content.getParent() instanceof TextBlock block) {
             outerContext = renderContext;
-            renderContext = renderContext.forZone(zone.getParameters());
+            renderContext = renderContext.forZone(block.getParameters());
             jseshStyles = renderContext.jseshStyle();
             elementDrawer.setRenderContext(renderContext);
         }

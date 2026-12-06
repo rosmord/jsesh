@@ -141,6 +141,11 @@ public class AstVisitorAdapter implements AstVisitor {
     }
 
     @Override
+    public void visitMarginNote(AstMarginNote node) {
+        visitDefault(node);
+    }
+
+    @Override
     public void visitModifierList(AstModifierList node) {
         visitDefault(node);
     }

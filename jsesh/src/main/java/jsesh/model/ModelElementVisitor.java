@@ -32,6 +32,7 @@ public interface ModelElementVisitor {
 	void visitAbsoluteGroup(AbsoluteGroup g);
 	void visitZone(Zone zone);
 	void visitZoneContent(ZoneContent content);
+	void visitMarginNote(MarginNote marginNote);
 	void visitComplexLigature(ComplexLigature ligature);
 	void visitInsert(Insert insert);
 

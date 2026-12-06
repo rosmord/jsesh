@@ -6,6 +6,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
+import jsesh.model.MarginNote;
 import jsesh.model.AlphabeticCharacter;
 import jsesh.model.MDCPosition;
 import jsesh.model.ModelElement;
@@ -89,10 +90,24 @@ final class CursorLocator {
                     : new Line2D.Double(0, 0, geometry.maxCadratWidth(), 0);
             return Optional.of(new CursorShape(List.of(line), true));
         }
+        // Margin notes are out of the lines: the cursor is placed according to
+        // the other items.
         int before = gap - 1;
+        while (before >= 0 && text.subView(before).getModel() instanceof MarginNote) {
+            before--;
+        }
         int after = gap;
-        boolean hasBefore = gap > 0;
-        boolean hasAfter = gap < n;
+        while (after < n && text.subView(after).getModel() instanceof MarginNote) {
+            after++;
+        }
+        boolean hasBefore = before >= 0;
+        boolean hasAfter = after < n;
+        if (!hasBefore && !hasAfter) {
+            Line2D line = orientation(text.view()).isHorizontal()
+                    ? new Line2D.Double(0, 0, 0, geometry.maxCadratHeight())
+                    : new Line2D.Double(0, 0, geometry.maxCadratWidth(), 0);
+            return Optional.of(new CursorShape(List.of(line), true));
+        }
 
         // A cursor stands between two views: draw it at the end of the previous
         // one, or at the start of the next one.

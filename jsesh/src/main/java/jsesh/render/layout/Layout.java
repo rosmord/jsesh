@@ -38,6 +38,8 @@ import jsesh.model.Kerning;
 import jsesh.model.HorizontalListElement;
 import jsesh.model.Ligature;
 import jsesh.model.LineBreak;
+import jsesh.model.MarginNote;
+import jsesh.model.TextBlock;
 import jsesh.model.MdcComment;
 import jsesh.model.ModelElement;
 import jsesh.model.ModelElementAdapter;
@@ -194,20 +196,20 @@ public class Layout {
 		} else if (view.getModel() instanceof AbsoluteGroup) {
 			inAbsoluteGroup = true;
 		} else if (view.getModel() instanceof ZoneContent content
-				&& content.getParent() instanceof Zone zone) {
+				&& content.getParent() instanceof TextBlock block) {
 			// The content of a zone, and everything in it, is laid out with the
 			// zone's own settings, until postLayoutHook.
 			savedZoneStates.push(new SavedZoneState(renderContext, currentTextOrientation, currentTextDirection));
-			Double forced = forcedLengths.get(zone);
+			Double forced = forcedLengths.get(block);
 			if (forced == null) {
-				renderContext = zoneRenderContext(renderContext, zone.getParameters());
+				renderContext = zoneRenderContext(renderContext, block.getParameters());
 			} else {
 				// A zone which fills its line is laid out as if it had this
 				// length as width (or height).
-				double inner = forcedInnerLength(zone.getParameters(), forced, renderContext.jseshStyle());
+				double inner = forcedInnerLength(block.getParameters(), forced, renderContext.jseshStyle());
 				renderContext = currentTextOrientation.isHorizontal()
-						? renderContext.forZone(zone.getParameters(), inner, Double.NaN)
-						: renderContext.forZone(zone.getParameters(), Double.NaN, inner);
+						? renderContext.forZone(block.getParameters(), inner, Double.NaN)
+						: renderContext.forZone(block.getParameters(), Double.NaN, inner);
 			}
 			currentTextOrientation = renderContext.jseshStyle().options().textOrientation();
 			currentTextDirection = renderContext.jseshStyle().options().textDirection();
@@ -1294,6 +1296,28 @@ public class Layout {
 			}
 		}
 
+		/// A margin note is its content, scaled. Its place outside the line is
+		/// given by the layout of its parent (see [MarginNotePlacer]).
+		@Override
+		public void visitMarginNote(MarginNote marginNote) {
+			MDCView content = currentView.getFirstSubView();
+			double width = content.getWidth();
+			double height = content.getHeight();
+			if (marginNote.getContent().getNumberOfChildren() == 0) {
+				// An empty margin note can be clicked into.
+				width = Math.max(width, renderContext.jseshStyle().geometry().maxCadratHeight());
+				height = Math.max(height, renderContext.jseshStyle().geometry().maxCadratHeight());
+			}
+			content.setWidth(width);
+			content.setHeight(height);
+			content.reScale(marginNote.getParameters().scaleFactor());
+			content.resetPos();
+			currentView.setWidth(content.getWidth());
+			currentView.setHeight(content.getHeight());
+			currentView.setDeltaBaseX(0);
+			currentView.setDeltaBaseY(0);
+		}
+
 		/// Lays out the top items of a text or of a zone (the subviews of the
 		/// current view) in lines or columns, with a [TopItemLayout] strategy.
 		public void layoutTopItems() {
@@ -1319,8 +1343,8 @@ public class Layout {
 			List<TextRun> runs = TextRun.layoutRuns(currentView, jseshStyle.fonts(),
 					techRenderContext.fontRenderContext());
 			if (currentView.getModel() instanceof ZoneContent content
-					&& content.getParent() instanceof Zone zone && !savedZoneStates.isEmpty()) {
-				topItemLayout.enableTabs(tabGap(zone.getParameters(), savedZoneStates.peek().renderContext().jseshStyle(),
+					&& content.getParent() instanceof TextBlock block && !savedZoneStates.isEmpty()) {
+				topItemLayout.enableTabs(tabGap(block.getParameters(), savedZoneStates.peek().renderContext().jseshStyle(),
 						jseshStyle));
 			}
 			// Lines are not stretched when their alignment is ignored; columns

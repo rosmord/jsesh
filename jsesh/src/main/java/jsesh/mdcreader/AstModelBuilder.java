@@ -37,6 +37,9 @@ import jsesh.model.Tab;
 import jsesh.model.TextLayoutSettings;
 import jsesh.model.TopItem;
 import jsesh.model.TopItemState;
+import jsesh.model.MarginNote;
+import jsesh.model.MarginNoteParameters;
+import jsesh.model.MarginNotePosition;
 import jsesh.model.Zone;
 import jsesh.model.ZoneContent;
 import jsesh.model.ZoneParameters;
@@ -81,6 +84,7 @@ import jsesh.parser.ast.AstTopItem;
 import jsesh.parser.ast.AstTopItemList;
 import jsesh.parser.ast.AstVisitor;
 import jsesh.parser.ast.AstZone;
+import jsesh.parser.ast.AstMarginNote;
 import jsesh.parser.lexer.symbols.PhilologyKind;
 import jsesh.parser.lexer.symbols.SignSubType;
 import jsesh.sharedvocabulary.LineAlignment;
@@ -162,8 +166,8 @@ class AstModelBuilder implements AstVisitor {
                 continue;
             }
             for (TopItem topItem : asItems(built, TopItem.class)) {
-                // A zone has no state of its own: its content has.
-                if (!(item instanceof AstZone)) {
+                // Zones and margin notes have no state of their own: their content has.
+                if (!(item instanceof AstZone || item instanceof AstMarginNote)) {
                     topItem.setState(currentState.duplicate());
                 }
                 result.add(topItem);
@@ -434,6 +438,33 @@ class AstModelBuilder implements AstVisitor {
             zoneDepth--;
         }
         push(new Zone(zoneParameters(node.options()), content));
+    }
+
+    @Override
+    public void visitMarginNote(AstMarginNote node) {
+        zoneDepth++;
+        ZoneContent content;
+        try {
+            content = new ZoneContent(buildTopItems(node.list()));
+        } finally {
+            zoneDepth--;
+        }
+        push(new MarginNote(marginNoteParameters(node.options()), content));
+    }
+
+    /// Reads `pos` (`start`/`end`), `scale` and `sep`. Unknown options and
+    /// values are ignored.
+    private static MarginNoteParameters marginNoteParameters(AstOptionList options) {
+        MarginNotePosition position = MarginNotePosition.START;
+        for (AstOption option : options.options()) {
+            if (option.name().equals("pos") && option.value() instanceof AstOptionValue.Text t
+                    && t.value().equals(MarginNotePosition.END.mdcName())) {
+                position = MarginNotePosition.END;
+            }
+        }
+        return new MarginNoteParameters(position,
+                options.getInt("scale", MarginNoteParameters.DEFAULT_SCALE),
+                options.getInt("sep", MarginNoteParameters.DEFAULT_SEP));
     }
 
     /// Reads the shared layout settings (`layout`, `dir`, `linegap`,

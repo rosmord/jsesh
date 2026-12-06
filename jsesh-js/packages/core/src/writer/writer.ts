@@ -23,6 +23,9 @@ import {
   PageBreak,
   TopItemState,
   Zone,
+  MarginNote,
+  marginNoteMdcOptions,
+  isTextBlock,
   zoneMdcOptions,
   type AbsoluteGroup,
   type BasicItemList,
@@ -283,7 +286,7 @@ class ModelWriter implements ModelElementVisitor<void> {
       this.wantsMinus = true;
       // For compatibility with HieroTeX, all toggles are closed at line or page breaks.
       // A zone has no state of its own (its content has), so toggles are closed before it too.
-      if (sub instanceof LineBreak || sub instanceof PageBreak || sub instanceof Zone) newState = new TopItemState();
+      if (sub instanceof LineBreak || sub instanceof PageBreak || isTextBlock(sub)) newState = new TopItemState();
       redCloser = this.fixToggles(state, newState, redCloser);
       // A run of text shares one state, so the toggles above hold for all of it.
       i = this.writeElementOrRun(t, i, end);
@@ -296,6 +299,17 @@ class ModelWriter implements ModelElementVisitor<void> {
   visitZone(zone: Zone): void {
     const options = zoneMdcOptions(zone.parameters);
     this.write("%zone");
+    if (options !== "") this.write("[" + options + "]");
+    this.write("(");
+    zone.content.accept(this);
+    this.write(")");
+    this.wantsMinus = true;
+  }
+
+  /// Writes `%inmargin[options](content)`.
+  visitMarginNote(zone: MarginNote): void {
+    const options = marginNoteMdcOptions(zone.marginNoteParameters);
+    this.write("%inmargin");
     if (options !== "") this.write("[" + options + "]");
     this.write("(");
     zone.content.accept(this);

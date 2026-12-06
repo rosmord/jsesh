@@ -19,6 +19,7 @@ import jsesh.model.constants.TextDirection;
 import jsesh.model.AlphabeticCharacter;
 import jsesh.model.HRule;
 import jsesh.model.LineBreak;
+import jsesh.model.MarginNote;
 import jsesh.model.ModelElement;
 import jsesh.model.ModelElementAdapter;
 import jsesh.model.PageBreak;
@@ -130,6 +131,8 @@ public class LineLayout extends TopItemLayout {
 
     private final Kerner kerner;
 
+    private MarginNotePlacer marginNote;
+
     /// The elements of the current kerned group (since the last element which was not kerned).
     private final List<MDCView> kernedGroup = new ArrayList<>();
 
@@ -163,6 +166,12 @@ public class LineLayout extends TopItemLayout {
      */
     @Override
     public void layoutElement(MDCView subView) {
+        if (subView.getModel() instanceof MarginNote) {
+            // Out of the line.
+            subView.getPosition().setLocation(0, 0);
+            marginNote.add(subView);
+            return;
+        }
         this.subView = subView;
         if (fillLayout() != null) {
             fillLayout().prepare(subView);
@@ -207,6 +216,7 @@ public class LineLayout extends TopItemLayout {
     /// Adds the characters `from` to `to - 1` of a run to the current line.
     private void placeRunPart(TextRun run, List<MDCView> views, int from, int to, boolean mirrored) {
         zone.addRun(views.subList(from, to), run.layoutOffsets(from, to, mirrored));
+        marginNote.anchor(views.get(from));
         double width = run.width(from, to);
         if (width != 0) {
             zone.moveCurrentPoint(width + jseshStyle.geometry().smallSkip(), 0);
@@ -270,7 +280,9 @@ public class LineLayout extends TopItemLayout {
      */
     @Override
     public void endLayout() {
-        if (!zone.isEmpty()) {
+        if (!zone.isEmpty() || marginNote.hasPending()) {
+            List<MDCView> views = zone.getViews();
+            marginNote.anchorAtEnd(views.isEmpty() ? null : views.get(views.size() - 1));
             flushZone();
         }
         endLogicalLine(previousAlignment);
@@ -280,6 +292,7 @@ public class LineLayout extends TopItemLayout {
         if (!jseshStyle.options().ignoreLineAlignment()) {
             alignLines();
         }
+        marginNote.finish(documentArea);
         if (paginated()) {
             // The view covers all the pages.
             PageSpecification page = jseshStyle.geometry().page();
@@ -306,17 +319,26 @@ public class LineLayout extends TopItemLayout {
     /// the current one. A line which is alone on its page stays, however tall.
     ///
     /// @param marginy the top margin which will be added to the line's origin.
-    private void avoidPageBottom(double marginy) {
+    /// @param after the room needed below the line for margin notes; the bottom
+    ///        margin of the page absorbs it first.
+    private void avoidPageBottom(double marginy, double after) {
         PageSpecification page = jseshStyle.geometry().page();
         double pageTop = pageIndex * (double) page.pageStride();
         double top = zoneOriginPosition.y + marginy;
-        double bottom = top + zone.getHeight();
+        double bottom = top + zone.getHeight() + Math.max(0, after - page.marginBottom());
         double limit = pageTop + page.pageHeight() - page.marginBottom();
         if (bottom > limit && top > pageTop + page.marginTop() + 1e-3) {
             pageIndex++;
             double newTop = pageIndex * (double) page.pageStride() + page.marginTop();
             zoneOriginPosition.y = newTop - marginy;
         }
+    }
+
+    /// Moves the current line down if its margin notes need more room.
+    private void makeRoomForMarginNote(double marginy, double before) {
+        double pageTop = paginated() ? pageIndex * (double) jseshStyle.geometry().page().pageStride() : 0;
+        double top = zoneOriginPosition.y + marginy;
+        zoneOriginPosition.y += marginNote.lineStart(top, before, pageTop) - top;
     }
 
     /// Ends the current logical line: gives its alignment to its lines.
@@ -564,6 +586,7 @@ public class LineLayout extends TopItemLayout {
         wrappedLogicalLine = false;
         previousAlignment = LineAlignment.START;
         pageIndex = 0;
+        marginNote = new MarginNotePlacer(false, jseshStyle.geometry().percentUnit());
         // Pseudo relative position for first element.
         addTopMargin = true;
         // nextViewPosition = documentView.getFirstSubViewPosition();
@@ -628,8 +651,17 @@ public class LineLayout extends TopItemLayout {
         double minx = zone.getMinX();
         double miny = zone.getMinY();
 
-        if (textLine && paginated()) {
-            avoidPageBottom(marginy);
+        MarginNotePlacer.Overhang overhang = new MarginNotePlacer.Overhang(0, 0);
+        if (textLine) {
+            overhang = marginNote.arrange(miny, miny + zone.getHeight());
+            makeRoomForMarginNote(marginy, overhang.before());
+            if (paginated()) {
+                int page = pageIndex;
+                avoidPageBottom(marginy, overhang.after());
+                if (page != pageIndex) {
+                    makeRoomForMarginNote(marginy, overhang.before());
+                }
+            }
         }
 
         zoneOriginPosition.y = zoneOriginPosition.y + marginy - miny;
@@ -644,8 +676,10 @@ public class LineLayout extends TopItemLayout {
                                 zoneOriginPosition.y + miny, zone.getWidth(), zone
                                 .getHeight()));
         if (textLine) {
-            lineExtents.add(new double[] { zoneOriginPosition.y + miny,
-                    zoneOriginPosition.y + miny + zone.getHeight() });
+            lineExtents.add(new double[] { zoneOriginPosition.y + miny - overhang.before(),
+                    zoneOriginPosition.y + miny + zone.getHeight() + overhang.after() });
+            marginNote.commit(zoneOriginPosition.y + miny, zone.getHeight(), overhang.after(),
+                    zoneOriginPosition.y, marginx);
             currentLogicalLine.add(new PlacedLine(zone, zoneOriginPosition.y + miny, zone.getHeight()));
         }
         zone = null;
@@ -697,6 +731,7 @@ public class LineLayout extends TopItemLayout {
 
             // add the line break to the current line
             zone.add(subView);
+            marginNote.anchor(subView);
             // flush the line.
             flushZone();
             endLogicalLine(b.getAlignment());
@@ -724,6 +759,10 @@ public class LineLayout extends TopItemLayout {
                 // and the scrolling can locate it (else it stays at 0,0, and
                 // the editor jumps to the top of the document).
                 zone.add(subView);
+                marginNote.anchor(subView);
+            } else {
+                List<MDCView> views = zone.getViews();
+                marginNote.anchorAtEnd(views.isEmpty() ? null : views.get(views.size() - 1));
             }
             // flush the current line.
             flushZone();
@@ -842,6 +881,7 @@ public class LineLayout extends TopItemLayout {
             } else {
                 zone.add(subView);
             }
+            marginNote.anchor(subView);
             if (!kernedGroup.isEmpty()) {
                 MDCView last = kernedGroup.get(kernedGroup.size() - 1);
                 double middle = (last.getPosition().x + last.getWidth() + subView.getPosition().x) / 2;

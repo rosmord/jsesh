@@ -62,6 +62,9 @@ import {
   TopItemState,
   RunningAnnotation,
   Zone,
+  MarginNote,
+  DEFAULT_MARGIN_NOTE_PARAMETERS,
+  type MarginNoteParameters,
   ZoneContent,
   ZONE_UNSET,
   TAB_AUTO,
@@ -137,7 +140,7 @@ class AstModelBuilder {
     for (const item of list.items) {
       for (const topItem of this.buildTopItem(item)) {
         // A zone has no state of its own: its content has.
-        if (item.nodeType !== "Zone") {
+        if (item.nodeType !== "Zone" && item.nodeType !== "MarginNote") {
           topItem.state = this.currentState.duplicate();
         }
         result.push(topItem);
@@ -172,6 +175,8 @@ class AstModelBuilder {
         ];
       case "Zone":
         return [new Zone(zoneParametersOf(item.options), new ZoneContent(this.buildTopItems(item.list)))];
+      case "MarginNote":
+        return [new MarginNote(marginNoteParametersOf(item.options), new ZoneContent(this.buildTopItems(item.list)))];
       default:
         return this.buildBasicItem(item);
     }
@@ -314,6 +319,18 @@ function flagOf(options: AstOptionList, name: string): boolean {
 /// The alignment given by the `align` option of a line or page break.
 function lineAlignmentOf(options: AstOptionList): LineAlignment {
   return lineAlignmentFromMdc(optionString(options, "align", ""));
+}
+
+/// `pos` (`start`/`end`), `scale` and `sep`; unknown options and values are ignored.
+function marginNoteParametersOf(options: AstOptionList): MarginNoteParameters {
+  const d = DEFAULT_MARGIN_NOTE_PARAMETERS;
+  const scale = optionInt(options, "scale", d.scale);
+  const sep = optionInt(options, "sep", d.sep);
+  return {
+    position: optionString(options, "pos", "") === "end" ? "end" : "start",
+    scale: scale > 0 ? scale : d.scale,
+    sep: sep >= 0 ? sep : d.sep,
+  };
 }
 
 /// Reads the shared layout settings (`layout`, `dir`, `linegap`, `fitsigns`...,

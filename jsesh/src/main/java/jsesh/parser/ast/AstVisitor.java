@@ -64,6 +64,8 @@ public interface AstVisitor {
 
     void visitZone(AstZone node);
 
+    void visitMarginNote(AstMarginNote node);
+
     void visitModifierList(AstModifierList node);
 
     void visitModifier(AstModifier node);

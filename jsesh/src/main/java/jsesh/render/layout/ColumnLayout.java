@@ -19,6 +19,7 @@ import jsesh.sharedvocabulary.KerningAxis;
 import jsesh.model.constants.TextDirection;
 import jsesh.model.constants.TextOrientation;
 import jsesh.model.LineBreak;
+import jsesh.model.MarginNote;
 import jsesh.model.ModelElement;
 import jsesh.model.ModelElementAdapter;
 import jsesh.model.PageBreak;
@@ -60,6 +61,8 @@ public class ColumnLayout extends TopItemLayout {
 	private final LayoutAux aux = new LayoutAux();
 
 	private final Kerner kerner;
+
+	private MarginNotePlacer marginNote;
 
 	/// The horizontal extent (left, right) of each column, for the separators.
 	private final List<double[]> columnExtents = new ArrayList<>();
@@ -116,6 +119,12 @@ public class ColumnLayout extends TopItemLayout {
 	 */
 	@Override
 	public void layoutElement(MDCView subView) {
+		if (subView.getModel() instanceof MarginNote) {
+			// Out of the column.
+			subView.getPosition().setLocation(0, 0);
+			marginNote.add(subView);
+			return;
+		}
 		this.subView = subView;
 		if (fillLayout() != null) {
 			fillLayout().prepare(subView);
@@ -141,6 +150,7 @@ public class ColumnLayout extends TopItemLayout {
 			height = Math.max(height, v.getHeight());
 		}
 		zone.addRun(views, run.layoutOffsets(mirrored));
+		marginNote.anchor(views.get(0));
 		if (height != 0) {
 			zone.moveCurrentPoint(0, height + jseshStyle.geometry().columnQuadratSkip());
 		}
@@ -148,12 +158,15 @@ public class ColumnLayout extends TopItemLayout {
 
 	@Override
 	public void endLayout() {
-		if (!zone.isEmpty()) {
+		if (!zone.isEmpty() || marginNote.hasPending()) {
+			List<MDCView> views = zone.getViews();
+			marginNote.anchorAtEnd(views.isEmpty() ? null : views.get(views.size() - 1));
 			flushZone(previousAlignment);
 		}
 		layoutTabs();
 		fillZones();
 		alignColumns();
+		marginNote.finish(documentArea);
 		// add a margin
 		documentArea.add(new Point2D.Double(
 				jseshStyle.geometry().documentRight(documentArea.getMaxX(), currentTextDirection),
@@ -187,6 +200,7 @@ public class ColumnLayout extends TopItemLayout {
 		alignments.clear();
 		tabbedColumns.clear();
 		previousAlignment = LineAlignment.START;
+		marginNote = new MarginNotePlacer(true, jseshStyle.geometry().percentUnit());
 		documentView.reset();
 		// Pseudo relative position for first element.
 		// Note : this is somehow problematic...
@@ -330,6 +344,9 @@ public class ColumnLayout extends TopItemLayout {
 		// zoneStart.setValues(0, RelativePosition.WEST,
 		// zone.getHeight(), RelativePosition.PREVIOUS);
 
+		MarginNotePlacer.Overhang overhang = marginNote.arrange(zone.getMinX(), zone.getMinX() + zone.getWidth());
+		zoneStart.x = marginNote.lineStart(zoneStart.x, overhang.before(), 0);
+
 		// Normally, the zone upper left point is (0,0). It can change if the
 		// zone
 		// is highter than expected. Correct this position :
@@ -341,7 +358,9 @@ public class ColumnLayout extends TopItemLayout {
 		// update the zone
 		zone.translateBy(zoneStart);
 
-		columnExtents.add(new double[] { zoneStart.x, zoneStart.x + zone.getWidth() });
+		columnExtents.add(new double[] { zoneStart.x - overhang.before(),
+				zoneStart.x + zone.getWidth() + overhang.after() });
+		marginNote.commit(zoneStart.x + zone.getMinX(), zone.getWidth(), overhang.after(), zoneStart.x, zoneStart.y);
 		placedColumns.add(new PlacedColumn(zone, zoneStart.y + jseshStyle.geometry().topMargin(),
 				zoneStart.x, zone.getWidth()));
 		alignments.add(alignment);
@@ -378,6 +397,7 @@ public class ColumnLayout extends TopItemLayout {
 			// (else empty lines would be 0 height)
 			// Add the line break to the current line.
 			zone.addColumnEnd(subView);
+			marginNote.anchor(subView);
 			flushZone(alignment);
 			previousAlignment = alignment;
 
@@ -460,6 +480,7 @@ public class ColumnLayout extends TopItemLayout {
 			} else {
 				zone.add(subView);
 			}
+			marginNote.anchor(subView);
 			if (!kernedGroup.isEmpty()) {
 				MDCView last = kernedGroup.get(kernedGroup.size() - 1);
 				double middle = (last.getPosition().y + last.getHeight() + subView.getPosition().y) / 2;
