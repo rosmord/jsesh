@@ -10,7 +10,7 @@ dependencies {
     implementation(project(":jseshGlossaryEditor"))
     implementation(project(":jseshPalette"))
     implementation(project(":jseshGlyphs"))
-    implementation(project(":jhotdrawfw"))
+    implementation(project(":jhdfw"))
     implementation(project(":jseshSearch"))
     implementation(project(":qenherkhopeshefUtils"))
     implementation(project(":jseshLabels"))

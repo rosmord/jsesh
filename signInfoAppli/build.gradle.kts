@@ -10,7 +10,7 @@ dependencies {
     implementation(project(":jsesh"))
     implementation(project(":jseshPalette"))
     implementation(project(":jseshGlyphs"))
-    implementation(project(":jhotdrawfw"))
+    implementation(project(":jhdfw"))
     implementation(project(":qenherkhopeshefUtils"))
     implementation(project(":jseshLabels"))
     implementation(libs.miglayout) {
