@@ -2,11 +2,11 @@ package jsesh.jhotdraw.actions.edit;
 
 import java.awt.event.ActionEvent;
 
-import org.jhotdraw_7_6.app.Application;
-import org.jhotdraw_7_6.app.View;
-import org.jhotdraw_7_6.app.action.AbstractViewAction;
-import org.jhotdraw_7_6.app.action.edit.ClearSelectionAction;
-import org.jhotdraw_7_6.util.ResourceBundleUtil;
+import jhd.applicationframework.app.Application;
+import jhd.applicationframework.app.View;
+import jhd.applicationframework.app.action.AbstractViewAction;
+import jhd.applicationframework.app.action.edit.ClearSelectionAction;
+import jhd.applicationframework.util.ResourceBundleUtil;
 
 import jsesh.jhotdraw.documentview.JSeshView;
 
@@ -23,7 +23,7 @@ public class JSeshClearSelectionAction extends AbstractViewAction {
 	public JSeshClearSelectionAction(Application app, View view) {
 		super(app, view);
 		ResourceBundleUtil labels = ResourceBundleUtil
-				.getBundle("org.jhotdraw_7_6.app.Labels");
+				.getBundle("jhd.applicationframework.app.Labels");
 		labels.configureAction(this, ClearSelectionAction.ID);
 		// The JHotDraw default shortcut (shift-command-A) is used by
 		// "edit.toggleInnerCursor" in the editor.

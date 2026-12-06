@@ -5,8 +5,8 @@ import java.awt.event.ActionEvent;
 
 import jsesh.ui.widgets.about.AboutDisplayer;
 
-import org.jhotdraw_7_6.app.Application;
-import org.jhotdraw_7_6.app.action.app.AboutAction;
+import jhd.applicationframework.app.Application;
+import jhd.applicationframework.app.action.app.AboutAction;
 
 @SuppressWarnings("serial")
 public class JSeshAboutAction extends AboutAction {

@@ -59,7 +59,7 @@ public class BundledActionFiller {
 	 * <p>
 	 * Five of these (NAME, SHORT_DESCRIPTION, ACCELERATOR_KEY, MNEMONIC_KEY,
 	 * SMALL_ICON) are shared with {@code javax.swing.Action}, and their new
-	 * spelling is chosen to match {@code org.jhotdraw_7_6.util.ResourceBundleUtil}'s
+	 * spelling is chosen to match {@code jhd.applicationframework.util.ResourceBundleUtil}'s
 	 * own vocabulary, so both of JSesh's property-loading mechanisms converge
 	 * on one naming scheme. The rest (Preconditions, ProxyMethod, ...) are
 	 * {@code guiFramework}-only extensions with no JHotDraw equivalent; their

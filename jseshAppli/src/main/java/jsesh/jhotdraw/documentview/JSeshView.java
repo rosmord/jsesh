@@ -50,15 +50,15 @@ import javax.swing.JOptionPane;
 import javax.swing.SwingUtilities;
 import javax.swing.filechooser.FileFilter;
 
-import org.jhotdraw_7_6.app.AbstractView;
-import org.jhotdraw_7_6.app.View;
-import org.jhotdraw_7_6.app.action.edit.CopyAction;
-import org.jhotdraw_7_6.app.action.edit.CutAction;
-import org.jhotdraw_7_6.app.action.edit.PasteAction;
-import org.jhotdraw_7_6.app.action.edit.RedoAction;
-import org.jhotdraw_7_6.app.action.edit.UndoAction;
-import org.jhotdraw_7_6.gui.JFileURIChooser;
-import org.jhotdraw_7_6.gui.URIChooser;
+import jhd.applicationframework.app.AbstractView;
+import jhd.applicationframework.app.View;
+import jhd.applicationframework.app.action.edit.CopyAction;
+import jhd.applicationframework.app.action.edit.CutAction;
+import jhd.applicationframework.app.action.edit.PasteAction;
+import jhd.applicationframework.app.action.edit.RedoAction;
+import jhd.applicationframework.app.action.edit.UndoAction;
+import jhd.applicationframework.gui.JFileURIChooser;
+import jhd.applicationframework.gui.URIChooser;
 import org.qenherkhopeshef.observable.ObservableEventListener;
 import org.qenherkhopeshef.swingUtils.errorHandler.UserMessage;
 
@@ -633,7 +633,7 @@ public class JSeshView extends AbstractView {
     /*
      * (non-Javadoc)
      * 
-     * @see org.jhotdraw_7_6.gui.EditableComponent#delete()
+     * @see jhd.applicationframework.gui.EditableComponent#delete()
      */
     public void delete() {
         getEditor().getWorkflow().doBackspace();
@@ -642,7 +642,7 @@ public class JSeshView extends AbstractView {
     /*
      * (non-Javadoc)
      * 
-     * @see org.jhotdraw_7_6.gui.EditableComponent#duplicate()
+     * @see jhd.applicationframework.gui.EditableComponent#duplicate()
      */    
     public void duplicate() {
         // Currently no-op.
@@ -651,7 +651,7 @@ public class JSeshView extends AbstractView {
     /*
      * (non-Javadoc)
      * 
-     * @see org.jhotdraw_7_6.gui.EditableComponent#selectAll()
+     * @see jhd.applicationframework.gui.EditableComponent#selectAll()
      */
     public void selectAll() {
         getEditor().getWorkflow().selectAll();
@@ -664,7 +664,7 @@ public class JSeshView extends AbstractView {
     /*
      * (non-Javadoc)
      * 
-     * @see org.jhotdraw_7_6.gui.EditableComponent#clearSelection()
+     * @see jhd.applicationframework.gui.EditableComponent#clearSelection()
      */
     public void clearSelection() {
         getEditor().getWorkflow().clearSelection();
@@ -673,7 +673,7 @@ public class JSeshView extends AbstractView {
     /*
      * (non-Javadoc)
      * 
-     * @see org.jhotdraw_7_6.gui.EditableComponent#isSelectionEmpty()
+     * @see jhd.applicationframework.gui.EditableComponent#isSelectionEmpty()
      */
     public boolean isSelectionEmpty() {
         return getEditor().hasSelection();

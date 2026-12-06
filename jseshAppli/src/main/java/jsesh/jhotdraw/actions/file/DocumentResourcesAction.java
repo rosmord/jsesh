@@ -9,8 +9,8 @@ package jsesh.jhotdraw.actions.file;
 
 import java.awt.event.ActionEvent;
 
-import org.jhotdraw_7_6.app.Application;
-import org.jhotdraw_7_6.app.View;
+import jhd.applicationframework.app.Application;
+import jhd.applicationframework.app.View;
 
 import com.formdev.flatlaf.util.UIScale;
 

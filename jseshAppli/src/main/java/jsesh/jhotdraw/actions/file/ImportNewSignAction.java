@@ -12,7 +12,7 @@ import java.io.File;
 
 import javax.swing.JOptionPane;
 
-import org.jhotdraw_7_6.app.Application;
+import jhd.applicationframework.app.Application;
 
 import jsesh.jhotdraw.JSeshApplicationModel;
 import jsesh.jhotdraw.actions.BundleHelper;

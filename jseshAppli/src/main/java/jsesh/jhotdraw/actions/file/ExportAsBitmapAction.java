@@ -12,8 +12,8 @@ import java.io.IOException;
 
 import javax.swing.JOptionPane;
 
-import org.jhotdraw_7_6.app.Application;
-import org.jhotdraw_7_6.app.View;
+import jhd.applicationframework.app.Application;
+import jhd.applicationframework.app.View;
 
 import jsesh.ui.export.bitmaps.BitmapExporter;
 import jsesh.ui.export.generic.ExportData;

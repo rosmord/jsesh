@@ -2,9 +2,9 @@ package jsesh.jhotdraw.actions.text;
 
 import java.awt.event.ActionEvent;
 
-import org.jhotdraw_7_6.app.Application;
-import org.jhotdraw_7_6.app.View;
-import org.jhotdraw_7_6.app.action.AbstractViewAction;
+import jhd.applicationframework.app.Application;
+import jhd.applicationframework.app.View;
+import jhd.applicationframework.app.action.AbstractViewAction;
 
 import jsesh.ui.editor.JMDCEditor;
 import jsesh.jhotdraw.actions.BundleHelper;

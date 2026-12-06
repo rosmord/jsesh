@@ -38,7 +38,7 @@ import java.awt.event.ActionEvent;
 
 import javax.swing.JFrame;
 
-import org.jhotdraw_7_6.app.Application;
+import jhd.applicationframework.app.Application;
 
 import jsesh.document.MdCSearchQuery;
 import jsesh.jhotdraw.actions.BundleHelper;

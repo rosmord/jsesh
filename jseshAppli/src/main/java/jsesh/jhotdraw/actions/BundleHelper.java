@@ -9,7 +9,7 @@ import javax.swing.JMenuItem;
 import jsesh.render.draw.MDCIconFactory;
 import jsesh.resources.JSeshMessages;
 
-import org.jhotdraw_7_6.util.ResourceBundleUtil;
+import jhd.applicationframework.util.ResourceBundleUtil;
 
 /**
  * Singleton Bundle for resources.

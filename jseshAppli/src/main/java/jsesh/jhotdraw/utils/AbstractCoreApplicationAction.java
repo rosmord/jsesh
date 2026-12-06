@@ -2,8 +2,8 @@ package jsesh.jhotdraw.utils;
 
 import java.util.Optional;
 
-import org.jhotdraw_7_6.app.Application;
-import org.jhotdraw_7_6.app.action.AbstractApplicationAction;
+import jhd.applicationframework.app.Application;
+import jhd.applicationframework.app.action.AbstractApplicationAction;
 
 import jsesh.jhotdraw.JSeshApplicationCore;
 import jsesh.jhotdraw.JSeshApplicationModel;

@@ -8,9 +8,9 @@ import jsesh.jhotdraw.actions.BundleHelper;
 import jsesh.jhotdraw.documentview.JSeshView;
 import jsesh.model.constants.TextDirection;
 
-import org.jhotdraw_7_6.app.Application;
-import org.jhotdraw_7_6.app.View;
-import org.jhotdraw_7_6.app.action.AbstractViewAction;
+import jhd.applicationframework.app.Application;
+import jhd.applicationframework.app.View;
+import jhd.applicationframework.app.action.AbstractViewAction;
 
 @SuppressWarnings("serial")
 public class SetDocumentDirectionAction extends AbstractViewAction {

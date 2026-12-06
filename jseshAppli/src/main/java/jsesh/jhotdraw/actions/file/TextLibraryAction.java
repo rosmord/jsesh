@@ -9,9 +9,9 @@ package jsesh.jhotdraw.actions.file;
 
 import java.awt.event.ActionEvent;
 
-import org.jhotdraw_7_6.app.Application;
-import org.jhotdraw_7_6.app.View;
-import org.qenherkhopeshef.jhotdrawChanges.ApplicationHelper;
+import jhd.applicationframework.app.Application;
+import jhd.applicationframework.app.View;
+import jhd.applicationframework.app.osx.ApplicationHelper;
 
 import jsesh.jhotdraw.actions.BundleHelper;
 import jsesh.jhotdraw.actions.generic.TextLibraryURI;

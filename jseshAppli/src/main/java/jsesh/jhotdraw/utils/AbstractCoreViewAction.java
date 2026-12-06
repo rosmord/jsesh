@@ -7,9 +7,9 @@ import java.util.Optional;
 import java.lang.System.Logger;
 import java.lang.System.Logger.Level;
 
-import org.jhotdraw_7_6.app.Application;
-import org.jhotdraw_7_6.app.View;
-import org.jhotdraw_7_6.app.action.AbstractViewAction;
+import jhd.applicationframework.app.Application;
+import jhd.applicationframework.app.View;
+import jhd.applicationframework.app.action.AbstractViewAction;
 
 import jsesh.jhotdraw.JSeshApplicationCore;
 import jsesh.jhotdraw.JSeshApplicationModel;

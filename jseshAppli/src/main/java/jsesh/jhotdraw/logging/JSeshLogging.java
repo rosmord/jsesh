@@ -35,7 +35,7 @@ import java.util.logging.Logger;
 ///   previous ones are kept (`jsesh-1.log`...);
 /// - JSesh's own loggers are at `INFO`, the others (Swing, AWT...) at `WARNING`;
 /// - the levels can be changed without recompiling, either with the system
-///   property `jsesh.log.level` (`FINE`, or `org.jhotdraw_7_6.app=FINEST,jsesh=FINE`),
+///   property `jsesh.log.level` (`FINE`, or `jhd.applicationframework.app=FINEST,jsesh=FINE`),
 ///   or with a `logging.properties` file placed in the log directory;
 /// - uncaught exceptions and everything written to `System.err` (old
 ///   `printStackTrace()` calls included) also go to the log.
@@ -52,7 +52,7 @@ public final class JSeshLogging {
 
     /// Packages whose loggers are at `INFO` by default.
     private static final String[] OWN_PACKAGES = {
-        "jsesh", "org.jhotdraw_7_6", "org.qenherkhopeshef"
+        "jsesh", "jhd.applicationframework", "org.qenherkhopeshef"
     };
 
     private static final int FILE_SIZE_LIMIT = 1_000_000;
@@ -234,7 +234,7 @@ public final class JSeshLogging {
             return "thread-" + r.getLongThreadID();
         }
 
-        /// `org.jhotdraw_7_6.app.AbstractView` → `o.j.app.AbstractView`.
+        /// `jhd.applicationframework.app.AbstractView` → `j.a.app.AbstractView`.
         static String shortName(String name) {
             if (name == null || name.isEmpty()) {
                 return "root";

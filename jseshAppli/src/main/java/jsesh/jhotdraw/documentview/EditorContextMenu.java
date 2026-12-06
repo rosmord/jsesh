@@ -16,11 +16,11 @@ import javax.swing.JComponent;
 import javax.swing.JMenu;
 import javax.swing.JPopupMenu;
 
-import org.jhotdraw_7_6.app.Application;
-import org.jhotdraw_7_6.app.View;
-import org.jhotdraw_7_6.app.action.edit.CopyAction;
-import org.jhotdraw_7_6.app.action.edit.CutAction;
-import org.jhotdraw_7_6.app.action.edit.PasteAction;
+import jhd.applicationframework.app.Application;
+import jhd.applicationframework.app.View;
+import jhd.applicationframework.app.action.edit.CopyAction;
+import jhd.applicationframework.app.action.edit.CutAction;
+import jhd.applicationframework.app.action.edit.PasteAction;
 
 import jsesh.jhotdraw.actions.BundleHelper;
 import jsesh.jhotdraw.actions.text.EditGroupAction;

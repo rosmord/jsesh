@@ -3,11 +3,11 @@ package jsesh.jhotdraw.actions.generic;
 import java.awt.event.ActionEvent;
 import java.net.URI;
 
-import org.jhotdraw_7_6.app.Application;
-import org.jhotdraw_7_6.app.View;
-import org.jhotdraw_7_6.app.action.AbstractApplicationAction;
-import org.jhotdraw_7_6.app.action.file.OpenFileAction;
-import org.qenherkhopeshef.jhotdrawChanges.ApplicationHelper;
+import jhd.applicationframework.app.Application;
+import jhd.applicationframework.app.View;
+import jhd.applicationframework.app.action.AbstractApplicationAction;
+import jhd.applicationframework.app.action.file.OpenFileAction;
+import jhd.applicationframework.app.osx.ApplicationHelper;
 
 /**
  * ONGOING WORK!!!!

@@ -12,16 +12,16 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.awt.event.ActionEvent;
 
-import org.jhotdraw_7_6.app.AbstractView;
-import org.jhotdraw_7_6.app.Application;
-import org.jhotdraw_7_6.app.View;
-import org.jhotdraw_7_6.app.action.AbstractViewAction;
+import jhd.applicationframework.app.AbstractView;
+import jhd.applicationframework.app.Application;
+import jhd.applicationframework.app.View;
+import jhd.applicationframework.app.action.AbstractViewAction;
 import org.junit.jupiter.api.Test;
-import org.qenherkhopeshef.jhotdrawChanges.QenherOSXLikeApplication;
+import jhd.applicationframework.app.osx.QenherOSXLikeApplication;
 
 import java.net.URI;
 
-import org.jhotdraw_7_6.gui.URIChooser;
+import jhd.applicationframework.gui.URIChooser;
 
 /// The enabled state of the actions bound to a view (File ▸ Save, Close...).
 class ViewActionEnabledTest {

@@ -1,6 +1,6 @@
 package jsesh.jhotdraw.utils;
 
-import org.jhotdraw_7_6.app.Application;
+import jhd.applicationframework.app.Application;
 
 import jsesh.jhotdraw.documentview.JSeshView;
 import jsesh.jhotdraw.documentview.JSeshViewCore;

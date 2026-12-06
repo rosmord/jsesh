@@ -8,8 +8,8 @@ import java.net.URI;
 import javax.swing.JComponent;
 import javax.swing.filechooser.FileFilter;
 
-import org.jhotdraw_7_6.gui.URIChooser;
-import org.qenherkhopeshef.jhotdrawChanges.Nullable;
+import jhd.applicationframework.gui.URIChooser;
+import jhd.applicationframework.app.osx.Nullable;
 import org.qenherkhopeshef.swingUtils.portableFileDialog.FileOperationResult;
 import org.qenherkhopeshef.swingUtils.portableFileDialog.PortableFileDialog;
 import org.qenherkhopeshef.swingUtils.portableFileDialog.PortableFileDialogFactory;

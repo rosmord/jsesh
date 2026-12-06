@@ -12,9 +12,9 @@ import java.beans.PropertyChangeListener;
 
 import javax.swing.Action;
 
-import org.jhotdraw_7_6.app.Application;
-import org.jhotdraw_7_6.app.View;
-import org.jhotdraw_7_6.beans.WeakPropertyChangeListener;
+import jhd.applicationframework.app.Application;
+import jhd.applicationframework.app.View;
+import jhd.applicationframework.beans.WeakPropertyChangeListener;
 
 import jsesh.jhotdraw.JSeshApplicationModel;
 import jsesh.jhotdraw.actions.BundleHelper;

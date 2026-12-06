@@ -784,7 +784,7 @@ nothing**. By default, `System.Logger` goes to `java.util.logging`; if your
 application uses SLF4J or Log4j, add their `System.Logger` bridge
 (`slf4j-jdk-platform-logging`, `log4j-jpl`) and JSesh's messages follow your
 configuration. The loggers are named after the classes (`jsesh.…`,
-`org.jhotdraw_7_6.…`, `org.qenherkhopeshef.…`).
+`jhd.applicationframework.…`, `org.qenherkhopeshef.…`).
 
 Writing a message, in JSesh's own code:
 
@@ -814,7 +814,7 @@ kept:
 
 JSesh's loggers are at `INFO`, the others at `WARNING`. To see more, either
 start JSesh with `-Djsesh.log.level=FINE` (all JSesh loggers) or
-`-Djsesh.log.level=org.jhotdraw_7_6.app=FINEST,jsesh.ui=FINE`, or put a
+`-Djsesh.log.level=jhd.applicationframework.app=FINEST,jsesh.ui=FINE`, or put a
 standard `logging.properties` file in the log directory. Uncaught exceptions
 and everything written to `System.err` (the old `printStackTrace()` calls)
 also go to the log.
@@ -824,8 +824,8 @@ each view is logged at `INFO`, with the method which changed it
 (`view "Untitled" @1a2b disabled by SaveFileAction.actionPerformed:92`), as
 well as the changes of active view. If the application or a view is still
 disabled after 20 s, a `WARNING` gives the complete stack trace of the call
-which disabled it (`org.jhotdraw_7_6.app.EnabledStateTracer`). With
-`org.jhotdraw_7_6.app.action=FINE`, each change of an action's state is
+which disabled it (`jhd.applicationframework.app.EnabledStateTracer`). With
+`jhd.applicationframework.app.action=FINE`, each change of an action's state is
 logged with its three components (application, active view, action).
 
 ---

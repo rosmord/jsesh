@@ -38,8 +38,8 @@ import java.awt.Frame;
 
 import javax.swing.SwingUtilities;
 
-import org.jhotdraw_7_6.app.Application;
-import org.jhotdraw_7_6.app.View;
+import jhd.applicationframework.app.Application;
+import jhd.applicationframework.app.View;
 
 /**
  * Useful static methods for manipulating views and the like.

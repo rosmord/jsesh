@@ -7,8 +7,8 @@ import java.awt.event.WindowEvent;
 import javax.swing.JFrame;
 import javax.swing.SwingUtilities;
 
-import org.jhotdraw_7_6.app.Application;
-import org.jhotdraw_7_6.app.action.ActionUtil;
+import jhd.applicationframework.app.Application;
+import jhd.applicationframework.app.action.ActionUtil;
 
 import jsesh.jhotdraw.actions.BundleHelper;
 import jsesh.jhotdraw.utils.AbstractCoreApplicationAction;

@@ -1,11 +1,11 @@
 package jsesh.jhotdraw.actions.generic;
 
-import org.jhotdraw_7_6.app.Application;
-import org.jhotdraw_7_6.app.View;
-import org.jhotdraw_7_6.gui.JSheet;
-import org.jhotdraw_7_6.gui.Worker;
-import org.jhotdraw_7_6.net.URIUtil;
-import org.jhotdraw_7_6.util.ResourceBundleUtil;
+import jhd.applicationframework.app.Application;
+import jhd.applicationframework.app.View;
+import jhd.applicationframework.gui.JSheet;
+import jhd.applicationframework.gui.Worker;
+import jhd.applicationframework.net.URIUtil;
+import jhd.applicationframework.util.ResourceBundleUtil;
 
 import javax.swing.*;
 import java.awt.*;
@@ -42,7 +42,7 @@ public class ViewOpenerWorker extends Worker<Object> {
             return null;
         } else {
             ResourceBundleUtil labels = ResourceBundleUtil
-                    .getBundle("org.jhotdraw_7_6.app.Labels");
+                    .getBundle("jhd.applicationframework.app.Labels");
             throw new IOException(labels.getFormatted(
                     "file.open.fileDoesNotExist.message",
                     URIUtil.getName(uri)));
@@ -83,7 +83,7 @@ public class ViewOpenerWorker extends Worker<Object> {
         app.setEnabled(true);
         String message = value.getMessage() != null ? value.getMessage() : value.toString();
         ResourceBundleUtil labels = ResourceBundleUtil
-                .getBundle("org.jhotdraw_7_6.app.Labels");
+                .getBundle("jhd.applicationframework.app.Labels");
         JSheet.showMessageSheet(
                 view.getComponent(),
                 "<html>"

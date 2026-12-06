@@ -7,7 +7,7 @@ import java.awt.event.ComponentEvent;
 import javax.swing.Action;
 import javax.swing.SwingUtilities;
 
-import org.jhotdraw_7_6.app.action.ActionUtil;
+import jhd.applicationframework.app.action.ActionUtil;
 
 /**
  * Check (or uncheck) a menu depending on a component. This class is not proper

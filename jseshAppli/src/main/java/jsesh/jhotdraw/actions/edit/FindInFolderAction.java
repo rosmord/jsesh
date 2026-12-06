@@ -36,7 +36,7 @@ package jsesh.jhotdraw.actions.edit;
 
 import java.awt.event.ActionEvent;
 
-import org.qenherkhopeshef.jhotdrawChanges.ActiveViewAwareApplication;
+import jhd.applicationframework.app.osx.ActiveViewAwareApplication;
 
 import jsesh.jhotdraw.actions.BundleHelper;
 import jsesh.jhotdraw.utils.AbstractCoreApplicationAction;

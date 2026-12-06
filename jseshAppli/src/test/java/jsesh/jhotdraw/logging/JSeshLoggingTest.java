@@ -27,8 +27,8 @@ class JSeshLoggingTest {
 
     @Test
     void loggerNamesAreAbbreviated() {
-        assertEquals("o.j.app.AbstractView",
-                JSeshLogging.OneLineFormatter.shortName("org.jhotdraw_7_6.app.AbstractView"));
+        assertEquals("j.a.app.AbstractView",
+                JSeshLogging.OneLineFormatter.shortName("jhd.applicationframework.app.AbstractView"));
         assertEquals("stderr", JSeshLogging.OneLineFormatter.shortName("stderr"));
         assertEquals("root", JSeshLogging.OneLineFormatter.shortName(""));
     }
@@ -47,10 +47,10 @@ class JSeshLoggingTest {
 
     @Test
     void namedLevelsApplyToTheirLogger() {
-        Logger logger = Logger.getLogger("org.jhotdraw_7_6.app");
+        Logger logger = Logger.getLogger("jhd.applicationframework.app");
         Level old = logger.getLevel();
         try {
-            JSeshLogging.applyLevelProperty("org.jhotdraw_7_6.app=FINEST, wrong=NOTALEVEL");
+            JSeshLogging.applyLevelProperty("jhd.applicationframework.app=FINEST, wrong=NOTALEVEL");
             assertEquals(Level.FINEST, logger.getLevel());
         } finally {
             logger.setLevel(old);

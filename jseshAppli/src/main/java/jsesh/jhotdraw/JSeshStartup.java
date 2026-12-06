@@ -12,11 +12,11 @@ import java.util.Locale;
 import java.lang.System.Logger;
 import java.lang.System.Logger.Level;
 
-import org.jhotdraw_7_6.app.Application;
+import jhd.applicationframework.app.Application;
 import org.qenherkhopeshef.guiFramework.AppStartup;
 import org.qenherkhopeshef.guiFramework.splash.SplashMessageText;
-import org.qenherkhopeshef.jhotdrawChanges.QenherOSXApplication;
-import org.qenherkhopeshef.jhotdrawChanges.QenherOSXLikeApplication;
+import jhd.applicationframework.app.osx.QenherOSXApplication;
+import jhd.applicationframework.app.osx.QenherOSXLikeApplication;
 import org.qenherkhopeshef.utils.PlatformDetection;
 
 import com.formdev.flatlaf.FlatDarkLaf;

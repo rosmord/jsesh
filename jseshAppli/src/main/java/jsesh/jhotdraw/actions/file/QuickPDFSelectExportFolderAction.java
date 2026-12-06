@@ -15,8 +15,8 @@ import jsesh.jhotdraw.actions.BundleHelper;
 import jsesh.jhotdraw.utils.WindowsHelper;
 import jsesh.resources.JSeshMessages;
 
-import org.jhotdraw_7_6.app.Application;
-import org.jhotdraw_7_6.app.action.AbstractApplicationAction;
+import jhd.applicationframework.app.Application;
+import jhd.applicationframework.app.action.AbstractApplicationAction;
 import org.qenherkhopeshef.swingUtils.portableFileDialog.FileOperationResult;
 import org.qenherkhopeshef.swingUtils.portableFileDialog.PortableFileDialog;
 import org.qenherkhopeshef.swingUtils.portableFileDialog.PortableFileDialogFactory;

@@ -2,8 +2,8 @@ package jsesh.jhotdraw.actions.windows;
 
 import java.awt.event.ActionEvent;
 
-import org.jhotdraw_7_6.app.Application;
-import org.jhotdraw_7_6.app.action.ActionUtil;
+import jhd.applicationframework.app.Application;
+import jhd.applicationframework.app.action.ActionUtil;
 
 import jsesh.jhotdraw.actions.BundleHelper;
 import jsesh.jhotdraw.utils.AbstractCoreApplicationAction;

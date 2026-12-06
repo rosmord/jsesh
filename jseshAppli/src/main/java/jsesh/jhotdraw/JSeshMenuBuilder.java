@@ -96,14 +96,14 @@ import jsesh.jhotdraw.actions.windows.ToggleGlyphPaletteAction;
 import jsesh.jhotdraw.constants.AdditionalSymbols;
 import jsesh.jhotdraw.documentview.JSeshView;
 
-import org.jhotdraw_7_6.app.Application;
-import org.jhotdraw_7_6.app.DefaultMenuBuilder;
-import org.jhotdraw_7_6.app.View;
-import org.jhotdraw_7_6.app.action.edit.CopyAction;
-import org.jhotdraw_7_6.app.action.edit.CutAction;
-import org.jhotdraw_7_6.app.action.edit.DeleteAction;
-import org.jhotdraw_7_6.app.action.edit.DuplicateAction;
-import org.jhotdraw_7_6.app.action.edit.PasteAction;
+import jhd.applicationframework.app.Application;
+import jhd.applicationframework.app.DefaultMenuBuilder;
+import jhd.applicationframework.app.View;
+import jhd.applicationframework.app.action.edit.CopyAction;
+import jhd.applicationframework.app.action.edit.CutAction;
+import jhd.applicationframework.app.action.edit.DeleteAction;
+import jhd.applicationframework.app.action.edit.DuplicateAction;
+import jhd.applicationframework.app.action.edit.PasteAction;
 
 /// Builds the menus of JSesh's document windows.
 ///
@@ -663,8 +663,8 @@ public class JSeshMenuBuilder extends DefaultMenuBuilder {
          * (non-Javadoc)
          *
          * @see
-         * org.jhotdraw_7_6.app.DefaultMenuBuilder#addOtherWindowItems(javax.swing
-         * .JMenu, org.jhotdraw_7_6.app.Application, org.jhotdraw_7_6.app.View)
+         * jhd.applicationframework.app.DefaultMenuBuilder#addOtherWindowItems(javax.swing
+         * .JMenu, jhd.applicationframework.app.Application, jhd.applicationframework.app.View)
          */
         @Override
         public void addOtherWindowItems(JMenu m, Application app, View v) {

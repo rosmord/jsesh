@@ -7,8 +7,8 @@ import java.net.URI;
 
 import jsesh.jhotdraw.actions.BundleHelper;
 
-import org.jhotdraw_7_6.app.Application;
-import org.jhotdraw_7_6.app.action.app.AboutAction;
+import jhd.applicationframework.app.Application;
+import jhd.applicationframework.app.action.app.AboutAction;
 
 /// Opens the JSesh tutorials web page in the user's browser.
 @SuppressWarnings("serial")

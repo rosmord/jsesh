@@ -13,7 +13,7 @@ import java.io.File;
 
 import javax.swing.JOptionPane;
 
-import org.jhotdraw_7_6.app.Application;
+import jhd.applicationframework.app.Application;
 import org.qenherkhopeshef.swingUtils.portableFileDialog.FileOperationResult;
 import org.qenherkhopeshef.swingUtils.portableFileDialog.PortableFileDialog;
 import org.qenherkhopeshef.swingUtils.portableFileDialog.PortableFileDialogFactory;
