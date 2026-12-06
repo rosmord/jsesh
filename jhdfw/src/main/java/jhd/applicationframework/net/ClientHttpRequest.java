@@ -17,6 +17,9 @@ import java.io.FileInputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
+import java.net.MalformedURLException;
+import java.net.URI;
+import java.net.URISyntaxException;
 import java.net.URL;
 import java.net.URLConnection;
 import java.security.InvalidParameterException;
@@ -104,7 +107,15 @@ public class ClientHttpRequest {
      * @throws IOException
      */
     public ClientHttpRequest(String urlString) throws IOException {
-        this(new URL(urlString));
+        this(toURL(urlString));
+    }
+
+    private static URL toURL(String urlString) throws IOException {
+        try {
+            return new URI(urlString).toURL();
+        } catch (URISyntaxException e) {
+            throw new MalformedURLException(e.getMessage());
+        }
     }
 
     private void postCookies() {

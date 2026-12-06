@@ -33,7 +33,6 @@ public class PaletteListCellRenderer extends DefaultListCellRenderer {
     * <code>getListCellRendererComponent</code> method and set the border
     * of the returned component directly.
     */
-    private static final Border SAFE_NO_FOCUS_BORDER = new EmptyBorder(1, 1, 1, 1);
     private static final Border DEFAULT_NO_FOCUS_BORDER = new EmptyBorder(1, 1, 1, 1);
     protected Border noFocusBorder = DEFAULT_NO_FOCUS_BORDER;
 
@@ -50,17 +49,12 @@ public class PaletteListCellRenderer extends DefaultListCellRenderer {
 
     private Border getNoFocusBorder() {
         Border border = PaletteLookAndFeel.getInstance().getBorder("List.cellNoFocusBorder");
-        if (System.getSecurityManager() != null) {
-            if (border != null) return border;
-            return SAFE_NO_FOCUS_BORDER;
-        } else {
-            if (border != null &&
-                    (noFocusBorder == null ||
-                    noFocusBorder == DEFAULT_NO_FOCUS_BORDER)) {
-                return border;
-            }
-            return noFocusBorder;
+        if (border != null &&
+                (noFocusBorder == null ||
+                noFocusBorder == DEFAULT_NO_FOCUS_BORDER)) {
+            return border;
         }
+        return noFocusBorder;
     }
 
     

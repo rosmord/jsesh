@@ -16,7 +16,6 @@ import java.awt.EventQueue;
 import java.awt.Toolkit;
 import java.awt.event.AWTEventListener;
 import java.awt.event.MouseEvent;
-import java.security.AccessControlException;
 
 import javax.swing.JLayeredPane;
 import javax.swing.JPopupMenu;
@@ -130,7 +129,7 @@ public class JComponentPopup extends JPopupMenu {
                     } else {
                         Toolkit.getDefaultToolkit().removeAWTEventListener(handler);
                     }
-                } catch (AccessControlException e) {
+                } catch (SecurityException e) {
                     // Unsigned Applets are not allowed to use an AWTEventListener.
                     isAWTEventListenerPermitted = false;
                 }

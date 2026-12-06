@@ -19,7 +19,6 @@ import java.awt.event.MouseEvent;
 import java.awt.event.MouseListener;
 import java.beans.PropertyChangeEvent;
 import java.beans.PropertyChangeListener;
-import java.security.AccessControlException;
 import java.util.ArrayList;
 
 import javax.swing.JColorChooser;
@@ -89,7 +88,7 @@ public class PaletteColorChooserUI extends ColorChooserUI {
                 
                 panels.add((AbstractColorChooserPanel) Class.forName(defaultChooserNames[i]).getDeclaredConstructor().newInstance());
                 
-            } catch (AccessControlException e) {
+            } catch (SecurityException e) {
                 // suppress
                 System.err.println("PaletteColorChooserUI warning: unable to instantiate "+defaultChooserNames[i]);
                 e.printStackTrace();

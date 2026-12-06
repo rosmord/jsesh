@@ -90,32 +90,6 @@ public class OSXAdapter {
     static Object macOSXApplication;
 
     /**
-     * The action listener will be called when the application receives an Open
-     * Application event from the Finder or another application. Usually this
-     * will come from the Finder when a user double-clicks your application
-     * icon. If there is any special code that you want to run when you user
-     * launches your application from the Finder or by sending an Open
-     * Application event from another application, include that code as part of
-     * this handler. The Open Application event is sent after AWT has been loaded.
-     */
-    @Deprecated
-    public static void setOpenApplicationHandler(ActionListener openHandler) {
-        // NOP ?
-        //setHandler(new OSXAdapter("handleOpenApplication", openHandler));
-    }
-    /**
-     * Called when the application receives a Reopen Application event from the
-     * Finder or another application. Usually this will come when a user clicks
-     * on your application icon in the Dock. If there is any special code that
-     * needs to run when your user clicks on your application icon in the Dock
-     * or when a Reopen Application event is sent from another application,
-     * include that code as part of this handler.
-     */
-    @Deprecated
-    public static void setReOpenApplicationHandler(ActionListener reopenHandler) {
-        //setHandler(new OSXAdapter("handleReOpenApplication", reopenHandler));
-    }
-    /**
      * The action listener will be called when the Quit menu item is selected
      * from the application menu.
      */

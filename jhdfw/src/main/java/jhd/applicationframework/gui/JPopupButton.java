@@ -358,7 +358,7 @@ public class JPopupButton extends javax.swing.JButton {
                     ActionEvent.ACTION_PERFORMED,
                     null,
                     evt.getWhen(),
-                    evt.getModifiers()));
+                    evt.getModifiersEx()));
 
         }
     }//GEN-LAST:event_performAction

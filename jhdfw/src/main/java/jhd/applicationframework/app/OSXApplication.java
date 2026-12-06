@@ -562,12 +562,6 @@ public class OSXApplication extends AbstractApplication {
         paletteHandler.add((JFrame) getComponent(), null);
 
         Action a;
-        if (null != (a = getAction(null, OpenApplicationAction.ID))) {
-            OSXAdapter.setOpenApplicationHandler(a);
-        }
-        if (null != (a = getAction(null, ReOpenApplicationAction.ID))) {
-            OSXAdapter.setReOpenApplicationHandler(a);
-        }
         if (null != (a = getAction(null, OpenApplicationFileAction.ID))) {
             OSXAdapter.setOpenFileHandler(a);
         }
