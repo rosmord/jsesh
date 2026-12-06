@@ -3,8 +3,8 @@ package jsesh.demo;
 import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
 import java.awt.HeadlessException;
-import java.util.logging.Level;
-import java.util.logging.Logger;
+import java.lang.System.Logger;
+import java.lang.System.Logger.Level;
 
 import javax.swing.JButton;
 import javax.swing.JFrame;
@@ -87,7 +87,7 @@ class GroupEditorDemo extends JFrame {
         try {
             editor.getWorkflow().setMDCCode("");
         } catch (MDCSyntaxError ex) {
-            Logger.getLogger(GroupEditorDemo.class.getName()).log(Level.SEVERE, null, ex);
+            System.getLogger(GroupEditorDemo.class.getName()).log(Level.ERROR, "Unexpected error", ex);
         }
         editor.getWorkflow().insertElement(g);
     }

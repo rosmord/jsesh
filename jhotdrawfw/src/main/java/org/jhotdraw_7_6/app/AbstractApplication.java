@@ -58,6 +58,7 @@ public abstract class AbstractApplication extends AbstractBean implements Applic
     private LinkedList<View> views = new LinkedList<View>();
     private Collection<View> unmodifiableViews;
     private boolean isEnabled = true;
+    private final EnabledStateTracer enabledStateTracer = new EnabledStateTracer(this, "application");
     protected ResourceBundleUtil labels;
     protected ApplicationModel model;
     private Preferences prefs;
@@ -180,6 +181,7 @@ public abstract class AbstractApplication extends AbstractBean implements Applic
             activeView.deactivate();
         }
         activeView = newValue;
+        EnabledStateTracer.activeViewChanged(oldValue, newValue);
         if (activeView != null) {
             activeView.activate();
         }
@@ -311,6 +313,9 @@ public abstract class AbstractApplication extends AbstractBean implements Applic
     public void setEnabled(boolean newValue) {
         boolean oldValue = isEnabled;
         isEnabled = newValue;
+        if (oldValue != newValue) {
+            enabledStateTracer.enabledChanged(newValue);
+        }
         firePropertyChange("enabled", oldValue, newValue);
     }
 

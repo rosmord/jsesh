@@ -12,8 +12,8 @@
 package jsesh.demo.bugs;
 
 import java.awt.FlowLayout;
-import java.util.logging.Level;
-import java.util.logging.Logger;
+import java.lang.System.Logger;
+import java.lang.System.Logger.Level;
 import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JScrollPane;
@@ -63,7 +63,7 @@ public class ViewUpdateBug {
             editor.getWorkflow().cursorToEndOfLine();
             editor.getWorkflow().insertElement(new Hieroglyph("B1")); // g is some kind of element...
         } catch (Exception ex) {
-            Logger.getLogger(ViewUpdateBug.class.getName()).log(Level.SEVERE, null, ex);
+            System.getLogger(ViewUpdateBug.class.getName()).log(Level.ERROR, "Unexpected error", ex);
         }
 
     }

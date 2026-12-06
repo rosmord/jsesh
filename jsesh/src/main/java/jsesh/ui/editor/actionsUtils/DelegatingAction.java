@@ -36,8 +36,8 @@ package jsesh.ui.editor.actionsUtils;
 import java.awt.event.ActionEvent;
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
-import java.util.logging.Level;
-import java.util.logging.Logger;
+import java.lang.System.Logger;
+import java.lang.System.Logger.Level;
 
 import javax.swing.AbstractAction;
 
@@ -69,9 +69,9 @@ public class DelegatingAction extends AbstractAction {
                 this.setEnabled(false);
             }
         } catch (NoSuchMethodException ex) {
-            Logger.getLogger(DelegatingAction.class.getName()).log(Level.SEVERE, null, ex);
+            System.getLogger(DelegatingAction.class.getName()).log(Level.ERROR, "Unexpected error", ex);
         } catch (SecurityException ex) {
-            Logger.getLogger(DelegatingAction.class.getName()).log(Level.SEVERE, null, ex);
+            System.getLogger(DelegatingAction.class.getName()).log(Level.ERROR, "Unexpected error", ex);
         }
     }
      
@@ -82,11 +82,11 @@ public class DelegatingAction extends AbstractAction {
             if (delegate != null && delegatingMethod != null)
                 delegatingMethod.invoke(delegate);
         } catch (IllegalAccessException ex) {
-            Logger.getLogger(DelegatingAction.class.getName()).log(Level.SEVERE, null, ex);
+            System.getLogger(DelegatingAction.class.getName()).log(Level.ERROR, "Unexpected error", ex);
         } catch (IllegalArgumentException ex) {
-            Logger.getLogger(DelegatingAction.class.getName()).log(Level.SEVERE, null, ex);
+            System.getLogger(DelegatingAction.class.getName()).log(Level.ERROR, "Unexpected error", ex);
         } catch (InvocationTargetException ex) {
-            Logger.getLogger(DelegatingAction.class.getName()).log(Level.SEVERE, null, ex);
+            System.getLogger(DelegatingAction.class.getName()).log(Level.ERROR, "Unexpected error", ex);
         }
     }
 

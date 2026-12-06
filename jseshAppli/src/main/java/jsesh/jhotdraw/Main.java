@@ -35,6 +35,7 @@ package jsesh.jhotdraw;
 
 import java.lang.reflect.InvocationTargetException;
 
+import jsesh.jhotdraw.logging.JSeshLogging;
 import jsesh.jhotdraw.preferences.application.model.ApplicationUIPreferences;
 
 /**
@@ -48,6 +49,8 @@ public class Main {
 
     public static void main(String[] args)
             throws InvocationTargetException, ClassNotFoundException, InterruptedException {
+        // The log file first, so that it records everything that follows.
+        JSeshLogging.configure();
         // Apply the user-chosen locale before anything loads resource bundles.
         ApplicationUIPreferences.applyStoredLocale();
         // Same for the interface scale, before any Swing component exists.

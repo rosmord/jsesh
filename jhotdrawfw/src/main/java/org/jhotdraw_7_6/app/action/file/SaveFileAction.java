@@ -81,6 +81,8 @@ public class SaveFileAction extends AbstractViewAction {
         return chsr;
     }
 
+    private static final System.Logger LOGGER = System.getLogger(SaveFileAction.class.getName());
+
     @Override
     public void actionPerformed(ActionEvent evt) {
         final View activeView = getActiveView();
@@ -90,7 +92,7 @@ public class SaveFileAction extends AbstractViewAction {
         if (activeView.isEnabled()) {
             oldFocusOwner = SwingUtilities.getWindowAncestor(activeView.getComponent()).getFocusOwner();
             activeView.setEnabled(false);
-
+            try {
             if (!saveAs && activeView.getURI() != null && activeView.canSaveTo(activeView.getURI())) {
                 saveViewToURI(activeView, activeView.getURI(), null);
             } else {
@@ -111,7 +113,11 @@ public class SaveFileAction extends AbstractViewAction {
                     saveToSheet(fileChooser, activeView);
                 }
             }
-
+            } catch (RuntimeException e) {
+                // Don't leave the view (and its menus) disabled.
+                activeView.setEnabled(true);
+                throw e;
+            }
         }
     }
 
@@ -160,7 +166,7 @@ public class SaveFileAction extends AbstractViewAction {
             }
 
             protected void failed(Throwable value) {
-                value.printStackTrace();
+                LOGGER.log(System.Logger.Level.ERROR, "Could not save to " + file, value);
                 String message = value.getMessage() != null ? value.getMessage() : value.toString();
                 ResourceBundleUtil labels = ResourceBundleUtil.getBundle("org.jhotdraw_7_6.app.Labels");
                 JSheet.showMessageSheet(view.getComponent(),

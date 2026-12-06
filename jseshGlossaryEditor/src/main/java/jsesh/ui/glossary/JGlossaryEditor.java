@@ -35,7 +35,8 @@ package jsesh.ui.glossary;
 
 import java.awt.BorderLayout;
 import java.awt.Component;
-import java.util.logging.Logger;
+import java.lang.System.Logger;
+import java.lang.System.Logger.Level;
 
 import javax.swing.JButton;
 import javax.swing.JPanel;
@@ -73,7 +74,7 @@ import net.miginfocom.swing.MigLayout;
 @SuppressWarnings("serial")
 public class JGlossaryEditor extends JPanel {
 
-	private static final Logger LOGGER = Logger.getLogger(JGlossaryEditor.class.getName());
+	private static final Logger LOGGER = System.getLogger(JGlossaryEditor.class.getName());
 
 	/// Preferred width of the hieroglyphic field, in pixels.
 	private static final int MDC_FIELD_WIDTH = 100;
@@ -199,14 +200,14 @@ public class JGlossaryEditor extends JPanel {
 	@Override
 	public void addNotify() {
 		super.addNotify();
-		LOGGER.info("Calling addNotify on JGlossaryEditor");
+		LOGGER.log(Level.DEBUG, "Calling addNotify on JGlossaryEditor");
 		shapeRepository.addListener(shapeRepositoryListener);
 
 	}
 
 	@Override
 	public void removeNotify() {
-		LOGGER.info("Calling removeNotify on JGlossaryEditor");
+		LOGGER.log(Level.DEBUG, "Calling removeNotify on JGlossaryEditor");
 		shapeRepository.removeListener(shapeRepositoryListener);
 		super.removeNotify();
 	}

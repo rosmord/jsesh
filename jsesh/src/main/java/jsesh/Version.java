@@ -9,8 +9,8 @@ package jsesh;
 
 import java.io.IOException;
 import java.util.Properties;
-import java.util.logging.Level;
-import java.util.logging.Logger;
+import java.lang.System.Logger;
+import java.lang.System.Logger.Level;
 
 /**
  * Gets the version number.
@@ -26,7 +26,7 @@ public class Version {
                     "/jsesh/version.properties"));
             version = properties.getProperty("jsesh.version");
         } catch (IOException e) {
-            Logger.getLogger(Version.class.getName()).log(Level.WARNING, "No version number available");
+            System.getLogger(Version.class.getName()).log(Level.WARNING, "No version number available");
             version= "0";
         }
         return version;

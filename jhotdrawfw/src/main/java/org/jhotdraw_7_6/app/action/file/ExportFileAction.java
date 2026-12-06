@@ -63,6 +63,8 @@ public class ExportFileAction extends AbstractViewAction {
     }
 
     
+    private static final System.Logger LOGGER = System.getLogger(ExportFileAction.class.getName());
+
     public void actionPerformed(ActionEvent evt) {
         final View view = (View) getActiveView();
         if (view.isEnabled()) {
@@ -70,7 +72,7 @@ public class ExportFileAction extends AbstractViewAction {
 
             oldFocusOwner = SwingUtilities.getWindowAncestor(view.getComponent()).getFocusOwner();
             view.setEnabled(false);
-
+            try {
             URIChooser fileChooser = getApplication().getExportChooser(view);
 
             JSheet.showSheet(fileChooser, view.getComponent(), labels.getString("filechooser.export"), new SheetListener() {
@@ -92,6 +94,11 @@ public class ExportFileAction extends AbstractViewAction {
                     }
                 }
             });
+            } catch (RuntimeException e) {
+                // Don't leave the view (and its menus) disabled.
+                view.setEnabled(true);
+                throw e;
+            }
         }
     }
 
@@ -107,8 +114,7 @@ public class ExportFileAction extends AbstractViewAction {
 
             
             protected void failed(Throwable value) {
-                System.out.flush();
-                ((Throwable) value).printStackTrace();
+                LOGGER.log(System.Logger.Level.ERROR, "Could not export to " + uri, value);
                 // FIXME localize this error messsage
                 JSheet.showMessageSheet(view.getComponent(),
                         "<html>" + UIManager.getString("OptionPane.css") +

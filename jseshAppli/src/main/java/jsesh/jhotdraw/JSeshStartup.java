@@ -9,7 +9,8 @@ import javax.swing.UIManager;
 import java.lang.reflect.InvocationTargetException;
 import java.util.List;
 import java.util.Locale;
-import java.util.logging.Logger;
+import java.lang.System.Logger;
+import java.lang.System.Logger.Level;
 
 import org.jhotdraw_7_6.app.Application;
 import org.qenherkhopeshef.guiFramework.AppStartup;
@@ -54,7 +55,7 @@ import net.miginfocom.layout.PlatformDefaults;
  */
 public class JSeshStartup extends AppStartup<JSeshApplicationStartingData> {
     // Logging
-    private static final Logger LOGGER = Logger.getLogger(JSeshStartup.class.getName());
+    private static final Logger LOGGER = System.getLogger(JSeshStartup.class.getName());
 
     /// Height of the icons of the actions (toolbar...), at 100 % interface scale.
     public static final int ACTION_ICON_HEIGHT = 30;
@@ -120,7 +121,7 @@ public class JSeshStartup extends AppStartup<JSeshApplicationStartingData> {
         try {
             glossaryManager.read();
         } catch (Exception e) {
-            LOGGER.severe("Could not read glossary : " + e.getMessage());
+            LOGGER.log(Level.ERROR, "Could not read glossary", e);
         }
 
         HieroglyphResources hieroglyphResources = HieroglyphResourcesBuilder.buildFull(
@@ -184,15 +185,15 @@ public class JSeshStartup extends AppStartup<JSeshApplicationStartingData> {
             app = new QenherOSXLikeApplication();
             // app= new QenherOSXApplication();
         }
-        LOGGER.info(() -> "getDefaultToolkit().getScreenResolution() :" +
+        LOGGER.log(Level.INFO, () -> "getDefaultToolkit().getScreenResolution() :" +
                 Toolkit.getDefaultToolkit().getScreenResolution());
-        LOGGER.info(
+        LOGGER.log(Level.INFO, 
                 () -> "getDefaultToolkit().getScreenSize() : " + PortableToolKit.createToolkit().getScreenSize());
-        LOGGER.info(() -> "PlatformDefaults.getHorizontalScaleFactor(): "
+        LOGGER.log(Level.INFO, () -> "PlatformDefaults.getHorizontalScaleFactor(): "
                 + PlatformDefaults.getHorizontalScaleFactor());
-        LOGGER.info(() -> "PlatformDefaults.getVerticalScaleFactor(): " +
+        LOGGER.log(Level.INFO, () -> "PlatformDefaults.getVerticalScaleFactor(): " +
                 PlatformDefaults.getVerticalScaleFactor());
-        LOGGER.info(() -> "PlatformDefaults.getDefaultDPI " + PlatformDefaults.getDefaultDPI());
+        LOGGER.log(Level.INFO, () -> "PlatformDefaults.getDefaultDPI " + PlatformDefaults.getDefaultDPI());
         app.setModel(applicationModel);
         app.launch(args);
     }

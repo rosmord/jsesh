@@ -18,6 +18,8 @@ import java.net.URI;
  */
 public class ViewOpenerWorker extends Worker<Object> {
 
+    private static final System.Logger LOGGER = System.getLogger(ViewOpenerWorker.class.getName());
+
     private final URI uri;
     private final View view;
     private final Application app;
@@ -53,37 +55,33 @@ public class ViewOpenerWorker extends Worker<Object> {
         // (so "Save" asks for a name), and it doesn't belong to the recent files.
         boolean bundled = TextLibraryURI.SCHEME.equals(uri.getScheme())
                 || TemplateURI.SCHEME.equals(uri.getScheme());
-        view.setURI(bundled ? null : uri);
-        view.setEnabled(true);
-        Frame w = (Frame) SwingUtilities.getWindowAncestor(view
-                .getComponent());
-        if (w != null) {
-            w.setExtendedState(w.getExtendedState() & ~Frame.ICONIFIED);
-            w.toFront();
+        try {
+            view.setURI(bundled ? null : uri);
+            view.setEnabled(true);
+            Frame w = (Frame) SwingUtilities.getWindowAncestor(view
+                    .getComponent());
+            if (w != null) {
+                w.setExtendedState(w.getExtendedState() & ~Frame.ICONIFIED);
+                w.toFront();
+            }
+            view.getComponent().requestFocus();
+            if (!bundled) {
+                app.addRecentURI(uri);
+            }
+        } finally {
+            // Whatever happens above, don't leave the view or the whole
+            // application (hence all the menus) disabled.
+            view.setEnabled(true);
+            app.setEnabled(true);
         }
-        view.getComponent().requestFocus();
-        if (!bundled) {
-            app.addRecentURI(uri);
-        }
-        app.setEnabled(true);
     }
 
     @Override
     protected void failed(Throwable value) {
-        value.printStackTrace();
+        LOGGER.log(System.Logger.Level.ERROR, "Could not open " + uri, value);
         view.setEnabled(true);
         app.setEnabled(true);
-        String message;
-        if ((value instanceof Throwable)
-                && ((Throwable) value).getMessage() != null) {
-            message = ((Throwable) value).getMessage();
-            ((Throwable) value).printStackTrace();
-        } else if ((value instanceof Throwable)) {
-            message = value.toString();
-            ((Throwable) value).printStackTrace();
-        } else {
-            message = value.toString();
-        }
+        String message = value.getMessage() != null ? value.getMessage() : value.toString();
         ResourceBundleUtil labels = ResourceBundleUtil
                 .getBundle("org.jhotdraw_7_6.app.Labels");
         JSheet.showMessageSheet(

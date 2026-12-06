@@ -36,7 +36,7 @@ is *not* when there is a trap. Entries are alphabetical inside each section.
 - [Rendering](#rendering): style, render context, layout unit, view, layout, lone sign
   fitting, text geometry, device, sign annotation
 - [Editor and user interface](#editor-and-user-interface): document, text model, template,
-  workflow, action id, labels, interface scale, nominal size, palette sign height,
+  workflow, active view, enabled state, action id, labels, interface scale, nominal size, palette sign height,
   command finder, context menu, document resources, document settings, former menu path,
   model (document settings)
 - [Project and build](#project-and-build): modules, JS port, fixtures, genuine singletons
@@ -725,6 +725,13 @@ downwards. A view is deliberately *not* intelligent: layout is somewhere else.
 `ActionsID`: the identifier of every action in the editor's action map. Menus are built
 elsewhere (`JSeshMenuBuilder`, in `jseshAppli`).
 
+### Active view
+
+`Application.getActiveView()` (jhotdrawfw): the document window the menu actions act on,
+set when a document window gets the focus (`setActiveView`). It is *not* "the window in
+front": a palette or a dialog in front leaves it unchanged, and minimising a window sets
+it to `null`, which disables every [view action](#enabled-state).
+
 ### Command finder
 
 *Edit ▸ Find Command…* (Mod-Shift-K, `jsesh.jhotdraw.commands.FindCommandDialog`): a
@@ -771,6 +778,13 @@ a template has a *template header*: lines of text giving its name (first line) a
 description, ended by a line whose text is `END`. The template header is not part of the
 new document. Not to be confused with the texts of the text library (`jsesh-texts`), which
 are opened to be read.
+
+### Enabled state
+
+A view action (`AbstractViewAction`: Save, Export, Print...) is enabled only if the
+application, the [active view](#active-view) and the action itself are enabled. Open,
+save, print disable the view or the application while they work, and must enable them
+again whatever happens. Changes are logged by `EnabledStateTracer`.
 
 ### Former menu path
 

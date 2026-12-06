@@ -57,6 +57,8 @@ public abstract class AbstractView extends JPanel implements View {
      * The title of the view.
      */
     private String title;
+    /** Logs the changes of the enabled state (see {@link EnabledStateTracer}). */
+    private final EnabledStateTracer enabledStateTracer = new EnabledStateTracer(this, "view");
     /** List of objects that need to be disposed when this view is disposed. */
      private LinkedList<Disposable> disposables;
     /**
@@ -247,6 +249,16 @@ public abstract class AbstractView extends JPanel implements View {
     
     public String getTitle() {
         return title;
+    }
+
+    @Override
+    public void setEnabled(boolean newValue) {
+        boolean oldValue = isEnabled();
+        super.setEnabled(newValue);
+        // The tracer is null while the JPanel constructor runs.
+        if (oldValue != newValue && enabledStateTracer != null) {
+            enabledStateTracer.enabledChanged(newValue);
+        }
     }
 
     /**

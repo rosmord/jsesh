@@ -4,7 +4,8 @@ import java.awt.Component;
 import java.io.File;
 import java.net.URI;
 import java.util.Optional;
-import java.util.logging.Logger;
+import java.lang.System.Logger;
+import java.lang.System.Logger.Level;
 
 import org.jhotdraw_7_6.app.Application;
 import org.jhotdraw_7_6.app.View;
@@ -21,7 +22,7 @@ import jsesh.jhotdraw.documentview.JSeshViewCore;
  */
 public abstract class AbstractCoreViewAction extends AbstractViewAction {
 
-    private static final Logger LOGGER = Logger.getLogger(AbstractCoreViewAction.class.getName());
+    private static final Logger LOGGER = System.getLogger(AbstractCoreViewAction.class.getName());
 
     /**
      * @param app
@@ -39,7 +40,7 @@ public abstract class AbstractCoreViewAction extends AbstractViewAction {
         Optional<JSeshViewCore> result = Optional.ofNullable(getActiveView())
                 .filter(v -> v instanceof JSeshView)
                 .map(v -> ((JSeshView) v).core());
-        LOGGER.finer(() -> 
+        LOGGER.log(Level.TRACE, () -> 
             result.map(c -> "View core found")
                   .orElse("No view core found, or active view is not a JSeshView.")
         );    
@@ -64,7 +65,7 @@ public abstract class AbstractCoreViewAction extends AbstractViewAction {
         if (getActiveView() != null) {
             return getActiveView().getComponent();
         } else {
-            LOGGER.finer(() -> "No active view, reference component is null.");
+            LOGGER.log(Level.TRACE, () -> "No active view, reference component is null.");
             return null;
         }
     }
@@ -81,7 +82,7 @@ public abstract class AbstractCoreViewAction extends AbstractViewAction {
         if (getActiveView() != null) {
             return ((JSeshView) getActiveView()).baseFileName();
         } else {
-            LOGGER.finer(() -> "No active view, base file name is null.");
+            LOGGER.log(Level.TRACE, () -> "No active view, base file name is null.");
             throw new NullPointerException("No active view, cannot determine base file name.");
         }
     }

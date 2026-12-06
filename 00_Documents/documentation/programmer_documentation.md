@@ -39,6 +39,7 @@ The `jsesh` module is a **library**: it has no `main`. The end-user application 
   - [15.3. Default user font directory](#153-default-user-font-directory)
   - [15.4. Fully custom build, accessing all resources of the JSesh Application](#154-fully-custom-build-accessing-all-resources-of-the-jsesh-application)
 - [16. Quick reference: key entry points](#16-quick-reference-key-entry-points)
+- [17. Logging](#17-logging)
 
 ---
 ## 1. Companion project
@@ -112,11 +113,11 @@ is in the [technical glossary](technical_glossary.md).*
 
 Three data types represent hieroglyphic texts, with increasing richness:
 
-| Type | What it is | Where |
-|---|---|---|
-| `HieroglyphicText` (formerly `TopItemList`) | The **actual hieroglyphic text**: a tree of hieroglyphs, cadrats, cartouches, line breaks… This is the in-memory representation of a text. | `jsesh.model.HieroglyphicText` |
-| `MDCDocument` | A `HieroglyphicText` **plus** file metadata (path, encoding, dialect, preferences). What you load from / save to disk. | `jsesh.document.MDCDocument` |
-| `HieroglyphicTextModel` | A **live, observable, undoable** wrapper around a `HieroglyphicText`, used by the editor. | `jsesh.document.HieroglyphicTextModel` |
+| Type                                        | What it is                                                                                                                                 | Where                                  |
+| ------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------- |
+| `HieroglyphicText` (formerly `TopItemList`) | The **actual hieroglyphic text**: a tree of hieroglyphs, cadrats, cartouches, line breaks… This is the in-memory representation of a text. | `jsesh.model.HieroglyphicText`         |
+| `MDCDocument`                               | A `HieroglyphicText` **plus** file metadata (path, encoding, dialect, preferences). What you load from / save to disk.                     | `jsesh.document.MDCDocument`           |
+| `HieroglyphicTextModel`                     | A **live, observable, undoable** wrapper around a `HieroglyphicText`, used by the editor.                                                  | `jsesh.document.HieroglyphicTextModel` |
 
 Rule of thumb:
 
@@ -464,12 +465,12 @@ String current = editor.getMDCText();     // read it back
 Key collaborators (you rarely touch them directly, but they exist for advanced
 control):
 
-| Class | Role |
-|---|---|
-| `JMDCEditorWorkflow` | The editing **state machine** — `getMDCCode()`/`setMDCCode()`, caret, undo/redo, insertion. Get it with `editor.getWorkflow()`. |
-| `HieroglyphicTextModel` | The observable/undoable model behind the editor (`editor.getHieroglyphicTextModel()`). Register listeners here to react to edits. |
-| `MDCEditorKeyManager` | Keyboard handling. What the arrow keys do is decided by the editor's *arrow key policy*, `JMDCEditor.getArrowKeyPolicy()`/`setArrowKeyPolicy(...)` (package `jsesh.ui.editor.arrows`): `VisualArrowKeyPolicy` (arrows follow the screen, JSesh 9.0 behaviour) or `LogicalArrowKeyPolicy` (an `ArrowKeyMode`: direction x lines/columns, fixed or switchable from the toolbar). `ArrowKeyPreferences` holds the policy and direction new editors start with. |
-| `MDCCaret` | Selection / cursor position, as `MDCPosition`s (`getInsertPosition()`, `getMinPosition()`/`getMaxPosition()`, `setMarkPosition(...)`). `editor.getInsertPosition()`/`setInsertPosition(MDCPosition)` are shortcuts for the cursor. These accessors always give *top-level* positions; `MDCCaret.getInsertExactPosition()` gives the exact (possibly nested) cursor position. The cursor enters cartouches and sub-quadrats: their content is an editing *scope* (`jsesh.model.TextScope`), where all editing commands work as at the top level of the text; `MDCCaret.getScope()` and `getLocalInsertPosition()`/`getLocalMinPosition()`/... give the scope and the positions in it, and `jsesh.document.EditingScope` edits it (undoably) through the model. With `editor.getWorkflow().setCaretGranularity(CaretGranularity.INNER)` the arrow keys also stop between the elements inside a quadrat; typing a sign, Backspace and Delete then work at such positions (see `jsesh.model.InnerEdit`). |
+| Class                   | Role                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| ----------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `JMDCEditorWorkflow`    | The editing **state machine** — `getMDCCode()`/`setMDCCode()`, caret, undo/redo, insertion. Get it with `editor.getWorkflow()`.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| `HieroglyphicTextModel` | The observable/undoable model behind the editor (`editor.getHieroglyphicTextModel()`). Register listeners here to react to edits.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| `MDCEditorKeyManager`   | Keyboard handling. What the arrow keys do is decided by the editor's *arrow key policy*, `JMDCEditor.getArrowKeyPolicy()`/`setArrowKeyPolicy(...)` (package `jsesh.ui.editor.arrows`): `VisualArrowKeyPolicy` (arrows follow the screen, JSesh 9.0 behaviour) or `LogicalArrowKeyPolicy` (an `ArrowKeyMode`: direction x lines/columns, fixed or switchable from the toolbar). `ArrowKeyPreferences` holds the policy and direction new editors start with.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| `MDCCaret`              | Selection / cursor position, as `MDCPosition`s (`getInsertPosition()`, `getMinPosition()`/`getMaxPosition()`, `setMarkPosition(...)`). `editor.getInsertPosition()`/`setInsertPosition(MDCPosition)` are shortcuts for the cursor. These accessors always give *top-level* positions; `MDCCaret.getInsertExactPosition()` gives the exact (possibly nested) cursor position. The cursor enters cartouches and sub-quadrats: their content is an editing *scope* (`jsesh.model.TextScope`), where all editing commands work as at the top level of the text; `MDCCaret.getScope()` and `getLocalInsertPosition()`/`getLocalMinPosition()`/... give the scope and the positions in it, and `jsesh.document.EditingScope` edits it (undoably) through the model. With `editor.getWorkflow().setCaretGranularity(CaretGranularity.INNER)` the arrow keys also stop between the elements inside a quadrat; typing a sign, Backspace and Delete then work at such positions (see `jsesh.model.InnerEdit`). |
 
 Text direction and orientation are set on the editor:
 `editor.setTextDirection(TextDirection.RIGHT_TO_LEFT)`,
@@ -579,16 +580,16 @@ package; they share the machinery in `jsesh.ui.export.generic`
 (`GraphicalExporter`, `AbstractGraphicalExporter`, `SelectionExporter`,
 `ExportData`).
 
-| Format | Package / class |
-|---|---|
-| PDF (iText 2.1.5) | `jsesh.ui.export.pdfExport.PDFExporter` |
-| SVG | `jsesh.ui.export.svg.SVGExporter` |
-| RTF (with embedded pictures) | `jsesh.ui.export.rtf` |
+| Format                        | Package / class                              |
+| ----------------------------- | -------------------------------------------- |
+| PDF (iText 2.1.5)             | `jsesh.ui.export.pdfExport.PDFExporter`      |
+| SVG                           | `jsesh.ui.export.svg.SVGExporter`            |
+| RTF (with embedded pictures)  | `jsesh.ui.export.rtf`                        |
 | EMF / WMF (Windows metafiles) | `jsesh.ui.export.emf`, `jsesh.ui.export.wmf` |
-| EPS | `jsesh.ui.export.eps` |
-| Mac PICT | `jsesh.ui.export.macpict` |
-| Bitmaps (PNG/JPEG) | `jsesh.ui.export.bitmaps` |
-| HTML | `jsesh.ui.export.html` |
+| EPS                           | `jsesh.ui.export.eps`                        |
+| Mac PICT                      | `jsesh.ui.export.macpict`                    |
+| Bitmaps (PNG/JPEG)            | `jsesh.ui.export.bitmaps`                    |
+| HTML                          | `jsesh.ui.export.html`                       |
 
 These classes mix rendering with some UI (option panels), so they are less
 "pure" than the drawing facade. For a **headless bitmap** you almost always want
@@ -755,24 +756,76 @@ HieroglyphResources res = new HieroglyphResourcesBuilder()
 
 ## 16. Quick reference: key entry points
 
-| I want to… | Use | Package |
-|---|---|---|
-| Parse MdC → model | `MDCParserModelGenerator.parse` | `jsesh.mdcreader` |
-| Parse MdC → literal AST | `MDCParser.parse` | `jsesh.parser` |
-| Model → MdC text | `MdCModelWriter.write` | `jsesh.io.mdc` |
-| Draw hieroglyphs (image / `Graphics2D`) | `MDCDrawingFacade` | `jsesh.render.draw` |
-| Load a `.gly` file | `MDCDocumentReader.loadFile` | `jsesh.io.document` |
-| Save a document | `MDCDocumentWriter.write` | `jsesh.io.document` |
-| Full document (model + metadata) | `MDCDocument` | `jsesh.document` |
-| Editable/observable/undoable model | `HieroglyphicTextModel` | `jsesh.document` |
-| Interactive Swing editor | `JMDCEditor` | `jsesh.ui.editor` |
-| Query signs / variants / completion | `HieroglyphDatabase` | `jsesh.glyphs.signdata` |
-| Hieroglyphs → Unicode | `MdCToUnicodeConverter` | `jsesh.model.unicode` |
-| Build fonts + database + completion | `HieroglyphResourcesBuilder` | `jsesh.defaults` |
-| Export PDF/SVG/RTF/EMF… | `jsesh.ui.export.*` | `jsesh.ui.export` |
-| Low-level render pipeline | `ViewBuilder` + `ViewDrawer` | `jsesh.render.view` / `.draw` |
+| I want to…                              | Use                             | Package                       |
+| --------------------------------------- | ------------------------------- | ----------------------------- |
+| Parse MdC → model                       | `MDCParserModelGenerator.parse` | `jsesh.mdcreader`             |
+| Parse MdC → literal AST                 | `MDCParser.parse`               | `jsesh.parser`                |
+| Model → MdC text                        | `MdCModelWriter.write`          | `jsesh.io.mdc`                |
+| Draw hieroglyphs (image / `Graphics2D`) | `MDCDrawingFacade`              | `jsesh.render.draw`           |
+| Load a `.gly` file                      | `MDCDocumentReader.loadFile`    | `jsesh.io.document`           |
+| Save a document                         | `MDCDocumentWriter.write`       | `jsesh.io.document`           |
+| Full document (model + metadata)        | `MDCDocument`                   | `jsesh.document`              |
+| Editable/observable/undoable model      | `HieroglyphicTextModel`         | `jsesh.document`              |
+| Interactive Swing editor                | `JMDCEditor`                    | `jsesh.ui.editor`             |
+| Query signs / variants / completion     | `HieroglyphDatabase`            | `jsesh.glyphs.signdata`       |
+| Hieroglyphs → Unicode                   | `MdCToUnicodeConverter`         | `jsesh.model.unicode`         |
+| Build fonts + database + completion     | `HieroglyphResourcesBuilder`    | `jsesh.defaults`              |
+| Export PDF/SVG/RTF/EMF…                 | `jsesh.ui.export.*`             | `jsesh.ui.export`             |
+| Low-level render pipeline               | `ViewBuilder` + `ViewDrawer`    | `jsesh.render.view` / `.draw` |
 
 Runnable examples for several of these live in the `jseshTests` module under
 `jsesh.demo.*` (they are demo programs, not unit tests).
+
+## 17. Logging
+
+The library (`jsesh`, `jhotdrawfw` and the other modules) writes its messages
+through `System.Logger`, the logging API of the JDK, and **configures
+nothing**. By default, `System.Logger` goes to `java.util.logging`; if your
+application uses SLF4J or Log4j, add their `System.Logger` bridge
+(`slf4j-jdk-platform-logging`, `log4j-jpl`) and JSesh's messages follow your
+configuration. The loggers are named after the classes (`jsesh.…`,
+`org.jhotdraw_7_6.…`, `org.qenherkhopeshef.…`).
+
+Writing a message, in JSesh's own code:
+
+```java
+private static final System.Logger LOGGER = System.getLogger(MyClass.class.getName());
+
+LOGGER.log(Level.WARNING, "Could not read the user glossary", e);
+LOGGER.log(Level.DEBUG, () -> "costly message " + value);
+```
+
+(`Level` is `System.Logger.Level`: `ERROR`, `WARNING`, `INFO`, `DEBUG`,
+`TRACE`, which `java.util.logging` shows as `SEVERE`, `WARNING`, `INFO`,
+`FINE`, `FINER`.) `INFO` is for rare events which help to understand a
+session afterwards (opening, saving, the enabled state of views); anything
+which happens at each keystroke or repaint is `DEBUG` or `TRACE`. No
+`printStackTrace()` or `System.err` in new code.
+
+The JSesh *application* (`jsesh.jhotdraw.logging.JSeshLogging`, in
+`jseshAppli`) always writes a log file, one per launch, the last five being
+kept:
+
+| System  | Directory                                                    |
+| ------- | ------------------------------------------------------------ |
+| macOS   | `~/Library/Logs/JSesh` (also visible in Console.app)         |
+| Windows | `%LOCALAPPDATA%\JSesh\logs`                                  |
+| Linux…  | `$XDG_STATE_HOME/jsesh/logs`, or `~/.local/state/jsesh/logs` |
+
+JSesh's loggers are at `INFO`, the others at `WARNING`. To see more, either
+start JSesh with `-Djsesh.log.level=FINE` (all JSesh loggers) or
+`-Djsesh.log.level=org.jhotdraw_7_6.app=FINEST,jsesh.ui=FINE`, or put a
+standard `logging.properties` file in the log directory. Uncaught exceptions
+and everything written to `System.err` (the old `printStackTrace()` calls)
+also go to the log.
+
+The menus which stay greyed out: the enabled state of the application and of
+each view is logged at `INFO`, with the method which changed it
+(`view "Untitled" @1a2b disabled by SaveFileAction.actionPerformed:92`), as
+well as the changes of active view. If the application or a view is still
+disabled after 20 s, a `WARNING` gives the complete stack trace of the call
+which disabled it (`org.jhotdraw_7_6.app.EnabledStateTracer`). With
+`org.jhotdraw_7_6.app.action=FINE`, each change of an action's state is
+logged with its three components (application, active view, action).
 
 ---

@@ -40,7 +40,8 @@ import java.awt.event.ActionListener;
 import java.awt.event.KeyEvent;
 import java.util.List;
 import java.util.Locale;
-import java.util.logging.Logger;
+import java.lang.System.Logger;
+import java.lang.System.Logger.Level;
 
 import javax.swing.DefaultComboBoxModel;
 import javax.swing.JButton;
@@ -95,7 +96,7 @@ import jsesh.ui.widgets.hieroglyphicMenu.HieroglyphicMenuListener;
  * @author rosmord
  */
 public final class JSeshViewCore {
-    private static final Logger LOGGER = Logger.getLogger(JSeshViewCore.class.getName());
+    private static final Logger LOGGER = System.getLogger(JSeshViewCore.class.getName());
 
     /**
      * Predefined zoom factors for the zoom combo box.
@@ -664,7 +665,7 @@ public final class JSeshViewCore {
      * @return
      */
     public JSeshStyle getJSeshStyle() {
-        LOGGER.finer(() -> "Getting JSeshStyle from view component: " + viewComponent);
+        LOGGER.log(Level.TRACE, () -> "Getting JSeshStyle from view component: " + viewComponent);
         return viewComponent.getJSeshStyle();
     }
 
@@ -677,20 +678,20 @@ public final class JSeshViewCore {
     }
 
     public void setJSeshStyle(JSeshStyle jSeshStyle) {
-        LOGGER.entering(this.getClass().getName(), "setJSeshStyle", jSeshStyle);
+        LOGGER.log(Level.TRACE, () -> "setJSeshStyle(" + jSeshStyle + ")");
         viewComponent.setJSeshStyle(jSeshStyle);
         mdcDocument.setDocumentPreferences(JSeshStyleHelper.jseshStyleToDocumentPreferences(jSeshStyle));
         updateLineAlignmentComboBox();
     }
 
     public void setFontInfo(FontInfo fontInfo) {
-        LOGGER.entering(this.getClass().getName(), "setFontInfo", fontInfo);
+        LOGGER.log(Level.TRACE, () -> "setFontInfo(" + fontInfo + ")");
         JSeshStyle newStyle = fontInfo.applyApplyToJSeshStyle(getJSeshStyle());
         setJSeshStyle(newStyle);
     }
 
     public void setTextOrientation(TextOrientation textOrientation) {
-        LOGGER.entering(this.getClass().getName(), "setTextOrientation", textOrientation);
+        LOGGER.log(Level.TRACE, () -> "setTextOrientation(" + textOrientation + ")");
         setJSeshStyle(
                 getJSeshStyle().copy().options(o -> o.textOrientation(textOrientation)).build());
 
@@ -721,7 +722,7 @@ public final class JSeshViewCore {
      * @param code
      */
     public void insertCode(String code) {
-        LOGGER.entering(this.getClass().getName(), "insertCode", code);
+        LOGGER.log(Level.TRACE, () -> "insertCode(" + code + ")");
         getEditor().insert(code);
     }
 

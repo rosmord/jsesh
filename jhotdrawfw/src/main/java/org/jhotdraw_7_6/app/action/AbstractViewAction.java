@@ -38,6 +38,7 @@ import org.jhotdraw_7_6.beans.WeakPropertyChangeListener;
 @SuppressWarnings("serial")
 public abstract class AbstractViewAction extends AbstractAction {
 
+    private static final System.Logger LOGGER = System.getLogger(AbstractViewAction.class.getName());
     private Application app;
     
     public View view;
@@ -191,6 +192,14 @@ public abstract class AbstractViewAction extends AbstractAction {
                 && getActiveView().isEnabled())
                 && this.enabled;
 
+        if (oldValue != combinedEnabled) {
+            LOGGER.log(System.Logger.Level.DEBUG, () -> getClass().getSimpleName()
+                    + (combinedEnabled ? " enabled" : " disabled")
+                    + " [application=" + getApplication().isEnabled()
+                    + ", view=" + org.jhotdraw_7_6.app.EnabledStateTracer.describe(getActiveView())
+                    + (getActiveView() == null ? "" : ", view enabled=" + getActiveView().isEnabled())
+                    + ", action=" + this.enabled + "]");
+        }
         firePropertyChange(ENABLED_PROPERTY,
                 oldValue,
                 combinedEnabled);
