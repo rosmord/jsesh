@@ -131,7 +131,7 @@ With the gradle plugin, JSesh can be edited with VSCode. I did the following to 
             "type": "java",
             "name": "JSesh application",
             "request": "launch",
-            "mainClass": "jsesh.jhotdraw.Main",
+            "mainClass": "jsesh.appli.Main",
             "projectName": "jsesh-all-jseshAppli",
             "preLaunchTask": "Build JSesh application classes"
         },       

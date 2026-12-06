@@ -802,7 +802,7 @@ session afterwards (opening, saving, the enabled state of views); anything
 which happens at each keystroke or repaint is `DEBUG` or `TRACE`. No
 `printStackTrace()` or `System.err` in new code.
 
-The JSesh *application* (`jsesh.jhotdraw.logging.JSeshLogging`, in
+The JSesh *application* (`jsesh.appli.logging.JSeshLogging`, in
 `jseshAppli`) always writes a log file, one per launch, the last five being
 kept:
 

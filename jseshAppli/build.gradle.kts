@@ -28,7 +28,7 @@ dependencies {
 }
 
 application {
-    mainClass.set("jsesh.jhotdraw.Main")
+    mainClass.set("jsesh.appli.Main")
     applicationName = "JSesh"
     applicationDefaultJvmArgs = listOf("-Xmx2G")
 }

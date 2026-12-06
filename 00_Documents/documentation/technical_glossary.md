@@ -734,7 +734,7 @@ it to `null`, which disables every [view action](#enabled-state).
 
 ### Command finder
 
-*Edit ▸ Find Command…* (Mod-Shift-K, `jsesh.jhotdraw.commands.FindCommandDialog`): a
+*Edit ▸ Find Command…* (Mod-Shift-K, `jsesh.appli.commands.FindCommandDialog`): a
 search field over the items of the window's menu bar, plus a few actions which left the
 menus but are still useful alone (the export formats, the sign ids...). It also searches
 the [former menu paths](#former-menu-path) and some keywords (`<action id>.keywords`
@@ -744,7 +744,7 @@ labels). A shortcut to existing commands, never the only way to reach one.
 
 The menu opened by a right-click (Ctrl-click on a Mac, Shift-F10, the context menu key)
 in the editor, whose entries depend on what the commands would act on: a sign, a group,
-a zone (`jsesh.jhotdraw.documentview.EditorContextMenu`). The editor only knows a
+a zone (`jsesh.appli.documentview.EditorContextMenu`). The editor only knows a
 `ContextMenuProvider` (`JMDCEditor#setContextMenuProvider`); without one, as in older
 versions, right-click extends the selection. Shift-click always does. Not to be confused
 with the *Basic Hieroglyphs* popup or the shading popup opened by `#`.
@@ -754,7 +754,7 @@ with the *Basic Hieroglyphs* popup or the shading popup opened by `#`.
 The data stored in a document besides its text and settings:
 [embedded signs](#embedded-sign-text-specific-sign), pictures (`svg-include`), sign ids.
 Also the name of the window which manages them, *File ▸ Document Resources…*
-(`jsesh.jhotdraw.dialogs.DocumentResourcesDialog`; see [ui-design.md](ui-design.md)).
+(`jsesh.appli.dialogs.DocumentResourcesDialog`; see [ui-design.md](ui-design.md)).
 
 ### Document settings
 
@@ -789,7 +789,7 @@ again whatever happens. Changes are logged by `EnabledStateTracer`.
 ### Former menu path
 
 Where a command was in the menus of JSesh 7, before the reorganisation of 2026
-(`jsesh.jhotdraw.commands.MenuHistory`, `menuHistory.*` labels). Used by the
+(`jsesh.appli.commands.MenuHistory`, `menuHistory.*` labels). Used by the
 [command finder](#command-finder) and by *Help ▸ Where Did My Menu Go?*. Only the former
 paths are written down; the current places are read from the menu bar.
 
@@ -866,7 +866,7 @@ How an editor interprets the arrow keys (`jsesh.ui.editor.arrows.ArrowKeyPolicy`
 
 ### Modules
 
-`jsesh` (the library), `jseshAppli` (the application, entry point `jsesh.jhotdraw.Main`),
+`jsesh` (the library), `jseshAppli` (the application, entry point `jsesh.appli.Main`),
 `jseshLabels`, `mdwlexer` (generic scanner framework), `jseshJsExport`, `jseshSearch`,
 `jseshTests` (demo programs, *not* unit tests); the full list is in `settings.gradle.kts`.
 

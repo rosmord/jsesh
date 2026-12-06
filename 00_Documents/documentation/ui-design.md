@@ -399,7 +399,7 @@ Each phase can be delivered on its own, and gets its entry in the developer jour
      menus. Phase 3 (Find Command) lists some of them (see below); the others can
      then be removed.
 3. **Find Command**, with synonyms, and the *Where did my menu go?* help page.
-   *Done (2026-11-29).* Code in `jsesh.jhotdraw.commands`. Differences with §5 and §7:
+   *Done (2026-11-29).* Code in `jsesh.appli.commands`. Differences with §5 and §7:
    - Find Command lists the **items of the window's menu bar**, rather than the action
      map: the paths shown are then those the user sees, with the labels of the menus
      (some items have their own text, like the cartouche types), and a check box or

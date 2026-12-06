@@ -34,7 +34,7 @@ dependencies {
 
 
 application {
-    mainClass = "jsesh.jhotdraw.Main"
+    mainClass = "jsesh.appli.Main"
 }
 
 tasks.named<Test>("test") {
