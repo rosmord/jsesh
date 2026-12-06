@@ -49,7 +49,7 @@ import jhd.applicationframework.util.ResourceBundleUtil;
  * @author Werner Randelshofer
  * @version $Id: SaveFileAction.java 717 2010-11-21 12:30:57Z rawcoder $
  */
-public class SaveFileAction extends AbstractViewAction {
+public class SaveFileAction<V extends View> extends AbstractViewAction<V> {
 
     public final static String ID = "file.save";
     private boolean saveAs;
@@ -58,21 +58,21 @@ public class SaveFileAction extends AbstractViewAction {
     /**
      * Creates a new instance.
      */
-    public SaveFileAction(Application app, View view) {
+    public SaveFileAction(Application<V> app, V view) {
         this(app, view, false);
     }
 
     /**
      * Creates a new instance.
      */
-    public SaveFileAction(Application app, View view, boolean saveAs) {
+    public SaveFileAction(Application<V> app, V view, boolean saveAs) {
         super(app, view);
         this.saveAs = saveAs;
         ResourceBundleUtil labels = ResourceBundleUtil.getBundle("jhd.applicationframework.app.Labels");
         labels.configureAction(this, ID);
     }
 
-    protected URIChooser getChooser(View view) {
+    protected URIChooser getChooser(V view) {
         URIChooser chsr = (URIChooser) (view.getComponent()).getClientProperty("saveChooser");
         if (chsr == null) {
             chsr = getApplication().getModel().createSaveChooser(getApplication(), view);
@@ -85,7 +85,7 @@ public class SaveFileAction extends AbstractViewAction {
 
     @Override
     public void actionPerformed(ActionEvent evt) {
-        final View activeView = getActiveView();
+        final V activeView = getActiveView();
         if (activeView == null) {
             return;
         }
@@ -121,7 +121,7 @@ public class SaveFileAction extends AbstractViewAction {
         }
     }
 
-    private void saveToSheet(URIChooser fileChooser, final View view) {
+    private void saveToSheet(URIChooser fileChooser, final V view) {
         JSheet.showSaveSheet(fileChooser, view.getComponent(), new SheetListener() {
 
             public void optionSelected(final SheetEvent evt) {
@@ -143,7 +143,7 @@ public class SaveFileAction extends AbstractViewAction {
         });
     }
 
-    protected void saveViewToURI(final View view, final URI file,
+    protected void saveViewToURI(final V view, final URI file,
             final URIChooser chooser) {
         view.execute(new Worker() {
 
@@ -156,7 +156,7 @@ public class SaveFileAction extends AbstractViewAction {
                 view.setURI(file);
                 view.markChangesAsSaved();
                 int multiOpenId = 1;
-                for (View p : view.getApplication().views()) {
+                for (V p : getApplication().views()) {
                     if (p != view && p.getURI() != null && p.getURI().equals(file)) {
                         multiOpenId = Math.max(multiOpenId, p.getMultipleOpenId() + 1);
                     }

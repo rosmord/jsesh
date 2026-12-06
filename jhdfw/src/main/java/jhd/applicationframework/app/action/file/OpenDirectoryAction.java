@@ -37,17 +37,17 @@ import jhd.applicationframework.util.ResourceBundleUtil;
  * @author Werner Randelshofer, Hausmatt 10, CH-6405 Immensee
  * @version $Id: OpenDirectoryAction.java 723 2010-12-28 14:31:24Z rawcoder $
  */
-public class OpenDirectoryAction extends OpenFileAction {
+public class OpenDirectoryAction<V extends View> extends OpenFileAction<V> {
     public final static String ID = "file.openDirectory";
 
     /** Creates a new instance. */
-    public OpenDirectoryAction(Application app) {
+    public OpenDirectoryAction(Application<V> app) {
         super(app);
         ResourceBundleUtil labels = ResourceBundleUtil.getBundle("jhd.applicationframework.app.Labels");
         labels.configureAction(this, ID);
     }
     
-    protected URIChooser getChooser(View view) {
+    protected URIChooser getChooser(V view) {
         return getApplication().getModel().createOpenDirectoryChooser(getApplication(), view);
     }
 }

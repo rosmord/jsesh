@@ -9,19 +9,18 @@ import jsesh.appli.documentview.JSeshView;
 import jsesh.model.constants.TextOrientation;
 
 import jhd.applicationframework.app.Application;
-import jhd.applicationframework.app.View;
 import jhd.applicationframework.app.action.AbstractViewAction;
 
 @SuppressWarnings("serial")
-public class SetDocumentOrientationAction extends AbstractViewAction {
+public class SetDocumentOrientationAction extends AbstractViewAction<JSeshView> {
 
 	public static final String ID= "format.setOrientation_";
 	private TextOrientation textOrientation;
-	
-	public SetDocumentOrientationAction(Application app, View view, TextOrientation textOrientation) {
+
+	public SetDocumentOrientationAction(Application<JSeshView> app, JSeshView view, TextOrientation textOrientation) {
 		super(app, view);
 		this.textOrientation= textOrientation;
-		BundleHelper.getInstance().configureActionWithID(this, getID());		
+		BundleHelper.getInstance().configureActionWithID(this, getID());
 		setPropertyName(JSeshView.DOCUMENT_INFO_PROPERTY);
 	}
 
@@ -30,16 +29,11 @@ public class SetDocumentOrientationAction extends AbstractViewAction {
 	}
 
 	public void actionPerformed(ActionEvent e) {
-		JSeshView view = (JSeshView) getActiveView();
+		JSeshView view = getActiveView();
 		if (view != null) {
 			//JRadioButtonMenuItem item= (JRadioButtonMenuItem) e.getSource();
 			view.setTextOrientation(textOrientation);
 		}
-	}
-
-	@Override
-	public JSeshView getActiveView() {
-		return (JSeshView) super.getActiveView();
 	}
 
 	@Override

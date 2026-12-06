@@ -29,7 +29,7 @@ import jhd.applicationframework.util.prefs.PreferencesUtil;
  */
 public abstract class AbstractView extends JPanel implements View {
 
-    private Application application;
+    private Application<?> application;
     /**
      * The executor used to perform background tasks for the View in a
      * controlled manner. This executor ensures that all background tasks
@@ -162,14 +162,14 @@ public abstract class AbstractView extends JPanel implements View {
     // Variables declaration - do not modify//GEN-BEGIN:variables
     // End of variables declaration//GEN-END:variables
     
-    public void setApplication(Application newValue) {
-        Application oldValue = application;
+    public void setApplication(Application<?> newValue) {
+        Application<?> oldValue = application;
         application = newValue;
         firePropertyChange("application", oldValue, newValue);
     }
 
-    
-    public Application getApplication() {
+
+    public Application<?> getApplication() {
         return application;
     }
 

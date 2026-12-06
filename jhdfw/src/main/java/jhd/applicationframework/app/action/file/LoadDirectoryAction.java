@@ -32,17 +32,17 @@ import jhd.applicationframework.util.ResourceBundleUtil;
  * @author Werner Randelshofer, Hausmatt 10, CH-6405 Immensee
  * @version $Id: LoadDirectoryAction.java 723 2010-12-28 14:31:24Z rawcoder $
  */
-public class LoadDirectoryAction extends LoadFileAction {
+public class LoadDirectoryAction<V extends View> extends LoadFileAction<V> {
     public final static String ID = "file.loadDirectory";
 
     /** Creates a new instance. */
-    public LoadDirectoryAction(Application app,  View view) {
+    public LoadDirectoryAction(Application<V> app,  V view) {
         super(app, view);
         ResourceBundleUtil labels = ResourceBundleUtil.getBundle("jhd.applicationframework.app.Labels");
         labels.configureAction(this, ID);
     }
     
-    protected URIChooser getChooser(View view) {
+    protected URIChooser getChooser(V view) {
         return getApplication().getModel().createOpenDirectoryChooser(getApplication(), view);
     }
 }

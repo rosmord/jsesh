@@ -10,7 +10,6 @@ package jsesh.appli.actions.view;
 import java.awt.event.ActionEvent;
 
 import jhd.applicationframework.app.Application;
-import jhd.applicationframework.app.View;
 
 import jsesh.appli.actions.BundleHelper;
 import jsesh.appli.documentview.JSeshView;
@@ -28,21 +27,21 @@ public final class ZoomAction extends AbstractCoreViewAction {
     /// Steps of the zoom menu, or 0 for 100 %.
     private final int steps;
 
-    private ZoomAction(Application app, View view, String id, int steps) {
+    private ZoomAction(Application<JSeshView> app, JSeshView view, String id, int steps) {
         super(app, view);
         this.steps = steps;
         BundleHelper.getInstance().configureActionWithID(this, id);
     }
 
-    public static ZoomAction zoomIn(Application app, View view) {
+    public static ZoomAction zoomIn(Application<JSeshView> app, JSeshView view) {
         return new ZoomAction(app, view, ZOOM_IN_ID, 1);
     }
 
-    public static ZoomAction zoomOut(Application app, View view) {
+    public static ZoomAction zoomOut(Application<JSeshView> app, JSeshView view) {
         return new ZoomAction(app, view, ZOOM_OUT_ID, -1);
     }
 
-    public static ZoomAction actualSize(Application app, View view) {
+    public static ZoomAction actualSize(Application<JSeshView> app, JSeshView view) {
         return new ZoomAction(app, view, ACTUAL_SIZE_ID, 0);
     }
 

@@ -65,37 +65,37 @@ import jhd.applicationframework.app.osx.QenherOSXApplication;
  * @author Werner Randelshofer
  * @version $Id: OpenFileAction.java 717 2010-11-21 12:30:57Z rawcoder $
  */
-public class OpenFileAction extends AbstractApplicationAction {
+public class OpenFileAction<V extends View> extends AbstractApplicationAction<V> {
 
     public final static String ID = "file.open";
 
     /**
      * Creates a new instance.
      */
-    public OpenFileAction(Application app) {
+    public OpenFileAction(Application<V> app) {
         super(app);
         ResourceBundleUtil labels = ResourceBundleUtil.getBundle("jhd.applicationframework.app.Labels");
         labels.configureAction(this, ID);
     }
 
-    protected URIChooser getChooser(View view) {
+    protected URIChooser getChooser(V view) {
         // Note: We pass null here, because we want the application-wide chooser
         return getApplication().getOpenChooser(null);
     }
 
     public void actionPerformed(ActionEvent evt) {
-        final Application app = getApplication();
+        final Application<V> app = getApplication();
         if (app.isEnabled()) {
             app.setEnabled(false);
             // Search for an empty view
-            View emptyView = app.getActiveView();
+            V emptyView = app.getActiveView();
             if (emptyView == null
                     || !emptyView.isEmpty()
                     || !emptyView.isEnabled()) {
                 emptyView = null;
             }
 
-            final View view;
+            final V view;
             boolean disposeView;
             if (emptyView == null) {
                 view = app.createView();
@@ -119,15 +119,15 @@ public class OpenFileAction extends AbstractApplicationAction {
         }
     }
 
-    protected void openViewFromURI(final View view, final URI uri, final URIChooser chooser) {
-        final Application app = getApplication();
+    protected void openViewFromURI(final V view, final URI uri, final URIChooser chooser) {
+        final Application<V> app = getApplication();
         app.setEnabled(true);
         view.setEnabled(false);
 
         // If there is another view with the same URI we set the multiple open
         // id of our view to max(multiple open id) + 1.
         int multipleOpenId = 1;
-        for (View aView : app.views()) {
+        for (V aView : app.views()) {
             if (aView != view
                     && aView.isEmpty()) {
                 multipleOpenId = Math.max(multipleOpenId, aView.getMultipleOpenId() + 1);
@@ -155,7 +155,7 @@ public class OpenFileAction extends AbstractApplicationAction {
             }
 
             protected void done(Object value) {
-                final Application app = getApplication();
+                final Application<V> app = getApplication();
                 view.setURI(uri);
                 view.setEnabled(true);
                 Frame w = (Frame) SwingUtilities.getWindowAncestor(view.getComponent());

@@ -36,14 +36,14 @@ import jhd.applicationframework.util.ResourceBundleUtil;
  * @author Werner Randelshofer
  * @version $Id: NewFileAction.java 722 2010-11-26 08:49:25Z rawcoder $
  */
-public class NewFileAction extends AbstractApplicationAction {
+public class NewFileAction<V extends View> extends AbstractApplicationAction<V> {
     public final static String ID = "file.new";
     
     /** Creates a new instance. */
-    public NewFileAction(Application app) {
+    public NewFileAction(Application<V> app) {
         this(app,ID);
     }
-    public NewFileAction(Application app, String id) {
+    public NewFileAction(Application<V> app, String id) {
         super(app);
         ResourceBundleUtil labels = ResourceBundleUtil.getBundle("jhd.applicationframework.app.Labels");
         labels.configureAction(this, id);
@@ -51,10 +51,10 @@ public class NewFileAction extends AbstractApplicationAction {
     
     
     public void actionPerformed(ActionEvent evt) {
-        Application app = getApplication();
-        final View newView = app.createView();
+        Application<V> app = getApplication();
+        final V newView = app.createView();
         int multiOpenId = 1;
-        for (View existingP : app.views()) {
+        for (V existingP : app.views()) {
             if (existingP.getURI() == null) {
                 multiOpenId = Math.max(multiOpenId, existingP.getMultipleOpenId() + 1);
             }

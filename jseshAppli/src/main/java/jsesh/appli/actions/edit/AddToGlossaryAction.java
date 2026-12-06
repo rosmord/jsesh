@@ -3,11 +3,11 @@ package jsesh.appli.actions.edit;
 import java.awt.event.ActionEvent;
 
 import jhd.applicationframework.app.Application;
-import jhd.applicationframework.app.View;
 
 import jsesh.document.SignIdManager;
 import jsesh.io.mdc.MdCModelWriter;
 import jsesh.appli.actions.BundleHelper;
+import jsesh.appli.documentview.JSeshView;
 import jsesh.appli.utils.AbstractCoreViewAction;
 import jsesh.model.HieroglyphicText;
 import jsesh.render.draw.MDCIconFactory;
@@ -23,7 +23,7 @@ import jsesh.ui.glossary.JGlossaryEditorFrame;
 public class AddToGlossaryAction extends AbstractCoreViewAction {
 	public static final String ID = "edit.addToGlossary";
 
-	public AddToGlossaryAction(Application app, View view, MDCIconFactory mdcIconFactory) {
+	public AddToGlossaryAction(Application<JSeshView> app, JSeshView view, MDCIconFactory mdcIconFactory) {
 		super(app, view);
 		BundleHelper.getInstance().configureActionWithIcon(this, mdcIconFactory);
 	}

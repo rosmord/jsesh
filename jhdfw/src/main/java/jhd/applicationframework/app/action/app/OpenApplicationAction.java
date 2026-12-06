@@ -16,6 +16,7 @@ import java.awt.event.ActionEvent;
 import javax.swing.Action;
 
 import jhd.applicationframework.app.Application;
+import jhd.applicationframework.app.View;
 import jhd.applicationframework.app.action.AbstractApplicationAction;
 
 /**
@@ -31,11 +32,11 @@ import jhd.applicationframework.app.action.AbstractApplicationAction;
  * @author Werner Randelshofer
  * @version $Id: OpenApplicationAction.java 717 2010-11-21 12:30:57Z rawcoder $
  */
-public class OpenApplicationAction extends AbstractApplicationAction {
+public class OpenApplicationAction<V extends View> extends AbstractApplicationAction<V> {
 
     public final static String ID = "application.openApplication";
     /** Creates a new instance. */
-    public OpenApplicationAction(Application app) {
+    public OpenApplicationAction(Application<V> app) {
         super(app);
         putValue(Action.NAME, "OSX Open Application");
     }

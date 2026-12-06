@@ -16,6 +16,7 @@ import java.beans.PropertyChangeEvent;
 import java.beans.PropertyChangeListener;
 
 import jhd.applicationframework.app.Application;
+import jhd.applicationframework.app.View;
 import jhd.applicationframework.app.action.AbstractApplicationAction;
 import jhd.applicationframework.util.ResourceBundleUtil;
 
@@ -32,13 +33,13 @@ import jhd.applicationframework.util.ResourceBundleUtil;
  * @author Werner Randelshofer.
  * @version $Id: ClearRecentFilesMenuAction.java 717 2010-11-21 12:30:57Z rawcoder $
  */
-public class ClearRecentFilesMenuAction extends AbstractApplicationAction {
+public class ClearRecentFilesMenuAction<V extends View> extends AbstractApplicationAction<V> {
     public final static String ID = "file.clearRecentFiles";
     
     private PropertyChangeListener applicationListener;
     
     /** Creates a new instance. */
-    public ClearRecentFilesMenuAction(Application app) {
+    public ClearRecentFilesMenuAction(Application<V> app) {
         super(app);
         ResourceBundleUtil labels = ResourceBundleUtil.getBundle("jhd.applicationframework.app.Labels");
         labels.configureAction(this, ID);
@@ -48,7 +49,7 @@ public class ClearRecentFilesMenuAction extends AbstractApplicationAction {
     /**
      * Installs listeners on the application object.
      */
-     protected void installApplicationListeners(Application app) {
+     protected void installApplicationListeners(Application<V> app) {
         super.installApplicationListeners(app);
         if (applicationListener == null) {
             applicationListener = createApplicationListener();
@@ -68,7 +69,7 @@ public class ClearRecentFilesMenuAction extends AbstractApplicationAction {
     /**
      * Installs listeners on the application object.
      */
-     protected void uninstallApplicationListeners(Application app) {
+     protected void uninstallApplicationListeners(Application<V> app) {
         super.uninstallApplicationListeners(app);
         app.removePropertyChangeListener(applicationListener);
     }

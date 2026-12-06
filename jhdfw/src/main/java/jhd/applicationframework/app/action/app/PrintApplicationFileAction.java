@@ -45,29 +45,29 @@ import jhd.applicationframework.util.ResourceBundleUtil;
  * @author  Werner Randelshofer
  * @version $Id: PrintApplicationFileAction.java 717 2010-11-21 12:30:57Z rawcoder $
  */
-public class PrintApplicationFileAction extends PrintFileAction {
+public class PrintApplicationFileAction<V extends View> extends PrintFileAction<V> {
 
     public final static String ID = "application.printFile";
     private JFileChooser fileChooser;
     private int entries;
 
     /** Creates a new instance. */
-    public PrintApplicationFileAction(Application app) {
+    public PrintApplicationFileAction(Application<V> app) {
         super(app, null);
         putValue(Action.NAME, "OSX Print File");
     }
 
     public void actionPerformed(ActionEvent evt) {
-        final Application app = getApplication();
+        final Application<V> app = getApplication();
         final String filename = evt.getActionCommand();
-        View v = app.createView();
+        final V v = app.createView();
         if (!(v instanceof PrintableView)) {
             return;
         }
         final PrintableView p = (PrintableView) v;
         p.setEnabled(false);
-        app.add(p);
-//            app.show(p);
+        app.add(v);
+//            app.show(v);
         p.execute(new Worker() {
 
             
@@ -86,13 +86,13 @@ public class PrintApplicationFileAction extends PrintFileAction {
                     printJava2D(p);
                 }
                 p.setEnabled(true);
-                app.dispose(p);
+                app.dispose(v);
             }
 
             
             protected void failed(Throwable value) {
                 ResourceBundleUtil labels = ResourceBundleUtil.getBundle("jhd.applicationframework.app.Labels");
-                app.dispose(p);
+                app.dispose(v);
                 JOptionPane.showMessageDialog(
                         null,
                         "<html>" + UIManager.getString("OptionPane.css")

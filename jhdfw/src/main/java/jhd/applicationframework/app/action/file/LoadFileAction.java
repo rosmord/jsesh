@@ -54,19 +54,19 @@ import jhd.applicationframework.util.ResourceBundleUtil;
  * @author  Werner Randelshofer
  * @version $Id: LoadFileAction.java 717 2010-11-21 12:30:57Z rawcoder $
  */
-public class LoadFileAction extends AbstractSaveUnsavedChangesAction {
+public class LoadFileAction<V extends View> extends AbstractSaveUnsavedChangesAction<V> {
 
     public final static String ID = "file.load";
 
     /** Creates a new instance. */
-    public LoadFileAction(Application app,  View view) {
+    public LoadFileAction(Application<V> app,  V view) {
         super(app, view);
         ResourceBundleUtil labels = ResourceBundleUtil.getBundle("jhd.applicationframework.app.Labels");
         labels.configureAction(this, ID);
     }
 
     
-    protected URIChooser getChooser(View view) {
+    protected URIChooser getChooser(V view) {
         URIChooser chsr = (URIChooser) (view.getComponent()).getClientProperty("loadChooser");
         if (chsr == null) {
             chsr = getApplication().getModel().createSaveChooser(getApplication(), view);
@@ -76,7 +76,7 @@ public class LoadFileAction extends AbstractSaveUnsavedChangesAction {
     }
 
     
-    public void doIt(final View view) {
+    public void doIt(final V view) {
         URIChooser fileChooser = getChooser(view);
             Window wAncestor = SwingUtilities.getWindowAncestor(view.getComponent());
             final Component oldFocusOwner = (wAncestor == null) ? null : wAncestor.getFocusOwner();
@@ -103,7 +103,7 @@ public class LoadFileAction extends AbstractSaveUnsavedChangesAction {
             });
     }
 
-    public void loadViewFromURI(final View view, final URI uri, final URIChooser chooser) {
+    public void loadViewFromURI(final V view, final URI uri, final URIChooser chooser) {
         view.setEnabled(false);
 
         // Open the file

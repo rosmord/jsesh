@@ -174,16 +174,16 @@ public class JSeshStartup extends AppStartup<JSeshApplicationStartingData> {
         // Because we will probably move the code...
         applicationModel.setViewClass(JSeshView.class);
 
-        Application app;
+        Application<JSeshView> app;
         if (System.getProperty("os.name").toLowerCase(Locale.ENGLISH).startsWith("mac os x")) {
-            app = new QenherOSXApplication();
+            app = new QenherOSXApplication<>();
         } else if (System.getProperty("os.name").toLowerCase(Locale.ENGLISH)
                 .startsWith("win")) {
-            // app = new QenherOSXApplication();
-            app = new QenherOSXLikeApplication();
+            // app = new QenherOSXApplication<>();
+            app = new QenherOSXLikeApplication<>();
         } else {
-            app = new QenherOSXLikeApplication();
-            // app= new QenherOSXApplication();
+            app = new QenherOSXLikeApplication<>();
+            // app= new QenherOSXApplication<>();
         }
         LOGGER.log(Level.INFO, () -> "getDefaultToolkit().getScreenResolution() :" +
                 Toolkit.getDefaultToolkit().getScreenResolution());

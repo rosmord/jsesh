@@ -28,7 +28,7 @@ public class InsertZoneWithOptionsAction extends AbstractCoreViewAction {
 
     public static final String ID = "text.insertZoneWithOptions";
 
-    public InsertZoneWithOptionsAction(Application app, View view) {
+    public InsertZoneWithOptionsAction(Application<JSeshView> app, JSeshView view) {
         super(app, view);
         BundleHelper.getInstance().configureActionNoIcon(this);
     }

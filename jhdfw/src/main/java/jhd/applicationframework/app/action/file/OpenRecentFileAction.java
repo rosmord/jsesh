@@ -44,39 +44,39 @@ import jhd.applicationframework.util.ResourceBundleUtil;
  * @author Werner Randelshofer.
  * @version $Id: OpenRecentFileAction.java 717 2010-11-21 12:30:57Z rawcoder $
  */
-public class OpenRecentFileAction extends AbstractApplicationAction {
+public class OpenRecentFileAction<V extends View> extends AbstractApplicationAction<V> {
 
 	public final static String ID = "file.openRecent";
 	private URI uri;
 
 	/** Creates a new instance. */
-	public OpenRecentFileAction(Application app, URI uri) {
+	public OpenRecentFileAction(Application<V> app, URI uri) {
 		super(app);
 		this.uri = uri;
 		putValue(Action.NAME, URIUtil.getName(uri));
 	}
 
 	public void actionPerformed(ActionEvent evt) {
-		final Application app = getApplication();
+		final Application<V> app = getApplication();
 		if (app.isEnabled()) {
 			// A missing file must not open a window: the new empty window
 			// would fight with the error sheet (and the previously active
 			// window) for the focus.
 			if (!fileExists()) {
-				View active = app.getActiveView();
+				V active = app.getActiveView();
 				showOpenError(active == null ? null : active.getComponent(),
 						missingFileMessage(), null);
 				return;
 			}
 			app.setEnabled(false);
 			// Search for an empty view
-			View emptyView = app.getActiveView();
+			V emptyView = app.getActiveView();
 			if (emptyView == null || !emptyView.isEmpty()
 					|| !emptyView.isEnabled()) {
 				emptyView = null;
 			}
 
-			final View p;
+			final V p;
 			final boolean newView = emptyView == null;
 			if (newView) {
 				p = app.createView();
@@ -149,14 +149,14 @@ public class OpenRecentFileAction extends AbstractApplicationAction {
 	 *            true if the view was created for this file, and should be
 	 *            discarded if loading fails.
 	 */
-	protected void openView(final View view, final boolean newView) {
-		final Application app = getApplication();
+	protected void openView(final V view, final boolean newView) {
+		final Application<V> app = getApplication();
 		app.setEnabled(true);
 
 		// If there is another view with the same URI we set the multiple open
 		// id of our view to max(multiple open id) + 1.
 		int multipleOpenId = 1;
-		for (View aView : app.views()) {
+		for (V aView : app.views()) {
 			if (aView != view && aView.isEmpty()) {
 				multipleOpenId = Math.max(multipleOpenId,
 						aView.getMultipleOpenId() + 1);

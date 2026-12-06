@@ -69,12 +69,12 @@ import jhd.applicationframework.util.ResourceBundleUtil;
  * @author Werner Randelshofer
  * @version $Id: PrintFileAction.java 717 2010-11-21 12:30:57Z rawcoder $
  */
-public class PrintFileAction extends AbstractViewAction {
+public class PrintFileAction<V extends View> extends AbstractViewAction<V> {
 
     public final static String ID = "file.print";
 
     /** Creates a new instance. */
-    public PrintFileAction(Application app,  View view) {
+    public PrintFileAction(Application<V> app,  V view) {
         super(app, view);
         ResourceBundleUtil labels = ResourceBundleUtil.getBundle("jhd.applicationframework.app.Labels");
         labels.configureAction(this, ID);
@@ -112,7 +112,7 @@ public class PrintFileAction extends AbstractViewAction {
                     job.print();
                 } catch (PrinterException e) {
                     String message = (e.getMessage() == null) ? e.toString() : e.getMessage();
-                    View view = getActiveView();
+                    V view = getActiveView();
                     ResourceBundleUtil labels = ResourceBundleUtil.getBundle("jhd.applicationframework.app.Labels");
                     JSheet.showMessageSheet(view.getComponent(),
                             "<html>" + UIManager.getString("OptionPane.css") +

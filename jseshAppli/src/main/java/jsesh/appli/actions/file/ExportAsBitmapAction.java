@@ -14,6 +14,7 @@ import javax.swing.JOptionPane;
 
 import jhd.applicationframework.app.Application;
 import jhd.applicationframework.app.View;
+import jsesh.appli.documentview.JSeshView;
 
 import jsesh.ui.export.bitmaps.BitmapExporter;
 import jsesh.ui.export.generic.ExportData;
@@ -25,7 +26,7 @@ import jsesh.appli.utils.AbstractCoreViewAction;
 public class ExportAsBitmapAction extends AbstractCoreViewAction {
 	public static final String ID = "file.export.bitmap";
 
-	public ExportAsBitmapAction(Application app, View view) {
+	public ExportAsBitmapAction(Application<JSeshView> app, JSeshView view) {
 		super(app, view);
 		BundleHelper.getInstance().configureActionWithID(this, ID);
 	}

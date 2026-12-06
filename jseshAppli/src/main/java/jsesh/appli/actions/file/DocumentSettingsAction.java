@@ -30,7 +30,7 @@ public class DocumentSettingsAction extends AbstractCoreViewAction {
 
 	public static final String ID = "file.documentSettings";
 
-	public DocumentSettingsAction(Application app, View view) {
+	public DocumentSettingsAction(Application<JSeshView> app, JSeshView view) {
 		super(app, view);
 		BundleHelper.getInstance().configureActionWithID(this, ID);
 	}

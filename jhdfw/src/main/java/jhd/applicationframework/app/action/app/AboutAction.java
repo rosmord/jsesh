@@ -18,6 +18,7 @@ import javax.swing.UIManager;
 
 import jhd.applicationframework.app.Application;
 import jhd.applicationframework.app.ApplicationModel;
+import jhd.applicationframework.app.View;
 import jhd.applicationframework.app.MDIApplication;
 import jhd.applicationframework.app.OSXApplication;
 import jhd.applicationframework.app.SDIApplication;
@@ -39,12 +40,12 @@ import jhd.applicationframework.util.ResourceBundleUtil;
  * @author  Werner Randelshofer
  * @version $Id: AboutAction.java 717 2010-11-21 12:30:57Z rawcoder $
  */
-public class AboutAction extends AbstractApplicationAction {
+public class AboutAction<V extends View> extends AbstractApplicationAction<V> {
 
     public final static String ID = "application.about";
 
     /** Creates a new instance. */
-    public AboutAction(Application app) {
+    public AboutAction(Application<V> app) {
         super(app);
         ResourceBundleUtil labels = ResourceBundleUtil.getBundle("jhd.applicationframework.app.Labels");
         labels.configureAction(this, ID);
@@ -52,7 +53,7 @@ public class AboutAction extends AbstractApplicationAction {
 
     
     public void actionPerformed(ActionEvent evt) {
-        Application app = getApplication();
+        Application<V> app = getApplication();
 
         Component c = app.getComponent();
 

@@ -31,11 +31,11 @@ import jhd.applicationframework.app.View;
  * @author Werner Randelshofer
  * @version $Id: OSXPaletteHandler.java 717 2010-11-21 12:30:57Z rawcoder $
  */
-public class OSXPaletteHandler {
+public class OSXPaletteHandler<V extends View> {
     private HashSet<Window> palettes = new HashSet<Window>();
-    private HashMap<Window,View> windows = new HashMap<Window,View>();
+    private HashMap<Window,V> windows = new HashMap<Window,V>();
     private javax.swing.Timer timer;
-    private OSXApplication app;
+    private OSXApplication<V> app;
     private WindowFocusListener focusHandler = new WindowFocusListener() {
         /**
          * Invoked when the Window is set to be the focused Window, which means
@@ -46,7 +46,7 @@ public class OSXPaletteHandler {
         public void windowGainedFocus(WindowEvent e) {
             timer.stop();
             if (windows.get(e.getWindow()) != null) {
-                app.setActiveView((View) windows.get(e.getWindow()));
+                app.setActiveView(windows.get(e.getWindow()));
                 showPalettes();
             }
         }
@@ -63,7 +63,7 @@ public class OSXPaletteHandler {
     };
     
     /** Creates a new instance. */
-    public OSXPaletteHandler(OSXApplication app) {
+    public OSXPaletteHandler(OSXApplication<V> app) {
         this.app = app;
         timer = new javax.swing.Timer(60, new ActionListener() {
             
@@ -74,7 +74,7 @@ public class OSXPaletteHandler {
         timer.setRepeats(false);
     }
     
-    public void add(Window window,  View view) {
+    public void add(Window window,  V view) {
         window.addWindowFocusListener(focusHandler);
         windows.put(window, view);
     }

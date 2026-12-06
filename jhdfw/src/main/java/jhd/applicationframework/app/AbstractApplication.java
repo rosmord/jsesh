@@ -53,17 +53,17 @@ import jhd.applicationframework.util.prefs.PreferencesUtil;
  * @author Werner Randelshofer
  * @version $Id: AbstractApplication.java 722 2010-11-26 08:49:25Z rawcoder $
  */
-public abstract class AbstractApplication extends AbstractBean implements Application {
+public abstract class AbstractApplication<V extends View> extends AbstractBean implements Application<V> {
 
-    private LinkedList<View> views = new LinkedList<View>();
-    private Collection<View> unmodifiableViews;
+    private LinkedList<V> views = new LinkedList<V>();
+    private Collection<V> unmodifiableViews;
     private boolean isEnabled = true;
     private final EnabledStateTracer enabledStateTracer = new EnabledStateTracer(this, "application");
     protected ResourceBundleUtil labels;
-    protected ApplicationModel model;
+    protected ApplicationModel<V> model;
     private Preferences prefs;
     
-    private View activeView;
+    private V activeView;
     public final static String VIEW_COUNT_PROPERTY = "viewCount";
     private LinkedList<URI> recentFiles = new LinkedList<URI>();
     private final static int maxRecentFilesCount = 10;
@@ -96,7 +96,7 @@ public abstract class AbstractApplication extends AbstractBean implements Applic
     
     public void start(List<URI> uris) {
         if (uris.isEmpty()) {
-            final View v = createView();
+            final V v = createView();
             add(v);
             v.setEnabled(false);
             show(v);
@@ -120,7 +120,7 @@ public abstract class AbstractApplication extends AbstractBean implements Applic
             });
         } else {
             for (final URI uri : uris) {
-                final View v = createView();
+                final V v = createView();
                 add(v);
                 v.setEnabled(false);
                 show(v);
@@ -148,24 +148,24 @@ public abstract class AbstractApplication extends AbstractBean implements Applic
     }
 
     
-    public final View createView() {
-        View v = basicCreateView();        
+    public final V createView() {
+        V v = basicCreateView();        
         return v;
     }
 
     
-    public void setModel(ApplicationModel newValue) {
-        ApplicationModel oldValue = model;
+    public void setModel(ApplicationModel<V> newValue) {
+        ApplicationModel<V> oldValue = model;
         model = newValue;
         firePropertyChange("model", oldValue, newValue);
     }
 
     
-    public ApplicationModel getModel() {
+    public ApplicationModel<V> getModel() {
         return model;
     }
 
-    protected View basicCreateView() {
+    protected V basicCreateView() {
         return model.createView();
     }
 
@@ -175,8 +175,8 @@ public abstract class AbstractApplication extends AbstractBean implements Applic
      * 
      * @param newValue Active view, can be null.
      */
-    public void setActiveView( View newValue) {
-        View oldValue = activeView;
+    public void setActiveView( V newValue) {
+        V oldValue = activeView;
         if (activeView != null) {
             activeView.deactivate();
         }
@@ -195,7 +195,7 @@ public abstract class AbstractApplication extends AbstractBean implements Applic
      */
     
     
-    public View getActiveView() {
+    public V getActiveView() {
         return activeView;
     }
 
@@ -208,14 +208,14 @@ public abstract class AbstractApplication extends AbstractBean implements Applic
      * @param uri
      */
     @Override
-    public void fixMultipleOpenId(View view, URI uri) {
+    public void fixMultipleOpenId(V view, URI uri) {
        		setEnabled(true);
        		view.setEnabled(false);
 
        		// If there is another view with the same URI we set the multiple open
        		// id of our view to max(multiple open id) + 1.
        		int multipleOpenId = 1;
-       		for (View aView : views()) {
+       		for (V aView : views()) {
        			if (aView != view && aView.getURI() != null
        					&& aView.getURI().equals(uri)) {
        				multipleOpenId = Math.max(multipleOpenId,
@@ -242,7 +242,7 @@ public abstract class AbstractApplication extends AbstractBean implements Applic
 
     
     public void stop() {
-        for (View p : new LinkedList<View>(views())) {
+        for (V p : new LinkedList<V>(views())) {
             dispose(p);
         }
     }
@@ -262,7 +262,7 @@ public abstract class AbstractApplication extends AbstractBean implements Applic
     }
 
     
-    public void remove(View v) {
+    public void remove(V v) {
         hide(v);
         if (v == getActiveView()) {
             setActiveView(null);
@@ -274,7 +274,7 @@ public abstract class AbstractApplication extends AbstractBean implements Applic
     }
 
     
-    public void add(View v) {
+    public void add(V v) {
         if (v.getApplication() != this) {
             int oldCount = views.size();
             views.add(v);
@@ -287,17 +287,17 @@ public abstract class AbstractApplication extends AbstractBean implements Applic
         }
     }
 
-    protected abstract ActionMap createViewActionMap(View p);
+    protected abstract ActionMap createViewActionMap(V p);
 
     
-    public void dispose(View view) {
+    public void dispose(V view) {
         remove(view);
         model.destroyView(this, view);
         view.dispose();
     }
 
     
-    public Collection<View> views() {
+    public Collection<V> views() {
         if (unmodifiableViews == null) {
             unmodifiableViews = Collections.unmodifiableCollection(views);
         }
@@ -402,15 +402,15 @@ public abstract class AbstractApplication extends AbstractBean implements Applic
     }
 
     
-    public void addWindow(Window window,  View p) {
+    public void addWindow(Window window,  V p) {
     }
 
-    protected Action getAction( View view, String actionID) {
+    protected Action getAction( V view, String actionID) {
         return getActionMap(view).get(actionID);
     }
 
     /** Adds the specified action as a menu item to the supplied menu. */
-    protected void addAction(JMenu m,  View view, String actionID) {
+    protected void addAction(JMenu m,  V view, String actionID) {
         addAction(m, getAction(view, actionID));
     }
 
@@ -490,7 +490,7 @@ public abstract class AbstractApplication extends AbstractBean implements Applic
                 Collections.unmodifiableList(recentFiles));
     }
 
-    protected JMenu createOpenRecentFileMenu( View view) {
+    protected JMenu createOpenRecentFileMenu( V view) {
         JMenu m;
 
         m = new JMenu();
@@ -513,9 +513,9 @@ public abstract class AbstractApplication extends AbstractBean implements Applic
         private JMenu openRecentMenu;
         private LinkedList<Action> openRecentActions = new LinkedList<Action>();
         
-        private View view;
+        private V view;
 
-        public OpenRecentMenuHandler(JMenu openRecentMenu,  View view) {
+        public OpenRecentMenuHandler(JMenu openRecentMenu,  V view) {
             this.openRecentMenu = openRecentMenu;
             this.view = view;
             if (view != null) {
@@ -555,13 +555,13 @@ public abstract class AbstractApplication extends AbstractBean implements Applic
                 if (getAction(view, LoadFileAction.ID) != null || //
                         getAction(view, LoadDirectoryAction.ID) != null) {
                     for (URI f : getRecentURIs()) {
-                        LoadRecentFileAction action = new LoadRecentFileAction(AbstractApplication.this, view, f);
+                        LoadRecentFileAction<V> action = new LoadRecentFileAction<>(AbstractApplication.this, view, f);
                         openRecentMenu.add(action);
                         openRecentActions.add(action);
                     }
                 } else {
                     for (URI f : getRecentURIs()) {
-                        OpenRecentFileAction action = new OpenRecentFileAction(AbstractApplication.this, f);
+                        OpenRecentFileAction<V> action = new OpenRecentFileAction<>(AbstractApplication.this, f);
                         openRecentMenu.add(action);
                         openRecentActions.add(action);
                     }
@@ -589,7 +589,7 @@ public abstract class AbstractApplication extends AbstractBean implements Applic
     }
 
     
-    public URIChooser getOpenChooser(View v) {
+    public URIChooser getOpenChooser(V v) {
         if (v == null) {
             if (openChooser == null) {
                 openChooser = model.createOpenChooser(this, null);
@@ -622,7 +622,7 @@ public abstract class AbstractApplication extends AbstractBean implements Applic
     }
 
     
-    public URIChooser getSaveChooser(View v) {
+    public URIChooser getSaveChooser(V v) {
         if (v == null) {
             if (saveChooser == null) {
                 saveChooser = model.createSaveChooser(this, null);
@@ -644,7 +644,7 @@ public abstract class AbstractApplication extends AbstractBean implements Applic
     }
 
     
-    public URIChooser getImportChooser(View v) {
+    public URIChooser getImportChooser(V v) {
         if (v == null) {
             if (importChooser == null) {
                 importChooser = model.createImportChooser(this, null);
@@ -661,7 +661,7 @@ public abstract class AbstractApplication extends AbstractBean implements Applic
     }
 
     
-    public URIChooser getExportChooser(View v) {
+    public URIChooser getExportChooser(V v) {
         if (v == null) {
             if (exportChooser == null) {
                 exportChooser = model.createExportChooser(this, null);
@@ -688,7 +688,7 @@ public abstract class AbstractApplication extends AbstractBean implements Applic
      * Gets the action map.
      */
     
-    public ActionMap getActionMap( View v) {
+    public ActionMap getActionMap( V v) {
         return (v == null) ? actionMap : v.getActionMap();
     }
     

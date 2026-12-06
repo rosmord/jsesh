@@ -46,8 +46,8 @@ public class NewFromTemplateAction extends AbstractCoreApplicationAction {
     }
 
     private void createDocument(JSeshTemplateLibrary.Template template) {
-        Application app = getApplication();
-        View view = app.getActiveView();
+        Application<JSeshView> app = getApplication();
+        JSeshView view = app.getActiveView();
         if (!isNewEmptyView(view)) {
             view = app.createView();
             view.setMultipleOpenId(nextUntitledId(app));
@@ -70,9 +70,9 @@ public class NewFromTemplateAction extends AbstractCoreApplicationAction {
     }
 
     /// The number to give to a new untitled view, as `File > New` does.
-    private static int nextUntitledId(Application app) {
+    private static int nextUntitledId(Application<JSeshView> app) {
         int id = 1;
-        for (View view : app.views()) {
+        for (JSeshView view : app.views()) {
             if (view.getURI() == null) {
                 id = Math.max(id, view.getMultipleOpenId() + 1);
             }

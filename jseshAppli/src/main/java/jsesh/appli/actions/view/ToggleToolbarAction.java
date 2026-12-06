@@ -12,7 +12,6 @@ import java.awt.event.ActionEvent;
 import javax.swing.Action;
 
 import jhd.applicationframework.app.Application;
-import jhd.applicationframework.app.View;
 
 import jsesh.appli.actions.BundleHelper;
 import jsesh.appli.documentview.JSeshView;
@@ -25,7 +24,7 @@ public class ToggleToolbarAction extends AbstractCoreViewAction {
 
     public static final String ID = "view.toggleToolbar";
 
-    public ToggleToolbarAction(Application app, View view) {
+    public ToggleToolbarAction(Application<JSeshView> app, JSeshView view) {
         super(app, view);
         BundleHelper.getInstance().configureActionWithID(this, ID);
         putValue(Action.SELECTED_KEY, true);

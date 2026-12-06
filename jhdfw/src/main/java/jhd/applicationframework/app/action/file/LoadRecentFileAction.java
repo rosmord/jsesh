@@ -46,13 +46,13 @@ import jhd.applicationframework.util.ResourceBundleUtil;
  * @author Werner Randelshofer.
  * @version $Id: LoadRecentFileAction.java 717 2010-11-21 12:30:57Z rawcoder $
  */
-public class LoadRecentFileAction extends AbstractSaveUnsavedChangesAction {
+public class LoadRecentFileAction<V extends View> extends AbstractSaveUnsavedChangesAction<V> {
 
     public final static String ID = "file.loadRecent";
     private URI uri;
 
     /** Creates a new instance. */
-    public LoadRecentFileAction(Application app,  View view, URI uri) {
+    public LoadRecentFileAction(Application<V> app,  V view, URI uri) {
         super(app, view);
         this.uri = uri;
         putValue(Action.NAME, URIUtil.getName(uri));
@@ -73,12 +73,12 @@ public class LoadRecentFileAction extends AbstractSaveUnsavedChangesAction {
     }
 
     
-    public void doIt(View v) {
-        final Application app = getApplication();
+    public void doIt(V v) {
+        final Application<V> app = getApplication();
 
         // Search for an empty view
         if (v == null) {
-            View emptyView = app.getActiveView();
+            V emptyView = app.getActiveView();
             if (emptyView == null
                     || emptyView.getURI() != null
                     || emptyView.hasUnsavedChanges()) {
@@ -92,13 +92,13 @@ public class LoadRecentFileAction extends AbstractSaveUnsavedChangesAction {
                 v = emptyView;
             }
         }
-        final View view = v;
+        final V view = v;
         app.setEnabled(true);
 
         // If there is another view with the same file we set the multiple open
         // id of our view to max(multiple open id) + 1.
         int multipleOpenId = 1;
-        for (View aView : app.views()) {
+        for (V aView : app.views()) {
             if (aView != view
                     && aView.getURI() != null
                     && aView.getURI().equals(uri)) {
@@ -130,7 +130,7 @@ public class LoadRecentFileAction extends AbstractSaveUnsavedChangesAction {
 
             
             protected void done(Object value) {
-                final Application app = getApplication();
+                final Application<V> app = getApplication();
                 view.setURI(uri);
                 view.setEnabled(true);
                 Frame w = (Frame) SwingUtilities.getWindowAncestor(view.getComponent());

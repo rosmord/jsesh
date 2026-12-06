@@ -24,7 +24,7 @@ import jsesh.appli.utils.AbstractCoreViewAction;
 public class CenterSmallSignsAction extends AbstractCoreViewAction {
 	public static final String ID = "format.centerSmallSigns";
 
-	public CenterSmallSignsAction(Application app, View view) {
+	public CenterSmallSignsAction(Application<JSeshView> app, JSeshView view) {
 		super(app, view);
 		BundleHelper.getInstance().configureActionWithID(this, ID);
 		//
@@ -32,17 +32,12 @@ public class CenterSmallSignsAction extends AbstractCoreViewAction {
 	}
 
 	public void actionPerformed(ActionEvent e) {
-		JSeshView view = (JSeshView) getActiveView();
+		JSeshView view = getActiveView();
 
 		if (view != null) {
 			JCheckBoxMenuItem item = (JCheckBoxMenuItem) e.getSource();
 			view.setSmallSignsCentered(item.isSelected());
 		}
-	}
-
-	@Override
-	public JSeshView getActiveView() {
-		return (JSeshView) super.getActiveView();
 	}
 
 	@Override

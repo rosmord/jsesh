@@ -30,11 +30,11 @@ import jhd.applicationframework.app.View;
  * @author Werner Randelshofer
  * @version $Id: QenherOSXPaletteHandler.java 717 2010-11-21 12:30:57Z rawcoder $
  */
-public class QenherOSXPaletteHandler {
+public class QenherOSXPaletteHandler<V extends View> {
     private HashSet<Window> palettes = new HashSet<Window>();
-    private HashMap<Window,View> windows = new HashMap<Window,View>();
+    private HashMap<Window,V> windows = new HashMap<Window,V>();
     private javax.swing.Timer timer;
-    private ActiveViewAwareApplication app;
+    private ActiveViewAwareApplication<V> app;
     private WindowFocusListener focusHandler = new WindowFocusListener() {
         /**
          * Invoked when the Window is set to be the focused Window, which means
@@ -45,7 +45,7 @@ public class QenherOSXPaletteHandler {
         public void windowGainedFocus(WindowEvent e) {
             timer.stop();
             if (windows.get(e.getWindow()) != null) {
-                app.setActiveView((View) windows.get(e.getWindow()));
+                app.setActiveView(windows.get(e.getWindow()));
                 showPalettes();
             }
         }
@@ -62,7 +62,7 @@ public class QenherOSXPaletteHandler {
     };
     
     /** Creates a new instance. */
-    public QenherOSXPaletteHandler(ActiveViewAwareApplication app) {
+    public QenherOSXPaletteHandler(ActiveViewAwareApplication<V> app) {
         this.app = app;
         timer = new javax.swing.Timer(60, new ActionListener() {
             
@@ -73,7 +73,7 @@ public class QenherOSXPaletteHandler {
         timer.setRepeats(false);
     }
     
-    public void add(Window window,  View view) {
+    public void add(Window window,  V view) {
         window.addWindowFocusListener(focusHandler);
         windows.put(window, view);
     }

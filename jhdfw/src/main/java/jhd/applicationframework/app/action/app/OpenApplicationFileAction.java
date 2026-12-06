@@ -52,14 +52,14 @@ import jhd.applicationframework.util.ResourceBundleUtil;
  * @author  Werner Randelshofer
  * @version $Id: OpenApplicationFileAction.java 717 2010-11-21 12:30:57Z rawcoder $
  */
-public class OpenApplicationFileAction extends AbstractApplicationAction {
+public class OpenApplicationFileAction<V extends View> extends AbstractApplicationAction<V> {
 
     public final static String ID = "application.openFile";
     private JFileChooser fileChooser;
     private int entries;
 
     /** Creates a new instance. */
-    public OpenApplicationFileAction(Application app) {
+    public OpenApplicationFileAction(Application<V> app) {
         super(app);
         putValue(Action.NAME, "OSX Open File");
     }
@@ -74,20 +74,20 @@ public class OpenApplicationFileAction extends AbstractApplicationAction {
     
     @Override
     public void actionPerformed(ActionEvent evt) {
-        final Application app = getApplication();
+        final Application<V> app = getApplication();
         final String filename = evt.getActionCommand();
 
         if (app.isEnabled()) {
             app.setEnabled(false);
             // Search for an empty view
-            View emptyView = app.getActiveView();
+            V emptyView = app.getActiveView();
             if (emptyView == null
                     || emptyView.getURI() != null
                     || emptyView.hasUnsavedChanges()) {
                 emptyView = null;
             }
 
-            final View p;
+            final V p;
             if (emptyView == null) {
                 p = app.createView();
                 app.add(p);
@@ -99,15 +99,15 @@ public class OpenApplicationFileAction extends AbstractApplicationAction {
         }
     }
 
-    protected void openView(final View view, final URI uri) {
-        final Application app = getApplication();
+    protected void openView(final V view, final URI uri) {
+        final Application<V> app = getApplication();
         app.setEnabled(true);
 
 
         // If there is another view with the same URI we set the multiple open
         // id of our view to max(multiple open id) + 1.
         int multipleOpenId = 1;
-        for (View aView : app.views()) {
+        for (V aView : app.views()) {
             if (aView != view
                     && aView.getURI() != null
                     && aView.getURI().equals(uri)) {

@@ -76,7 +76,7 @@ import jhd.applicationframework.gui.URIChooser;
  * @author Werner Randelshofer
  * @version $Id: Application.java 722 2010-11-26 08:49:25Z rawcoder $
  */
-public interface Application {
+public interface Application<V extends View> {
 
     /**
      * The property name of the activeView property.
@@ -133,14 +133,14 @@ public interface Application {
      * Creates a new view for this application and initializes it, by calling
      * {@link View#init}.
      */
-    public View createView();
+    public V createView();
 
     /**
      * Adds a view to this application.
      * Fires a "documentCount" property change event.
      * Invokes method setApplication(this) on the view object.
      */
-    public void add(View p);
+    public void add(V p);
 
     /**
      * Removes a view from this application and removes it from the users
@@ -148,27 +148,27 @@ public interface Application {
      * Fires a "documentCount" property change event.
      * Invokes method setApplication(null) on the view object.
      */
-    public void remove(View p);
+    public void remove(V p);
 
     /**
      * Shows a view.
      */
-    public void show(View p);
+    public void show(V p);
 
     /**
      * Hides a view.
      */
-    public void hide(View p);
+    public void hide(V p);
 
     /**
      * This is a convenience method for removing a view and disposing it.
      */
-    public void dispose(View p);
+    public void dispose(V p);
 
     /**
      * Returns a read only collection view of the views of this application.
      */
-    public Collection<View> views();
+    public Collection<V> views();
 
     /**
      * Returns the active view. This is used for OSXApplication and
@@ -178,7 +178,7 @@ public interface Application {
      * <p>
      * This is a bound property.
      */
-    public View getActiveView();
+    public V getActiveView();
 
     /**
      * Returns the enabled state of the application.
@@ -222,7 +222,7 @@ public interface Application {
      * @param uri
      */
 
-    void fixMultipleOpenId(View view, URI uri);
+    void fixMultipleOpenId(V view, URI uri);
 
     /**
      * Returns the name of the application.
@@ -242,12 +242,12 @@ public interface Application {
     /**
      * Sets the application model.
      */
-    public void setModel(ApplicationModel newValue);
+    public void setModel(ApplicationModel<V> newValue);
 
     /**
      * Returns the application model.
      */
-    public ApplicationModel getModel();
+    public ApplicationModel<V> getModel();
 
     /**
      * Returns true, if this application shares tools among multiple views.
@@ -278,7 +278,7 @@ public interface Application {
      * @param view   The View to which this window is associated, or null
      *               if the window is associated to the application.
      */
-    public void addWindow(Window window, View view);
+    public void addWindow(Window window, V view);
 
     /**
      * Removes a (non-palette) window from the application.
@@ -309,7 +309,7 @@ public interface Application {
      * @param v A view or null.
      * @return A JMenu or null, if the menu is empty.
      */
-    public JMenu createFileMenu(View v);
+    public JMenu createFileMenu(V v);
 
     /**
      * Creates an edit menu for the specified view or for the entire application.
@@ -317,7 +317,7 @@ public interface Application {
      * @param v A view or null.
      * @return A JMenu or null, if the menu is empty.
      */
-    public JMenu createEditMenu(View v);
+    public JMenu createEditMenu(V v);
 
     /**
      * Creates a view menu for the specified view or for the entire application.
@@ -325,7 +325,7 @@ public interface Application {
      * @param v A view or null.
      * @return A JMenu or null, if the menu is empty.
      */
-    public JMenu createViewMenu(View v);
+    public JMenu createViewMenu(V v);
 
     /**
      * Creates a window menu for the specified view or for the entire application.
@@ -333,7 +333,7 @@ public interface Application {
      * @param v A view or null.
      * @return A JMenu or null, if the menu is empty.
      */
-    public JMenu createWindowMenu(View v);
+    public JMenu createWindowMenu(V v);
 
     /**
      * Creates a help menu for the specified view of for the entire application.
@@ -341,7 +341,7 @@ public interface Application {
      * @param v A view or null.
      * @return A JMenu or null, if the menu is empty.
      */
-    public JMenu createHelpMenu(View v);
+    public JMenu createHelpMenu(V v);
 
     /**
      * Gets an open chooser for the specified view or for the entire application.
@@ -349,7 +349,7 @@ public interface Application {
      * @param v A view or null.
      * @return A chooser.
      */
-    public URIChooser getOpenChooser(View v);
+    public URIChooser getOpenChooser(V v);
 
     /**
      * Gets a save chooser for the specified view or for the entire application.
@@ -357,7 +357,7 @@ public interface Application {
      * @param v A view or null.
      * @return A chooser.
      */
-    public URIChooser getSaveChooser(View v);
+    public URIChooser getSaveChooser(V v);
 
     /**
      * Gets an export chooser for the specified view or for the entire application.
@@ -365,7 +365,7 @@ public interface Application {
      * @param v A view or null.
      * @return A chooser.
      */
-    public URIChooser getExportChooser(View v);
+    public URIChooser getExportChooser(V v);
 
     /**
      * Gets an import chooser for the specified view or for the entire application.
@@ -373,14 +373,14 @@ public interface Application {
      * @param v A view or null.
      * @return A chooser.
      */
-    public URIChooser getImportChooser(View v);
+    public URIChooser getImportChooser(V v);
 
     /**
      * Gets an action map for the specified view or for the entire application.
      *
      * @param v A view or null
      */
-    public ActionMap getActionMap(View v);
+    public ActionMap getActionMap(V v);
 
     /**
      * Kind of patch for some widow menu update problem.

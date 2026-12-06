@@ -30,7 +30,7 @@ public class ToggleCartoucheFillAction extends AbstractCoreViewAction {
 
     public static final String ID = "text.cartoucheFill";
 
-    public ToggleCartoucheFillAction(Application app, View view) {
+    public ToggleCartoucheFillAction(Application<JSeshView> app, JSeshView view) {
         super(app, view);
         BundleHelper.getInstance().configureActionWithID(this, ID);
         putValue(Action.SELECTED_KEY, false);

@@ -28,7 +28,7 @@ import jsesh.ui.widgets.groupEditor.GroupEditorDialog;
 @SuppressWarnings("serial")
 public class EditGroupAction extends AbstractCoreViewAction {
 
-	public EditGroupAction(Application app, View view) {
+	public EditGroupAction(Application<JSeshView> app, JSeshView view) {
 		super(app, view);
 		BundleHelper.getInstance().configureActionWithIcon(this, appCore().getMdcIconFactory());
 	}

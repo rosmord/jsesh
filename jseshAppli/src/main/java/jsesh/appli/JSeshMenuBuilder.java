@@ -98,7 +98,6 @@ import jsesh.appli.documentview.JSeshView;
 
 import jhd.applicationframework.app.Application;
 import jhd.applicationframework.app.DefaultMenuBuilder;
-import jhd.applicationframework.app.View;
 import jhd.applicationframework.app.action.edit.CopyAction;
 import jhd.applicationframework.app.action.edit.CutAction;
 import jhd.applicationframework.app.action.edit.DeleteAction;
@@ -126,20 +125,20 @@ import jhd.applicationframework.app.action.edit.PasteAction;
 ///
 /// Menus have at most one level of submenus, except the cartouche variants
 /// and the lone philological markers.
-public class JSeshMenuBuilder extends DefaultMenuBuilder {
+public class JSeshMenuBuilder extends DefaultMenuBuilder<JSeshView> {
 
         @Override
-        public void addOtherMenus(List<JMenu> menus, Application app, View v) {
+        public void addOtherMenus(List<JMenu> menus, Application<JSeshView> app, JSeshView v) {
                 if (v != null) {
-                        menus.add(createInsertMenu(app, (JSeshView) v));
-                        menus.add(createFormatMenu(app, (JSeshView) v));
-                        menus.add(createGroupMenu(app, (JSeshView) v));
+                        menus.add(createInsertMenu(app, v));
+                        menus.add(createFormatMenu(app, v));
+                        menus.add(createGroupMenu(app, v));
                 }
         }
 
         /// The standard "View" menu of the framework (placed after the Edit menu).
         @Override
-        public void addOtherViewItems(JMenu m, Application app, View v) {
+        public void addOtherViewItems(JMenu m, Application<JSeshView> app, JSeshView v) {
                 if (v instanceof JSeshView view) {
                         ActionMap map = app.getActionMap(view);
                         // Zoom.
@@ -172,7 +171,7 @@ public class JSeshMenuBuilder extends DefaultMenuBuilder {
 
         /// The Insert menu: input modes, then everything which creates a new
         /// element in the text.
-        private JMenu createInsertMenu(Application app, JSeshView view) {
+        private JMenu createInsertMenu(Application<JSeshView> app, JSeshView view) {
                 JMenu insertMenu = new JMenu();
                 ActionMap map = app.getActionMap(view);
 
@@ -219,7 +218,7 @@ public class JSeshMenuBuilder extends DefaultMenuBuilder {
 
         /// The input modes (hieroglyphs, latin, italic...). They decide what the
         /// keyboard inserts, hence their place in the Insert menu.
-        private JMenu buildInputModeMenu(Application app, JSeshView view) {
+        private JMenu buildInputModeMenu(Application<JSeshView> app, JSeshView view) {
                 JMenu modeMenu = BundleHelper.getInstance().configure(new JMenu(), "edit.modeMenu");
                 addToMenu(modeMenu, app, view, ActionsID.SET_MODE_HIEROGLYPHS);
                 addToMenu(modeMenu, app, view, ActionsID.SET_MODE_LATIN);
@@ -234,7 +233,7 @@ public class JSeshMenuBuilder extends DefaultMenuBuilder {
         /// The Format menu: changes the look of the selection (signs, then
         /// groups), the philological markup around the selection, and the sign
         /// flags.
-        private JMenu createFormatMenu(Application a, JSeshView v) {
+        private JMenu createFormatMenu(Application<JSeshView> a, JSeshView v) {
                 BundleHelper bundle = BundleHelper.getInstance();
                 ActionMap actionMap = a.getActionMap(v);
                 JMenu menu = bundle.configure(new JMenu(), "formatMenu");
@@ -307,7 +306,7 @@ public class JSeshMenuBuilder extends DefaultMenuBuilder {
         }
 
         /// The Group menu: the structure of quadrats and zones.
-        private JMenu createGroupMenu(Application app, JSeshView view) {
+        private JMenu createGroupMenu(Application<JSeshView> app, JSeshView view) {
                 ActionMap map = app.getActionMap(view);
                 JMenu groupMenu = BundleHelper.getInstance().configure(new JMenu(), "groupMenu");
                 addToMenu(groupMenu, app, view, ActionsID.GROUP_HORIZONTAL);
@@ -339,7 +338,7 @@ public class JSeshMenuBuilder extends DefaultMenuBuilder {
          * @param v
          * @param actionID
          */
-        private void addToMenu(JMenu menu, Application a, JSeshView v,
+        private void addToMenu(JMenu menu, Application<JSeshView> a, JSeshView v,
                         String actionID) {
                 Action action = a.getActionMap(v).get(actionID);
                 if (action != null) {
@@ -357,7 +356,7 @@ public class JSeshMenuBuilder extends DefaultMenuBuilder {
 
         /// "New", followed by "New from Template".
         @Override
-        public void addNewFileItems(JMenu fileMenu, Application app, View view) {
+        public void addNewFileItems(JMenu fileMenu, Application<JSeshView> app, JSeshView view) {
                 super.addNewFileItems(fileMenu, app, view);
                 Action newFromTemplate = app.getActionMap(view).get(NewFromTemplateAction.ID);
                 if (newFromTemplate != null) {
@@ -366,9 +365,9 @@ public class JSeshMenuBuilder extends DefaultMenuBuilder {
         }
 
         @Override
-        public void addOtherFileItems(JMenu fileMenu, Application app, View view) {
+        public void addOtherFileItems(JMenu fileMenu, Application<JSeshView> app, JSeshView view) {
                 ActionMap map = app.getActionMap(view);
-                JSeshView jSeshView = (JSeshView) view;
+                JSeshView jSeshView = view;
                 BundleHelper bundle = BundleHelper.getInstance();
 
                 // Import and export.
@@ -402,7 +401,7 @@ public class JSeshMenuBuilder extends DefaultMenuBuilder {
         }
 
         @Override
-        public void addFindItems(JMenu m, Application app, View v) {
+        public void addFindItems(JMenu m, Application<JSeshView> app, JSeshView v) {
                 super.addFindItems(m, app, v);
                 m.add(app.getActionMap(null).get(FindInFolderAction.ID));
                 Action findCommand = app.getActionMap(v).get(FindCommandAction.ID);
@@ -417,7 +416,7 @@ public class JSeshMenuBuilder extends DefaultMenuBuilder {
         /// Same items as the framework's version, with the *Copy as* submenu
         /// right after Copy.
         @Override
-        public void addClipboardItems(JMenu m, Application app, View v) {
+        public void addClipboardItems(JMenu m, Application<JSeshView> app, JSeshView v) {
                 ActionMap am = app.getActionMap(v);
                 Action a;
                 if (null != (a = am.get(CutAction.ID))) {
@@ -471,7 +470,7 @@ public class JSeshMenuBuilder extends DefaultMenuBuilder {
          * @param a
          * @param menubar
          */
-        private JMenu buildShadingMenu(Application a, JSeshView v) {
+        private JMenu buildShadingMenu(Application<JSeshView> a, JSeshView v) {
                 JMenu shadingMenu = BundleHelper.getInstance().configure(new JMenu(),
                                 "text.shadingMenu");
                 shadingMenu.setMnemonic(KeyEvent.VK_H);
@@ -485,7 +484,7 @@ public class JSeshMenuBuilder extends DefaultMenuBuilder {
 
         /// Builds the submenu for the old ligature operators, superseded by the
         /// insertion command ([ActionsID#GROUP_AS_INSERTION]).
-        private JMenu buildLegacyLigatureMenu(Application a, JSeshView v) {
+        private JMenu buildLegacyLigatureMenu(Application<JSeshView> a, JSeshView v) {
                 JMenu ligatureMenu = BundleHelper.getInstance().configure(new JMenu(),
                                 "text.legacyLigaturesMenu");
                 addToMenu(ligatureMenu, a, v, ActionsID.LIGATURE_ELEMENTS);
@@ -496,7 +495,7 @@ public class JSeshMenuBuilder extends DefaultMenuBuilder {
 
         /// The dynamic tabs (`%tab`): insertion, moves to another tab stop, and
         /// alignment of the cell before the tab.
-        private JMenu buildTabMenu(Application a, JSeshView v) {
+        private JMenu buildTabMenu(Application<JSeshView> a, JSeshView v) {
                 JMenu tabMenu = BundleHelper.getInstance().configure(new JMenu(),
                                 "text.tabMenu");
                 addToMenu(tabMenu, a, v, ActionsID.INSERT_TAB);
@@ -529,7 +528,7 @@ public class JSeshMenuBuilder extends DefaultMenuBuilder {
          * @param menubar
          * @return
          */
-        private JMenu buildCartoucheMenu(Application a, JSeshView v) {
+        private JMenu buildCartoucheMenu(Application<JSeshView> a, JSeshView v) {
                 JMenu cartoucheMenu = BundleHelper.getInstance().configure(new JMenu(),
                                 "text.cartoucheMenu");
 
@@ -597,7 +596,7 @@ public class JSeshMenuBuilder extends DefaultMenuBuilder {
         ///
         /// The lone start and end symbols are in the Insert menu
         /// ([#buildPhilologicalMarkersMenu(Application, JSeshView)]).
-        private JMenu buildPhilologicalMarkupMenu(Application a, JSeshView v) {
+        private JMenu buildPhilologicalMarkupMenu(Application<JSeshView> a, JSeshView v) {
                 BundleHelper bundle = BundleHelper.getInstance();
                 JMenu ecdoticMenu = bundle.configure(new JMenu(), "text.ecdoticMenu");
                 ActionMap actionMap = a.getActionMap(v);
@@ -618,7 +617,7 @@ public class JSeshMenuBuilder extends DefaultMenuBuilder {
         /// level deeper than the other menus. As for
         /// [#buildCartoucheMenu(Application, JSeshView)], a grid layout wouldn't
         /// help on macOS.
-        private JMenu buildPhilologicalMarkersMenu(Application a, JSeshView v) {
+        private JMenu buildPhilologicalMarkersMenu(Application<JSeshView> a, JSeshView v) {
                 BundleHelper bundle = BundleHelper.getInstance();
                 JMenu markersMenu = bundle.configure(new JMenu(), "insert.philologicalMarkers");
                 ActionMap actionMap = a.getActionMap(v);
@@ -653,7 +652,7 @@ public class JSeshMenuBuilder extends DefaultMenuBuilder {
         }
 
         @Override
-        public void addHelpItems(JMenu m, Application app, View v) {
+        public void addHelpItems(JMenu m, Application<JSeshView> app, JSeshView v) {
                 m.add(app.getActionMap(v).get(JSeshHelpAction.ID));
                 m.add(app.getActionMap(v).get(JSeshTutorialsAction.ID));
                 m.add(app.getActionMap(v).get(MenuChangesAction.ID));
@@ -667,7 +666,7 @@ public class JSeshMenuBuilder extends DefaultMenuBuilder {
          * .JMenu, jhd.applicationframework.app.Application, jhd.applicationframework.app.View)
          */
         @Override
-        public void addOtherWindowItems(JMenu m, Application app, View v) {
+        public void addOtherWindowItems(JMenu m, Application<JSeshView> app, JSeshView v) {
                 m.addSeparator();
                 m.add(new JCheckBoxMenuItem(app.getActionMap(v).get(
                                 ToggleGlossaryEditorAction.ID)));

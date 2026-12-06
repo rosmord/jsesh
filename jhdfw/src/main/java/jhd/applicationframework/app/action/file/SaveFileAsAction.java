@@ -29,11 +29,11 @@ import jhd.applicationframework.util.ResourceBundleUtil;
  * @author  Werner Randelshofer
  * @version $Id: SaveFileAsAction.java 717 2010-11-21 12:30:57Z rawcoder $
  */
-public class SaveFileAsAction extends SaveFileAction {
+public class SaveFileAsAction<V extends View> extends SaveFileAction<V> {
     public final static String ID = "file.saveAs";
 
     /** Creates a new instance. */
-    public SaveFileAsAction(Application app,  View view) {
+    public SaveFileAsAction(Application<V> app,  V view) {
         super(app, view, true);
         ResourceBundleUtil labels = ResourceBundleUtil.getBundle("jhd.applicationframework.app.Labels");
         labels.configureAction(this, ID);

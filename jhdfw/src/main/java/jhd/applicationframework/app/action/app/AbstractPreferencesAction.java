@@ -11,6 +11,7 @@
 package jhd.applicationframework.app.action.app;
 
 import jhd.applicationframework.app.Application;
+import jhd.applicationframework.app.View;
 import jhd.applicationframework.app.action.AbstractApplicationAction;
 import jhd.applicationframework.util.ResourceBundleUtil;
 
@@ -27,12 +28,12 @@ import jhd.applicationframework.util.ResourceBundleUtil;
  * @author Werner Randelshofer
  * @version $Id: AbstractPreferencesAction.java 717 2010-11-21 12:30:57Z rawcoder $
  */
-public abstract class AbstractPreferencesAction extends AbstractApplicationAction {
+public abstract class AbstractPreferencesAction<V extends View> extends AbstractApplicationAction<V> {
 
     public final static String ID = "application.preferences";
 
     /** Creates a new instance. */
-    public AbstractPreferencesAction(Application app) {
+    public AbstractPreferencesAction(Application<V> app) {
         super(app);
         ResourceBundleUtil labels = ResourceBundleUtil.getBundle("jhd.applicationframework.app.Labels");
         labels.configureAction(this, ID);

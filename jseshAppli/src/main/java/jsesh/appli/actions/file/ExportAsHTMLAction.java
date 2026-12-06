@@ -14,6 +14,7 @@ import javax.swing.JOptionPane;
 
 import jhd.applicationframework.app.Application;
 import jhd.applicationframework.app.View;
+import jsesh.appli.documentview.JSeshView;
 
 import jsesh.ui.export.html.HTMLExporter;
 import jsesh.appli.actions.BundleHelper;
@@ -25,7 +26,7 @@ public class ExportAsHTMLAction extends AbstractCoreViewAction {
 
 	public static final String ID = "file.exportHTML";
 
-	public ExportAsHTMLAction(Application app, View view) {
+	public ExportAsHTMLAction(Application<JSeshView> app, JSeshView view) {
 		super(app, view);
 		BundleHelper.getInstance().configureActionWithID(this, ID);
 	}

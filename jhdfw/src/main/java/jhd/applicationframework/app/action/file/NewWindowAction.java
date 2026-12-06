@@ -12,6 +12,7 @@
 package jhd.applicationframework.app.action.file;
 
 import jhd.applicationframework.app.Application;
+import jhd.applicationframework.app.View;
 
 /**
  * Creates a new view.
@@ -31,11 +32,11 @@ import jhd.applicationframework.app.Application;
  * @author Werner Randelshofer
  * @version $Id: NewWindowAction.java 717 2010-11-21 12:30:57Z rawcoder $
  */
-public class NewWindowAction extends NewFileAction {
+public class NewWindowAction<V extends View> extends NewFileAction<V> {
     public final static String ID = "file.newWindow";
     
     /** Creates a new instance. */
-    public NewWindowAction(Application app) {
+    public NewWindowAction(Application<V> app) {
         super(app, ID);
     }
 }

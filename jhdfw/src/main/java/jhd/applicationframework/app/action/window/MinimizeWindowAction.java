@@ -30,11 +30,11 @@ import jhd.applicationframework.util.ResourceBundleUtil;
  * @version $Id$
  */
 @SuppressWarnings("serial")
-public class MinimizeWindowAction extends AbstractViewAction {
+public class MinimizeWindowAction<V extends View> extends AbstractViewAction<V> {
 	public final static String ID = "window.minimize";
 
 	/** Creates a new instance. */
-	public MinimizeWindowAction(Application app, View view) {
+	public MinimizeWindowAction(Application<V> app, V view) {
 		super(app, view);
 		ResourceBundleUtil labels = ResourceBundleUtil
 				.getBundle("jhd.applicationframework.app.Labels");

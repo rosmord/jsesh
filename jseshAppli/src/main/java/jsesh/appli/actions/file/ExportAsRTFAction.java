@@ -14,6 +14,7 @@ import javax.swing.JOptionPane;
 
 import jhd.applicationframework.app.Application;
 import jhd.applicationframework.app.View;
+import jsesh.appli.documentview.JSeshView;
 
 import jsesh.appli.actions.BundleHelper;
 import jsesh.appli.constants.ExportType;
@@ -28,7 +29,7 @@ import jsesh.ui.export.rtf.RTFExporterPresenter;
 public class ExportAsRTFAction extends AbstractCoreViewAction {
 	public static final String ID = "file.export.rtf";
 
-	public ExportAsRTFAction(Application app, View view) {
+	public ExportAsRTFAction(Application<JSeshView> app, JSeshView view) {
 		super(app, view);
 		BundleHelper.getInstance().configureActionWithID(this, ID);
 	}

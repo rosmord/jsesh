@@ -28,7 +28,7 @@ public class EditZoneAction extends AbstractCoreViewAction {
 
     public static final String ID = "text.editZone";
 
-    public EditZoneAction(Application app, View view) {
+    public EditZoneAction(Application<JSeshView> app, JSeshView view) {
         super(app, view);
         BundleHelper.getInstance().configureActionNoIcon(this);
     }

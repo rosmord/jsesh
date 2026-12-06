@@ -8,7 +8,6 @@ import java.lang.System.Logger;
 import java.lang.System.Logger.Level;
 
 import jhd.applicationframework.app.Application;
-import jhd.applicationframework.app.View;
 import jhd.applicationframework.app.action.AbstractViewAction;
 
 import jsesh.appli.JSeshApplicationCore;
@@ -20,7 +19,7 @@ import jsesh.appli.documentview.JSeshViewCore;
  * An extension of AbstractViewAction, which is aware of the "core" part of the
  * application.
  */
-public abstract class AbstractCoreViewAction extends AbstractViewAction {
+public abstract class AbstractCoreViewAction extends AbstractViewAction<JSeshView> {
 
     private static final Logger LOGGER = System.getLogger(AbstractCoreViewAction.class.getName());
 
@@ -28,7 +27,7 @@ public abstract class AbstractCoreViewAction extends AbstractViewAction {
      * @param app
      * @param view
      */
-    protected AbstractCoreViewAction(Application app, View view) {
+    protected AbstractCoreViewAction(Application<JSeshView> app, JSeshView view) {
         super(app, view);
     }
 
@@ -38,8 +37,7 @@ public abstract class AbstractCoreViewAction extends AbstractViewAction {
 
     protected Optional<JSeshViewCore> viewCore() {
         Optional<JSeshViewCore> result = Optional.ofNullable(getActiveView())
-                .filter(v -> v instanceof JSeshView)
-                .map(v -> ((JSeshView) v).core());
+                .map(JSeshView::core);
         LOGGER.log(Level.TRACE, () -> 
             result.map(c -> "View core found")
                   .orElse("No view core found, or active view is not a JSeshView.")
@@ -80,7 +78,7 @@ public abstract class AbstractCoreViewAction extends AbstractViewAction {
      */
     protected String baseFileName() {
         if (getActiveView() != null) {
-            return ((JSeshView) getActiveView()).baseFileName();
+            return getActiveView().baseFileName();
         } else {
             LOGGER.log(Level.TRACE, () -> "No active view, base file name is null.");
             throw new NullPointerException("No active view, cannot determine base file name.");
@@ -95,7 +93,7 @@ public abstract class AbstractCoreViewAction extends AbstractViewAction {
      * @return a file name for export.
      */
     protected File createDefaultExportFile(String extension) {
-        return ((JSeshView) getActiveView()).createDefaultExportFile(extension);
+        return getActiveView().createDefaultExportFile(extension);
     }
 
 
@@ -114,6 +112,6 @@ public abstract class AbstractCoreViewAction extends AbstractViewAction {
      * @return
      */
     protected URI getURI() {
-        return ((JSeshView) getActiveView()).getURI();
+        return getActiveView().getURI();
     }
 }

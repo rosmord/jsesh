@@ -9,6 +9,7 @@ import java.awt.event.ActionEvent;
 
 import jhd.applicationframework.app.Application;
 import jhd.applicationframework.app.View;
+import jsesh.appli.documentview.JSeshView;
 
 import jsesh.appli.actions.BundleHelper;
 import jsesh.document.caret.MDCCaret;
@@ -36,7 +37,7 @@ public class InsertNextLineNumberAction extends AbstractCoreViewAction {
 
 	public static final String ID = "edit.insertNextLineNumber";
 
-	public InsertNextLineNumberAction(Application app, View view) {
+	public InsertNextLineNumberAction(Application<JSeshView> app, JSeshView view) {
 		super(app, view);
 		BundleHelper.getInstance().configureActionWithID(this,ID);
 	}

@@ -35,21 +35,21 @@ import jhd.applicationframework.app.action.AbstractApplicationAction;
  * @author Werner Randelshofer
  * @version $Id: ReOpenApplicationAction.java 717 2010-11-21 12:30:57Z rawcoder $
  */
-public class ReOpenApplicationAction extends AbstractApplicationAction {
+public class ReOpenApplicationAction<V extends View> extends AbstractApplicationAction<V> {
 
     public final static String ID = "application.reOpen";
 
     /** Creates a new instance. */
-    public ReOpenApplicationAction(Application app) {
+    public ReOpenApplicationAction(Application<V> app) {
         super(app);
         putValue(Action.NAME, "OSX ReOpen Application");
     }
 
     
     public void actionPerformed(ActionEvent e) {
-        Application a = getApplication();
+        Application<V> a = getApplication();
         if (a.getActiveView() == null && a.views().size() > 0) {
-            View v = a.views().iterator().next();
+            V v = a.views().iterator().next();
             Component c = SwingUtilities.getRootPane(v.getComponent()).getParent();
             if (c instanceof JFrame) {
                 JFrame f = (JFrame) c;

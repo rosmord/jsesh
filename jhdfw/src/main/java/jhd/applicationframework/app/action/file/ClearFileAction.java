@@ -36,17 +36,17 @@ import jhd.applicationframework.util.ResourceBundleUtil;
  * @author Werner Randelshofer
  * @version $Id: ClearFileAction.java 717 2010-11-21 12:30:57Z rawcoder $
  */
-public class ClearFileAction extends AbstractSaveUnsavedChangesAction {
+public class ClearFileAction<V extends View> extends AbstractSaveUnsavedChangesAction<V> {
     public final static String ID = "file.clear";
     
     /** Creates a new instance. */
-    public ClearFileAction(Application app,  View view) {
+    public ClearFileAction(Application<V> app,  V view) {
         super(app, view);
         ResourceBundleUtil labels = ResourceBundleUtil.getBundle("jhd.applicationframework.app.Labels");
         labels.configureAction(this, "file.clear");
     }
     
-     public void doIt(final View view) {
+     public void doIt(final V view) {
         view.setEnabled(false);
         view.execute(new Worker() {
             

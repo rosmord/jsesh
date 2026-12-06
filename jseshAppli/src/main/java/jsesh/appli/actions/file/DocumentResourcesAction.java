@@ -11,6 +11,7 @@ import java.awt.event.ActionEvent;
 
 import jhd.applicationframework.app.Application;
 import jhd.applicationframework.app.View;
+import jsesh.appli.documentview.JSeshView;
 
 import com.formdev.flatlaf.util.UIScale;
 
@@ -33,7 +34,7 @@ public class DocumentResourcesAction extends AbstractCoreViewAction {
 
     public static final String ID = "file.documentResources";
 
-    public DocumentResourcesAction(Application app, View view) {
+    public DocumentResourcesAction(Application<JSeshView> app, JSeshView view) {
         super(app, view);
         BundleHelper.getInstance().configureActionWithID(this, ID);
     }

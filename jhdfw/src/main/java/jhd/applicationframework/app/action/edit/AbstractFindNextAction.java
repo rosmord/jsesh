@@ -29,14 +29,14 @@ import jhd.applicationframework.util.ResourceBundleUtil;
  *
  * @author Serge Rosmorduc
  */
-public abstract class AbstractFindNextAction extends AbstractViewAction {
+public abstract class AbstractFindNextAction<V extends View> extends AbstractViewAction<V> {
     public final static String ID = "edit.findNext";
     
     /** Creates a new instance.
      * @param app the application
      * @param view the view
      */
-    public AbstractFindNextAction(Application app,  View view) {
+    public AbstractFindNextAction(Application<V> app,  V view) {
         super(app, view);
         ResourceBundleUtil labels = ResourceBundleUtil.getBundle("jhd.applicationframework.app.Labels");
         labels.configureAction(this, ID);

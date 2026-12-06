@@ -50,7 +50,7 @@ import jhd.applicationframework.util.ResourceBundleUtil;
  * @version $Id: AbstractSaveUnsavedChangesAction.java 717 2010-11-21 12:30:57Z
  * rawcoder $
  */
-public abstract class AbstractSaveUnsavedChangesAction extends AbstractViewAction {
+public abstract class AbstractSaveUnsavedChangesAction<V extends View> extends AbstractViewAction<V> {
 
     private Component oldFocusOwner;
 
@@ -59,12 +59,12 @@ public abstract class AbstractSaveUnsavedChangesAction extends AbstractViewActio
      * @param app the application
      * @param view the view
      */
-    public AbstractSaveUnsavedChangesAction(Application app, View view) {
+    public AbstractSaveUnsavedChangesAction(Application<V> app, V view) {
         super(app, view);
     }
 
     public void actionPerformed(ActionEvent evt) {
-        final View v = getActiveView();
+        final V v = getActiveView();
         if (v == null) {
             return;
         }
@@ -120,7 +120,7 @@ public abstract class AbstractSaveUnsavedChangesAction extends AbstractViewActio
         }
     }
 
-    protected URIChooser getChooser(View view) {
+    protected URIChooser getChooser(V view) {
         URIChooser chsr = (URIChooser) (view.getComponent()).getClientProperty("saveChooser");
         if (chsr == null) {
             chsr = getApplication().getModel().createSaveChooser(getApplication(), view);
@@ -129,7 +129,7 @@ public abstract class AbstractSaveUnsavedChangesAction extends AbstractViewActio
         return chsr;
     }
 
-    protected void saveView(final View v) {
+    protected void saveView(final V v) {
         if (v.getURI() == null) {
             URIChooser chooser = getChooser(v);
             // Change made by S. Rosmorduc : 
@@ -150,7 +150,7 @@ public abstract class AbstractSaveUnsavedChangesAction extends AbstractViewActio
         }
     }
 
-    private void directSave(URIChooser chooser, View v) {
+    private void directSave(URIChooser chooser, V v) {
         int option = chooser.showSaveDialog(v.getComponent());
         if (option == JFileChooser.APPROVE_OPTION) {
             final URI uri= chooser.getSelectedURI();
@@ -164,7 +164,7 @@ public abstract class AbstractSaveUnsavedChangesAction extends AbstractViewActio
 
     }
 
-    private void saveToSheet(URIChooser chooser, final View v) {
+    private void saveToSheet(URIChooser chooser, final V v) {
         JSheet.showSaveSheet(chooser, v.getComponent(), (final SheetEvent evt) -> {
             if (evt.getOption() == JFileChooser.APPROVE_OPTION) {
                 final URI uri;
@@ -183,7 +183,7 @@ public abstract class AbstractSaveUnsavedChangesAction extends AbstractViewActio
         });
     }
 
-    protected void saveViewToURI(final View v, final URI uri, final URIChooser chooser) {
+    protected void saveViewToURI(final V v, final URI uri, final URIChooser chooser) {
         v.execute(new Worker() {
 
             @Override
@@ -220,6 +220,6 @@ public abstract class AbstractSaveUnsavedChangesAction extends AbstractViewActio
         });
     }
 
-    protected abstract void doIt(View p);
+    protected abstract void doIt(V p);
 
 }

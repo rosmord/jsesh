@@ -186,9 +186,9 @@ import jhd.applicationframework.util.prefs.PreferencesUtil;
  * @author Werner Randelshofer
  * @version $Id: OSXApplication.java 717 2010-11-21 12:30:57Z rawcoder $
  */
-public class OSXApplication extends AbstractApplication {
+public class OSXApplication<V extends View> extends AbstractApplication<V> {
 
-    private OSXPaletteHandler paletteHandler;
+    private OSXPaletteHandler<V> paletteHandler;
     private Preferences prefs;
     private LinkedList<Action> paletteActions;
     /** The "invisible" frame is used to hold the frameless menu bar on Mac OS X.
@@ -205,7 +205,7 @@ public class OSXApplication extends AbstractApplication {
         ResourceBundleUtil.putPropertyNameModifier("os", "mac", "default");
         prefs = PreferencesUtil.userNodeForPackage((getModel() == null) ? getClass() : getModel().getClass());
         initLookAndFeel();
-        paletteHandler = new OSXPaletteHandler(this);
+        paletteHandler = new OSXPaletteHandler<>(this);
 
         initLabels();
 
@@ -245,7 +245,7 @@ public class OSXApplication extends AbstractApplication {
     }
 
     
-    public void dispose(View p) {
+    public void dispose(V p) {
         FocusWindowAction a = (FocusWindowAction) getAction(p, FocusWindowAction.ID);
         if (a != null) {
             a.dispose();
@@ -264,7 +264,7 @@ public class OSXApplication extends AbstractApplication {
     }
 
     
-    public void addWindow(Window window, final View view) {
+    public void addWindow(Window window, final V view) {
         if (window instanceof JFrame) {
             ((JFrame) window).setJMenuBar(createMenuBar(view));
         } else if (window instanceof JDialog) {
@@ -304,7 +304,7 @@ public class OSXApplication extends AbstractApplication {
     }
 
     
-    public void show(View view) {
+    public void show(V view) {
         if (!view.isShowing()) {
             view.setShowing(true);
             JFrame f = new JFrame();
@@ -317,8 +317,7 @@ public class OSXApplication extends AbstractApplication {
             boolean moved;
             do {
                 moved = false;
-                for (Iterator i = views().iterator(); i.hasNext();) {
-                    View aView = (View) i.next();
+                for (V aView : views()) {
                     if (aView != view && aView.isShowing()
                             && SwingUtilities.getWindowAncestor(aView.getComponent()).
                             getLocation().equals(loc)) {
@@ -346,7 +345,7 @@ public class OSXApplication extends AbstractApplication {
      * @param v The view.
      * @param f The frame.
      */
-    protected void updateViewTitle(View v, JFrame f) {
+    protected void updateViewTitle(V v, JFrame f) {
         String title;
         URI uri = v.getURI();
         if (uri == null) {
@@ -367,7 +366,7 @@ public class OSXApplication extends AbstractApplication {
     }
 
     
-    public void hide(View p) {
+    public void hide(V p) {
         if (p.isShowing()) {
             JFrame f = (JFrame) SwingUtilities.getWindowAncestor(p.getComponent());
             if (getActiveView() == p) {
@@ -383,7 +382,7 @@ public class OSXApplication extends AbstractApplication {
     /**
      * Creates a menu bar.
      */
-    protected JMenuBar createMenuBar( View v) {
+    protected JMenuBar createMenuBar( V v) {
         JMenuBar mb = new JMenuBar();
 
         // Get menus from application model
@@ -461,18 +460,18 @@ public class OSXApplication extends AbstractApplication {
 
     
     
-    public JMenu createViewMenu(final View view) {
+    public JMenu createViewMenu(final V view) {
         JMenu m = new JMenu();
         labels.configureMenu(m, "view");
 
-        MenuBuilder mb = model.getMenuBuilder();
+        MenuBuilder<V> mb = model.getMenuBuilder();
         mb.addOtherViewItems(m, this, view);
 
         return (m.getItemCount() > 0) ? m : null;
     }
 
     
-    public JMenu createWindowMenu(View view) {
+    public JMenu createWindowMenu(V view) {
         JMenu m;
         JMenuItem mi;
 
@@ -481,7 +480,7 @@ public class OSXApplication extends AbstractApplication {
         labels.configureMenu(m, "window");
         m.addSeparator();
 
-        MenuBuilder mb = model.getMenuBuilder();
+        MenuBuilder<V> mb = model.getMenuBuilder();
         mb.addOtherWindowItems(m, this, view);
 
         new WindowMenuHandler(windowMenu, view);
@@ -492,12 +491,12 @@ public class OSXApplication extends AbstractApplication {
 
     
     
-    public JMenu createFileMenu(View view) {
+    public JMenu createFileMenu(V view) {
         JMenu m;
 
         m = new JMenu();
         labels.configureMenu(m, "file");
-        MenuBuilder mb = model.getMenuBuilder();
+        MenuBuilder<V> mb = model.getMenuBuilder();
         mb.addClearFileItems(m, this, view);
         mb.addNewFileItems(m, this, view);
         mb.addNewWindowItems(m, this, view);
@@ -525,14 +524,14 @@ public class OSXApplication extends AbstractApplication {
 
     
     
-    public JMenu createEditMenu(View view) {
+    public JMenu createEditMenu(V view) {
 
         JMenu m;
         JMenuItem mi;
         Action a;
         m = new JMenu();
         labels.configureMenu(m, "edit");
-        MenuBuilder mb = model.getMenuBuilder();
+        MenuBuilder<V> mb = model.getMenuBuilder();
         mb.addUndoItems(m, this, view);
         maybeAddSeparator(m);
         mb.addClipboardItems(m, this, view);
@@ -547,11 +546,11 @@ public class OSXApplication extends AbstractApplication {
     }
 
     
-    public JMenu createHelpMenu(View view) {
+    public JMenu createHelpMenu(V view) {
         JMenu m = new JMenu();
         labels.configureMenu(m, "help");
 
-        MenuBuilder mb = model.getMenuBuilder();
+        MenuBuilder<V> mb = model.getMenuBuilder();
         mb.addHelpItems(m, this, view);
 
         return (m.getItemCount() == 0) ? null : m;
@@ -678,16 +677,16 @@ public class OSXApplication extends AbstractApplication {
         invisibleFrame.pack();
     }
 
-    protected ActionMap createModelActionMap(ApplicationModel mo) {
+    protected ActionMap createModelActionMap(ApplicationModel<V> mo) {
         ActionMap rootMap = new ActionMap();
-        rootMap.put(AboutAction.ID, new AboutAction(this));
-        rootMap.put(ExitAction.ID, new ExitAction(this));
-        rootMap.put(OpenApplicationAction.ID, new OpenApplicationAction(this));
-        rootMap.put(OpenApplicationFileAction.ID, new OpenApplicationFileAction(this));
-        rootMap.put(ReOpenApplicationAction.ID, new ReOpenApplicationAction(this));
-        rootMap.put(ClearRecentFilesMenuAction.ID, new ClearRecentFilesMenuAction(this));
-        rootMap.put(MaximizeWindowAction.ID, new MaximizeWindowAction(this, null));
-        rootMap.put(MinimizeWindowAction.ID, new MinimizeWindowAction(this, null));
+        rootMap.put(AboutAction.ID, new AboutAction<>(this));
+        rootMap.put(ExitAction.ID, new ExitAction<>(this));
+        rootMap.put(OpenApplicationAction.ID, new OpenApplicationAction<>(this));
+        rootMap.put(OpenApplicationFileAction.ID, new OpenApplicationFileAction<>(this));
+        rootMap.put(ReOpenApplicationAction.ID, new ReOpenApplicationAction<>(this));
+        rootMap.put(ClearRecentFilesMenuAction.ID, new ClearRecentFilesMenuAction<>(this));
+        rootMap.put(MaximizeWindowAction.ID, new MaximizeWindowAction<>(this, null));
+        rootMap.put(MinimizeWindowAction.ID, new MinimizeWindowAction<>(this, null));
 
         ActionMap moMap = mo.createActionMap(this, null);
         moMap.setParent(rootMap);
@@ -695,11 +694,11 @@ public class OSXApplication extends AbstractApplication {
     }
 
     
-    protected ActionMap createViewActionMap(View v) {
+    protected ActionMap createViewActionMap(V v) {
         ActionMap intermediateMap = new ActionMap();
         intermediateMap.put(FocusWindowAction.ID, new FocusWindowAction(v));
-        intermediateMap.put(MaximizeWindowAction.ID, new MaximizeWindowAction(this, v));
-        intermediateMap.put(MinimizeWindowAction.ID, new MinimizeWindowAction(this, v));
+        intermediateMap.put(MaximizeWindowAction.ID, new MaximizeWindowAction<>(this, v));
+        intermediateMap.put(MinimizeWindowAction.ID, new MinimizeWindowAction<>(this, v));
 
         ActionMap vMap = model.createActionMap(this, v);
         vMap.setParent(intermediateMap);
@@ -712,9 +711,9 @@ public class OSXApplication extends AbstractApplication {
 
         private JMenu windowMenu;
         
-        private View view;
+        private V view;
 
-        public WindowMenuHandler(JMenu windowMenu,  View view) {
+        public WindowMenuHandler(JMenu windowMenu,  V view) {
             this.windowMenu = windowMenu;
             this.view = view;
             OSXApplication.this.addPropertyChangeListener(this);
@@ -743,8 +742,7 @@ public class OSXApplication extends AbstractApplication {
             mi = m.add(getAction(view, MaximizeWindowAction.ID));
             mi.setIcon(null);
             m.addSeparator();
-            for (Iterator i = views().iterator(); i.hasNext();) {
-                View pr = (View) i.next();
+            for (V pr : views()) {
                 if (getAction(pr, FocusWindowAction.ID) != null) {
                     mi = m.add(getAction(pr, FocusWindowAction.ID));
                 }
@@ -759,7 +757,7 @@ public class OSXApplication extends AbstractApplication {
                 }
             }
 
-            MenuBuilder mb = model.getMenuBuilder();
+            MenuBuilder<V> mb = model.getMenuBuilder();
             mb.addOtherWindowItems(m, OSXApplication.this, view);
         }
 
@@ -775,9 +773,9 @@ public class OSXApplication extends AbstractApplication {
     private class FrameHandler extends WindowAdapter implements PropertyChangeListener, Disposable {
 
         private JFrame frame;
-        private View view;
+        private V view;
 
-        public FrameHandler(JFrame frame, View view) {
+        public FrameHandler(JFrame frame, V view) {
             this.frame = frame;
             this.view = view;
             view.addPropertyChangeListener(this);

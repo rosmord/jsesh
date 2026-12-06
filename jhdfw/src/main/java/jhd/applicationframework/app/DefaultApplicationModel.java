@@ -30,6 +30,7 @@ import jhd.applicationframework.app.action.file.NewFileAction;
 import jhd.applicationframework.app.action.file.OpenFileAction;
 import jhd.applicationframework.app.action.file.SaveFileAction;
 import jhd.applicationframework.app.action.file.SaveFileAsAction;
+import jhd.applicationframework.app.View;
 
 /**
  * An {@link ApplicationModel} which creates a default set of {@code Action}s
@@ -62,15 +63,15 @@ import jhd.applicationframework.app.action.file.SaveFileAsAction;
  * @author Werner Randelshofer.
  * @version $Id: DefaultApplicationModel.java 717 2010-11-21 12:30:57Z rawcoder $
  */
-public class DefaultApplicationModel
-        extends AbstractApplicationModel {
-     private MenuBuilder menuBuilder;
+public class DefaultApplicationModel<V extends View>
+        extends AbstractApplicationModel<V> {
+     private MenuBuilder<V> menuBuilder;
 
     /**
      * Does nothing.
      */
     
-    public void initView(Application a, View v) {
+    public void initView(Application<V> a, V v) {
     }
 
     /**
@@ -78,16 +79,16 @@ public class DefaultApplicationModel
      * class comments).
      */
     
-    public ActionMap createActionMap(Application a,  View v) {
+    public ActionMap createActionMap(Application<V> a,  V v) {
         ActionMap m=new ActionMap();
-        m.put(NewFileAction.ID, new NewFileAction(a));
-        m.put(OpenFileAction.ID, new OpenFileAction(a));
-        m.put(SaveFileAction.ID, new SaveFileAction(a,v));
-        m.put(SaveFileAsAction.ID, new SaveFileAsAction(a,v));
-        m.put(CloseFileAction.ID, new CloseFileAction(a,v));
+        m.put(NewFileAction.ID, new NewFileAction<>(a));
+        m.put(OpenFileAction.ID, new OpenFileAction<>(a));
+        m.put(SaveFileAction.ID, new SaveFileAction<>(a,v));
+        m.put(SaveFileAsAction.ID, new SaveFileAsAction<>(a,v));
+        m.put(CloseFileAction.ID, new CloseFileAction<>(a,v));
 
-        m.put(UndoAction.ID, new UndoAction(a,v));
-        m.put(RedoAction.ID, new RedoAction(a,v));
+        m.put(UndoAction.ID, new UndoAction<>(a,v));
+        m.put(RedoAction.ID, new RedoAction<>(a,v));
         m.put(CutAction.ID, new CutAction());
         m.put(CopyAction.ID, new CopyAction());
         m.put(PasteAction.ID, new PasteAction());
@@ -100,24 +101,24 @@ public class DefaultApplicationModel
 
     /** Returns an empty unmodifiable list. */
     
-    public List<JToolBar> createToolBars(Application app,  View p) {
+    public List<JToolBar> createToolBars(Application<V> app,  V p) {
         return Collections.emptyList();
     }
 
     /** Creates the DefaultMenuBuilder. */
-    protected MenuBuilder createMenuBuilder() {
-        return new DefaultMenuBuilder();
+    protected MenuBuilder<V> createMenuBuilder() {
+        return new DefaultMenuBuilder<>();
     }
 
     
-    public MenuBuilder getMenuBuilder() {
+    public MenuBuilder<V> getMenuBuilder() {
         if (menuBuilder==null) {
             menuBuilder=createMenuBuilder();
         }
         return menuBuilder;
     }
 
-    public void setMenuBuilder( MenuBuilder newValue) {
+    public void setMenuBuilder( MenuBuilder<V> newValue) {
         menuBuilder = newValue;
     }
 

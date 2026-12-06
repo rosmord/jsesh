@@ -11,6 +11,7 @@ import java.awt.event.ActionEvent;
 
 import jhd.applicationframework.app.Application;
 import jhd.applicationframework.app.View;
+import jsesh.appli.documentview.JSeshView;
 
 import jsesh.appli.actions.BundleHelper;
 import jsesh.appli.utils.AbstractCoreViewAction;
@@ -23,7 +24,7 @@ public class ExportEmbeddedSignsAction extends AbstractCoreViewAction {
 
     public static final String ID = "file.export.embeddedSigns";
 
-    public ExportEmbeddedSignsAction(Application app, View view) {
+    public ExportEmbeddedSignsAction(Application<JSeshView> app, JSeshView view) {
         super(app, view);
         BundleHelper.getInstance().configureActionWithID(this, ID);
     }

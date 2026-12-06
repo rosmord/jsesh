@@ -15,6 +15,7 @@ import javax.swing.JOptionPane;
 
 import jhd.applicationframework.app.Application;
 import jhd.applicationframework.app.View;
+import jsesh.appli.documentview.JSeshView;
 
 import jsesh.appli.actions.BundleHelper;
 import jsesh.appli.documentview.JSeshViewCore;
@@ -27,7 +28,7 @@ import jsesh.ui.export.pdfExport.PDFExporter;
 public class ExportAsPDFAction extends AbstractCoreViewAction {
 	public static final String ID = "file.export.pdf";
 
-	public ExportAsPDFAction(Application app, View view) {
+	public ExportAsPDFAction(Application<JSeshView> app, JSeshView view) {
 		super(app, view);
 		BundleHelper.getInstance().configureActionWithID(this, ID);
 	}

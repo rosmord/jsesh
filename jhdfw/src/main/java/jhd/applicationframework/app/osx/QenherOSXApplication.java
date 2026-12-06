@@ -194,9 +194,9 @@ import jhd.applicationframework.util.prefs.PreferencesUtil;
  * @version $Id: QenherOSXApplication.java 717 2010-11-21 12:30:57Z rawcoder $
  */
 @SuppressWarnings("serial")
-public class QenherOSXApplication extends AbstractApplication implements ActiveViewAwareApplication {
+public class QenherOSXApplication<V extends View> extends AbstractApplication<V> implements ActiveViewAwareApplication<V> {
 
-    private QenherOSXPaletteHandler paletteHandler;
+    private QenherOSXPaletteHandler<V> paletteHandler;
     private Preferences prefs;
     private LinkedList<Action> paletteActions;
     /**
@@ -223,7 +223,7 @@ public class QenherOSXApplication extends AbstractApplication implements ActiveV
         prefs = PreferencesUtil
                 .userNodeForPackage((getModel() == null) ? getClass()
                         : getModel().getClass());
-        paletteHandler = new QenherOSXPaletteHandler(this);
+        paletteHandler = new QenherOSXPaletteHandler<>(this);
 
         initLabels();
 
@@ -247,7 +247,7 @@ public class QenherOSXApplication extends AbstractApplication implements ActiveV
 
 
     @Override
-    public void dispose(View p) {
+    public void dispose(V p) {
         FocusWindowAction a = (FocusWindowAction) getAction(p,
                 FocusWindowAction.ID);
         if (a != null) {
@@ -267,7 +267,7 @@ public class QenherOSXApplication extends AbstractApplication implements ActiveV
     }
 
     @Override
-    public void addWindow(Window window, final View view) {
+    public void addWindow(Window window, final V view) {
         if (window instanceof JFrame) {
             ((JFrame) window).setJMenuBar(createMenuBar(view));
         } else if (window instanceof JDialog) {
@@ -307,7 +307,7 @@ public class QenherOSXApplication extends AbstractApplication implements ActiveV
     }
 
     @Override
-    public void show(View view) {
+    public void show(V view) {
         if (!view.isShowing()) {
             view.setShowing(true);
             JFrame f = new JFrame();
@@ -320,7 +320,7 @@ public class QenherOSXApplication extends AbstractApplication implements ActiveV
             boolean moved;
             do {
                 moved = false;
-                for (View aView : views()) {
+                for (V aView : views()) {
                     if (aView != view
                             && aView.isShowing()
                             && SwingUtilities
@@ -350,7 +350,7 @@ public class QenherOSXApplication extends AbstractApplication implements ActiveV
      * @param v The view.
      * @param f The frame.
      */
-    protected void updateViewTitle(View v, JFrame f) {
+    protected void updateViewTitle(V v, JFrame f) {
         String title;
         URI uri = v.getURI();
         if (uri == null) {
@@ -375,7 +375,7 @@ public class QenherOSXApplication extends AbstractApplication implements ActiveV
     }
 
     @Override
-    public void hide(View p) {
+    public void hide(V p) {
         if (p.isShowing()) {
             JFrame f = (JFrame) SwingUtilities.getWindowAncestor(p
                     .getComponent());
@@ -395,7 +395,7 @@ public class QenherOSXApplication extends AbstractApplication implements ActiveV
      * @param v
      * @return
      */
-    protected JMenuBar createMenuBar(View v) {
+    protected JMenuBar createMenuBar(V v) {
         JMenuBar mb = new JMenuBar();
 
         // Get menus from application model
@@ -472,18 +472,18 @@ public class QenherOSXApplication extends AbstractApplication implements ActiveV
     }
 
     @Override
-    public JMenu createViewMenu(final View view) {
+    public JMenu createViewMenu(final V view) {
         JMenu m = new JMenu();
         labels.configureMenu(m, "view");
 
-        MenuBuilder mb = model.getMenuBuilder();
+        MenuBuilder<V> mb = model.getMenuBuilder();
         mb.addOtherViewItems(m, this, view);
 
         return (m.getItemCount() > 0) ? m : null;
     }
 
     @Override
-    public JMenu createWindowMenu(View view) {
+    public JMenu createWindowMenu(V view) {
         JMenu m;
 
         m = new JMenu();
@@ -491,7 +491,7 @@ public class QenherOSXApplication extends AbstractApplication implements ActiveV
         labels.configureMenu(m, "window");
         m.addSeparator();
 
-        MenuBuilder mb = model.getMenuBuilder();
+        MenuBuilder<V> mb = model.getMenuBuilder();
         mb.addOtherWindowItems(m, this, view);
 
         new WindowMenuHandler(windowMenu, view);
@@ -500,12 +500,12 @@ public class QenherOSXApplication extends AbstractApplication implements ActiveV
     }
 
     @Override
-    public JMenu createFileMenu(View view) {
+    public JMenu createFileMenu(V view) {
         JMenu m;
 
         m = new JMenu();
         labels.configureMenu(m, "file");
-        MenuBuilder mb = model.getMenuBuilder();
+        MenuBuilder<V> mb = model.getMenuBuilder();
         mb.addClearFileItems(m, this, view);
         mb.addNewFileItems(m, this, view);
         mb.addNewWindowItems(m, this, view);
@@ -536,12 +536,12 @@ public class QenherOSXApplication extends AbstractApplication implements ActiveV
     }
 
     @Override
-    public JMenu createEditMenu(View view) {
+    public JMenu createEditMenu(V view) {
 
         JMenu m;
         m = new JMenu();
         labels.configureMenu(m, "edit");
-        MenuBuilder mb = model.getMenuBuilder();
+        MenuBuilder<V> mb = model.getMenuBuilder();
         mb.addUndoItems(m, this, view);
         maybeAddSeparator(m);
         mb.addClipboardItems(m, this, view);
@@ -556,11 +556,11 @@ public class QenherOSXApplication extends AbstractApplication implements ActiveV
     }
 
     @Override
-    public JMenu createHelpMenu(View view) {
+    public JMenu createHelpMenu(V view) {
         JMenu m = new JMenu();
         labels.configureMenu(m, "help");
 
-        MenuBuilder mb = model.getMenuBuilder();
+        MenuBuilder<V> mb = model.getMenuBuilder();
         mb.addHelpItems(m, this, view);
 
         return (m.getItemCount() == 0) ? null : m;
@@ -708,20 +708,20 @@ public class QenherOSXApplication extends AbstractApplication implements ActiveV
         invisibleFrame.pack();
     }
 
-    protected ActionMap createModelActionMap(ApplicationModel mo) {
+    protected ActionMap createModelActionMap(ApplicationModel<V> mo) {
         ActionMap rootMap = new ActionMap();
-        rootMap.put(AboutAction.ID, new AboutAction(this));
-        rootMap.put(ExitAction.ID, new ExitAction(this));
-        rootMap.put(OpenApplicationAction.ID, new OpenApplicationAction(this));
+        rootMap.put(AboutAction.ID, new AboutAction<>(this));
+        rootMap.put(ExitAction.ID, new ExitAction<>(this));
+        rootMap.put(OpenApplicationAction.ID, new OpenApplicationAction<>(this));
         rootMap.put(OpenApplicationFileAction.ID,
-                new OpenApplicationFileAction(this));
-        rootMap.put(ReOpenApplicationAction.ID, new ReOpenApplicationAction(
+                new OpenApplicationFileAction<>(this));
+        rootMap.put(ReOpenApplicationAction.ID, new ReOpenApplicationAction<>(
                 this));
         rootMap.put(ClearRecentFilesMenuAction.ID,
-                new ClearRecentFilesMenuAction(this));
-        rootMap.put(MaximizeWindowAction.ID, new MaximizeWindowAction(this,
+                new ClearRecentFilesMenuAction<>(this));
+        rootMap.put(MaximizeWindowAction.ID, new MaximizeWindowAction<>(this,
                 null));
-        rootMap.put(MinimizeWindowAction.ID, new MinimizeWindowAction(this,
+        rootMap.put(MinimizeWindowAction.ID, new MinimizeWindowAction<>(this,
                 null));
 
         ActionMap moMap = mo.createActionMap(this, null);
@@ -730,12 +730,12 @@ public class QenherOSXApplication extends AbstractApplication implements ActiveV
     }
 
     @Override
-    protected ActionMap createViewActionMap(View v) {
+    protected ActionMap createViewActionMap(V v) {
         ActionMap intermediateMap = new ActionMap();
         intermediateMap.put(FocusWindowAction.ID, new FocusWindowAction(v));
-        intermediateMap.put(MaximizeWindowAction.ID, new MaximizeWindowAction(
+        intermediateMap.put(MaximizeWindowAction.ID, new MaximizeWindowAction<>(
                 this, v));
-        intermediateMap.put(MinimizeWindowAction.ID, new MinimizeWindowAction(
+        intermediateMap.put(MinimizeWindowAction.ID, new MinimizeWindowAction<>(
                 this, v));
 
         ActionMap vMap = model.createActionMap(this, v);
@@ -752,9 +752,9 @@ public class QenherOSXApplication extends AbstractApplication implements ActiveV
 
         private final JMenu windowMenu;
 
-        private View view;
+        private V view;
 
-        public WindowMenuHandler(JMenu windowMenu, View view) {
+        public WindowMenuHandler(JMenu windowMenu, V view) {
             this.windowMenu = windowMenu;
             this.view = view;
             QenherOSXApplication.this.addPropertyChangeListener(this);
@@ -783,7 +783,7 @@ public class QenherOSXApplication extends AbstractApplication implements ActiveV
             mi = m.add(getAction(view, MaximizeWindowAction.ID));
             mi.setIcon(null);
             m.addSeparator();
-            for (View pr : views()) {
+            for (V pr : views()) {
                 if (getAction(pr, FocusWindowAction.ID) != null) {
                     mi = m.add(getAction(pr, FocusWindowAction.ID));
                 }
@@ -798,7 +798,7 @@ public class QenherOSXApplication extends AbstractApplication implements ActiveV
                 }
             }
 
-            MenuBuilder mb = model.getMenuBuilder();
+            MenuBuilder<V> mb = model.getMenuBuilder();
             mb.addOtherWindowItems(m, QenherOSXApplication.this, view);
         }
 
@@ -817,9 +817,9 @@ public class QenherOSXApplication extends AbstractApplication implements ActiveV
             PropertyChangeListener, Disposable {
 
         private final JFrame frame;
-        private final View view;
+        private final V view;
 
-        public FrameHandler(JFrame frame, View view) {
+        public FrameHandler(JFrame frame, V view) {
             this.frame = frame;
             this.view = view;
             view.addPropertyChangeListener(this);

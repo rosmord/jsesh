@@ -26,7 +26,7 @@ import jhd.applicationframework.app.action.ActionUtil;
  * @author Werner Randelshofer.
  * @version $Id: ToggleViewPropertyAction.java 717 2010-11-21 12:30:57Z rawcoder $
  */
-public class ToggleViewPropertyAction extends AbstractViewAction {
+public class ToggleViewPropertyAction<V extends View> extends AbstractViewAction<V> {
     final private String propertyName;
     private Class[] parameterClass;
     private Object selectedPropertyValue;
@@ -44,10 +44,10 @@ public class ToggleViewPropertyAction extends AbstractViewAction {
     };
     
     /** Creates a new instance. */
-    public ToggleViewPropertyAction(Application app,  View view, String propertyName) {
+    public ToggleViewPropertyAction(Application<V> app,  V view, String propertyName) {
         this(app, view, propertyName, Boolean.TYPE, true, false);
     }
-    public ToggleViewPropertyAction(Application app,  View view, String propertyName, Class propertyClass,
+    public ToggleViewPropertyAction(Application<V> app,  V view, String propertyName, Class propertyClass,
             Object selectedPropertyValue, Object deselectedPropertyValue) {
         super(app, view);
         if (propertyName==null) {
@@ -68,7 +68,7 @@ public class ToggleViewPropertyAction extends AbstractViewAction {
     
     
     public void actionPerformed(ActionEvent evt) {
-        View p = getActiveView();
+        V p = getActiveView();
         Object value = getCurrentValue();
         Object newValue = (value == selectedPropertyValue ||
                         value != null && selectedPropertyValue != null &&
@@ -86,7 +86,7 @@ public class ToggleViewPropertyAction extends AbstractViewAction {
 
     
     private Object getCurrentValue() {
-        View p = getActiveView();
+        V p = getActiveView();
         if (p != null) {
             try {
                 return p.getClass().getMethod(getterName, (Class[]) null).invoke(p);
@@ -101,7 +101,7 @@ public class ToggleViewPropertyAction extends AbstractViewAction {
     
     
     
-    protected void installViewListeners(View p) {
+    protected void installViewListeners(V p) {
         super.installViewListeners(p);
         p.addPropertyChangeListener(viewListener);
         updateView();
@@ -110,7 +110,7 @@ public class ToggleViewPropertyAction extends AbstractViewAction {
      * Installs listeners on the view object.
      */
     
-    protected void uninstallViewListeners(View p) {
+    protected void uninstallViewListeners(V p) {
         super.uninstallViewListeners(p);
         p.removePropertyChangeListener(viewListener);
     }
@@ -122,7 +122,7 @@ public class ToggleViewPropertyAction extends AbstractViewAction {
             return;
         }
         boolean isSelected = false;
-        View p = getActiveView();
+        V p = getActiveView();
         if (p != null) {
             try {
                 Object value = p.getClass().getMethod(getterName, (Class[]) null).invoke(p);

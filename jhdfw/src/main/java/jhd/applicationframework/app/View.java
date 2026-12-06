@@ -113,15 +113,15 @@ public interface View extends Disposable {
     /**
      * Gets the application to which this view belongs.
      */
-     public Application getApplication();
-    
+     public Application<?> getApplication();
+
     /**
      * Sets the application of the view.
      * By convention, this is only invoked by Application.add() and
      * Application.remove().
      * This is a bound property.
      */
-    public void setApplication( Application newValue);
+    public void setApplication( Application<?> newValue);
     
     /**
      * Returns the visual component of the view.

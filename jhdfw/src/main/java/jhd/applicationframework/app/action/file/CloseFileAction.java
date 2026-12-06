@@ -36,22 +36,21 @@ import jhd.applicationframework.util.ResourceBundleUtil;
  * @author  Werner Randelshofer
  * @version $Id: CloseFileAction.java 717 2010-11-21 12:30:57Z rawcoder $
  */
-public class CloseFileAction extends AbstractSaveUnsavedChangesAction {
+public class CloseFileAction<V extends View> extends AbstractSaveUnsavedChangesAction<V> {
 
     public final static String ID = "file.close";
 
     /** Creates a new instance. */
-    public CloseFileAction(Application app,  View view) {
+    public CloseFileAction(Application<V> app,  V view) {
         super(app, view);
         ResourceBundleUtil labels = ResourceBundleUtil.getBundle("jhd.applicationframework.app.Labels");
         labels.configureAction(this, ID);
     }
 
     
-    protected void doIt(View view) {
+    protected void doIt(V view) {
         if (view != null && view.getApplication() != null) {
-            Application app = view.getApplication();
-            app.dispose(view);
+            getApplication().dispose(view);
         }
     }
 }

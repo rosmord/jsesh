@@ -39,7 +39,7 @@ import jhd.applicationframework.util.ResourceBundleUtil;
  * @author Werner Randelshofer
  * @version $Id: RedoAction.java 717 2010-11-21 12:30:57Z rawcoder $
  */
-public class RedoAction extends AbstractViewAction {
+public class RedoAction<V extends View> extends AbstractViewAction<V> {
 
     public final static String ID = "edit.redo";
     private ResourceBundleUtil labels = ResourceBundleUtil.getBundle("jhd.applicationframework.app.Labels");
@@ -57,7 +57,7 @@ public class RedoAction extends AbstractViewAction {
     };
 
     /** Creates a new instance. */
-    public RedoAction(Application app,  View view) {
+    public RedoAction(Application<V> app,  V view) {
         super(app, view);
         labels.configureAction(this, ID);
     }
@@ -72,7 +72,7 @@ public class RedoAction extends AbstractViewAction {
     }
 
     
-    protected void updateView( View oldValue,  View newValue) {
+    protected void updateView( V oldValue,  V newValue) {
         super.updateView(oldValue, newValue);
         if (newValue != null && //
                 newValue.getActionMap().get(ID) != null && //
@@ -87,7 +87,7 @@ public class RedoAction extends AbstractViewAction {
      * Installs listeners on the view object.
      */
     
-    protected void installViewListeners(View p) {
+    protected void installViewListeners(V p) {
         super.installViewListeners(p);
         Action redoActionInView = p.getActionMap().get(ID);
         if (redoActionInView != null && redoActionInView != this) {
@@ -99,7 +99,7 @@ public class RedoAction extends AbstractViewAction {
      * Installs listeners on the view object.
      */
     
-    protected void uninstallViewListeners(View p) {
+    protected void uninstallViewListeners(V p) {
         super.uninstallViewListeners(p);
         Action redoActionInView = p.getActionMap().get(ID);
         if (redoActionInView != null && redoActionInView != this) {

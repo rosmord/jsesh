@@ -13,6 +13,7 @@ import javax.swing.Action;
 
 import jhd.applicationframework.app.Application;
 import jhd.applicationframework.app.View;
+import jsesh.appli.documentview.JSeshView;
 
 import jsesh.appli.JSeshApplicationModel;
 import jsesh.appli.actions.BundleHelper;
@@ -28,7 +29,7 @@ public class ExportDialogAction extends AbstractCoreViewAction {
 
     public static final String ID = "file.exportDialog";
 
-    public ExportDialogAction(Application app, View view) {
+    public ExportDialogAction(Application<JSeshView> app, JSeshView view) {
         super(app, view);
         BundleHelper.getInstance().configureActionWithID(this, ID);
     }

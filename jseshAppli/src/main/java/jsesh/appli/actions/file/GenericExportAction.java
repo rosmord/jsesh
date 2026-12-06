@@ -10,10 +10,10 @@ package jsesh.appli.actions.file;
 import java.awt.event.ActionEvent;
 
 import jhd.applicationframework.app.Application;
-import jhd.applicationframework.app.View;
 import org.qenherkhopeshef.swingUtils.portableFileDialog.FileOperationResult;
 
 import jsesh.appli.actions.BundleHelper;
+import jsesh.appli.documentview.JSeshView;
 import jsesh.appli.documentview.JSeshViewCore;
 import jsesh.appli.utils.AbstractCoreViewAction;
 import jsesh.ui.export.generic.ExportData;
@@ -24,7 +24,7 @@ public class GenericExportAction extends AbstractCoreViewAction {
 
     private final GraphicalExporter exporter;
 
-    public GenericExportAction(Application app, View view,
+    public GenericExportAction(Application<JSeshView> app, JSeshView view,
             GraphicalExporter exporter, String actionID) {
         super(app, view);
         BundleHelper.getInstance().configureActionWithID(this, actionID);

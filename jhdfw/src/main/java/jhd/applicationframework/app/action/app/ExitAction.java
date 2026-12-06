@@ -48,14 +48,14 @@ import jhd.applicationframework.app.osx.Nullable;
  * @author  Werner Randelshofer
  * @version $Id: ExitAction.java 717 2010-11-21 12:30:57Z rawcoder $
  */
-public class ExitAction extends AbstractApplicationAction {
+public class ExitAction<V extends View> extends AbstractApplicationAction<V> {
 
     public final static String ID = "application.exit";
     private Component oldFocusOwner;
-    private View unsavedView;
+    private V unsavedView;
 
     /** Creates a new instance. */
-    public ExitAction(Application app) {
+    public ExitAction(Application<V> app) {
         super(app);
         ResourceBundleUtil labels = ResourceBundleUtil.getBundle("jhd.applicationframework.app.Labels");
         labels.configureAction(this, ID);
@@ -63,13 +63,13 @@ public class ExitAction extends AbstractApplicationAction {
 
     
     public void actionPerformed(ActionEvent evt) {
-        final Application app = getApplication();
+        final Application<V> app = getApplication();
         if (app.isEnabled()) {
             app.setEnabled(false);
             int unsavedViewsCount = 0;
-            View documentToBeReviewed = null;
+            V documentToBeReviewed = null;
             URI unsavedURI = null;
-            for (View p : app.views()) {
+            for (V p : app.views()) {
                 if (p.hasUnsavedChanges()) {
                     if (p.isEnabled()) {
                         documentToBeReviewed = p;
@@ -159,7 +159,7 @@ public class ExitAction extends AbstractApplicationAction {
             }
         }
     }
-    protected URIChooser getChooser(View view) {
+    protected URIChooser getChooser(V view) {
         URIChooser chsr = (URIChooser) (view.getComponent()).getClientProperty("saveChooser");
         if (chsr == null) {
             chsr = getApplication().getModel().createSaveChooser(getApplication(), view);
@@ -169,7 +169,7 @@ public class ExitAction extends AbstractApplicationAction {
     }
 
     protected void saveChanges() {
-        View v = unsavedView;
+        V v = unsavedView;
         if (v.getURI() == null) {
             URIChooser chooser = getChooser(v);
             //int option = fileChooser.showSaveDialog(this);
@@ -234,7 +234,7 @@ public class ExitAction extends AbstractApplicationAction {
     }
 
     protected void saveChangesAndReviewNext() {
-        final View v = unsavedView;
+        final V v = unsavedView;
         if (v.getURI() == null) {
             URIChooser chooser = getChooser(v);
             JSheet.showSaveSheet(chooser, unsavedView.getComponent(), new SheetListener() {
@@ -260,8 +260,8 @@ public class ExitAction extends AbstractApplicationAction {
 
     protected void reviewNext() {
         int unsavedViewsCount = 0;
-        View documentToBeReviewed = null;
-        for (View p : getApplication().views()) {
+        V documentToBeReviewed = null;
+        for (V p : getApplication().views()) {
             if (p.hasUnsavedChanges()) {
                 if (p.isEnabled()) {
                     documentToBeReviewed = p;
@@ -281,7 +281,7 @@ public class ExitAction extends AbstractApplicationAction {
     }
 
     protected void saveToFile(final URI uri,  final URIChooser chooser) {
-        final View v = unsavedView;
+        final V v = unsavedView;
         v.execute(new Worker() {
 
             
@@ -318,7 +318,7 @@ public class ExitAction extends AbstractApplicationAction {
     }
 
     protected void saveToFileAndReviewNext(final URI uri,  final URIChooser chooser) {
-        final View v = unsavedView;
+        final V v = unsavedView;
         v.execute(new Worker() {
 
             

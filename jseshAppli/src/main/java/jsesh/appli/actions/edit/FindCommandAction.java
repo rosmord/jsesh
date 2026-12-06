@@ -20,6 +20,7 @@ import jhd.applicationframework.app.View;
 import jsesh.appli.actions.BundleHelper;
 import jsesh.appli.commands.FindCommandDialog;
 import jsesh.appli.commands.MenuHistory;
+import jsesh.appli.documentview.JSeshView;
 import jsesh.appli.utils.AbstractCoreViewAction;
 
 /// *Edit ▸ Find Command…*: finds a command by a few words of its name, of its
@@ -29,14 +30,14 @@ public class FindCommandAction extends AbstractCoreViewAction {
 
     public static final String ID = "edit.findCommand";
 
-    public FindCommandAction(Application app, View view) {
+    public FindCommandAction(Application<JSeshView> app, JSeshView view) {
         super(app, view);
         BundleHelper.getInstance().configureActionWithID(this, ID);
     }
 
     @Override
     public void actionPerformed(ActionEvent event) {
-        View view = getActiveView();
+        JSeshView view = getActiveView();
         if (view == null) {
             return;
         }

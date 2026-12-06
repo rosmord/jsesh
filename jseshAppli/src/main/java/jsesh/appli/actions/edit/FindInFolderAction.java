@@ -39,6 +39,7 @@ import java.awt.event.ActionEvent;
 import jhd.applicationframework.app.osx.ActiveViewAwareApplication;
 
 import jsesh.appli.actions.BundleHelper;
+import jsesh.appli.documentview.JSeshView;
 import jsesh.appli.utils.AbstractCoreApplicationAction;
 
 
@@ -53,7 +54,7 @@ public final class FindInFolderAction extends AbstractCoreApplicationAction {
 
     public static final String ID = "edit.findInFolder";
 
-    public FindInFolderAction(ActiveViewAwareApplication app) {
+    public FindInFolderAction(ActiveViewAwareApplication<JSeshView> app) {
         super(app);
         BundleHelper.getInstance().configureActionWithID(this, ID);
     }

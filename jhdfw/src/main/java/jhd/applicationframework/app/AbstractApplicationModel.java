@@ -25,8 +25,8 @@ import jhd.applicationframework.gui.URIChooser;
  * @author Werner Randelshofer
  * @version $Id: AbstractApplicationModel.java 717 2010-11-21 12:30:57Z rawcoder $
  */
-public abstract class AbstractApplicationModel extends AbstractBean
-        implements ApplicationModel {
+public abstract class AbstractApplicationModel<V extends View> extends AbstractBean
+        implements ApplicationModel<V> {
 
     protected String name;
     protected String version;
@@ -110,9 +110,10 @@ public abstract class AbstractApplicationModel extends AbstractBean
     }
 
     
-    public View createView() {
+    @SuppressWarnings("unchecked")
+    public V createView() {
         try {
-            return (View) getViewClass().getDeclaredConstructor().newInstance();
+            return (V) getViewClass().getDeclaredConstructor().newInstance();
         } catch (Exception e) {
             InternalError error = new InternalError("unable to create view");
             error.initCause(e);
@@ -124,34 +125,34 @@ public abstract class AbstractApplicationModel extends AbstractBean
      * Creates toolbars for the application.
      */
     
-    public abstract List<JToolBar> createToolBars(Application a,  View p);
+    public abstract List<JToolBar> createToolBars(Application<V> a,  V p);
 
     /** This method is empty. */
     
-    public void initView(Application a, View p) {
+    public void initView(Application<V> a, V p) {
     }
     /** This method is empty. */
     
-    public void destroyView(Application a, View p) {
+    public void destroyView(Application<V> a, V p) {
     }
 
     /** This method is empty. */
     
-    public void initApplication(Application a) {
+    public void initApplication(Application<V> a) {
     }
     /** This method is empty. */
     
-    public void destroyApplication(Application a) {
+    public void destroyApplication(Application<V> a) {
     }
 
     
-    public URIChooser createOpenChooser(Application a,  View v) {
+    public URIChooser createOpenChooser(Application<V> a,  V v) {
         URIChooser c = new JFileURIChooser();
 
         return c;
     }
     
-    public URIChooser createOpenDirectoryChooser(Application a,  View v) {
+    public URIChooser createOpenDirectoryChooser(Application<V> a,  V v) {
         JFileURIChooser c = new JFileURIChooser();
         c.setFileSelectionMode(JFileChooser.DIRECTORIES_ONLY);
         return c;
@@ -159,19 +160,19 @@ public abstract class AbstractApplicationModel extends AbstractBean
 
 
     
-    public URIChooser createSaveChooser(Application a,  View v) {
+    public URIChooser createSaveChooser(Application<V> a,  V v) {
         JFileURIChooser c = new JFileURIChooser();
         return c;
     }
     /** Returns createOpenChooser. */
     
-    public URIChooser createImportChooser(Application a,  View v) {
+    public URIChooser createImportChooser(Application<V> a,  V v) {
         return createOpenChooser(a,v);
     }
 
     /** Returns createSaveChooser. */
     
-    public URIChooser createExportChooser(Application a,  View v) {
+    public URIChooser createExportChooser(Application<V> a,  V v) {
         return createSaveChooser(a,v);
     }
 

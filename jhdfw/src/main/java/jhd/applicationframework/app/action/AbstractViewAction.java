@@ -36,12 +36,12 @@ import jhd.applicationframework.beans.WeakPropertyChangeListener;
  * @version $Id$
  */
 @SuppressWarnings("serial")
-public abstract class AbstractViewAction extends AbstractAction {
+public abstract class AbstractViewAction<V extends View> extends AbstractAction {
 
     private static final System.Logger LOGGER = System.getLogger(AbstractViewAction.class.getName());
-    private Application app;
+    private Application<V> app;
     
-    public View view;
+    public V view;
     private String propertyName;
     /** Set this to true if the action may create a new view if none exists.*/
     private boolean mayCreateView;
@@ -55,7 +55,7 @@ public abstract class AbstractViewAction extends AbstractAction {
 
         public void propertyChange(PropertyChangeEvent evt) {
             if (evt.getPropertyName() == Application.ACTIVE_VIEW_PROPERTY) { // Strings get interned
-                updateView((View) evt.getOldValue(), (View) evt.getNewValue());
+                updateView((V) evt.getOldValue(), (V) evt.getNewValue());
             } else if (ENABLED_PROPERTY.equals(evt.getPropertyName())) {
                 // The combined state depends on the application too: without
                 // this, a view enabled while the application is disabled
@@ -77,7 +77,7 @@ public abstract class AbstractViewAction extends AbstractAction {
     };
 
     /** Creates a new instance which acts on the specified view of the application. */
-    public AbstractViewAction(Application app,  View view) {
+    public AbstractViewAction(Application<V> app,  V view) {
         this.app = app;
         this.view = view;
         this.enabled = true;
@@ -91,7 +91,7 @@ public abstract class AbstractViewAction extends AbstractAction {
      * Updates the listeners of this action depending on the current view
      * of the application.
      */
-    protected void updateView( View oldValue,  View newValue) {
+    protected void updateView( V oldValue,  V newValue) {
         // We only need to do this, if the view has not been explicitly set
         if (view == null) {
             if (oldValue != null) {
@@ -133,14 +133,14 @@ public abstract class AbstractViewAction extends AbstractAction {
     /**
      * Installs listeners on the view object.
      */
-    protected void installViewListeners(View p) {
+    protected void installViewListeners(V p) {
         p.addPropertyChangeListener(viewListener);
     }
 
     /**
      * Uninstalls listeners on the view object.
      */
-    protected void uninstallViewListeners(View p) {
+    protected void uninstallViewListeners(V p) {
         p.removePropertyChangeListener(viewListener);
     }
 
@@ -152,12 +152,12 @@ public abstract class AbstractViewAction extends AbstractAction {
         setEnabled(this.enabled);
     }
 
-    public Application getApplication() {
+    public Application<V> getApplication() {
         return app;
     }
 
     
-    public View getActiveView() {
+    public V getActiveView() {
         return (view == null) ? app.getActiveView() : view;
     }
 

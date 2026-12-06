@@ -14,6 +14,7 @@ import javax.swing.Action;
 
 import jhd.applicationframework.app.Application;
 import jhd.applicationframework.app.View;
+import jsesh.appli.documentview.JSeshView;
 import jhd.applicationframework.beans.WeakPropertyChangeListener;
 
 import jsesh.appli.JSeshApplicationModel;
@@ -35,7 +36,7 @@ public class ExportAgainAction extends AbstractCoreViewAction {
     /// Kept here: the model only holds a weak reference to it.
     private final PropertyChangeListener formatListener = e -> updateName();
 
-    public ExportAgainAction(Application app, View view) {
+    public ExportAgainAction(Application<JSeshView> app, JSeshView view) {
         super(app, view);
         BundleHelper.getInstance().configureActionWithID(this, ID);
         model().addPropertyChangeListener(JSeshApplicationModel.LAST_EXPORT_FORMAT_PROPERTY,

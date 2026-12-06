@@ -17,6 +17,7 @@ import javax.swing.AbstractAction;
 import javax.swing.Action;
 
 import jhd.applicationframework.app.Application;
+import jhd.applicationframework.app.View;
 import jhd.applicationframework.app.Disposable;
 import jhd.applicationframework.beans.WeakPropertyChangeListener;
 import jhd.applicationframework.app.osx.Nullable;
@@ -42,13 +43,13 @@ import jhd.applicationframework.app.osx.Nullable;
  * @author Werner Randelshofer.
  * @version $Id: AbstractApplicationAction.java 717 2010-11-21 12:30:57Z rawcoder $
  */
-public abstract class AbstractApplicationAction extends AbstractAction implements Disposable {
+public abstract class AbstractApplicationAction<V extends View> extends AbstractAction implements Disposable {
 
-     private Application app;
+     private Application<V> app;
      private PropertyChangeListener applicationListener;
 
     /** Creates a new instance. */
-    public AbstractApplicationAction(Application app) {
+    public AbstractApplicationAction(Application<V> app) {
         this.app = app;
         installApplicationListeners(app);
         updateApplicationEnabled();
@@ -57,7 +58,7 @@ public abstract class AbstractApplicationAction extends AbstractAction implement
     /*
      * Installs listeners on the application object.
      */
-    protected void installApplicationListeners(Application app) {
+    protected void installApplicationListeners(Application<V> app) {
         if (applicationListener == null) {
             applicationListener = createApplicationListener();
         }
@@ -67,7 +68,7 @@ public abstract class AbstractApplicationAction extends AbstractAction implement
     /**
      * Installs listeners on the application object.
      */
-    protected void uninstallApplicationListeners(Application app) {
+    protected void uninstallApplicationListeners(Application<V> app) {
         app.removePropertyChangeListener(applicationListener);
     }
 
@@ -83,7 +84,7 @@ public abstract class AbstractApplicationAction extends AbstractAction implement
         };
     }
 
-    public Application getApplication() {
+    public Application<V> getApplication() {
         return app;
     }
 

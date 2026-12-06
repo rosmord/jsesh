@@ -10,12 +10,12 @@ import jhd.applicationframework.app.View;
  * @author Serge Rosmorduc (serge.rosmorduc@qenherkhopeshef.org)
  *
  */
-public interface ActiveViewAwareApplication extends Application {
+public interface ActiveViewAwareApplication<V extends View> extends Application<V> {
 	/**
 	 * Change the active view.
 	 * @param view
 	 */
-	void setActiveView(View view);
+	void setActiveView(V view);
 	
 	/**
 	 * sets menus (and maybe other things) on external dialogs. 

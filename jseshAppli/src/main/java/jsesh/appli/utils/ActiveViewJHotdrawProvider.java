@@ -10,9 +10,9 @@ import jsesh.appli.documentview.JSeshViewCore;
  */
 public class ActiveViewJHotdrawProvider implements ActiveViewProvider {
 
-    private final Application application;
+    private final Application<JSeshView> application;
 
-    public ActiveViewJHotdrawProvider(Application application) {
+    public ActiveViewJHotdrawProvider(Application<JSeshView> application) {
         this.application = application;
     }
 
@@ -23,11 +23,8 @@ public class ActiveViewJHotdrawProvider implements ActiveViewProvider {
 
     @Override
     public JSeshViewCore activeView() {
-        if (application.getActiveView() instanceof JSeshView jsv) {
-            return jsv.core();
-        } else {
-            return null;
-        }
+        JSeshView view = application.getActiveView();
+        return view == null ? null : view.core();
     }
 
 }

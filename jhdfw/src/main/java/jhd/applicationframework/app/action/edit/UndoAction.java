@@ -38,7 +38,7 @@ import jhd.applicationframework.util.ResourceBundleUtil;
  * @author Werner Randelshofer
  * @version $Id: UndoAction.java 717 2010-11-21 12:30:57Z rawcoder $
  */
-public class UndoAction extends AbstractViewAction {
+public class UndoAction<V extends View> extends AbstractViewAction<V> {
 
     public final static String ID = "edit.undo";
     private ResourceBundleUtil labels = ResourceBundleUtil.getBundle("jhd.applicationframework.app.Labels");
@@ -56,7 +56,7 @@ public class UndoAction extends AbstractViewAction {
     };
 
     /** Creates a new instance. */
-    public UndoAction(Application app,  View view) {
+    public UndoAction(Application<V> app,  V view) {
         super(app, view);
         labels.configureAction(this, ID);
     }
@@ -71,7 +71,7 @@ public class UndoAction extends AbstractViewAction {
     }
 
     
-    protected void updateView( View oldValue,  View newValue) {
+    protected void updateView( V oldValue,  V newValue) {
         super.updateView(oldValue, newValue);
         if (newValue != null && //
                 newValue.getActionMap().get(ID) != null && //
@@ -86,7 +86,7 @@ public class UndoAction extends AbstractViewAction {
      * Installs listeners on the view object.
      */
     
-    protected void installViewListeners(View p) {
+    protected void installViewListeners(V p) {
         super.installViewListeners(p);
         Action undoActionInView = p.getActionMap().get(ID);
         if (undoActionInView != null && undoActionInView != this) {
@@ -98,7 +98,7 @@ public class UndoAction extends AbstractViewAction {
      * Installs listeners on the view object.
      */
     
-    protected void uninstallViewListeners(View p) {
+    protected void uninstallViewListeners(V p) {
         super.uninstallViewListeners(p);
         Action undoActionInView = p.getActionMap().get(ID);
         if (undoActionInView != null && undoActionInView != this) {

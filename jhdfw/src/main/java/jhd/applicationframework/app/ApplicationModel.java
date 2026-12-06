@@ -34,7 +34,7 @@ import jhd.applicationframework.gui.URIChooser;
  * @author Werner Randelshofer.
  * @version $Id: ApplicationModel.java 717 2010-11-21 12:30:57Z rawcoder $
  */
-public interface ApplicationModel {
+public interface ApplicationModel<V extends View> {
     /**
      * Returns the name of the application.
      */
@@ -51,16 +51,16 @@ public interface ApplicationModel {
     /**
      * Creates a new view for the application.
      */
-    public View createView();
+    public V createView();
 
     /** Inits the application. */
-    public void initApplication(Application a);
+    public void initApplication(Application<V> a);
     /** Destroys the application. */
-    public void destroyApplication(Application a);
+    public void destroyApplication(Application<V> a);
     /** Inits the supplied view for the application. */
-    public void initView(Application a, View v);
+    public void initView(Application<V> a, V v);
     /** Destroys the supplied view. */
-    public void destroyView(Application a, View v);
+    public void destroyView(Application<V> a, V v);
 
     /** Creates an action map.
      * <p>
@@ -75,7 +75,7 @@ public interface ApplicationModel {
      * @param v The view for which the toolbars need to be created, or null
      * if the actions are shared by multiple views.
      */
-    public ActionMap createActionMap(Application a,  View v);
+    public ActionMap createActionMap(Application<V> a, V v);
     /**
      * Creates tool bars.
      * <p>
@@ -86,10 +86,10 @@ public interface ApplicationModel {
      * @param v The view for which the toolbars need to be created, or null
      * if the toolbars are shared by multiple views.
      */
-    public List<JToolBar> createToolBars(Application a,  View v);
+    public List<JToolBar> createToolBars(Application<V> a, V v);
     
     /** Returns the abstract factory for building application menus. */
-    public MenuBuilder getMenuBuilder();
+    public MenuBuilder<V> getMenuBuilder();
 
     /**
      * Creates an open chooser.
@@ -98,7 +98,7 @@ public interface ApplicationModel {
      * @param v The view for which the chooser needs to be created, or null
      * if the chooser is shared by multiple views.
      */
-    public URIChooser createOpenChooser(Application a,  View v);
+    public URIChooser createOpenChooser(Application<V> a, V v);
     /**
      * Creates an open chooser for directories.
      *
@@ -106,7 +106,7 @@ public interface ApplicationModel {
      * @param v The view for which the chooser needs to be created, or null
      * if the chooser is shared by multiple views.
      */
-    public URIChooser createOpenDirectoryChooser(Application a,  View v);
+    public URIChooser createOpenDirectoryChooser(Application<V> a, V v);
     /**
      * Creates a save chooser.
      *
@@ -114,7 +114,7 @@ public interface ApplicationModel {
      * @param v The view for which the chooser needs to be created, or null
      * if the chooser is shared by multiple views.
      */
-    public URIChooser createSaveChooser(Application a,  View v);
+    public URIChooser createSaveChooser(Application<V> a, V v);
     /**
      * Creates an import chooser.
      *
@@ -122,7 +122,7 @@ public interface ApplicationModel {
      * @param v The view for which the chooser needs to be created, or null
      * if the chooser is shared by multiple views.
      */
-    public URIChooser createImportChooser(Application a,  View v);
+    public URIChooser createImportChooser(Application<V> a, V v);
     /**
      * Creates an export chooser.
      *
@@ -130,7 +130,7 @@ public interface ApplicationModel {
      * @param v The view for which the chooser needs to be created, or null
      * if the chooser is shared by multiple views.
      */
-    public URIChooser createExportChooser(Application a,  View v);
+    public URIChooser createExportChooser(Application<V> a, V v);
 
 
 }

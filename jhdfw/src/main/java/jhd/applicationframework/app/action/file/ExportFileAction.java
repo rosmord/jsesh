@@ -50,13 +50,13 @@ import jhd.applicationframework.util.ResourceBundleUtil;
  * @author Werner Randelshofer
  * @version $Id: ExportFileAction.java 717 2010-11-21 12:30:57Z rawcoder $
  */
-public class ExportFileAction extends AbstractViewAction {
+public class ExportFileAction<V extends View> extends AbstractViewAction<V> {
 
     public final static String ID = "file.export";
     private Component oldFocusOwner;
 
     /** Creates a new instance. */
-    public ExportFileAction(Application app,  View view) {
+    public ExportFileAction(Application<V> app,  V view) {
         super(app, view);
         ResourceBundleUtil labels = ResourceBundleUtil.getBundle("jhd.applicationframework.app.Labels");
         labels.configureAction(this, ID);
@@ -66,7 +66,7 @@ public class ExportFileAction extends AbstractViewAction {
     private static final System.Logger LOGGER = System.getLogger(ExportFileAction.class.getName());
 
     public void actionPerformed(ActionEvent evt) {
-        final View view = (View) getActiveView();
+        final V view = getActiveView();
         if (view.isEnabled()) {
             ResourceBundleUtil labels = ResourceBundleUtil.getBundle("jhd.applicationframework.app.Labels");
 
@@ -102,7 +102,7 @@ public class ExportFileAction extends AbstractViewAction {
         }
     }
 
-    protected void exportView(final View view, final URI uri,
+    protected void exportView(final V view, final URI uri,
              final URIChooser chooser) {
         view.execute(new Worker() {
 

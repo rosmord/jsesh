@@ -596,7 +596,7 @@ public class MDIApplication extends AbstractApplication {
         addAction(m, view, ArrangeWindowsAction.HORIZONTAL_ID);
 
         maybeAddSeparator(m);
-        for (View pr : views()) {
+        for (Object pr : views()) {
             addAction(m, view, FocusWindowAction.ID);
         }
         if (toolBarActions.size() > 0) {

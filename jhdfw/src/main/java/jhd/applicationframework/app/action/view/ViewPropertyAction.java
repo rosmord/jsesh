@@ -26,7 +26,7 @@ import jhd.applicationframework.app.action.ActionUtil;
  * @author Werner Randelshofer.
  * @version $Id: ViewPropertyAction.java 717 2010-11-21 12:30:57Z rawcoder $
  */
-public class ViewPropertyAction extends AbstractViewAction {
+public class ViewPropertyAction<V extends View> extends AbstractViewAction<V> {
     private String propertyName;
     private Class[] parameterClass;
     private Object propertyValue;
@@ -43,10 +43,10 @@ public class ViewPropertyAction extends AbstractViewAction {
     };
     
     /** Creates a new instance. */
-    public ViewPropertyAction(Application app,  View view, String propertyName, Object propertyValue) {
+    public ViewPropertyAction(Application<V> app,  V view, String propertyName, Object propertyValue) {
         this(app, view, propertyName, propertyValue.getClass(), propertyValue);
     }
-    public ViewPropertyAction(Application app,  View view, String propertyName, Class propertyClass, Object propertyValue) {
+    public ViewPropertyAction(Application<V> app,  V view, String propertyName, Class propertyClass, Object propertyValue) {
         super(app, view);
         this.propertyName = propertyName;
         this.parameterClass = new Class[] { propertyClass };
@@ -61,7 +61,7 @@ public class ViewPropertyAction extends AbstractViewAction {
     
     
     public void actionPerformed(ActionEvent evt) {
-        View p = getActiveView();
+        V p = getActiveView();
         try {
             p.getClass().getMethod(setterName, parameterClass).invoke(p, new Object[] {propertyValue});
         } catch (Throwable e) {
@@ -71,7 +71,7 @@ public class ViewPropertyAction extends AbstractViewAction {
         }
     }
     
-    protected void installViewListeners(View p) {
+    protected void installViewListeners(V p) {
         super.installViewListeners(p);
         p.addPropertyChangeListener(viewListener);
         updateSelectedState();
@@ -79,14 +79,14 @@ public class ViewPropertyAction extends AbstractViewAction {
     /**
      * Installs listeners on the view object.
      */
-    protected void uninstallViewListeners(View p) {
+    protected void uninstallViewListeners(V p) {
         super.uninstallViewListeners(p);
         p.removePropertyChangeListener(viewListener);
     }
     
     private void updateSelectedState() {
         boolean isSelected = false;
-        View p = getActiveView();
+        V p = getActiveView();
         if (p != null) {
             try {
                 Object value = p.getClass().getMethod(getterName, (Class[]) null).invoke(p);

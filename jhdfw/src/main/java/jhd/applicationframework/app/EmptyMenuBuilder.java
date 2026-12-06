@@ -22,93 +22,93 @@ import javax.swing.JMenu;
  * @author Werner Randelshofer
  * @version 1.0 2010-11-14 Created.
  */
-public class EmptyMenuBuilder implements MenuBuilder {
+public class EmptyMenuBuilder<V extends View> implements MenuBuilder<V> {
 
     
-    public void addPreferencesItems(JMenu m, Application app,  View v) {
+    public void addPreferencesItems(JMenu m, Application<V> app,  V v) {
     }
 
     
-    public void addExitItems(JMenu m, Application app,  View v) {
+    public void addExitItems(JMenu m, Application<V> app,  V v) {
     }
 
     
-    public void addClearFileItems(JMenu m, Application app,  View v) {
+    public void addClearFileItems(JMenu m, Application<V> app,  V v) {
     }
 
     
-    public void addNewWindowItems(JMenu m, Application app,  View v) {
+    public void addNewWindowItems(JMenu m, Application<V> app,  V v) {
     }
 
     
-    public void addNewFileItems(JMenu m, Application app,  View v) {
+    public void addNewFileItems(JMenu m, Application<V> app,  V v) {
     }
 
     
-    public void addLoadFileItems(JMenu m, Application app,  View v) {
+    public void addLoadFileItems(JMenu m, Application<V> app,  V v) {
     }
 
     
-    public void addOpenFileItems(JMenu m, Application app,  View v) {
+    public void addOpenFileItems(JMenu m, Application<V> app,  V v) {
     }
 
     
-    public void addCloseFileItems(JMenu m, Application app,  View v) {
+    public void addCloseFileItems(JMenu m, Application<V> app,  V v) {
     }
 
     
-    public void addSaveFileItems(JMenu m, Application app,  View v) {
+    public void addSaveFileItems(JMenu m, Application<V> app,  V v) {
     }
 
     
-    public void addExportFileItems(JMenu m, Application app,  View v) {
+    public void addExportFileItems(JMenu m, Application<V> app,  V v) {
     }
 
     
-    public void addPrintFileItems(JMenu m, Application app,  View v) {
+    public void addPrintFileItems(JMenu m, Application<V> app,  V v) {
     }
 
     
-    public void addOtherFileItems(JMenu m, Application app,  View v) {
+    public void addOtherFileItems(JMenu m, Application<V> app,  V v) {
     }
 
     
-    public void addUndoItems(JMenu m, Application app,  View v) {
+    public void addUndoItems(JMenu m, Application<V> app,  V v) {
     }
 
     
-    public void addClipboardItems(JMenu m, Application app,  View v) {
+    public void addClipboardItems(JMenu m, Application<V> app,  V v) {
     }
 
     
-    public void addSelectionItems(JMenu m, Application app,  View v) {
+    public void addSelectionItems(JMenu m, Application<V> app,  V v) {
     }
 
     
-    public void addFindItems(JMenu m, Application app,  View v) {
+    public void addFindItems(JMenu m, Application<V> app,  V v) {
     }
 
     
-    public void addOtherEditItems(JMenu m, Application app,  View v) {
+    public void addOtherEditItems(JMenu m, Application<V> app,  V v) {
     }
 
     
-    public void addOtherViewItems(JMenu m, Application app,  View v) {
+    public void addOtherViewItems(JMenu m, Application<V> app,  V v) {
     }
 
     
-    public void addOtherMenus(List<JMenu> m, Application app,  View v) {
+    public void addOtherMenus(List<JMenu> m, Application<V> app,  V v) {
     }
 
     
-    public void addOtherWindowItems(JMenu m, Application app,  View v) {
+    public void addOtherWindowItems(JMenu m, Application<V> app,  V v) {
     }
 
     
-    public void addHelpItems(JMenu m, Application app,  View v) {
+    public void addHelpItems(JMenu m, Application<V> app,  V v) {
     }
 
     
-    public void addAboutItems(JMenu m, Application app,  View v) {
+    public void addAboutItems(JMenu m, Application<V> app,  V v) {
     }
 }

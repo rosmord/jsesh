@@ -9,19 +9,18 @@ import jsesh.appli.documentview.JSeshView;
 import jsesh.model.constants.TextDirection;
 
 import jhd.applicationframework.app.Application;
-import jhd.applicationframework.app.View;
 import jhd.applicationframework.app.action.AbstractViewAction;
 
 @SuppressWarnings("serial")
-public class SetDocumentDirectionAction extends AbstractViewAction {
+public class SetDocumentDirectionAction extends AbstractViewAction<JSeshView> {
 
 	public static final String ID= "format.setDirection_";
 	private TextDirection textDirection;
-	
-	public SetDocumentDirectionAction(Application app, View view, TextDirection textDirection) {
+
+	public SetDocumentDirectionAction(Application<JSeshView> app, JSeshView view, TextDirection textDirection) {
 		super(app, view);
 		this.textDirection= textDirection;
-		BundleHelper.getInstance().configureActionWithID(this, getID());		
+		BundleHelper.getInstance().configureActionWithID(this, getID());
 		setPropertyName(JSeshView.DOCUMENT_INFO_PROPERTY);
 	}
 
@@ -30,16 +29,11 @@ public class SetDocumentDirectionAction extends AbstractViewAction {
 	}
 
 	public void actionPerformed(ActionEvent e) {
-		JSeshView view = (JSeshView) getActiveView();
+		JSeshView view = getActiveView();
 		if (view != null) {
 			//JRadioButtonMenuItem item= (JRadioButtonMenuItem) e.getSource();
 			view.setTextDirection(textDirection);
 		}
-	}
-
-	@Override
-	public JSeshView getActiveView() {
-		return (JSeshView) super.getActiveView();
 	}
 
 	@Override

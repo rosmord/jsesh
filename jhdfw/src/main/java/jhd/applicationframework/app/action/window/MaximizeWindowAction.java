@@ -29,11 +29,11 @@ import jhd.applicationframework.util.ResourceBundleUtil;
  * @author Werner Randelshofer
  * @version $Id: MaximizeWindowAction.java 717 2010-11-21 12:30:57Z rawcoder $
  */
-public class MaximizeWindowAction extends AbstractViewAction {
+public class MaximizeWindowAction<V extends View> extends AbstractViewAction<V> {
     public final static String ID = "window.maximize";
     
     /** Creates a new instance. */
-    public MaximizeWindowAction(Application app,  View view) {
+    public MaximizeWindowAction(Application<V> app,  V view) {
         super(app, view);
         ResourceBundleUtil labels = ResourceBundleUtil.getBundle("jhd.applicationframework.app.Labels");
         labels.configureAction(this, ID);

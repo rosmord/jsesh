@@ -11,7 +11,6 @@ import java.awt.event.ActionEvent;
 import javax.swing.JOptionPane;
 
 import jhd.applicationframework.app.Application;
-import jhd.applicationframework.app.View;
 
 import jsesh.appli.actions.BundleHelper;
 import jsesh.appli.dialogs.RunningAnnotationParametersPanel;
@@ -32,7 +31,7 @@ public class InsertRunningAnnotationAction extends AbstractCoreViewAction {
     private final RunningAnnotationKind kind;
     private final String titleKey;
 
-    private InsertRunningAnnotationAction(Application app, View view, String id, RunningAnnotationKind kind,
+    private InsertRunningAnnotationAction(Application<JSeshView> app, JSeshView view, String id, RunningAnnotationKind kind,
             String titleKey) {
         super(app, view);
         this.kind = kind;
@@ -41,20 +40,20 @@ public class InsertRunningAnnotationAction extends AbstractCoreViewAction {
     }
 
     /// @return an action inserting an haplography.
-    public static InsertRunningAnnotationAction haplography(Application app, View view) {
+    public static InsertRunningAnnotationAction haplography(Application<JSeshView> app, JSeshView view) {
         return new InsertRunningAnnotationAction(app, view, HAPLOGRAPHY_ID, RunningAnnotationKind.HAPLOGRAPHY,
                 "runningAnnotation.dialog.haplographyTitle");
     }
 
     /// @return an action inserting an extended lacuna.
-    public static InsertRunningAnnotationAction lacuna(Application app, View view) {
+    public static InsertRunningAnnotationAction lacuna(Application<JSeshView> app, JSeshView view) {
         return new InsertRunningAnnotationAction(app, view, LACUNA_ID, RunningAnnotationKind.LACUNA,
                 "runningAnnotation.dialog.lacunaTitle");
     }
 
     @Override
     public void actionPerformed(ActionEvent e) {
-        JSeshView view = (JSeshView) getActiveView();
+        JSeshView view = getActiveView();
         if (view == null) {
             return;
         }

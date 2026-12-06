@@ -13,18 +13,14 @@ import jsesh.appli.documentview.JSeshViewCore;
 /**
  * An extension of AbstractApplicationAction, which is aware of the "core" part of the application.
  */
-public abstract class AbstractCoreApplicationAction extends AbstractApplicationAction {
+public abstract class AbstractCoreApplicationAction extends AbstractApplicationAction<JSeshView> {
 
-    protected AbstractCoreApplicationAction(Application app) {
+    protected AbstractCoreApplicationAction(Application<JSeshView> app) {
         super(app);
     }
 
     protected Optional<JSeshViewCore> activeViewCore() {
-        if (getApplication().getActiveView() instanceof JSeshView jsv) {
-            return Optional.of(jsv.core());
-        } else {
-            return Optional.empty();
-        }
+        return Optional.ofNullable(getApplication().getActiveView()).map(JSeshView::core);
     }
 
     public boolean hasActiveView() {

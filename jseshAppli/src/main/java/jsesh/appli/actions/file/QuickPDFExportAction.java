@@ -16,6 +16,7 @@ import javax.swing.JOptionPane;
 
 import jhd.applicationframework.app.Application;
 import jhd.applicationframework.app.View;
+import jsesh.appli.documentview.JSeshView;
 import org.qenherkhopeshef.swingUtils.errorHandler.UserMessage;
 
 import jsesh.appli.actions.BundleHelper;
@@ -29,7 +30,7 @@ public class QuickPDFExportAction extends AbstractCoreViewAction {
 
 	public static final String ID = "file.quickPDFExport";
 
-	public QuickPDFExportAction(Application app, View view) {
+	public QuickPDFExportAction(Application<JSeshView> app, JSeshView view) {
 		super(app, view);
 		BundleHelper.getInstance().configureActionWithID(this, ID);
 	}

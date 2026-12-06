@@ -25,23 +25,23 @@ import javax.swing.JToolBar;
  * @author Werner Randelshofer.
  * @version $Id: EmptyApplicationModel.java 717 2010-11-21 12:30:57Z rawcoder $
  */
-public class EmptyApplicationModel
-        extends AbstractApplicationModel {
+public class EmptyApplicationModel<V extends View>
+        extends AbstractApplicationModel<V> {
 
     /** Returns an empty ActionMap. */
     
-    public ActionMap createActionMap(Application a,  View v) {
+    public ActionMap createActionMap(Application<V> a,  V v) {
         return new ActionMap();
     }
 
     /** Returns an empty unmodifiable list. */
     
-    public List<JToolBar> createToolBars(Application app,  View v) {
+    public List<JToolBar> createToolBars(Application<V> app,  V v) {
         return Collections.emptyList();
     }
 
     
-    public MenuBuilder getMenuBuilder() {
-        return new EmptyMenuBuilder();
+    public MenuBuilder<V> getMenuBuilder() {
+        return new EmptyMenuBuilder<>();
     }
 }

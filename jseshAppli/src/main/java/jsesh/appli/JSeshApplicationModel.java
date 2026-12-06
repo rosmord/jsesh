@@ -186,7 +186,7 @@ import jsesh.ui.export.wmf.WMFExporter;
  *
  */
 @SuppressWarnings("serial")
-public class JSeshApplicationModel extends DefaultApplicationModel implements JSeshFrontEnd {
+public class JSeshApplicationModel extends DefaultApplicationModel<JSeshView> implements JSeshFrontEnd {
 
     // View and Help Menu. Tools (insert new Sign ?)
     /**
@@ -198,7 +198,7 @@ public class JSeshApplicationModel extends DefaultApplicationModel implements JS
     /**
      * Some actions require a knowledge of the application...
      */
-    private ActiveViewAwareApplication application;
+    private ActiveViewAwareApplication<JSeshView> application;
 
     /**
      * Everything which is a) application-level and b) non specific to JHotdraw
@@ -219,18 +219,18 @@ public class JSeshApplicationModel extends DefaultApplicationModel implements JS
     }
 
     @Override
-    public void initApplication(Application a) {
+    public void initApplication(Application<JSeshView> a) {
         super.initApplication(a);
-        this.application = (ActiveViewAwareApplication) a;
+        this.application = (ActiveViewAwareApplication<JSeshView>) a;
         this.application.initSecondaryWindow(jseshApplicationCore.palettePresenter().getDialog());
         this.application.initSecondaryWindow(jseshApplicationCore.corpusSearchDialog());
     }
 
 
     @Override
-    public void initView(Application a, View v) {
+    public void initView(Application<JSeshView> a, JSeshView v) {
         super.initView(a, v);
-        JSeshView jSeshView = (JSeshView) v;
+        JSeshView jSeshView = v;
         jSeshView.initWithResources(jseshApplicationCore);
         // TODO: the following should be handled by initWithResources.
         // TODO: Which means moving the corresponding data to JSeshApplicationBase.
@@ -283,9 +283,9 @@ public class JSeshApplicationModel extends DefaultApplicationModel implements JS
      * jhotdraw_7_4_1.app.Application, jhd.applicationframework.app.View)
      */
     @Override
-    public ActionMap createActionMap(Application a, View v) {
+    public ActionMap createActionMap(Application<JSeshView> a, JSeshView v) {
         //JMDCEditor editor = null;
-        JSeshView jseshView = (JSeshView) v;
+        JSeshView jseshView = v;
         /*if (jseshView != null) {
             editor = jseshView.getEditor();
         }*/
@@ -311,7 +311,7 @@ public class JSeshApplicationModel extends DefaultApplicationModel implements JS
             map.put(MenuChangesAction.ID, new MenuChangesAction(a));
             // Corpus search...
             map.put(FindInFolderAction.ID,
-                    new FindInFolderAction((ActiveViewAwareApplication) a));
+                    new FindInFolderAction((ActiveViewAwareApplication<JSeshView>) a));
 
             map.put(ToggleGlyphPaletteAction.ID, new ToggleGlyphPaletteAction(a,
                     jseshApplicationCore.palettePresenter().getDialog(), null));
@@ -435,17 +435,17 @@ public class JSeshApplicationModel extends DefaultApplicationModel implements JS
     }
 
     @Override
-    protected MenuBuilder createMenuBuilder() {
+    protected MenuBuilder<JSeshView> createMenuBuilder() {
         return new JSeshMenuBuilder();
     }
 
-    private void addInsertAction(ActionMap map, Application a, View jseshView,
+    private void addInsertAction(ActionMap map, Application<JSeshView> a, JSeshView jseshView,
             String id, int code) {
         map.put(id, new InsertElementAction(a, jseshView, id, code, iconFactory()));
     }
 
     @Override
-    public URIChooser createOpenChooser(Application a, View v) {
+    public URIChooser createOpenChooser(Application<JSeshView> a, JSeshView v) {
         QenherkhURIChooser chooser = new QenherkhURIChooser();
         String description = BundleHelper.getInstance().getLabel(
                 "file.glyphFile.text");
@@ -460,7 +460,7 @@ public class JSeshApplicationModel extends DefaultApplicationModel implements JS
     }
 
     @Override
-    public URIChooser createSaveChooser(Application a, View v) {
+    public URIChooser createSaveChooser(Application<JSeshView> a, JSeshView v) {
         // fix the following later...
         String pdfDescription = BundleHelper.getInstance().getLabel(
                 "file.pdfFile.text");
@@ -479,7 +479,8 @@ public class JSeshApplicationModel extends DefaultApplicationModel implements JS
 
     @Override
     public void insertCodeInActiveDocument(String code) {
-        if (application.getActiveView() instanceof JSeshView currentView) {
+        JSeshView currentView = application.getActiveView();
+        if (currentView != null) {
             currentView.core().insertCode(code);
         }
     }
@@ -548,7 +549,7 @@ public class JSeshApplicationModel extends DefaultApplicationModel implements JS
 
     @Override
     public void setMessage(String string) {
-        JSeshView view = (JSeshView) application.getActiveView();
+        JSeshView view = application.getActiveView();
         if (view != null) {
             view.setMessage(string);
         }
@@ -560,7 +561,7 @@ public class JSeshApplicationModel extends DefaultApplicationModel implements JS
     public void showPreferencesEditor() {
         ApplicationPreferencesPresenter applicationPreferencesPresenter = new ApplicationPreferencesPresenter();
         Component parentComponent = null;
-        View activeView = application.getActiveView();
+        JSeshView activeView = application.getActiveView();
         if (activeView != null) {
             parentComponent = activeView.getComponent();
         }
@@ -581,8 +582,7 @@ public class JSeshApplicationModel extends DefaultApplicationModel implements JS
      */
     public void setFontInfo(FontInfo fontInfo) {
         jseshApplicationCore.setFontInfo(fontInfo);
-        for (View v : application.views()) {
-            JSeshView view = (JSeshView) v;
+        for (JSeshView view : application.views()) {
             view.setFontInfo(fontInfo);
         }
     }
@@ -654,7 +654,7 @@ public class JSeshApplicationModel extends DefaultApplicationModel implements JS
     public void showCorpusSearchHit(final CorpusSearchHit hit) {
         Path hitPath = hit.getFile();
         JSeshView selectedView = null;
-        for (View view : application.views()) {
+        for (JSeshView view : application.views()) {
             if (view.getURI() == null) {
                 continue; // We don't try (for the moment) to load the document
             } // in the existing view... it might contain unsaved data.
@@ -662,7 +662,7 @@ public class JSeshApplicationModel extends DefaultApplicationModel implements JS
             try {
                 if (Files.isSameFile(viewPath, hitPath)) {
                     System.out.println("FOUND " + viewPath);
-                    selectedView = (JSeshView) view;
+                    selectedView = view;
                 }
             } catch (IOException e) {
                 e.printStackTrace(); // Don't stop for this, but display just in case.
@@ -671,7 +671,7 @@ public class JSeshApplicationModel extends DefaultApplicationModel implements JS
         if (selectedView == null) {
             if (canOpenNewView) { // Else, nothing... do it later.
                 canOpenNewView = false;
-                View newView = application.createView();
+                JSeshView newView = application.createView();
                 application.add(newView);
                 newView.setEnabled(false);
                 application.show(newView);
@@ -682,8 +682,7 @@ public class JSeshApplicationModel extends DefaultApplicationModel implements JS
                     protected void done(Object value) {
                         try {
                             super.done(value);
-                            JSeshView v = (JSeshView) newView;
-                            v.getEditor().setInsertPosition(hit.getPosition());
+                            newView.getEditor().setInsertPosition(hit.getPosition());
                         } finally {
                             canOpenNewView = true;
                         }

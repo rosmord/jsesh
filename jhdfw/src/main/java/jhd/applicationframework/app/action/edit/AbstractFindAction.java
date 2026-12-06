@@ -31,11 +31,11 @@ import jhd.applicationframework.util.ResourceBundleUtil;
  * @author Werner Randelshofer
  * @version $Id: AbstractFindAction.java 717 2010-11-21 12:30:57Z rawcoder $
  */
-public abstract class AbstractFindAction extends AbstractViewAction {
+public abstract class AbstractFindAction<V extends View> extends AbstractViewAction<V> {
     public final static String ID = "edit.find";
     
     /** Creates a new instance. */
-    public AbstractFindAction(Application app,  View view) {
+    public AbstractFindAction(Application<V> app,  V view) {
         super(app, view);
         ResourceBundleUtil labels = ResourceBundleUtil.getBundle("jhd.applicationframework.app.Labels");
         labels.configureAction(this, ID);
