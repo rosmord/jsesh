@@ -291,8 +291,8 @@ public interface MenuBuilder<V extends View> {
      * <p>
      * Most applications use this method for adding items to the second section
      * of the "Window" menu. (The first section usually contains application
-     * specific items). Some applications, such as {@link SDIApplication} add
-     * these items to the "View" menu.
+     * specific items). Some applications add these items to the "View" menu
+     * instead.
      *
      * @param m A (potentially non-empty) menu.
      * @param app The Application for which the menu is built.

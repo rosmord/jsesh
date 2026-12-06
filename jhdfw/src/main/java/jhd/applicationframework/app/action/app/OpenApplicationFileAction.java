@@ -38,8 +38,8 @@ import jhd.applicationframework.util.ResourceBundleUtil;
  * The file name is passed in the action command of the action event.
  * <p>
  * This action is called when the user drops a file on the dock icon of
- * {@code DefaultOSXApplication} or onto the desktop area of
- * {@code DefaultMDIApplication}. 
+ * {@code DefaultOSXApplication} or onto the desktop area of a
+ * multi-document application.
  * <p>
  * If you want this behavior in your application, you have to create an action
  * with this ID and put it in your {@code ApplicationModel} in method

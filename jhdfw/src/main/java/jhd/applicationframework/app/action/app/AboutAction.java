@@ -19,9 +19,7 @@ import javax.swing.UIManager;
 import jhd.applicationframework.app.Application;
 import jhd.applicationframework.app.ApplicationModel;
 import jhd.applicationframework.app.View;
-import jhd.applicationframework.app.MDIApplication;
 import jhd.applicationframework.app.OSXApplication;
-import jhd.applicationframework.app.SDIApplication;
 import jhd.applicationframework.app.action.AbstractApplicationAction;
 import jhd.applicationframework.util.ResourceBundleUtil;
 
@@ -31,7 +29,7 @@ import jhd.applicationframework.util.ResourceBundleUtil;
  * This action is called when the user selects the "About" menu item.
  * The menu item is automatically created by the application.
  * {@link OSXApplication} places the menu item in the "Application" menu,
- * {@link SDIApplication} and {@link MDIApplication} in the "Help" menu.
+ * other applications place it in the "Help" menu.
  * <p>
  * This action is automatically created by the application and put into the
  * {@code ApplicationModel} before {@link ApplicationModel#initApplication} is

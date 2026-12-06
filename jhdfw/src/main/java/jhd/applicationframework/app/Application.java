@@ -47,7 +47,7 @@ import jhd.applicationframework.gui.URIChooser;
  * <pre>
  * public class MyMainClass {
  *     public static void main(String[] args) {
- *         Application app = new SDIApplication(); // or OSXApplication(), MDIApplication().
+ *         Application app = new OSXApplication();
  *         DefaultApplicationModel model = new DefaultApplicationModel();
  *         model.setName("MyApplication");
  *         model.setVersion("1.0");
@@ -171,8 +171,8 @@ public interface Application<V extends View> {
     public Collection<V> views();
 
     /**
-     * Returns the active view. This is used for OSXApplication and
-     * MDIApplication which share actions among multiple View instances.
+     * Returns the active view. This is used for applications such as
+     * OSXApplication which share actions among multiple View instances.
      * Active view may be become null, if the
      * application has no view.
      * <p>

@@ -17,7 +17,7 @@ import jhd.applicationframework.util.ResourceBundleUtil;
 
 /**
  * Closes the active view after letting the user save unsaved changes.
- * {@code DefaultSDIApplication} automatically exits when the user
+ * A single-document application automatically exits when the user
  * closes the last view.
  * <p>
  * This action is called when the user selects the Close item in the File
