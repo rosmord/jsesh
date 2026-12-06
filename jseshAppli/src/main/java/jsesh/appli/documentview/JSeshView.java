@@ -115,8 +115,8 @@ public class JSeshView extends AbstractView {
     public static final String DOCUMENT_INFO_PROPERTY = "documentInfo";
 
     /**
-     * The view model. Should be final, but we wait until the call to init() to
-     * initialize it.
+     * The view model. Should be final, but we wait until the call to
+     * initWithResources() to initialize it.
      */
     private JSeshViewCore viewCore;
 
@@ -128,13 +128,9 @@ public class JSeshView extends AbstractView {
     public JSeshView() {
     }
 
-    @Override
-    public void init() {
-        // We wait for initWithResources() call to perform actual initialization.
-    }
-
     /**
-     * Type-safe initialization method, called by the application.
+     * Type-safe initialization method, called by {@link
+     * jsesh.appli.JSeshApplicationModel#initView}.
      */
     public void initWithResources(JSeshApplicationCore appBase) {
         viewCore = new JSeshViewCore(appBase.getHieroglyphResources(), appBase.newDocumentStyle(), appBase.getMdcIconFactory());

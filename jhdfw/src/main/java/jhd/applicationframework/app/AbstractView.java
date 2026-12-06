@@ -75,12 +75,6 @@ public abstract class AbstractView extends JPanel implements View {
         preferences = PreferencesUtil.userNodeForPackage(getClass());
     }
 
-    /** Initializes the view.
-     * This method does nothing, subclasses don't neet to call super. */
-    
-    public void init() {
-    }
-
     /** Starts the view.
      * This method does nothing, subclasses don't neet to call super. */
     

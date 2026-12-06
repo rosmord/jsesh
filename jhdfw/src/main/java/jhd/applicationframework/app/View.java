@@ -40,9 +40,11 @@ import jhd.applicationframework.gui.URIChooser;
  * on the class of the view.
  * </li>
  * <li><b>Initialisation</b><br>
- * The application calls the following methods: {@code setActionMap();
- * setApplication(); init()}.
- * Then it either calls {@code clear()} or {@code read()} on a worker thread.
+ * The application calls {@code setActionMap()}, then {@code setApplication()},
+ * then {@link ApplicationModel#initView}: that last call is where the view
+ * actually gets its resources, so it is the only place a view's own
+ * initialization code belongs. Once it returns, the application calls either
+ * {@code clear()} or {@code read()} on a worker thread.
  * </li>
  * <li><b>Start</b><br>
  * The application adds the component of the view to a container (for example
@@ -193,18 +195,6 @@ public interface View extends Disposable {
      * of the view as a whole. For example for loading and saving a document.
      */
     public void execute(Runnable worker);
-    
-    /**
-     * Initializes the view.
-     * This is invoked right before the application shows the view.
-     * A view must not consume many resources before method init() is called.
-     * This is crucial for the responsivenes of an application.
-     * <p>
-     * After a view has been initialized using init(),
-     * either method clear() must be called
-     * or method read, in order to fully initialize a  View.
-     */
-    public void init();
     
     /**
      * Starts the view.

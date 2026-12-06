@@ -130,8 +130,9 @@ public interface Application<V extends View> {
     public void destroy();
 
     /**
-     * Creates a new view for this application and initializes it, by calling
-     * {@link View#init}.
+     * Creates a new view for this application.
+     * The view is not yet initialized: that happens when the view is passed
+     * to {@link #add}, which calls {@link ApplicationModel#initView}.
      */
     public V createView();
 

@@ -281,7 +281,6 @@ public abstract class AbstractApplication<V extends View> extends AbstractBean i
             v.setActionMap(createViewActionMap(v));
 
             v.setApplication(this);
-            v.init();
             model.initView(this, v);
             firePropertyChange(VIEW_COUNT_PROPERTY, oldCount, views.size());
         }

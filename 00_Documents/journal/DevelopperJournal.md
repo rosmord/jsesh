@@ -32,6 +32,13 @@ This file, which contains the fonts, is currently a jar file, containing the svg
 
 ## Daily log
 
+## 2026-12-06
+
+- **Fixed the `v.init()` vs `model.initView(this, v)` ordering problem**, noted on 2026/05/16: now that `MDIApplication`/`SDIApplication` are gone (2026-12-06, "only kept OSX-like versions of the application framework"), `AbstractApplication` is the single place managing view creation, so the fix no longer has to account for several `Application` implementations.
+  - `View#init()` never did real work: `AbstractView#init()` was empty, and `JSeshView#init()` explicitly deferred everything to `initWithResources()`, called from `JSeshApplicationModel#initView`. The two-step `v.init(); model.initView(this, v);` was therefore dead weight suggesting an initialization the view never actually got from `init()`.
+  - Removed `View#init()` entirely (interface, `AbstractView`, `JSeshView`) and the `v.init();` call in `AbstractApplication#add`. There is now exactly one place a view gets initialized: `ApplicationModel#initView(a, v)`, called after `setApplication(this)`. Updated the lifecycle javadoc in `View` and `Application#createView` accordingly.
+  - Not tried in the running app; `./gradlew build` passes. All view-creation call sites already went through `Application#createView()` + `Application#add()`, so none needed changes.
+
 ## 2026-11-30
 
 - **Simpler user interface.**
