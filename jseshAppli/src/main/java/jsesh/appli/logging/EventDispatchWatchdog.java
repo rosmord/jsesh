@@ -21,6 +21,8 @@ import java.util.Map;
 
 /// Writes to the log what JSesh is doing when its user interface freezes.
 ///
+/// # Goal and use
+/// 
 /// All of Swing runs on a single thread, the *event dispatch thread* (EDT).
 /// When it is stuck in a long computation or an endless loop, the windows stop
 /// answering, and once the process has been killed, nothing tells where it
@@ -47,6 +49,62 @@ import java.util.Map;
 ///
 /// The file handler of [JSeshLogging] flushes each message: the reports
 /// survive if the process has to be killed.
+/// 
+/// # Implementation Details
+///
+/// ## Start
+///
+/// [#start()] is called once, by `jsesh.appli.Main`. It launches a daemon
+/// thread, "JSesh EDT watchdog", which doesn't prevent the JVM from stopping.
+/// Its first ping starts AWT, hence the system properties which must be set
+/// before (theme, interface scale...) should already be set.
+///
+/// ## The watch loop
+///
+/// Every [#CHECK_PERIOD_MS] ms, `check()`:
+///
+/// 1. **pings the EDT**: if no ping is pending, it posts `pong()` with
+///    [EventQueue#invokeLater(Runnable)] and notes the time. When the EDT runs
+///    `pong()`, it clears the pending flag, and records the current thread as
+///    the EDT (AWT may replace this thread after an uncaught exception, so the
+///    value is kept up to date);
+/// 2. **samples the processor time** of each thread with the [ThreadMXBean],
+///    and computes what each one used since the previous check;
+/// 3. **diagnoses** the EDT:
+///    - *blocked*: the ping has been pending for more than
+///      [#BLOCKED_THRESHOLD_MS] ms. The EDT is stuck in a long computation, a
+///      loop, waiting for a lock...
+///    - *busy*: the EDT still answers the pings, but it has used at least 80 %
+///      of a processor during consecutive periods totalling
+///      [#BUSY_THRESHOLD_MS] ms. The interface is still alive, but saturated,
+///      typically by events which post one another.
+///
+/// ## Incidents
+///
+/// The first abnormal check opens an *incident*. Its start is dated from the
+/// unanswered ping, or from the beginning of the busy periods, and the
+/// garbage collector counters are noted at this point. A report is written at
+/// once, then repeated after [#FIRST_REPEAT_MS] ms, the delay doubling each
+/// time, up to 10 minutes. When the EDT is back to normal, the `INFO` message
+/// gives the duration of the freeze and the number of reports.
+///
+/// A report contains the stack of the EDT (at most 150 frames), the four
+/// threads which used the most processor time during the last period, if they
+/// used more than 20 % of a processor (with their stacks, 40 frames), the
+/// deadlocked threads ([ThreadMXBean#findDeadlockedThreads()]), and the memory
+/// and garbage collector figures.
+///
+/// ## Remarks
+///
+/// - If the JVM can't measure the processor time per thread, *busy* EDTs are
+///   not detected; only *blocked* ones are. The reports say so.
+/// - A modal dialog doesn't trigger a report: it runs a secondary event loop,
+///   so `pong()` is still executed.
+/// - On the other hand, a legitimately long operation run on the EDT (a large
+///   export, for instance) will be reported. This is intended: such code should
+///   be moved off the EDT anyway.
+/// - The package-private constructor takes the delays as parameters, so that
+///   tests can use short ones.
 public final class EventDispatchWatchdog {
 
     private static final Logger LOGGER = System.getLogger(EventDispatchWatchdog.class.getName());

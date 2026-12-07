@@ -52,8 +52,8 @@ import jsesh.resources.JSeshMessages;
 public class NewFromTemplateDialog extends JDialog {
 
     private final List<Template> allTemplates;
-    private final DefaultListModel<Template> listModel = new DefaultListModel<>();
-    private final JList<Template> list = new JList<>(listModel);
+    /// The templates which match the filter; its model is replaced at each change of the filter.
+    private final JList<Template> list = new JList<>();
     private final JTextField filterField = new JTextField();
     private final JTextArea description = new JTextArea();
     private final JButton createButton = new JButton(JSeshMessages.getString("file.newFromTemplate.create"));
@@ -175,17 +175,23 @@ public class NewFromTemplateDialog extends JDialog {
     }
 
     /// Keep the templates whose name or description contains the filter text.
+    ///
+    /// The matching templates are put in a new model, which replaces the old
+    /// one in a single change (see `TextLibraryFrame.applyFilter`).
     private void applyFilter() {
         String query = SearchText.normalize(filterField.getText());
-        listModel.clear();
+        // No listener yet: filling it sends no event.
+        DefaultListModel<Template> matches = new DefaultListModel<>();
         for (Template template : allTemplates) {
             if (SearchText.normalize(template.name()).contains(query)
                     || SearchText.normalize(template.description()).contains(query)) {
-                listModel.addElement(template);
+                matches.addElement(template);
             }
         }
-        if (!listModel.isEmpty()) {
+        list.setModel(matches);
+        if (!matches.isEmpty()) {
             list.setSelectedIndex(0);
+            list.ensureIndexIsVisible(0);
         }
         showSelection();
     }
@@ -198,7 +204,7 @@ public class NewFromTemplateDialog extends JDialog {
     }
 
     private void moveSelection(int delta) {
-        int size = listModel.getSize();
+        int size = list.getModel().getSize();
         if (size == 0) {
             return;
         }

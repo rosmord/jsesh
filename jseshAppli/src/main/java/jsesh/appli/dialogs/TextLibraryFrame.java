@@ -54,8 +54,8 @@ public class TextLibraryFrame extends JFrame {
 
     private final List<JSeshTextLibrary.Entry> allEntries;
     private final Consumer<JSeshTextLibrary.Entry> opener;
-    private final DefaultListModel<JSeshTextLibrary.Entry> listModel = new DefaultListModel<>();
-    private final JList<JSeshTextLibrary.Entry> list = new JList<>(listModel);
+    /// The texts which match the search; its model is replaced at each search.
+    private final JList<JSeshTextLibrary.Entry> list = new JList<>();
     private final JTextField searchField = new JTextField();
 
     /// Depth of the nested calls of [#applyFilter(String)]; more than 1 means
@@ -100,7 +100,7 @@ public class TextLibraryFrame extends JFrame {
         });
         list.addListSelectionListener(e -> {
             if (filterDepth > 0) {
-                // Filtering sends one event per text; they are only counted.
+                // Filtering resets the selection; those events are only counted.
                 selectionEventsDuringFilter++;
             } else {
                 LOGGER.log(Level.TRACE, () -> "List: selection " + list.getSelectedIndex()
@@ -193,6 +193,10 @@ public class TextLibraryFrame extends JFrame {
 
     /// Keeps the texts whose title or path contain the search text.
     ///
+    /// The matching texts are put in a new model, which replaces the old one
+    /// in a single change. Emptying and refilling the list's model would send
+    /// a data event and a selection event per text, at each keystroke.
+    ///
     /// @param cause what triggered the filtering, for the log.
     private void applyFilter(String cause) {
         filterDepth++;
@@ -208,20 +212,23 @@ public class TextLibraryFrame extends JFrame {
                 selectionEventsDuringFilter = 0;
             }
             String query = SearchText.normalize(searchField.getText());
-            listModel.clear();
+            // No listener yet: filling it sends no event.
+            DefaultListModel<JSeshTextLibrary.Entry> matches = new DefaultListModel<>();
             for (JSeshTextLibrary.Entry entry : allEntries) {
                 if (query.isEmpty() || SearchText.normalize(entry.title()).contains(query)
                         || SearchText.normalize(entry.path()).contains(query)) {
-                    listModel.addElement(entry);
+                    matches.addElement(entry);
                 }
             }
-            if (!listModel.isEmpty()) {
+            list.setModel(matches);
+            if (!matches.isEmpty()) {
                 list.setSelectedIndex(0);
+                list.ensureIndexIsVisible(0);
             }
             long micros = (System.nanoTime() - start) / 1000;
             int selectionEvents = selectionEventsDuringFilter;
             LOGGER.log(Level.TRACE, () -> "Filter \"" + query + "\" (" + cause + "): "
-                    + listModel.getSize() + "/" + allEntries.size() + " texts, "
+                    + matches.getSize() + "/" + allEntries.size() + " texts, "
                     + selectionEvents + " selection events, " + micros + " µs");
         } finally {
             filterDepth--;
@@ -229,7 +236,7 @@ public class TextLibraryFrame extends JFrame {
     }
 
     private void moveSelection(int delta) {
-        int size = listModel.getSize();
+        int size = list.getModel().getSize();
         if (size == 0) {
             return;
         }
