@@ -828,4 +828,15 @@ which disabled it (`jhd.applicationframework.app.EnabledStateTracer`). With
 `jhd.applicationframework.app.action=FINE`, each change of an action's state is
 logged with its three components (application, active view, action).
 
+The freezes: when the event dispatch thread (the Swing thread) doesn't answer
+for 5 s, or keeps a processor busy for 10 s, `jsesh.appli.logging.EventDispatchWatchdog`
+writes a `WARNING` with its stack trace, the stack traces of the threads which
+use the most processor time, the deadlocks if any, and the memory and garbage
+collector activity. The report is repeated (after 10 s, then 20 s, 40 s...)
+as long as the freeze lasts, so that a loop can be located even if JSesh has
+to be killed. An `INFO` message tells when things are back to normal.
+For a freeze which happens now, before killing JSesh,
+`jcmd <pid> Thread.print > dump.txt` (`jcmd` alone lists the Java processes)
+gives the same information for all threads.
+
 ---

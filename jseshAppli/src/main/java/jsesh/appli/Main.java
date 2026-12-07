@@ -35,6 +35,7 @@ package jsesh.appli;
 
 import java.lang.reflect.InvocationTargetException;
 
+import jsesh.appli.logging.EventDispatchWatchdog;
 import jsesh.appli.logging.JSeshLogging;
 import jsesh.appli.preferences.application.model.ApplicationUIPreferences;
 
@@ -59,6 +60,9 @@ public class Main {
         ApplicationUIPreferences.applyStoredTheme();
         JSeshStartup startup = new JSeshStartup();
         startup.main(args);
+        // Writes to the log what the user interface does when it freezes.
+        // Started last, as it starts AWT.
+        EventDispatchWatchdog.start();
     }
 
 }

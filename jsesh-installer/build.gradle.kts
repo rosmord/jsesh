@@ -258,17 +258,14 @@ runtime {
             
             installerOptions.addAll(listOf(
                 "--mac-package-identifier", "${project.group}.${applicationName}".lowercase(),
-                "--mac-package-name", "${applicationName}",
-                "--file-associations", "jsesh-file-association.properties"             
+                "--mac-package-name", "${applicationName}",    
+                    // No --file-associations: ignored with an app image (JDK-8372753),
+                    // and rejected by jpackage 26 if the file is missing.
+                    // Associations come from mac-filtered/Info.plist.            
             ))
 
             if (installerType == "dmg") {
                 installerOptions.addAll(listOf(
-                    // "--file-associations", "${projectDir}/src/main/packaging/mac/jsesh-file-association.properties"             
-
-                    //"--icon", "${projectDir}/src/main/packaging/hibou.icns",
-
-                    // "--mac-dmg-content", "${projectDir}/src/main/dist/documentation.md",
                     "--mac-dmg-content", "src/main/binary/licenses",
                     "--mac-dmg-content", "src/main/binary/FONT-LICENSE.md",
                     "--mac-dmg-content", "src/main/binary/LICENSE.txt",

@@ -11,6 +11,7 @@ import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.UncheckedIOException;
+import java.lang.System.Logger.Level;
 import java.nio.charset.StandardCharsets;
 import java.text.Collator;
 import java.util.ArrayList;
@@ -28,6 +29,8 @@ import java.util.zip.ZipInputStream;
 /// The library is read once, on first use. Only the `.gly` files are considered "texts".
 /// Each text has a *title*, see [#extractTitle(String, String)].
 public final class JSeshTextLibrary {
+
+    private static final System.Logger LOGGER = System.getLogger(JSeshTextLibrary.class.getName());
 
     private static final String TEXTS_ZIP_RESOURCE = "jsesh-texts.zip";
     private static final String TEXT_EXTENSION = ".gly";
@@ -63,7 +66,11 @@ public final class JSeshTextLibrary {
     /// @return the library bundled with the software.
     public static synchronized JSeshTextLibrary getInstance() {
         if (instance == null) {
+            long start = System.nanoTime();
             instance = new JSeshTextLibrary(readZip());
+            long millis = (System.nanoTime() - start) / 1_000_000;
+            LOGGER.log(Level.DEBUG, () -> "Text library read: " + instance.entries.size()
+                    + " texts in " + millis + " ms");
         }
         return instance;
     }

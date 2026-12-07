@@ -8,6 +8,7 @@
 package jsesh.appli.actions.file;
 
 import java.awt.event.ActionEvent;
+import java.lang.System.Logger.Level;
 
 import jhd.applicationframework.app.Application;
 import jhd.applicationframework.app.View;
@@ -24,6 +25,8 @@ import jsesh.jseshtexts.JSeshTextLibrary;
 public class TextLibraryAction extends AbstractCoreApplicationAction {
     public static final String ID = "file.textLibrary";
 
+    private static final System.Logger LOGGER = System.getLogger(TextLibraryAction.class.getName());
+
     private TextLibraryFrame frame;
 
     public TextLibraryAction(Application app) {
@@ -33,6 +36,8 @@ public class TextLibraryAction extends AbstractCoreApplicationAction {
 
     @Override
     public void actionPerformed(ActionEvent e) {
+        LOGGER.log(Level.DEBUG, () -> frame == null ? "Showing a new text library browser"
+                : "Showing the text library browser again");
         if (frame == null) {
             frame = new TextLibraryFrame(JSeshTextLibrary.getInstance().getEntries(), this::open);
         }
@@ -44,6 +49,7 @@ public class TextLibraryAction extends AbstractCoreApplicationAction {
     private void open(JSeshTextLibrary.Entry entry) {
         Application app = getApplication();
         View view = ApplicationHelper.findEmptyView(app);
+        LOGGER.log(Level.DEBUG, () -> "Opening " + entry.path() + " in view " + view);
         app.show(view);
         new ViewOpenerForDocument(app).openViewFromURI(view, TextLibraryURI.forLibraryPath(entry.path()));
     }

@@ -8,11 +8,20 @@
 package jsesh.appli.dialogs;
 
 import java.awt.BorderLayout;
+import java.awt.Component;
+import java.awt.Dialog;
 import java.awt.Dimension;
+import java.awt.Frame;
+import java.awt.Window;
+import java.awt.event.FocusEvent;
+import java.awt.event.FocusListener;
 import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
+import java.awt.event.WindowEvent;
+import java.awt.event.WindowFocusListener;
+import java.lang.System.Logger.Level;
 import java.util.List;
 import java.util.function.Consumer;
 
@@ -25,6 +34,7 @@ import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JTextField;
 import javax.swing.ListSelectionModel;
+import javax.swing.SwingUtilities;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
 
@@ -34,13 +44,26 @@ import jsesh.resources.JSeshMessages;
 /// Browser for the JSesh text library: a search field above an alphabetical list of titles.
 ///
 /// Double-click or Enter opens the selected text; Up/Down in the search field move the selection.
+///
+/// The keys, the filtering (with its duration), the selection and the focus
+/// changes are logged at `TRACE` (`FINER`): set `jsesh.appli.dialogs.level = FINER`
+/// in the logging configuration to follow them.
 public class TextLibraryFrame extends JFrame {
+
+    private static final System.Logger LOGGER = System.getLogger(TextLibraryFrame.class.getName());
 
     private final List<JSeshTextLibrary.Entry> allEntries;
     private final Consumer<JSeshTextLibrary.Entry> opener;
     private final DefaultListModel<JSeshTextLibrary.Entry> listModel = new DefaultListModel<>();
     private final JList<JSeshTextLibrary.Entry> list = new JList<>(listModel);
     private final JTextField searchField = new JTextField();
+
+    /// Depth of the nested calls of [#applyFilter(String)]; more than 1 means
+    /// that filtering has triggered itself.
+    private int filterDepth;
+    private boolean reentranceReported;
+    /// Number of list selection events received during the current filtering.
+    private int selectionEventsDuringFilter;
 
     public TextLibraryFrame(List<JSeshTextLibrary.Entry> entries, Consumer<JSeshTextLibrary.Entry> opener) {
         super(JSeshMessages.getString("file.textLibrary.title"));
@@ -61,6 +84,7 @@ public class TextLibraryFrame extends JFrame {
             @Override
             public void mouseClicked(MouseEvent e) {
                 if (e.getClickCount() == 2) {
+                    LOGGER.log(Level.TRACE, "List: double-click");
                     openSelected();
                 }
             }
@@ -68,31 +92,42 @@ public class TextLibraryFrame extends JFrame {
         list.addKeyListener(new KeyAdapter() {
             @Override
             public void keyPressed(KeyEvent e) {
+                traceKey("List", e);
                 if (e.getKeyCode() == KeyEvent.VK_ENTER) {
                     openSelected();
                 }
+            }
+        });
+        list.addListSelectionListener(e -> {
+            if (filterDepth > 0) {
+                // Filtering sends one event per text; they are only counted.
+                selectionEventsDuringFilter++;
+            } else {
+                LOGGER.log(Level.TRACE, () -> "List: selection " + list.getSelectedIndex()
+                        + (e.getValueIsAdjusting() ? " (adjusting)" : ""));
             }
         });
 
         searchField.getDocument().addDocumentListener(new DocumentListener() {
             @Override
             public void insertUpdate(DocumentEvent e) {
-                applyFilter();
+                applyFilter("insertion");
             }
 
             @Override
             public void removeUpdate(DocumentEvent e) {
-                applyFilter();
+                applyFilter("removal");
             }
 
             @Override
             public void changedUpdate(DocumentEvent e) {
-                applyFilter();
+                applyFilter("change");
             }
         });
         searchField.addKeyListener(new KeyAdapter() {
             @Override
             public void keyPressed(KeyEvent e) {
+                traceKey("Search field", e);
                 switch (e.getKeyCode()) {
                     case KeyEvent.VK_ENTER -> openSelected();
                     case KeyEvent.VK_DOWN -> moveSelection(1);
@@ -100,6 +135,35 @@ public class TextLibraryFrame extends JFrame {
                     default -> {
                     }
                 }
+            }
+        });
+
+        FocusListener focusTracer = new FocusListener() {
+            @Override
+            public void focusGained(FocusEvent e) {
+                LOGGER.log(Level.TRACE, () -> describe(e.getComponent()) + " gained the focus, from "
+                        + describe(e.getOppositeComponent()) + (e.isTemporary() ? " (temporary)" : ""));
+            }
+
+            @Override
+            public void focusLost(FocusEvent e) {
+                LOGGER.log(Level.TRACE, () -> describe(e.getComponent()) + " lost the focus, to "
+                        + describe(e.getOppositeComponent()) + (e.isTemporary() ? " (temporary)" : ""));
+            }
+        };
+        searchField.addFocusListener(focusTracer);
+        list.addFocusListener(focusTracer);
+        addWindowFocusListener(new WindowFocusListener() {
+            @Override
+            public void windowGainedFocus(WindowEvent e) {
+                LOGGER.log(Level.TRACE, () -> "Window gained the focus, from "
+                        + describe(e.getOppositeWindow()));
+            }
+
+            @Override
+            public void windowLostFocus(WindowEvent e) {
+                LOGGER.log(Level.TRACE, () -> "Window lost the focus, to "
+                        + describe(e.getOppositeWindow()));
             }
         });
 
@@ -115,27 +179,52 @@ public class TextLibraryFrame extends JFrame {
         add(top, BorderLayout.NORTH);
         add(scroll, BorderLayout.CENTER);
         setPreferredSize(new Dimension(520, 520));
-        applyFilter();
+        applyFilter("creation");
         pack();
         setLocationByPlatform(true);
+        LOGGER.log(Level.DEBUG, () -> "Text library browser created, " + allEntries.size() + " texts");
     }
 
     public void focusSearchField() {
+        LOGGER.log(Level.TRACE, "Focus requested for the search field");
         searchField.requestFocusInWindow();
         searchField.selectAll();
     }
 
-    private void applyFilter() {
-        String query = SearchText.normalize(searchField.getText());
-        listModel.clear();
-        for (JSeshTextLibrary.Entry entry : allEntries) {
-            if (query.isEmpty() || SearchText.normalize(entry.title()).contains(query)
-                    || SearchText.normalize(entry.path()).contains(query)) {
-                listModel.addElement(entry);
+    /// Keeps the texts whose title or path contain the search text.
+    ///
+    /// @param cause what triggered the filtering, for the log.
+    private void applyFilter(String cause) {
+        filterDepth++;
+        try {
+            if (filterDepth > 1 && !reentranceReported) {
+                reentranceReported = true;
+                LOGGER.log(Level.WARNING, "Text library: filtering (" + cause
+                        + ") called while already filtering, depth " + filterDepth,
+                        new Throwable("Re-entrant call"));
             }
-        }
-        if (!listModel.isEmpty()) {
-            list.setSelectedIndex(0);
+            long start = System.nanoTime();
+            if (filterDepth == 1) {
+                selectionEventsDuringFilter = 0;
+            }
+            String query = SearchText.normalize(searchField.getText());
+            listModel.clear();
+            for (JSeshTextLibrary.Entry entry : allEntries) {
+                if (query.isEmpty() || SearchText.normalize(entry.title()).contains(query)
+                        || SearchText.normalize(entry.path()).contains(query)) {
+                    listModel.addElement(entry);
+                }
+            }
+            if (!listModel.isEmpty()) {
+                list.setSelectedIndex(0);
+            }
+            long micros = (System.nanoTime() - start) / 1000;
+            int selectionEvents = selectionEventsDuringFilter;
+            LOGGER.log(Level.TRACE, () -> "Filter \"" + query + "\" (" + cause + "): "
+                    + listModel.getSize() + "/" + allEntries.size() + " texts, "
+                    + selectionEvents + " selection events, " + micros + " µs");
+        } finally {
+            filterDepth--;
         }
     }
 
@@ -152,7 +241,33 @@ public class TextLibraryFrame extends JFrame {
     private void openSelected() {
         JSeshTextLibrary.Entry entry = list.getSelectedValue();
         if (entry != null) {
+            LOGGER.log(Level.DEBUG, () -> "Opening library text " + entry.path());
             opener.accept(entry);
+        } else {
+            LOGGER.log(Level.TRACE, "Nothing selected, nothing to open");
         }
+    }
+
+    private static void traceKey(String where, KeyEvent e) {
+        LOGGER.log(Level.TRACE, () -> {
+            String modifiers = KeyEvent.getModifiersExText(e.getModifiersEx());
+            return where + ": key pressed " + (modifiers.isEmpty() ? "" : modifiers + "+")
+                    + KeyEvent.getKeyText(e.getKeyCode())
+                    + (e.isConsumed() ? " (consumed)" : "");
+        });
+    }
+
+    /// @return a short description of a component or window, for the log.
+    private static String describe(Component c) {
+        if (c == null) {
+            return "none";
+        }
+        String title = c instanceof Frame f ? f.getTitle() : c instanceof Dialog d ? d.getTitle() : null;
+        String name = c.getClass().getSimpleName().isEmpty() ? c.getClass().getName() : c.getClass().getSimpleName();
+        if (title != null) {
+            return name + " \"" + title + "\"";
+        }
+        Window window = c instanceof Window w ? w : SwingUtilities.getWindowAncestor(c);
+        return window == null || window == c ? name : name + " in " + describe(window);
     }
 }
