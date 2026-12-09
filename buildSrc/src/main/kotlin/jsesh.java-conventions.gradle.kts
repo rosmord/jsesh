@@ -24,7 +24,8 @@ java {
 tasks.withType<JavaCompile>().configureEach {
     options.encoding = "UTF-8"
     options.compilerArgs.add("-Xlint:deprecation")
-    options.compilerArgs.add("-Xlint:removal")    
+    options.compilerArgs.add("-Xlint:removal")
+    // options.compilerArgs.add("-Xlint:unchecked")  // We we deal with this later.
 }
 
 
