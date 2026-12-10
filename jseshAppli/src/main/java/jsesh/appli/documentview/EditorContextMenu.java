@@ -102,6 +102,7 @@ public final class EditorContextMenu implements ContextMenuProvider {
         add(clipboard, map, CopyAction.ID);
         clipboard.add(submenu(bundle.configure(new JMenu(), "edit.copyAs"), map,
                 List.of(ActionsID.COPY_AS_PDF, ActionsID.COPY_AS_RTF, ActionsID.COPY_AS_BITMAP,
+                        ActionsID.COPY_AS_HTML,
                         ActionsID.COPY_AS_MDC, ActionsID.COPY_AS_UNICODE,
                         ActionsID.COPY_AS_UNICODE_WITH_FORMAT_CONTROLS)));
         add(clipboard, map, PasteAction.ID);

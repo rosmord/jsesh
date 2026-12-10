@@ -31,6 +31,9 @@ public class JSeshPasteFlavors {
     public static final DataFlavor JSeshFragmentFlavor = new DataFlavor(
             JSeshFragment.class, null);
 
-   
+    /// HTML: the text as an SVG picture, inside an HTML fragment. This is
+    /// what web applications (e.g. Word for the web) can read, as browsers
+    /// ignore RTF, PDF and EMF.
+    public static final DataFlavor HTMLFlavor = DataFlavor.allHtmlFlavor;
 
 }

@@ -217,6 +217,8 @@ class MDCEditorKeyManager {
                     DataFlavor.imageFlavor));
             addAction(ActionsID.COPY_AS_MDC, new CopyAsAction(editor,
                     DataFlavor.stringFlavor));
+            addAction(ActionsID.COPY_AS_HTML, new CopyAsAction(editor,
+                    JSeshPasteFlavors.HTMLFlavor));
             addAction(ActionsID.COPY_AS_UNICODE, new CopyAsUnicodeAction(editor));
             addAction(ActionsID.COPY_AS_UNICODE_WITH_FORMAT_CONTROLS,
                     new CopyAsUnicodeWithFormatControls(editor));

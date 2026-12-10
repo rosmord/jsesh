@@ -445,6 +445,7 @@ public class JSeshMenuBuilder extends DefaultMenuBuilder<JSeshView> {
                 copyAsMenu.add(map.get(ActionsID.COPY_AS_PDF));
                 copyAsMenu.add(map.get(ActionsID.COPY_AS_RTF));
                 copyAsMenu.add(map.get(ActionsID.COPY_AS_BITMAP));
+                copyAsMenu.add(map.get(ActionsID.COPY_AS_HTML));
                 copyAsMenu.add(map.get(ActionsID.COPY_AS_MDC));
                 copyAsMenu.add(map.get(ActionsID.COPY_AS_UNICODE));
                 copyAsMenu.add(map.get(ActionsID.COPY_AS_UNICODE_WITH_FORMAT_CONTROLS));
