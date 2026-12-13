@@ -181,4 +181,41 @@ class SignIdTest {
         m.replaceWithMDCText(m.buildFirstPosition(), m.getLastPosition(), "p\\sid3");
         assertEquals("p", mdc(m));
     }
+
+    @Test
+    void picturesAndZonesRoundTrip() throws Exception {
+        String mdc = "%zone[layout=columns,sid=7](A1\\sid2)-%picture[ref=pic1,width=400,sid=9]";
+        HieroglyphicTextModel m = model(mdc, SignIdManager.Policy.NUMBERED);
+        assertEquals(mdc, mdc(m));
+        // one counter for all the kinds of items
+        assertEquals(9, m.getSignIds().getMaxId());
+    }
+
+    @Test
+    void picturesAndZonesGetFreshIdsWhenInserted() throws Exception {
+        HieroglyphicTextModel m = model("%picture[ref=pic1,sid=1]-A1\\sid2", SignIdManager.Policy.NUMBERED);
+        List<TopItem> copy = m.getTopItemsBetween(m.buildFirstPosition(), end(m));
+        m.insertElementsAt(end(m), copy);
+        assertEquals("%picture[ref=pic1,sid=1]-A1\\sid2-%picture[ref=pic1,sid=3]-A1\\sid4", mdc(m));
+    }
+
+    @Test
+    void unnumberedItemsGetIdsOnNumbering() throws Exception {
+        HieroglyphicTextModel m = model("%zone(A1)-%picture[ref=pic1]", SignIdManager.Policy.UNMANAGED);
+        m.numberSigns();
+        assertEquals("%zone[sid=1](A1\\sid2)-%picture[ref=pic1,sid=3]", mdc(m));
+        m.removeSignIds();
+        assertEquals("%zone(A1)-%picture[ref=pic1]", mdc(m));
+    }
+
+    @Test
+    void replacedPictureKeepsItsId() throws Exception {
+        HieroglyphicTextModel m = model("%picture[ref=pic1,sid=4]", SignIdManager.Policy.NUMBERED);
+        MDCPosition first = m.buildFirstPosition();
+        List<TopItem> items = m.getTopItemsBetween(first, end(m));
+        jsesh.model.Picture moved = ((jsesh.model.Picture) items.get(0)).withParameters(
+                new jsesh.model.PictureParameters("pic1", 10, 20, -1, -1));
+        m.replaceElement(first, end(m), List.of(moved));
+        assertEquals("%picture[ref=pic1,sid=4]", mdc(m));
+    }
 }

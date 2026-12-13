@@ -49,6 +49,7 @@ public class Picture extends TopItem {
     public Picture withParameters(PictureParameters parameters) {
         Picture p = new Picture(parameters);
         copyStateTo(p);
+        copySidTo(p);
         return p;
     }
 

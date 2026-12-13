@@ -8,7 +8,9 @@ package jsesh.render.draw;
 /// (`word` or `sentence`).
 /// @param grammar export the grammar mark (`=`) as `data-jsesh-grammar`.
 /// @param zone put each zone in a group, with its options (as written in
-/// MdC, e.g. `layout=columns,dir=rl`) as `data-jsesh-zone`.
+/// MdC, e.g. `layout=columns,dir=rl`) as `data-jsesh-zone`, and each picture
+/// in a group, with its reference as `data-jsesh-picture`. Zones and pictures
+/// get `data-jsesh-sid` too if `sid` is set.
 /// @param exportedModifiers comma-separated list of modifiers to export, e.g.
 /// `det, phon, ?=doubtful`. See [ConfigurableSignAnnotator] for the syntax.
 /// Never null (use an empty string).

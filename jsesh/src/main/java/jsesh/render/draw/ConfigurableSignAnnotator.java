@@ -9,6 +9,7 @@ import java.util.regex.Pattern;
 import jsesh.model.Hieroglyph;
 import jsesh.model.Modifier;
 import jsesh.model.ModifiersList;
+import jsesh.model.Picture;
 import jsesh.model.Zone;
 import jsesh.model.ZoneContent;
 import jsesh.sharedvocabulary.WordEnding;
@@ -30,7 +31,12 @@ import jsesh.signcodes.ManuelDeCodage;
 ///
 /// With the `zone` option, each zone is a group with the attribute
 /// `data-jsesh-zone`, whose value is the zone's options as written in MdC
-/// (`layout=columns,dir=rl`; empty for `%zone(...)`).
+/// (`layout=columns,dir=rl`; empty for `%zone(...)`). Each picture is then
+/// also a group, with the attribute `data-jsesh-picture`, whose value is the
+/// reference of the picture (`pic1`).
+///
+/// Zones and pictures have an id too, shared with the signs' one: with the
+/// `sid` option, the group gets `data-jsesh-sid` when the id exists.
 ///
 /// ## Exported modifiers
 ///
@@ -42,7 +48,7 @@ import jsesh.signcodes.ManuelDeCodage;
 ///
 /// Attribute names (after the prefix) must be made of lower-case ASCII
 /// letters, digits and `-`, and start with a letter. The built-in names
-/// (`code`, `sid`, `ending`, `grammar`, `zone`) are reserved, and two entries can't
+/// (`code`, `sid`, `ending`, `grammar`, `zone`, `picture`) are reserved, and two entries can't
 /// give the same attribute.
 ///
 /// Only the modifiers kept as such in the model can be exported. The
@@ -54,7 +60,7 @@ public final class ConfigurableSignAnnotator implements SignAnnotator {
     public static final String PREFIX = "data-jsesh-";
 
     /// Names which can't be used for exported modifiers.
-    public static final Set<String> RESERVED_NAMES = Set.of("code", "sid", "ending", "grammar", "zone");
+    public static final Set<String> RESERVED_NAMES = Set.of("code", "sid", "ending", "grammar", "zone", "picture");
 
     private static final Pattern VALID_NAME = Pattern.compile("[a-z][a-z0-9-]*");
 
@@ -166,6 +172,22 @@ public final class ConfigurableSignAnnotator implements SignAnnotator {
         // A new map for each zone (groups are delimited by map identity).
         Map<String, String> result = new LinkedHashMap<>();
         result.put(PREFIX + "zone", zone.getParameters().toMdcOptions(ZoneContent.isInFreeZone(zone)));
+        if (options.sid() && zone.getSid() > 0) {
+            result.put(PREFIX + "sid", Integer.toString(zone.getSid()));
+        }
+        return Collections.unmodifiableMap(result);
+    }
+
+    @Override
+    public Map<String, String> annotatePicture(Picture picture) {
+        if (!options.zone()) {
+            return Map.of();
+        }
+        Map<String, String> result = new LinkedHashMap<>();
+        result.put(PREFIX + "picture", picture.getRef());
+        if (options.sid() && picture.getSid() > 0) {
+            result.put(PREFIX + "sid", Integer.toString(picture.getSid()));
+        }
         return Collections.unmodifiableMap(result);
     }
 }

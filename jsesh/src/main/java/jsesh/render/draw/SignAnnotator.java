@@ -3,6 +3,7 @@ package jsesh.render.draw;
 import java.util.Map;
 
 import jsesh.model.Hieroglyph;
+import jsesh.model.Picture;
 import jsesh.model.Zone;
 
 /// Computes the annotations attached to a sign (or a zone) in a vector export.
@@ -35,6 +36,16 @@ public interface SignAnnotator {
     /// @return an immutable map (attribute name → value), possibly empty (no
     /// group). By default, empty.
     default Map<String, String> annotateZone(Zone zone) {
+        return Map.of();
+    }
+
+    /// Returns the annotations for a picture: its drawing is then put in a
+    /// group with these attributes.
+    ///
+    /// @param picture a picture.
+    /// @return an immutable map (attribute name → value), possibly empty (no
+    /// group). A new map must be returned for each picture. By default, empty.
+    default Map<String, String> annotatePicture(Picture picture) {
         return Map.of();
     }
 }

@@ -635,16 +635,28 @@ public class DefaultElementDrawer extends ElementDrawer {
         double w = currentView.getWidth();
         double h = currentView.getHeight();
         Optional<SvgPicture> svg = getRenderContext().pictureSource().get(picture.getRef());
-        if (svg.isPresent()) {
-            svg.get().draw(g, w, h);
-        } else {
-            Color old = g.getColor();
-            g.setColor(MISSING_PICTURE_COLOR);
-            g.setStroke(getJSeshStyle().geometry().fineStroke());
-            g.draw(new Rectangle2D.Double(0, 0, w, h));
-            g.draw(new Line2D.Double(0, 0, w, h));
-            g.draw(new Line2D.Double(0, h, w, 0));
-            g.setColor(old);
+        // A context of its own: the SVG output puts what is drawn on it in a
+        // group, if the picture is annotated.
+        Graphics2D pictureG = (Graphics2D) g.create();
+        try {
+            SignAnnotator annotator = getSignAnnotator();
+            if (annotator != null) {
+                Map<String, String> annotations = annotator.annotatePicture(picture);
+                if (annotations != null && !annotations.isEmpty()) {
+                    pictureG.setRenderingHint(SVGGroupHints.KEY_GROUP_ATTRIBUTES, annotations);
+                }
+            }
+            if (svg.isPresent()) {
+                svg.get().draw(pictureG, w, h);
+            } else {
+                pictureG.setColor(MISSING_PICTURE_COLOR);
+                pictureG.setStroke(getJSeshStyle().geometry().fineStroke());
+                pictureG.draw(new Rectangle2D.Double(0, 0, w, h));
+                pictureG.draw(new Line2D.Double(0, 0, w, h));
+                pictureG.draw(new Line2D.Double(0, h, w, 0));
+            }
+        } finally {
+            pictureG.dispose();
         }
     }
 

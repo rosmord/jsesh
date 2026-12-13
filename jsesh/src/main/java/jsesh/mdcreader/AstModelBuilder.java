@@ -441,19 +441,24 @@ class AstModelBuilder implements AstVisitor {
             List<TopItem> items = content.removeItems(0, content.getNumberOfChildren());
             content = new ZoneContent(ZoneContent.wrapForFreeZone(items));
         }
-        push(new Zone(parameters, content));
+        Zone zone = new Zone(parameters, content);
+        zone.setSid(node.options().getInt("sid", 0));
+        push(zone);
     }
 
-    /// Reads `ref` (the code of the picture), `x`, `y`, `width` and `height`.
+    /// Reads `ref` (the code of the picture), `x`, `y`, `width`, `height` and
+    /// the id `sid`.
     @Override
     public void visitPicture(AstPicture node) {
         AstOptionList options = node.options();
-        push(new Picture(new PictureParameters(
+        Picture picture = new Picture(new PictureParameters(
                 options.getString("ref", ""),
                 options.getInt("x", PictureParameters.UNSET),
                 options.getInt("y", PictureParameters.UNSET),
                 options.getInt("width", PictureParameters.UNSET),
-                options.getInt("height", PictureParameters.UNSET))));
+                options.getInt("height", PictureParameters.UNSET)));
+        picture.setSid(options.getInt("sid", 0));
+        push(picture);
     }
 
     /// Reads the shared layout settings (`layout`, `dir`, `linegap`,

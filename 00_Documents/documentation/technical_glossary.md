@@ -383,6 +383,14 @@ The highest id ever given, which never decreases, is stored in the header
 (`++JSesh_max_sign_id N +s`, `SignIdsHeaderCodec`); the key's presence means "numbered".
 `ModifiersList.equalsIgnoreId` ignores `\sid` (and `\id`).
 
+Pictures and zones get an id too, drawn from the **same counter** as the signs: an id
+designates one object of the text, whatever its type (the type is read from the model). They
+keep it in `TopItem.getSid()`, outside their parameters records, and the MdC option is
+`sid=N` (`%picture[ref=pic1,sid=12]`, `%zone[layout=columns,sid=7](...)`). The `ref` of a
+picture is *not* its id: it names the SVG stored in the header, which may be placed several
+times, while each occurrence has its own `sid`. Moving or resizing a picture (a replacement)
+keeps its id; a pasted copy gets a new one. Quadrats, cartouches and lines have no id.
+
 ### Superscript
 
 `Superscript` (`|a-`): a text above the line, used for line numbers. A `TopItem`, allowed

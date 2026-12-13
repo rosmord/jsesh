@@ -136,6 +136,18 @@ class SVGExporterTest {
     }
 
     @Test
+    void picturesAndZonesCarryTheirIds() throws Exception {
+        Document doc = export("%zone[sid=5](A1\\sid6)-%picture[ref=missing,width=400,sid=7]", new SVGExporter(null));
+        List<Element> top = childGroups(doc.getDocumentElement());
+        assertEquals(2, top.size());
+        assertEquals("5", top.get(0).getAttribute("data-jsesh-sid"));
+        assertEquals("6", childGroups(top.get(0)).get(0).getAttribute("data-jsesh-sid"));
+        assertEquals("7", top.get(1).getAttribute("data-jsesh-sid"));
+        assertEquals("missing", top.get(1).getAttribute("data-jsesh-picture"));
+        assertTrue(top.get(1).getElementsByTagNameNS(SVG_NS, "path").getLength() > 0);
+    }
+
+    @Test
     void zonesWithoutOptions() throws Exception {
         SVGExporter exporter = new SVGExporter(null);
         exporter.setAnnotationOptions(new SvgSignAnnotationOptions(true, false, false, false, false, ""));

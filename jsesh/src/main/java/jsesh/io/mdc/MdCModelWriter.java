@@ -647,6 +647,9 @@ public class MdCModelWriter {
 		@Override
 		public void visitZone(Zone zone) {
 			String options = zone.getParameters().toMdcOptions(ZoneContent.isInFreeZone(zone));
+			if (zone.getSid() > 0) {
+				options = options.isEmpty() ? "sid=" + zone.getSid() : options + ",sid=" + zone.getSid();
+			}
 			write("%zone");
 			if (!options.isEmpty()) {
 				write("[" + options + "]");
@@ -673,6 +676,9 @@ public class MdCModelWriter {
 			}
 			addLengthOption(options, "width", p.width());
 			addLengthOption(options, "height", p.height());
+			if (picture.getSid() > 0) {
+				options.add("sid=" + picture.getSid());
+			}
 			write("%picture");
 			if (!options.isEmpty()) {
 				write("[" + String.join(",", options) + "]");

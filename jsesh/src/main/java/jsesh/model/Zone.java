@@ -74,6 +74,7 @@ public class Zone extends TopItem {
     public Zone deepCopy() {
         Zone result = new Zone(parameters, getContent().deepCopy());
         copyStateTo(result);
+        copySidTo(result);
         return result;
     }
 
