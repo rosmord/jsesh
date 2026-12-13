@@ -35,7 +35,8 @@ package jsesh.ui.glossary;
 
 import java.awt.BorderLayout;
 import java.awt.Component;
-import java.util.logging.Logger;
+import java.lang.System.Logger;
+import java.lang.System.Logger.Level;
 
 import javax.swing.JButton;
 import javax.swing.JPanel;
@@ -73,7 +74,10 @@ import net.miginfocom.swing.MigLayout;
 @SuppressWarnings("serial")
 public class JGlossaryEditor extends JPanel {
 
-	private static final Logger LOGGER = Logger.getLogger(JGlossaryEditor.class.getName());
+	private static final Logger LOGGER = System.getLogger(JGlossaryEditor.class.getName());
+
+	/// Preferred width of the hieroglyphic field, in pixels.
+	private static final int MDC_FIELD_WIDTH = 100;
 
 
 	private JTextField codeField;
@@ -108,7 +112,7 @@ public class JGlossaryEditor extends JPanel {
 			HieroglyphResources hieroglyphResources, MDCIconFactory mdcIconFactory) {
 		model = new GlossaryTableModel(glossaryManager);
 		codeField = new JTextField(10);
-		mdcField = new JMDCField(WIDTH, styleRef, hieroglyphResources);
+		mdcField = new JMDCField(MDC_FIELD_WIDTH, styleRef, hieroglyphResources);
 
 		table = new JTable(model);
 		table.setTableHeader(null);
@@ -165,7 +169,11 @@ public class JGlossaryEditor extends JPanel {
 		add(new JScrollPane(table), "span 3, grow, push");
 
 		setFocusCycleRoot(true);
-		setFocusTraversalPolicy(new ExplicitFocusPolicy(okButton,
+		// The "Add" button comes before the hieroglyphic field on purpose: when
+		// "add selection to glossary" is used, the field is already filled, so
+		// one types the key, tabs once and validates. When an entry is typed by
+		// hand, the order matters less.
+		setFocusTraversalPolicy(new ExplicitFocusPolicy(codeField,
 				new Component[] { codeField, okButton, mdcField, table }));
 		OrientationUtils.fixComponentOrientation(this);
 	}
@@ -192,14 +200,14 @@ public class JGlossaryEditor extends JPanel {
 	@Override
 	public void addNotify() {
 		super.addNotify();
-		LOGGER.info("Calling addNotify on JGlossaryEditor");
+		LOGGER.log(Level.DEBUG, "Calling addNotify on JGlossaryEditor");
 		shapeRepository.addListener(shapeRepositoryListener);
 
 	}
 
 	@Override
 	public void removeNotify() {
-		LOGGER.info("Calling removeNotify on JGlossaryEditor");
+		LOGGER.log(Level.DEBUG, "Calling removeNotify on JGlossaryEditor");
 		shapeRepository.removeListener(shapeRepositoryListener);
 		super.removeNotify();
 	}

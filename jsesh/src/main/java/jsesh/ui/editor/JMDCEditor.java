@@ -65,7 +65,8 @@ import java.util.List;
 import java.util.Optional;
 import java.util.function.Consumer;
 import java.util.Objects;
-import java.util.logging.Logger;
+import java.lang.System.Logger;
+import java.lang.System.Logger.Level;
 
 import javax.swing.Icon;
 import java.awt.event.KeyEvent;
@@ -145,7 +146,7 @@ import jsesh.document.caret.MDCCaret;
 public class JMDCEditor extends JPanel implements Scrollable {
 
     // LOGGER
-    private static final Logger LOGGER = Logger.getLogger(JMDCEditor.class.getName());
+    private static final Logger LOGGER = System.getLogger(JMDCEditor.class.getName());
     /**
      * Bottom margin of the editor.
      */
@@ -326,7 +327,7 @@ public class JMDCEditor extends JPanel implements Scrollable {
     /// @param iconFactory the factory (and cache) for the icons of the actions.
     public JMDCEditor(HieroglyphicTextModel data, JSeshStyleReference styleReference,
            HieroglyphResources hieroglyphToolkit, MDCIconFactory iconFactory) {
-        LOGGER.info(() -> "Creating new JMDCEditor");
+        LOGGER.log(Level.DEBUG, () -> "Creating new JMDCEditor");
         workflow = new JMDCEditorWorkflow(data, hieroglyphToolkit.possibilityRepository());
         this.hieroglyphShapeRepository = hieroglyphToolkit.hieroglyphShapeRepository();
         this.setStyleReference(styleReference);
@@ -1026,7 +1027,7 @@ public class JMDCEditor extends JPanel implements Scrollable {
         @Override
         public void textEdited(ModelOperation op) {
             op.accept(viewUpdater);
-            LOGGER.fine(() -> "Text edited");
+            LOGGER.log(Level.DEBUG, () -> "Text edited");
             caretChanged = true;
             // FIXME : only call revalidate if the dimensions have changed.
             revalidate();
@@ -1035,13 +1036,13 @@ public class JMDCEditor extends JPanel implements Scrollable {
 
         @Override
         public void textChanged() {
-            LOGGER.fine(()->"Text changed");
+            LOGGER.log(Level.DEBUG, ()->"Text changed");
             invalidateView();
         }
 
         @Override
         public void caretChanged(MDCCaret caret) {
-            LOGGER.fine(()->"Caret changed");
+            LOGGER.log(Level.DEBUG, ()->"Caret changed");
             caretChanged = true;
             repaint();
         }
@@ -1648,7 +1649,7 @@ public class JMDCEditor extends JPanel implements Scrollable {
      */
     @Override
     public void addNotify() {
-        LOGGER.info(() -> "Calling addNotify on component " + this);
+        LOGGER.log(Level.DEBUG, () -> "Calling addNotify on component " + this);
         super.addNotify();
         // Re-register listeners
         if (styleReference != null) {
@@ -1658,7 +1659,7 @@ public class JMDCEditor extends JPanel implements Scrollable {
             styleReference.addPropertyChangeListener(styleChangeListener);
         }
         if (hieroglyphShapeRepository != null) {
-            LOGGER.info(() -> "registering listener " + this);
+            LOGGER.log(Level.DEBUG, () -> "registering listener " + this);
             hieroglyphShapeRepository.addListener(shapeRepositoryListener);
         }
         if (pictureSource instanceof PictureRepository r) {
@@ -1672,13 +1673,13 @@ public class JMDCEditor extends JPanel implements Scrollable {
      */
     @Override
     public void removeNotify() {
-        LOGGER.info("Calling removeNotify on component " + this);
+        LOGGER.log(Level.DEBUG, "Calling removeNotify on component " + this);
         // Unregister listeners
         if (styleReference != null) {
             styleReference.removePropertyChangeListener(styleChangeListener);
         }
         if (hieroglyphShapeRepository != null) {
-            LOGGER.info(() -> "unregistering listener " + this);
+            LOGGER.log(Level.DEBUG, () -> "unregistering listener " + this);
             hieroglyphShapeRepository.removeListener(shapeRepositoryListener);
         }
         if (pictureSource instanceof PictureRepository r) {

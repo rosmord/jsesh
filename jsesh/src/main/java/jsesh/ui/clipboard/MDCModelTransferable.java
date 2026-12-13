@@ -27,6 +27,7 @@ import jsesh.ui.export.emf.EmbeddableEMFSimpleDrawer;
 import jsesh.ui.export.pdfExport.PDFDataSaver;
 import jsesh.ui.export.rtf.RTFExportPreferences;
 import jsesh.ui.export.rtf.RTFExporter;
+import jsesh.ui.export.html.HTMLClipboardExporter;
 import jsesh.io.mdc.MdCModelWriter;
 import jsesh.model.unicode.MdCToUnicodeConverter;
 import jsesh.model.ListOfTopItems;
@@ -185,6 +186,8 @@ public class MDCModelTransferable implements Transferable {
             result = getPDFData();
         } else if (EMFTransferable.EMF_FLAVOR.equals(flavor)) {
             result = getEMFData();
+        } else if (JSeshPasteFlavors.HTMLFlavor.equals(flavor)) {
+            result = getHtmlData();
         } else {
             throw new UnsupportedFlavorException(flavor);
         }
@@ -206,6 +209,14 @@ public class MDCModelTransferable implements Transferable {
                 mdc);
         drawer.drawHieroglyphicText(text);
         return new ByteArrayInputStream(drawer.getBytes());
+    }
+
+    /// Builds the HTML flavor: see [HTMLClipboardExporter].
+    ///
+    /// @return an HTML document (empty body for an empty text).
+    private String getHtmlData() {
+        RTFExportPreferences prefs = rtfPreferences == null ? new RTFExportPreferences() : rtfPreferences;
+        return new HTMLClipboardExporter(jseshRenderContext, prefs).export(text);
     }
 
     /**

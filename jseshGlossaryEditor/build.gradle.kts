@@ -16,3 +16,8 @@ dependencies {
         }
     }
 }
+
+tasks.test {
+    // The tests run without a display.
+    systemProperty("java.awt.headless", "true")
+}

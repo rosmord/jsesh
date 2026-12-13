@@ -49,6 +49,7 @@ public interface ActionsID {
     String COPY_AS_UNICODE_WITH_FORMAT_CONTROLS = "edit.copyAsUnicodeWithFormatControls";
 
     String COPY_AS_MDC = "edit.copyAsMDC";
+    String COPY_AS_HTML = "edit.copyAsHTML";
     String COPY_AS_PDF = "edit.copyAsPDF";
     String COPY_AS_RTF = "edit.copyAsRTF";
     String CUT = "edit.cut";
@@ -122,6 +123,7 @@ public interface ActionsID {
     String REVERSE_SIGN = "sign.reverseSign";
     String TOGGLE_SIGN_IS_RED = "sign.toggleSignIsRed";
     String TOGGLE_SIGN_IS_WIDE = "sign.toggleSignIsWide";
+    String TOGGLE_DETERMINATIVE_SIGN = "sign.toggleDeterminativeSign";
     String TOGGLE_IGNORED_SIGN = "sign.toggleIgnoredSign";
     String TOGGLE_GRAMMAR = "sign.toggleGrammar";
     String SIGN_IS_SENTENCE_END = "sign.setSentenceEnd";

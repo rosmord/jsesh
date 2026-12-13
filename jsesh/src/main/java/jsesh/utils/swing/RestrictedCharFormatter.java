@@ -21,16 +21,14 @@ import javax.swing.text.DefaultFormatter;
  */
 public class RestrictedCharFormatter extends DefaultFormatter {
 
-   
-    
     // The set of forbidden chars (entered as unicode codepoints).
-    HashSet codePoints;
+    HashSet<Integer> codePoints;
     
     /**
      * 
      */
     public RestrictedCharFormatter() {       
-        codePoints= new HashSet();
+        codePoints= new HashSet<>();
         setAllowsInvalid(false);
     }
     

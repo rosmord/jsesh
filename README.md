@@ -87,7 +87,7 @@ The [00_Documents](00_Documents) folder contains :
 
 #### Libraries
 
-* jhotdrawfw: the "application framework" part of JHOTDRAW 7, adapted from [JHotDraw 7 by Walter Randelshofer](https://www.randelshofer.ch/oop/jhotdraw/);
+* jhdfw: the "application framework" part of JHOTDRAW 7, adapted from [JHotDraw 7 by Walter Randelshofer](https://www.randelshofer.ch/oop/jhotdraw/);
 * jsesh: the main jsesh library;
 * jsesh-installer: the system for building JSesh distribution;
 * jseshGlyphs: the main hieroglyphic font;
@@ -131,7 +131,7 @@ With the gradle plugin, JSesh can be edited with VSCode. I did the following to 
             "type": "java",
             "name": "JSesh application",
             "request": "launch",
-            "mainClass": "jsesh.jhotdraw.Main",
+            "mainClass": "jsesh.appli.Main",
             "projectName": "jsesh-all-jseshAppli",
             "preLaunchTask": "Build JSesh application classes"
         },       

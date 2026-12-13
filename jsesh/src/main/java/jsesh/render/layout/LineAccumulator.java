@@ -41,7 +41,8 @@ import java.awt.geom.Rectangle2D;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
-import java.util.logging.Logger;
+import java.lang.System.Logger;
+import java.lang.System.Logger.Level;
 
 import jsesh.model.Tab;
 import jsesh.render.view.MDCView;
@@ -60,7 +61,7 @@ import jsesh.sharedvocabulary.LineAlignment;
 /// @author rosmord
 public class LineAccumulator {
 
-	private static final Logger LOGGER = Logger.getLogger(LineAccumulator.class.getName());
+	private static final Logger LOGGER = System.getLogger(LineAccumulator.class.getName());
 
 	/// The end tab of the last cell of a line, which has none.
 	static final int LAST_CELL = -1;
@@ -215,7 +216,7 @@ public class LineAccumulator {
 		int previous = tabMarks.isEmpty() ? 0 : tabMarks.get(tabMarks.size() - 1).index();
 		int index = Tab.resolveIndex(requestedIndex, previous);
 		if (requestedIndex > 0 && requestedIndex <= previous) {
-			LOGGER.warning(() -> "%tab[n=" + requestedIndex + "] after tab stop " + previous
+			LOGGER.log(Level.WARNING, () -> "%tab[n=" + requestedIndex + "] after tab stop " + previous
 					+ " in the same line: using " + index);
 		}
 		view.getPosition().setLocation(currentPoint.x + view.getDeltaBaseX(),

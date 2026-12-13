@@ -2,8 +2,8 @@ package jsesh.io.document;
 
 import java.util.Map;
 import java.util.TreeMap;
-import java.util.logging.Level;
-import java.util.logging.Logger;
+import java.lang.System.Logger;
+import java.lang.System.Logger.Level;
 
 import jsesh.document.SignIdManager;
 import jsesh.model.constants.JSeshInfoConstants;
@@ -16,7 +16,7 @@ import jsesh.model.constants.JSeshInfoConstants;
 /// signs. Older versions of JSesh ignore it.
 public final class SignIdsHeaderCodec {
 
-    private static final Logger LOGGER = Logger.getLogger(SignIdsHeaderCodec.class.getName());
+    private static final Logger LOGGER = System.getLogger(SignIdsHeaderCodec.class.getName());
 
     /// The property holding the highest sign id used.
     public static final String MAX_ID = JSeshInfoConstants.JSESH_INFO_PREFIX + "max_sign_id";

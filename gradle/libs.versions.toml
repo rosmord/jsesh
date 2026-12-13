@@ -1,6 +1,6 @@
 [versions]
 itext = "2.1.5"
-jvectclipboard = "8.3.0"
+jvectclipboard = "8.3.2"
 miglayout = "3.7.4"
 finitestate = "2.0"
 jsvg = "2.2.0"

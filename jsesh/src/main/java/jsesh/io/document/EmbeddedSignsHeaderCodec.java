@@ -12,8 +12,8 @@ import java.util.Base64;
 import java.util.Map;
 import java.util.OptionalInt;
 import java.util.TreeMap;
-import java.util.logging.Level;
-import java.util.logging.Logger;
+import java.lang.System.Logger;
+import java.lang.System.Logger.Level;
 
 import jsesh.document.embeddedsigns.EmbeddedSign;
 import jsesh.document.embeddedsigns.EmbeddedSignList;
@@ -46,7 +46,7 @@ import jsesh.model.constants.JSeshInfoConstants;
 /// Older versions of JSesh ignore these properties.
 public final class EmbeddedSignsHeaderCodec {
 
-    private static final Logger LOGGER = Logger.getLogger(EmbeddedSignsHeaderCodec.class.getName());
+    private static final Logger LOGGER = System.getLogger(EmbeddedSignsHeaderCodec.class.getName());
 
     /// The property holding the highest sign number used.
     public static final String MAX_ID = JSeshInfoConstants.JSESH_INFO_PREFIX + "max_embedded_sign_id";

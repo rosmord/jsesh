@@ -10,7 +10,7 @@ dependencies {
     implementation(project(":jseshGlossaryEditor"))
     implementation(project(":jseshPalette"))
     implementation(project(":jseshGlyphs"))
-    implementation(project(":jhotdrawfw"))
+    implementation(project(":jhdfw"))
     implementation(project(":jseshSearch"))
     implementation(project(":qenherkhopeshefUtils"))
     implementation(project(":jseshLabels"))
@@ -28,7 +28,7 @@ dependencies {
 }
 
 application {
-    mainClass.set("jsesh.jhotdraw.Main")
+    mainClass.set("jsesh.appli.Main")
     applicationName = "JSesh"
     applicationDefaultJvmArgs = listOf("-Xmx2G")
 }

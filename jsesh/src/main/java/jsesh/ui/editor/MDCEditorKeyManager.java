@@ -217,6 +217,8 @@ class MDCEditorKeyManager {
                     DataFlavor.imageFlavor));
             addAction(ActionsID.COPY_AS_MDC, new CopyAsAction(editor,
                     DataFlavor.stringFlavor));
+            addAction(ActionsID.COPY_AS_HTML, new CopyAsAction(editor,
+                    JSeshPasteFlavors.HTMLFlavor));
             addAction(ActionsID.COPY_AS_UNICODE, new CopyAsUnicodeAction(editor));
             addAction(ActionsID.COPY_AS_UNICODE_WITH_FORMAT_CONTROLS,
                     new CopyAsUnicodeWithFormatControls(editor));
@@ -334,6 +336,7 @@ class MDCEditorKeyManager {
             addDelegateAction(ActionsID.REVERSE_SIGN, editor, "reverseSign", editorEnabler);
             addDelegateAction(ActionsID.TOGGLE_SIGN_IS_RED, editor, "toggleRedSign", editorEnabler);
             addDelegateAction(ActionsID.TOGGLE_SIGN_IS_WIDE, editor, "toggleWideSign", editorEnabler);
+            addDelegateAction(ActionsID.TOGGLE_DETERMINATIVE_SIGN, editor, "toggleDeterminativeSign", editorEnabler);
             addDelegateAction(ActionsID.TOGGLE_IGNORED_SIGN, editor, "toggleIgnoredSign", editorEnabler);
             addDelegateAction(ActionsID.TOGGLE_GRAMMAR, editor, "toggleGrammar", editorEnabler);
 
