@@ -37,11 +37,13 @@ of `jsesh.parser.lexer.MdcLexer`/`MdcLexicon`.
 
 ## Module Structure
 
-Modules are listed in `settings.gradle.kts`. Entry points: `jsesh.jhotdraw.Main` (`jseshAppli`), `jsesh.utilitysoftwares.signinfoeditor.Main` (`signInfoAppli`). `mdwlexer` is the generic scanner framework `jsesh.parser.lexer` is built on. `jseshTests` holds demo programs, not unit tests. `jseshJsExport` exports fixtures for `jsesh-js/` (`./gradlew :jseshJsExport:exportAll`). `jseshUnicodeCatalogue` writes a PDF comparing JSesh signs with their Unicode equivalents, to check the MdC → Unicode table (`./gradlew :jseshUnicodeCatalogue:run`, option `-Pfont=`).
+Modules are listed in `settings.gradle.kts`. Entry points: `jsesh.appli.Main` (`jseshAppli`), `jsesh.utilitysoftwares.signinfoeditor.Main` (`signInfoAppli`). `mdwlexer` is the generic scanner framework `jsesh.parser.lexer` is built on. `jseshTests` holds demo programs, not unit tests. `jseshJsExport` exports fixtures for `jsesh-js/` (`./gradlew :jseshJsExport:exportAll`). `jseshUnicodeCatalogue` writes a PDF comparing JSesh signs with their Unicode equivalents, to check the MdC → Unicode table (`./gradlew :jseshUnicodeCatalogue:run`, option `-Pfont=`).
 
 ## JavaScript port (`jsesh-js/`)
 
 TypeScript port (npm workspaces; `cd jsesh-js && npm test`, `npm run dev` for the examples). `packages/core` mirrors the Java parser, model, writer, layout (`jsesh.render.layout`, `jsesh.render.view`) and drawing (to SVG), keeping Java names; `packages/glyphs` loads the font data exported from Java; `packages/elements` holds the Web Components. Tests compare the port with fixtures exported by `jseshJsExport` (ASTs, written MdC, view trees). When changing the Java layout or drawing, re-run `./gradlew :jseshJsExport:exportAll` and the JS tests. See `jsesh-js/README.md` (build), and `jsesh-js/documentation/` (`user-guide.md`, `customisation.md`, and `maintainer-guide.md` for the architecture).
+
+**ONLY PROCEED TO JSESH-JS PORT IN A SEPARATE PHASE.** You may suggest it, but it should be done in a second time. Mostly because leftovers from existing branches may keep incorrect data in the JS test files.
 
 ## Architecture
 
@@ -108,6 +110,11 @@ repository) that has exactly one valid instance for the whole JVM. Don't
 ### i18n
 
 All user-visible strings live in `jseshLabels`. When adding UI text, add it there rather than inline.
+
+## Logging
+
+- Library code logs through `System.Logger` (`private static final System.Logger LOGGER = System.getLogger(X.class.getName());`), never `java.util.logging` directly, and never configures logging. Only the application (`jsesh.appli.logging.JSeshLogging`) configures the back-end (`java.util.logging`, log file always on). See `programmer_documentation.md` §17.
+- No new `printStackTrace()` / `System.err.println`: convert the old ones when you rewrite the code around them (they still reach the log file meanwhile). `INFO` only for rare, session-level events; per-keystroke or per-repaint messages are `DEBUG`/`TRACE`.
 
 ## Documentation comments
 

@@ -32,6 +32,13 @@ This file, which contains the fonts, is currently a jar file, containing the svg
 
 ## Daily log
 
+## 2026-12-06
+
+- **Fixed the `v.init()` vs `model.initView(this, v)` ordering problem**, noted on 2026/05/16: now that `MDIApplication`/`SDIApplication` are gone (2026-12-06, "only kept OSX-like versions of the application framework"), `AbstractApplication` is the single place managing view creation, so the fix no longer has to account for several `Application` implementations.
+  - `View#init()` never did real work: `AbstractView#init()` was empty, and `JSeshView#init()` explicitly deferred everything to `initWithResources()`, called from `JSeshApplicationModel#initView`. The two-step `v.init(); model.initView(this, v);` was therefore dead weight suggesting an initialization the view never actually got from `init()`.
+  - Removed `View#init()` entirely (interface, `AbstractView`, `JSeshView`) and the `v.init();` call in `AbstractApplication#add`. There is now exactly one place a view gets initialized: `ApplicationModel#initView(a, v)`, called after `setApplication(this)`. Updated the lifecycle javadoc in `View` and `Application#createView` accordingly.
+  - Not tried in the running app; `./gradlew build` passes. All view-creation call sites already went through `Application#createView()` + `Application#add()`, so none needed changes.
+
 ## 2026-11-30
 
 - **Simpler user interface.**
@@ -2277,3 +2284,17 @@ Start of the TypeScript port (`jsesh-js/`, npm workspaces, Vite + Vitest). Goal:
 - **First version wrong** (seen by the user on a king list): it laid the quadrat out again with a forced cartouche length, as for zones. But `QuadratLayout` scales down a quadrat which is too wide, so the stretched cartouches came out flat, with tiny signs. The rule (the user's): in lines only the horizontal spacing inside the cartouche changes, never its height; in columns, only the vertical spacing. Hence the purely geometric stretch. Second pitfall: laying out the same quadrat view again multiplied its scale (0.75 × 0.75), as `QuadratLayout` calls `reScale`; `MDCView.reset()` before the layout.
 - Editor: Cartouches > *Fill the tab cell* (check box item, refreshed when the menu opens; `ToggleCartoucheFillAction`, `JMDCEditorWorkflow.getCartoucheFillAtCaret`/`setCartoucheFillAtCaret`). It acts on the quadrats made of a cartouche in the selection, or, without selection, on the cartouche around the cursor, or on the one just before it (the user's request). One undo step. No shortcut. Labels only in the default and French bundles (the others fall back on English).
 - JS port mirrored (`parser`, `ast`, `model`, `builder`, `writer`, `layout.ts`); fixtures in `ParserCases` (and so in the layout cases). Not done: the JS editor can't toggle `fill` (it only wraps a selection in a cartouche).
+
+## Logging, and the menus which stay greyed out (2026-12-06)
+
+- Problem: now and then, Save and the other view actions are greyed out while a document is open. An `AbstractViewAction` is enabled only if the application, the active view **and** the action are enabled: three suspects (an application left disabled by an open/quit action, a view left disabled by save/export/print, or an active view set to `null`, e.g. by `windowIconified`, and not restored when the focus goes to a palette). And nothing to look at: JSesh launched from the Finder has no console.
+- Logging (the user's choices): `System.Logger` in the library, `java.util.logging` configured by the application only (`jsesh.jhotdraw.logging.JSeshLogging`, called first in `Main`), file always on (`~/Library/Logs/JSesh/jsesh-0.log` on macOS, five files kept), levels through `-Djsesh.log.level` or a `logging.properties` in the log directory. `System.err` is copied to the log (`LoggingOutputStream`, which keeps a stack trace in one record), and uncaught exceptions are logged.
+- Tracing: `org.jhotdraw_7_6.app.EnabledStateTracer`, used by `AbstractApplication.setEnabled`/`setActiveView` and `AbstractView.setEnabled`, logs each change with its caller (`StackWalker`), and a 20 s watchdog logs a `WARNING` with the stack trace of the call which disabled the object. `AbstractViewAction` logs its own changes at `FINE`. Next time the menus are greyed out: look for `still disabled` or `active view: … -> none` in the log.
+- Fixed in passing (sure holes only): `SaveFileAction` and `ExportFileAction` enable the view again if an exception occurs before the worker or the sheet takes over; `ViewOpenerWorker.done` enables the view and the application in a `finally`. The active view problem is **not** fixed blind: wait for the log.
+- Migrated to `System.Logger`: the files which used `java.util.logging` (the lifecycle messages of `JMDCEditor` and `JGlossaryEditor` go down to `DEBUG`), and the save/export/open failures. About 150 `printStackTrace` remain; they reach the log through `System.err`, and are to be converted when the code around them is rewritten.
+
+## Renaming the JHotDraw application framework module (2026-12-06)
+
+- The vendored "application framework" part of JHotDraw 7, previously the `jhotdrawfw` module with its original package name, was renamed in two steps: its Java package became `jhd.applicationframework.*` (a pure rename, no logic touched), then the Gradle module itself (directory, `settings.gradle.kts`, and the dependency declarations in `jseshAppli` and `signInfoAppli`) was renamed from `jhotdrawfw` to `jhdfw`, to match.
+- The old module's package in `jseshAppli`, `jsesh.jhotdraw.*`, was renamed to `jsesh.appli.*` at the same time, for the same reason: JHotDraw should stop leaking into names that aren't about JHotDraw.
+- Remaining prose references to the old module name (`README.md`, `JSeshStartup`, `JSeshLogging`, `property-naming.md`, `programmer_documentation.md`, `technical_glossary.md`) updated to `jhdfw`. Not touched: `jhdfw/build.gradle.kts`'s description, which credits Werner Randelshofer's original JHotDraw 7.3 (that's about where the code came from, not the module's name); and the entry above this one, which narrates a past event under the module's old name.

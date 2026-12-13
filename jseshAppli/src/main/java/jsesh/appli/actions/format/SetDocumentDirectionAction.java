@@ -1,0 +1,49 @@
+package jsesh.appli.actions.format;
+
+import java.awt.event.ActionEvent;
+
+import javax.swing.Action;
+
+import jsesh.appli.actions.BundleHelper;
+import jsesh.appli.documentview.JSeshView;
+import jsesh.model.constants.TextDirection;
+
+import jhd.applicationframework.app.Application;
+import jhd.applicationframework.app.action.AbstractViewAction;
+
+@SuppressWarnings("serial")
+public class SetDocumentDirectionAction extends AbstractViewAction<JSeshView> {
+
+	public static final String ID= "format.setDirection_";
+	private TextDirection textDirection;
+
+	public SetDocumentDirectionAction(Application<JSeshView> app, JSeshView view, TextDirection textDirection) {
+		super(app, view);
+		this.textDirection= textDirection;
+		BundleHelper.getInstance().configureActionWithID(this, getID());
+		setPropertyName(JSeshView.DOCUMENT_INFO_PROPERTY);
+	}
+
+	public String getID() {
+		return ID + textDirection.name();
+	}
+
+	public void actionPerformed(ActionEvent e) {
+		JSeshView view = getActiveView();
+		if (view != null) {
+			//JRadioButtonMenuItem item= (JRadioButtonMenuItem) e.getSource();
+			view.setTextDirection(textDirection);
+		}
+	}
+
+	@Override
+	protected void updateView() {
+		// The test on textDirection != null is there because the method is called by the constructor of the parent class, at a time when 
+		// textOrientation hasn't got a value yet.
+		
+		putValue(Action.SELECTED_KEY, getActiveView() != null && textDirection != null 
+				&& textDirection.equals(getActiveView().getEditor().getTextDirection()));
+	}
+
+	
+}

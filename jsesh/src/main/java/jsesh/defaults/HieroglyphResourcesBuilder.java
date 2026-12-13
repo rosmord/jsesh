@@ -1,8 +1,8 @@
 package jsesh.defaults;
 
 import java.io.File;
-import java.util.logging.Level;
-import java.util.logging.Logger;
+import java.lang.System.Logger;
+import java.lang.System.Logger.Level;
 
 import jsesh.glossary.Glossary;
 import jsesh.glossary.GlossaryManager;
@@ -245,7 +245,7 @@ public class HieroglyphResourcesBuilder {
         try {
             glossaryManager.read();
         } catch (RuntimeException e) {
-            Logger.getLogger(HieroglyphResourcesBuilder.class.getName())
+            System.getLogger(HieroglyphResourcesBuilder.class.getName())
                     .log(Level.WARNING, "Could not read the user glossary", e);
         }
         return buildFull(userFontDirectoryManager.getUserFontReference(), glossaryManager.getGlossary());

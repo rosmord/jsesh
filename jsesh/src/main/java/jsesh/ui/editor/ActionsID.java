@@ -49,6 +49,7 @@ public interface ActionsID {
     String COPY_AS_UNICODE_WITH_FORMAT_CONTROLS = "edit.copyAsUnicodeWithFormatControls";
 
     String COPY_AS_MDC = "edit.copyAsMDC";
+    String COPY_AS_HTML = "edit.copyAsHTML";
     String COPY_AS_PDF = "edit.copyAsPDF";
     String COPY_AS_RTF = "edit.copyAsRTF";
     String CUT = "edit.cut";

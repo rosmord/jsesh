@@ -14,7 +14,7 @@
             "type": "java",
             "name": "JSesh application",
             "request": "launch",
-            "mainClass": "jsesh.jhotdraw.Main",
+            "mainClass": "jsesh.appli.Main",
             "projectName": "jseshAppli",
             "preLaunchTask": "Build application classes"
         },       
