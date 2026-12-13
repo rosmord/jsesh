@@ -18,7 +18,7 @@ import jsesh.model.MarginNoteParameters;
 import jsesh.model.MarginNotePosition;
 import net.miginfocom.swing.MigLayout;
 
-/// A panel to choose the settings of a new margin note.
+/// A panel to choose the settings of a margin note.
 @SuppressWarnings("serial")
 public class MarginNoteParametersPanel extends JPanel {
 
@@ -28,7 +28,15 @@ public class MarginNoteParametersPanel extends JPanel {
     private final JSpinner sep = new JSpinner(
             new SpinnerNumberModel(MarginNoteParameters.DEFAULT_SEP, 0, 1000, 5));
 
+    /// A panel with the default settings, to create a margin note.
     public MarginNoteParametersPanel() {
+        this(MarginNoteParameters.DEFAULT);
+    }
+
+    /// A panel showing existing settings, to edit them.
+    ///
+    /// @param initial the settings to show.
+    public MarginNoteParametersPanel(MarginNoteParameters initial) {
         super(new MigLayout("insets 0, wrap 2", "[][grow, fill]"));
         BundleHelper labels = BundleHelper.getInstance();
         // In the order of MarginNotePosition.
@@ -40,6 +48,9 @@ public class MarginNoteParametersPanel extends JPanel {
         add(scale, "growx 0");
         add(FormLayoutHelper.wrappingLabel(labels.getLabel("marginNote.sep")));
         add(sep, "growx 0");
+        position.setSelectedIndex(initial.position().ordinal());
+        scale.setValue(initial.scale());
+        sep.setValue(initial.sep());
     }
 
     /// @return the settings chosen by the user.

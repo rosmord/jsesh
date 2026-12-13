@@ -77,6 +77,7 @@ import jsesh.appli.actions.help.JSeshHelpAction;
 import jsesh.appli.actions.help.JSeshTutorialsAction;
 import jsesh.appli.actions.help.MenuChangesAction;
 import jsesh.appli.actions.text.EditGroupAction;
+import jsesh.appli.actions.text.EditMarginNoteAction;
 import jsesh.appli.actions.text.EditZoneAction;
 import jsesh.appli.actions.text.InsertMarginNoteAction;
 import jsesh.appli.actions.text.InsertRunningAnnotationAction;
@@ -325,6 +326,8 @@ public class JSeshMenuBuilder extends DefaultMenuBuilder<JSeshView> {
                 addToMenu(groupMenu, app, view, ActionsID.SELECT_CURRENT_ZONE);
                 addToMenu(groupMenu, app, view, ActionsID.MOVE_TO_PARENT_ZONE);
                 groupMenu.addSeparator();
+                addToMenu(groupMenu, app, view, EditMarginNoteAction.ID);
+                groupMenu.addSeparator();groupMenu.addSeparator();
                 groupMenu.add(map.get(AddToGlossaryAction.ID));
                 return groupMenu;
         }

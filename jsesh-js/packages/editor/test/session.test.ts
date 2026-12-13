@@ -286,3 +286,49 @@ describe("EditorSession dynamic tabs", () => {
     expect(s.state.mdc).toBe("A1-%tab-B1");
   });
 });
+
+describe("EditorSession margin notes", () => {
+  const session = (mdc: string, caret?: number) => {
+    const s = new EditorSession();
+    s.setMdc(mdc, { undoable: false });
+    if (caret !== undefined) s.moveCaret(caret);
+    return s;
+  };
+
+  it("reads the settings of the note before the cursor", () => {
+    const s = session("A1-%inmargin[pos=end,scale=80](+lnote+s)-B1", 2);
+    expect(s.marginNoteParameters()).toEqual({ position: "end", scale: 80, sep: 10 });
+  });
+
+  it("has no settings when there is no note near the cursor", () => {
+    const s = session("A1-%inmargin(+lnote+s)-B1-C1", 3);
+    expect(s.marginNoteParameters()).toBeUndefined();
+    expect(s.setMarginNoteParameters({ position: "end", scale: 80, sep: 10 })).toBe(false);
+  });
+
+  it("changes the settings, keeping the content, in one undoable step", () => {
+    const s = session("A1-%inmargin(+lnote+s)-B1", 2);
+    expect(s.setMarginNoteParameters({ position: "end", scale: 80, sep: 15 })).toBe(true);
+    expect(s.state.mdc).toBe("A1-%inmargin[pos=end,scale=80,sep=15](+lnote+s)-B1");
+    expect(s.state.caret).toBe(2);
+    s.undo();
+    expect(s.state.mdc).toBe("A1-%inmargin(+lnote+s)-B1");
+  });
+
+  it("finds the note after the cursor, or in the selection", () => {
+    const after = session("A1-%inmargin(+lnote+s)-B1", 1);
+    expect(after.setMarginNoteParameters({ position: "start", scale: 70, sep: 10 })).toBe(true);
+    expect(after.state.mdc).toBe("A1-%inmargin[scale=70](+lnote+s)-B1");
+    const selected = session("A1-%inmargin(+lnote+s)-B1", 0);
+    selected.moveCaret(3, true);
+    expect(selected.setMarginNoteParameters({ position: "end", scale: 50, sep: 10 })).toBe(true);
+    expect(selected.state.mdc).toBe("A1-%inmargin[pos=end](+lnote+s)-B1");
+  });
+
+  it("does nothing if the settings don't change, and normalises out-of-range values", () => {
+    const s = session("A1-%inmargin(+lnote+s)-B1", 2);
+    expect(s.setMarginNoteParameters({ position: "start", scale: 50, sep: 10 })).toBe(false);
+    expect(s.setMarginNoteParameters({ position: "start", scale: 0, sep: -3 })).toBe(false);
+    expect(s.state.canUndo).toBe(false);
+  });
+});

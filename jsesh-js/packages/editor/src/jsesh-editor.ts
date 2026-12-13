@@ -45,7 +45,7 @@
 /// which is available as the `session` property: use it to build your own
 /// toolbar.
 
-import type { LineAlignment, StyleChanges } from "@jsesh/core";
+import type { LineAlignment, MarginNoteParameters, StyleChanges } from "@jsesh/core";
 import { resolveGlyphsUrl } from "@jsesh/elements";
 import { loadSignDatabase } from "@jsesh/glyphs";
 import { EDITOR_VIEW_CSS, EditorView } from "./view.js";
@@ -214,6 +214,18 @@ export class JSeshEditorElement extends HTMLElement {
   /// `JUSTIFY`). Returns false if there is no such tab.
   setTabAlignment(alignment: LineAlignment): boolean {
     return this.session.setTabAlignment(alignment);
+  }
+
+  /// The settings of the margin note near the cursor (the first one of the selection, else the
+  /// one before the cursor, else the one after), or `undefined`.
+  marginNoteParameters(): MarginNoteParameters | undefined {
+    return this.session.marginNoteParameters();
+  }
+
+  /// Changes the settings (`position`, `scale`, `sep`) of the margin note near the cursor.
+  /// Returns false if there is no such note, or if nothing changes.
+  setMarginNoteParameters(parameters: MarginNoteParameters): boolean {
+    return this.session.setMarginNoteParameters(parameters);
   }
 
   undo(): void {

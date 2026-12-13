@@ -394,6 +394,59 @@ public class JMDCEditorWorkflow implements MDCCaretChangeListener {
         return true;
     }
 
+    /// The settings of the margin note around the cursor, if the innermost
+    /// block (zone or margin note) around the cursor is a margin note.
+    ///
+    /// @return the settings, or empty if the cursor is not in a margin note.
+    public Optional<MarginNoteParameters> getMarginNoteParametersAtCaret() {
+        return innermostMarginNoteContentScope()
+                .map(scope -> ((MarginNote) ((ZoneContent) scope.resolve(caret.getModel())).getParent()).getMarginNoteParameters());
+    }
+
+    /// Changes the settings of the margin note around the cursor (see
+    /// [#getMarginNoteParametersAtCaret()]). The change can be undone, and the
+    /// cursor stays where it was.
+    ///
+    /// @param parameters the new settings.
+    /// @return false if the cursor is not in a margin note.
+    public boolean setMarginNoteParametersAtCaret(MarginNoteParameters parameters) {
+        Optional<TextScope> found = innermostMarginNoteContentScope();
+        if (found.isEmpty()) {
+            return false;
+        }
+        MDCPosition cursor = caret.getInsertExactPosition();
+        HieroglyphicText text = caret.getModel();
+        TextScope contentScope = found.get();
+        // The note's content is [... noteIndex, 0]: the note sits in the scope above.
+        int[] contentPath = contentScope.getPath();
+        int noteIndex = contentPath[contentPath.length - 2];
+        TextScope noteScope = TextScope.of(Arrays.copyOf(contentPath, contentPath.length - 2));
+        ZoneContent oldContent = (ZoneContent) contentScope.resolve(text);
+        MarginNote newNote = new MarginNote(parameters,
+                new ZoneContent(oldContent.getItemsBetween(0, oldContent.getNumberOfChildren())));
+        EditingScope scope = new EditingScope(hieroglyphicTextModel, noteScope);
+        clearMark();
+        scope.replaceElement(new MDCPosition(noteIndex), new MDCPosition(noteIndex + 1), newNote);
+        // The structure is unchanged: the cursor is still valid.
+        caret.setInsertPosition(cursor);
+        clearSeparator();
+        return true;
+    }
+
+    /// The scope of the content of the innermost block (zone or margin note)
+    /// around the insertion point, if this block is a margin note.
+    private Optional<TextScope> innermostMarginNoteContentScope() {
+        HieroglyphicText text = caret.getModel();
+        TextScope textScope = TextScope.containing(text, caret.getInsertExactPosition());
+        while (!textScope.isRoot()) {
+            if (textScope.resolve(text) instanceof ZoneContent content && content.getParent() instanceof TextBlock) {
+                return content.getParent() instanceof MarginNote ? Optional.of(textScope) : Optional.empty();
+            }
+            textScope = textScope.enclosing(text);
+        }
+        return Optional.empty();
+    }
+
     // ---- cartouches which fill ----
 
     /// Whether the cartouches of the selection (or the cartouche around the

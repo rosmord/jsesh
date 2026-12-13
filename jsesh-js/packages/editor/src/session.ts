@@ -14,12 +14,15 @@
 import {
   Cadrat,
   DEFAULT_DOCUMENT_PREFERENCES,
+  DEFAULT_MARGIN_NOTE_PARAMETERS,
   HieroglyphicText,
+  MarginNote,
   parseMdc,
   Tab,
   toMdc,
   writeMdcDocument,
   type LineAlignment,
+  type MarginNoteParameters,
   type StyleChanges,
   type TopItem,
 } from "@jsesh/core";
@@ -305,6 +308,63 @@ export class EditorSession {
     this._separator = " ";
     this.changed();
     return true;
+  }
+
+  // ---- Margin notes (`%inmargin`)
+  //
+  // The cursor stands between top items: it can't enter the note. The commands work on the margin
+  // note which is the first one in the selection, else the item just before the cursor, else the
+  // one just after it. In JSesh itself, the cursor is inside the note.
+
+  /// The settings of the margin note near the cursor, or `undefined` if there is none.
+  marginNoteParameters(): MarginNoteParameters | undefined {
+    const index = this.marginNoteNearCaret();
+    return index < 0 ? undefined : (this._text.topItems[index] as MarginNote).marginNoteParameters;
+  }
+
+  /// Changes the settings of the margin note near the cursor (see `marginNoteParameters`). The
+  /// change is undone in one step; the cursor and the selection stay. Returns false if there is no
+  /// such note, or if it already has these settings. Values out of range get their default, as in
+  /// JSesh (a scale of 0 or less, a negative `sep`).
+  setMarginNoteParameters(parameters: MarginNoteParameters): boolean {
+    if (this._code !== "") this.acceptSeparator(" ");
+    const index = this.marginNoteNearCaret();
+    if (index < 0) return false;
+    const old = this._text.topItems[index] as MarginNote;
+    const normalised: MarginNoteParameters = {
+      position: parameters.position,
+      scale: parameters.scale > 0 ? parameters.scale : DEFAULT_MARGIN_NOTE_PARAMETERS.scale,
+      sep: parameters.sep >= 0 ? parameters.sep : DEFAULT_MARGIN_NOTE_PARAMETERS.sep,
+    };
+    const current = old.marginNoteParameters;
+    if (
+      current.position === normalised.position &&
+      current.scale === normalised.scale &&
+      current.sep === normalised.sep
+    ) {
+      return false;
+    }
+    this.saveForUndo();
+    const note = old.deepCopy();
+    note.marginNoteParameters = normalised;
+    this._text.removeItems(index, index + 1);
+    this._text.insertItemsAt(index, [note]);
+    this._separator = " ";
+    this.changed();
+    return true;
+  }
+
+  /// The index of the margin note near the cursor, or -1.
+  private marginNoteNearCaret(): number {
+    const items = this._text.topItems;
+    if (this._mark !== null) {
+      for (let i = Math.min(this._caret, this._mark); i < Math.max(this._caret, this._mark); i++) {
+        if (items[i] instanceof MarginNote) return i;
+      }
+    }
+    if (this._caret > 0 && items[this._caret - 1] instanceof MarginNote) return this._caret - 1;
+    if (this._caret < items.length && items[this._caret] instanceof MarginNote) return this._caret;
+    return -1;
   }
 
   undo(): void {

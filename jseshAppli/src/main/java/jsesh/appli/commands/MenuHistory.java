@@ -39,6 +39,7 @@ import jsesh.appli.actions.file.QuickPDFExportAction;
 import jsesh.appli.actions.file.QuickPDFSelectExportFolderAction;
 import jsesh.appli.actions.text.AddEmbeddedSignAction;
 import jsesh.appli.actions.text.EditGroupAction;
+import jsesh.appli.actions.text.EditMarginNoteAction;
 import jsesh.appli.actions.text.EditZoneAction;
 import jsesh.appli.actions.text.InsertMarginNoteAction;
 import jsesh.appli.actions.text.InsertZoneWithOptionsAction;
@@ -181,7 +182,7 @@ public final class MenuHistory {
         m.add(group("legacyLigatures", ActionsID.LIGATURE_ELEMENTS, ActionsID.LIGATURE_GROUP_WITH_GLYPH,
                 ActionsID.LIGATURE_GLYPH_WITH_GROUP));
         m.add(perItem("textZone", InsertZoneWithOptionsAction.ID, InsertMarginNoteAction.ID,
-                EditZoneAction.ID, ActionsID.UNWRAP_ZONE,
+                EditZoneAction.ID, EditMarginNoteAction.ID, ActionsID.UNWRAP_ZONE,
                 ActionsID.SELECT_CURRENT_ZONE, ActionsID.MOVE_TO_PARENT_ZONE));
         m.add(perItem("text", ActionsID.SHADE_ZONE, ActionsID.UNSHADE_ZONE, ActionsID.RED_ZONE, ActionsID.BLACK_ZONE));
         m.add(group("groupShading", EditorShadeAction.getActionNames().toArray(String[]::new)));

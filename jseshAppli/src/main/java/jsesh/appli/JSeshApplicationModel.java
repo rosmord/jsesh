@@ -108,6 +108,7 @@ import jsesh.appli.actions.help.JSeshTutorialsAction;
 import jsesh.appli.actions.help.MenuChangesAction;
 import jsesh.appli.actions.text.AddEmbeddedSignAction;
 import jsesh.appli.actions.text.EditGroupAction;
+import jsesh.appli.actions.text.EditMarginNoteAction;
 import jsesh.appli.actions.text.EditZoneAction;
 import jsesh.appli.actions.text.InsertElementAction;
 import jsesh.appli.actions.text.InsertMarginNoteAction;
@@ -399,6 +400,7 @@ public class JSeshApplicationModel extends DefaultApplicationModel<JSeshView> im
                     InsertRunningAnnotationAction.haplography(a, v));
             map.put(InsertRunningAnnotationAction.LACUNA_ID, InsertRunningAnnotationAction.lacuna(a, v));
             map.put(EditZoneAction.ID, new EditZoneAction(a, v));
+            map.put(EditMarginNoteAction.ID, new EditMarginNoteAction(a, v));
             map.put(ToggleCartoucheFillAction.ID, new ToggleCartoucheFillAction(a, v));
 
             map.remove(DuplicateAction.ID);

@@ -24,6 +24,7 @@ import jhd.applicationframework.app.action.edit.PasteAction;
 
 import jsesh.appli.actions.BundleHelper;
 import jsesh.appli.actions.text.EditGroupAction;
+import jsesh.appli.actions.text.EditMarginNoteAction;
 import jsesh.appli.actions.text.EditZoneAction;
 import jsesh.ui.editor.ActionsID;
 import jsesh.ui.editor.ContextMenuProvider;
@@ -95,6 +96,12 @@ public final class EditorContextMenu implements ContextMenuProvider {
             add(zoneSection, map, ActionsID.SELECT_CURRENT_ZONE);
             add(zoneSection, map, ActionsID.UNWRAP_ZONE);
             sections.add(zoneSection);
+        }
+
+        if (workflow.getMarginNoteParametersAtCaret().isPresent()) {
+            List<JComponent> noteSection = new ArrayList<>();
+            add(noteSection, map, EditMarginNoteAction.ID);
+            sections.add(noteSection);
         }
 
         List<JComponent> clipboard = new ArrayList<>();

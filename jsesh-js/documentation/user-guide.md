@@ -386,6 +386,8 @@ The editor types like JSesh does: you type a **code**, then a **separator** whic
 | `insertTab()` | Insert a dynamic tab (`%tab`) at the cursor. |
 | `moveTabToNextStop()`, `moveTabToPreviousStop()` | Move the tab near the cursor (the first one of the selection, else the one before the cursor, else the one after) to another tab stop. Return `false` if there is no such tab, or if it can't move back. |
 | `setTabAlignment(alignment)` | Set the alignment (`"START"`, `"CENTER"`, `"END"`, `"JUSTIFY"`) of the cell before that tab. Returns `false` if there is no such tab. |
+| `marginNoteParameters()` | The settings (`{ position: "start" \| "end", scale, sep }`) of the margin note (`%inmargin`) near the cursor (the first one of the selection, else the one before the cursor, else the one after), or `undefined`. The cursor can't enter a note: you select it, or put the cursor beside it. |
+| `setMarginNoteParameters(parameters)` | Change the settings of that note. Returns `false` if there is no such note, or if nothing changes. |
 | `undo()`, `redo()` | |
 | `document()` | The text as a JSesh document (the content of a `.gly` file, with header). |
 | `cadratHeight` | Height of a quadrat, in pixels. |
