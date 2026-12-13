@@ -273,6 +273,7 @@ public class JSeshMenuBuilder extends DefaultMenuBuilder<JSeshView> {
                 JMenu flagsMenu = bundle.configure(new JMenu(), "formatMenu.signFlags");
                 addToMenu(flagsMenu, a, v, ActionsID.TOGGLE_SIGN_IS_RED);
                 addToMenu(flagsMenu, a, v, ActionsID.TOGGLE_SIGN_IS_WIDE);
+                addToMenu(flagsMenu, a, v, ActionsID.TOGGLE_DETERMINATIVE_SIGN);
                 addToMenu(flagsMenu, a, v, ActionsID.TOGGLE_IGNORED_SIGN);
                 menu.add(flagsMenu);
                 JMenu grammarMenu = bundle.configure(new JMenu(), "formatMenu.wordAndGrammar");
