@@ -194,7 +194,7 @@ public final class MenuHistory {
         m.add(group("signRotation", EditorSignRotationAction.getActionNames().toArray(String[]::new)));
         m.add(group("signShading", EditorSignShadeAction.getActionNames().toArray(String[]::new)));
         m.add(perItem("sign", ActionsID.TOGGLE_SIGN_IS_RED, ActionsID.TOGGLE_SIGN_IS_WIDE,
-                ActionsID.TOGGLE_IGNORED_SIGN, ActionsID.SIGN_IS_INSIDE_WORD, ActionsID.SIGN_IS_WORD_END,
+                ActionsID.TOGGLE_DETERMINATIVE_SIGN, ActionsID.TOGGLE_IGNORED_SIGN, ActionsID.SIGN_IS_INSIDE_WORD, ActionsID.SIGN_IS_WORD_END,
                 ActionsID.SIGN_IS_SENTENCE_END, ActionsID.TOGGLE_GRAMMAR));
         return List.copyOf(m);
     }

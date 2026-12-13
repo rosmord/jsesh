@@ -2525,6 +2525,12 @@ public class JMDCEditorWorkflow implements MDCCaretChangeListener {
                 Integer.parseInt(code.toString())));
     }
 
+    /// Toggles the determinative flag (`\det`) on the selected signs.
+    public void toggleDeterminativeSign() {
+        applySignLevelModifications(hieroglyph -> hieroglyph.getModifiers().setBoolean("det",
+                !hieroglyph.getModifiers().getBoolean("det")));
+    }
+
     public void toggleWideSign() {
         applySignLevelModifications(hieroglyph -> hieroglyph.getModifiers().setBoolean("l",
                 !hieroglyph.getModifiers().getBoolean("l")));
