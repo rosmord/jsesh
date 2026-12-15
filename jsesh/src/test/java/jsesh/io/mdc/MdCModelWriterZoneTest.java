@@ -42,7 +42,7 @@ public class MdCModelWriterZoneTest {
 
     @Test
     public void zoneIsBuiltFromMdC() throws MDCSyntaxError {
-        HieroglyphicText text = parse("A1-%zone[layout=columns,dir=rl,width=1200,height=400,linegap=20,quadratgap=30,frame](A2-A3!A4)-A5");
+        HieroglyphicText text = parse("A1-%zone[layout=columns,dir=rl,width=1200,height=400,linegap=20,signgap=30,frame](A2-A3!A4)-A5");
         assertEquals(3, text.getNumberOfChildren());
         Zone zone = assertInstanceOf(Zone.class, text.getTopItemAt(1));
         ZoneParameters p = zone.getParameters();
@@ -51,7 +51,7 @@ public class MdCModelWriterZoneTest {
         assertEquals(1200, p.width());
         assertEquals(400, p.height());
         assertEquals(20.0, p.settings().length(LayoutSetting.LINE_GAP));
-        assertEquals(30.0, p.settings().length(LayoutSetting.QUADRAT_GAP));
+        assertEquals(30.0, p.settings().length(LayoutSetting.SIGN_GAP));
         assertTrue(p.frame());
         assertEquals(ZoneParameters.UNSET, p.separator());
         assertEquals(4, zone.getContent().getNumberOfChildren());
@@ -108,11 +108,11 @@ public class MdCModelWriterZoneTest {
     @Test
     public void everySharedSettingIsRead() throws MDCSyntaxError {
         Zone zone = assertInstanceOf(Zone.class, parse(
-                "%zone[columngap=40,columnquadratgap=10,signheight=80,cartouchelinewidth=8,textbaseline=30,"
+                "%zone[columngap=40,cartouchemargin=10,signheight=80,cartouchelinewidth=8,textbaseline=30,"
                         + "honourmaxquadratwidth=no,centresmallsigns=yes,scale=50](A1)").getTopItemAt(0));
         ZoneParameters p = zone.getParameters();
         assertEquals(40.0, p.settings().length(LayoutSetting.COLUMN_GAP));
-        assertEquals(10.0, p.settings().length(LayoutSetting.COLUMN_QUADRAT_GAP));
+        assertEquals(10.0, p.settings().length(LayoutSetting.CARTOUCHE_MARGIN));
         assertEquals(80.0, p.settings().length(LayoutSetting.SIGN_HEIGHT));
         assertEquals(8.0, p.settings().length(LayoutSetting.CARTOUCHE_LINE_WIDTH));
         assertEquals(30.0, p.settings().length(LayoutSetting.TEXT_BASELINE));
@@ -148,7 +148,7 @@ public class MdCModelWriterZoneTest {
             "%zone[width=1200](A1)",
             "%zone[height=300](A1)",
             "%zone[linegap=0](A1)",
-            "%zone[quadratgap=25](A1)",
+            "%zone[signgap=25](A1)",
             "%zone[frame](A1)",
             "%zone[fill=yes](A1)",
             "%zone[layout=columns,fill=yes,frame](A1)-!-A1-A2",
@@ -157,7 +157,7 @@ public class MdCModelWriterZoneTest {
             "%zone[layout=columns,fitsigns=no](n-A1)",
             "%zone[fitsigns=yes](n)",
             "%zone[scale=50](A1-A2)",
-            "%zone[layout=columns,columngap=50,columnquadratgap=10](A1!A2)",
+            "%zone[layout=columns,columngap=50,signgap=10](A1!A2)",
             "%zone[signheight=70,cartouchelinewidth=10,textbaseline=20](<-A1->)",
             "%zone[honourmaxquadratwidth=no,centresmallsigns=yes](A1)",
             "%zone[tabgap=30](A1-%tab-A2)",

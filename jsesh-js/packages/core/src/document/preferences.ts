@@ -94,9 +94,7 @@ const LEGACY_KEYS: Partial<Record<LayoutSettingName, string>> = {
   signheight: "JSesh_standard_sign_height",
   linegap: "JSesh_line_skip",
   columngap: "JSesh_column_skip",
-  quadratgap: "JSesh_small_skip",
-  // The old line skip was also the space between the quadrats of a column.
-  columnquadratgap: "JSesh_line_skip",
+  signgap: "JSesh_small_skip",
   cartouchelinewidth: "JSesh_cartouche_line_width",
   textbaseline: "JSesh_alphabetic_text_baseline",
   fitsigns: "JSesh_fit_lone_signs",
@@ -141,9 +139,6 @@ export function documentPreferencesFromMap(map: Record<string, string>): Documen
     // The settings which are more recent than the old format have no old property.
     const legacyKey = LEGACY_KEYS[s.name];
     if (value === undefined && legacy && legacyKey !== undefined) value = readLegacy(s.name, map[legacyKey], unit);
-    // The space between the signs of a quadrat used to be the quadrat gap: a document which
-    // doesn't set it keeps its look (the quadrat gap comes first, so it is already read).
-    if (value === undefined && s.name === "innerquadratgap") value = settings["quadratgap"];
     settings[s.name] = value ?? DOCUMENT_DEFAULT_SETTINGS[s.name];
   }
   const shading = map[SHADING];
@@ -195,8 +190,6 @@ export function documentPreferencesToMap(preferences: DocumentPreferences): Reco
 
 function putLegacyKeys(p: DocumentPreferences, result: Record<string, string>): void {
   for (const s of LAYOUT_SETTINGS) {
-    // The old format has a single line skip, the line gap's.
-    if (s.name === "columnquadratgap") continue;
     const legacyKey = LEGACY_KEYS[s.name];
     if (legacyKey === undefined) continue; // More recent than the old format.
     const value = p.settings[s.name];

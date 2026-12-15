@@ -485,8 +485,8 @@ A zone holds anything a text holds, including line breaks and other zones. Zones
 | `width` | length | fixed width; for a zone in lines, also the width at which lines wrap |
 | `height` | length | fixed height |
 | `linegap` | length | space between two lines of text (two columns, in a zone in columns) |
-| `quadratgap` | length | space between two successive quadrats of a line (or of a column) |
-| `innerquadratgap` | length | space between the signs of a quadrat, and between its lines |
+| `signgap` | length | space between signs: between the signs of a quadrat and its lines, and between two successive quadrats of a line or of a column |
+| `cartouchemargin` | length | space between an enclosure (cartouche, serekh, hwt...) and its content; also between the frame of the zone and its content |
 | `separator` | length | thickness of the rules between lines or columns; no rule if unset |
 | `quadratwidth` | length | maximum width of quadrats |
 | `quadratheight` | length | maximum height of quadrats |

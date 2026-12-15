@@ -81,7 +81,7 @@ final class ParserCases {
         "%zone[layout=columns,dir=rl](%inmargin(A1)-A1-%inmargin[pos=end](A1))",
         "%zone(A1)",
         "%zone[id=1](A1)",
-        "%zone[layout=columns,dir=rl,width=200,height=300,linegap=10,quadratgap=20,separator=5,quadratwidth=150,quadratheight=120,frame](A1-B1)",
+        "%zone[layout=columns,dir=rl,width=200,height=300,linegap=10,signgap=20,separator=5,quadratwidth=150,quadratheight=120,frame](A1-B1)",
         "$r-A1-%zone(A2-!-A3)-A4",
         "A1-%zone[layout=columns,separator=4](A1-A2-!-B1-!-C1)-C1",
         "%zone[frame](%zone[dir=rl](A1-B1)-!-G17)",
@@ -349,8 +349,8 @@ final class ParserCases {
         "%zone[layout=columns,fitsigns=no](n-A1-n:t)",
         "%zone[layout=columns,fitsigns=no](n-%zone[fitsigns=yes](n)-%zone(n))",
         // Shared layout settings, named by role, and the scale of a zone.
-        "%zone[layout=columns,columngap=100,columnquadratgap=50](A1-A1-!-A1-B1)",
-        "%zone[linegap=100,quadratgap=30](A1-A1-!-A1-B1)",
+        "%zone[layout=columns,columngap=100,signgap=50](A1-A1-!-A1-B1)",
+        "%zone[linegap=100,signgap=30](A1-A1-!-A1-B1)",
         "%zone[signheight=50,cartouchelinewidth=20,textbaseline=50](<-A1-ra->-+lab+s)",
         "%zone[honourmaxquadratwidth=no,centresmallsigns=yes](A1*A1*A1*A1:t-t)",
         // Quadrats which are too wide and/or too high (see also the layout variants of the export).

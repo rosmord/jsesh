@@ -605,8 +605,7 @@ public class Layout {
 					sub.getPosition().x = (cross - sub.getWidth()) / 2;
 				}
 			}
-			double length = packer(horizontal ? KerningAxis.HORIZONTAL : KerningAxis.VERTICAL,
-					quadratSkip()).pack(currentView);
+			double length = packer(horizontal ? KerningAxis.HORIZONTAL : KerningAxis.VERTICAL).pack(currentView);
 			currentView.setWidth(horizontal ? length : cross);
 			currentView.setHeight(horizontal ? cross : length);
 		}
@@ -771,7 +770,7 @@ public class Layout {
 			double cross = horizontal ? currentView.getHeight() : currentView.getWidth();
 			// The same margin as between the cartouche body and its content.
 			double skip = c.getType() == CartoucheType.HWT
-					? geometry.hwtSmallMargin() + geometry.cartoucheLineWidth()
+					? geometry.cartoucheMargin() + geometry.cartoucheLineWidth()
 					: geometry.cartoucheMargin() + geometry.cartoucheLineWidth() / 2.0;
 			// An explicit space at the start or the end is room the user asked for. In a hwt, the
 			// space of a stack such as `t:.` is only there to lift the sign: it does not count.
@@ -985,7 +984,7 @@ public class Layout {
 
 			// Compute the correct box dimensions
 			double w = currentView.getSumOfSubViewsWidths();
-			w += (currentView.getNumberOfSubviews() - 1) * jseshStyle.geometry().innerQuadratSkip();
+			w += (currentView.getNumberOfSubviews() - 1) * jseshStyle.geometry().smallSkip();
 
 			currentView.setHeight(h);
 			currentView.setWidth(w);
@@ -1004,8 +1003,7 @@ public class Layout {
 					subView.getPosition().y = KerningPacker.kerningOf(subView).isPresent() ? h / 2
 							: h - subView.getHeight();
 				}
-				currentView.setWidth(packer(KerningAxis.HORIZONTAL,
-						jseshStyle.geometry().innerQuadratSkip()).pack(currentView));
+				currentView.setWidth(packer(KerningAxis.HORIZONTAL).pack(currentView));
 			}
 		}
 
@@ -1558,7 +1556,7 @@ public class Layout {
 		}
 
 		/// The minimal space between a tab cell and the next tab stop, in a
-		/// zone: its `tabgap`, or else the space between two quadrats.
+		/// zone: its `tabgap`, or else the space between signs.
 		///
 		/// @param p the settings of the zone.
 		/// @param parentStyle the style of the enclosing zone or text (which
@@ -1568,8 +1566,7 @@ public class Layout {
 			if (p.tabGap() != ZoneParameters.UNSET) {
 				return p.tabGap() * zoneLengthUnit(parentStyle);
 			}
-			return currentTextOrientation.isHorizontal() ? zoneStyle.geometry().smallSkip()
-					: zoneStyle.geometry().columnQuadratSkip();
+			return zoneStyle.geometry().smallSkip();
 		}
 
 		private Kerner kerner() {
@@ -1582,16 +1579,10 @@ public class Layout {
 		}
 
 		/// @param axis the axis of the kerning.
-		/// @param skip the space between the elements which are not kerned: the
-		///        quadrat gap between quadrats, the inner quadrat gap between the
-		///        signs of a quadrat.
-		private KerningPacker packer(KerningAxis axis, double skip) {
-			return new KerningPacker(kerner(), axis, skip);
-		}
-
-		/// @return the space between two quadrats.
-		private double quadratSkip() {
-			return renderContext.jseshStyle().geometry().smallSkip();
+		/// @return a packer which leaves the space between signs between the
+		///         elements which are not kerned.
+		private KerningPacker packer(KerningAxis axis) {
+			return new KerningPacker(kerner(), axis, renderContext.jseshStyle().geometry().smallSkip());
 		}
 
 		// Weird code, which supposes that the reference font has a scale of 18.0 for A1

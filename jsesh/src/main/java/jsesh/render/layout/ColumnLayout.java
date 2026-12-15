@@ -152,7 +152,7 @@ public class ColumnLayout extends TopItemLayout {
 		zone.addRun(views, run.layoutOffsets(mirrored));
 		marginNote.anchor(views.get(0));
 		if (height != 0) {
-			zone.moveCurrentPoint(0, height + jseshStyle.geometry().columnQuadratSkip());
+			zone.moveCurrentPoint(0, height + jseshStyle.geometry().smallSkip());
 		}
 	}
 
@@ -500,7 +500,7 @@ public class ColumnLayout extends TopItemLayout {
 			// A view which fills has no height yet (a running annotation), but takes its gap.
 			if (subView.getHeight() != 0 || subView.isFilling()) {
 				zone.moveCurrentPoint(0, subView.getHeight()
-						+ jseshStyle.geometry().columnQuadratSkip());
+						+ jseshStyle.geometry().smallSkip());
 			}
 		}
 	}

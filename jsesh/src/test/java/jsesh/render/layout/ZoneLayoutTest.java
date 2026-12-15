@@ -279,8 +279,8 @@ public class ZoneLayoutTest {
     @Test
     public void theGapsAreNamedByRole() throws MDCSyntaxError {
         double unit = STYLE.geometry().unit() / 100.0;
-        // In columns: columngap between columns, columnquadratgap between quadrats.
-        MDCView columns = content(layout("%zone[layout=columns,columngap=100,columnquadratgap=50](A1-A1!A1)").getSubView(0));
+        // In columns: columngap between columns, signgap between quadrats.
+        MDCView columns = content(layout("%zone[layout=columns,columngap=100,signgap=50](A1-A1!A1)").getSubView(0));
         List<Double> xs = columns(columns);
         assertEquals(2, xs.size());
         MDCView first = columns.getSubView(0);

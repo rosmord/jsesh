@@ -437,10 +437,9 @@ class Layout {
     return new Kerner(this.hieroglyphsDrawer, this.computeScale(), quadratDirection(this.style.options), spaces);
   }
 
-  /// @param skip the space between the elements which are not kerned: the quadrat gap
-  /// between quadrats (the default), the inner quadrat gap between the signs of a quadrat.
-  packer(axis: KerningAxis, skip: number = this.style.geometry.smallSkip): KerningPacker {
-    return new KerningPacker(this.kerner(), axis, skip);
+  /// A packer which leaves the space between signs between the elements which are not kerned.
+  packer(axis: KerningAxis): KerningPacker {
+    return new KerningPacker(this.kerner(), axis, this.style.geometry.smallSkip);
   }
 }
 
@@ -673,7 +672,7 @@ class LayoutAux extends ModelElementAdapter {
     const cross = horizontal ? v.height : v.width;
     const hwt = c.type === "HWT";
     // The same margin as between the cartouche body and its content.
-    const skip = hwt ? g.hwtSmallMargin + g.cartoucheLineWidth : g.cartoucheMargin + g.cartoucheLineWidth / 2;
+    const skip = hwt ? g.cartoucheMargin + g.cartoucheLineWidth : g.cartoucheMargin + g.cartoucheLineWidth / 2;
     // An explicit space at the start or the end is room the user asked for. In a hwt, the space of
     // a stack such as `t:.` is only there to lift the sign: it does not count.
     const kerner = this.l.kerner(hwt ? "STANDALONE" : "ALL");
@@ -768,7 +767,7 @@ class LayoutAux extends ModelElementAdapter {
       }
       new ViewVerticalEnlarger().enlarge(subView, h);
     }
-    const w = v.sumOfSubViewsWidths + ((v.numberOfSubviews - 1) * style.geometry.innerQuadratSkip);
+    const w = v.sumOfSubViewsWidths + ((v.numberOfSubviews - 1) * style.geometry.smallSkip);
     v.height = h;
     v.width = w;
     // The positions are set by the quadrat.
@@ -779,7 +778,7 @@ class LayoutAux extends ModelElementAdapter {
       for (const subView of v.subviews) {
         subView.position.y = kerningOf(subView) !== undefined ? h / 2 : (h - subView.height);
       }
-      v.width = this.l.packer("HORIZONTAL", style.geometry.innerQuadratSkip).pack(v);
+      v.width = this.l.packer("HORIZONTAL").pack(v);
     }
   }
 
@@ -1212,13 +1211,13 @@ class LayoutAux extends ModelElementAdapter {
   }
 
   /// The minimal space between a tab cell and the next tab stop, in a zone: its `tabgap`, or
-  /// else the space between two quadrats.
+  /// else the space between signs.
   ///
   /// `parentStyle` is the style of the enclosing zone or text (which gives the unit of the zone's
   /// lengths), `zoneStyle` the style of the content of the zone.
   private tabGap(p: ZoneParameters, parentStyle: JSeshStyle, zoneStyle: JSeshStyle): number {
     if (p.tabGap !== ZONE_UNSET) return p.tabGap * zoneLengthUnit(parentStyle);
-    return this.l.orientation === "HORIZONTAL" ? zoneStyle.geometry.smallSkip : zoneStyle.geometry.columnQuadratSkip;
+    return zoneStyle.geometry.smallSkip;
   }
 
   /// Lays out the top items of a text or of a zone (the subviews of the
@@ -1391,7 +1390,7 @@ class QuadratLayout {
     } else {
       // Height: the sum of the hboxes' heights, and the spaces between them.
       let h = currentView.sumOfSubViewsHeights;
-      h += ((currentView.numberOfSubviews - 1) * g.innerQuadratSkip);
+      h += ((currentView.numberOfSubviews - 1) * g.smallSkip);
       if (uniform) uniformScale = this.uniformScale(currentView.maximalWidthOfSubView, h, honourMaxHeight, maxWidth);
       // In lines, a quadrat which is not high enough gets some space (if it's
       // too high, it will be scaled).
@@ -1520,7 +1519,7 @@ class QuadratLayout {
   }
 
   private packer(axis: KerningAxis): KerningPacker {
-    return new KerningPacker(this.kerner, axis, this.style.geometry.innerQuadratSkip);
+    return new KerningPacker(this.kerner, axis, this.style.geometry.smallSkip);
   }
 
   private fitLoneSignsToColumnWidth(c: Cadrat, width: number): void {
@@ -3033,7 +3032,7 @@ class ColumnLayout extends ModelElementAdapter implements TopItemLayout {
     }
     this.zone.addRun(views, run.layoutOffsets(mirrored));
     this.marginNote.anchor(views[0]);
-    if (height !== 0) this.zone.moveCurrentPoint(0, height + this.style.geometry.columnQuadratSkip);
+    if (height !== 0) this.zone.moveCurrentPoint(0, height + this.style.geometry.smallSkip);
   }
 
   endLayout(): void {
@@ -3215,7 +3214,7 @@ class ColumnLayout extends ModelElementAdapter implements TopItemLayout {
     if (!advance) return;
     // A view which fills has no height yet (a running annotation), but takes its gap.
     if (this.subView.height !== 0 || this.subView.isFilling) {
-      this.zone.moveCurrentPoint(0, this.subView.height + this.style.geometry.columnQuadratSkip);
+      this.zone.moveCurrentPoint(0, this.subView.height + this.style.geometry.smallSkip);
     }
   }
 }

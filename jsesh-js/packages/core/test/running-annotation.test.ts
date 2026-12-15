@@ -28,7 +28,7 @@ import { glyphDataAvailable, nodeGlyphProvider, ReplayMeasurer } from "./layout-
 const EPSILON = 1e-2;
 const QUADRAT = DEFAULT_STYLE.geometry.maxCadratHeight;
 const GAP = DEFAULT_STYLE.geometry.smallSkip;
-const COLUMN_GAP = DEFAULT_STYLE.geometry.columnQuadratSkip;
+const COLUMN_GAP = DEFAULT_STYLE.geometry.smallSkip;
 /// The width of a zone of `width=1000`.
 const TEN = 10 * QUADRAT;
 

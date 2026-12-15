@@ -29,9 +29,9 @@ import jsesh.model.constants.TextOrientation;
 ///
 /// - `linegap`: between two lines;
 /// - `columngap`: between two columns;
-/// - `quadratgap`: between two quadrats of a line;
-/// - `innerquadratgap`: between the signs of a quadrat (and between its lines);
-/// - `columnquadratgap`: between two quadrats of a column.
+/// - `signgap`: between signs, whether they are in the same quadrat or not
+///   (between the signs of a quadrat, between its lines, between two quadrats
+///   of a line or of a column).
 ///
 /// See [TextLayoutSettings] for a set of values.
 public enum LayoutSetting {
@@ -50,19 +50,16 @@ public enum LayoutSetting {
     LINE_GAP("linegap", Kind.LENGTH, Kind.percentOfDefaultUnit(6)),
     /// The space between two columns.
     COLUMN_GAP("columngap", Kind.LENGTH, Kind.percentOfDefaultUnit(8)),
-    /// The space between two quadrats of a line.
-    QUADRAT_GAP("quadratgap", Kind.LENGTH, Kind.percentOfDefaultUnit(2)),
-    /// The space between the signs of a quadrat, and between its lines (as in
-    /// `a*b` and `a:b`).
-    ///
-    /// A document which sets [#QUADRAT_GAP] but not this one, as those written
-    /// before it existed, uses the quadrat gap here too (see
-    /// [jsesh.io.document.DocumentHeaderCodec]).
-    INNER_QUADRAT_GAP("innerquadratgap", Kind.LENGTH, Kind.percentOfDefaultUnit(2)),
-    /// The space between two quadrats of a column.
-    COLUMN_QUADRAT_GAP("columnquadratgap", Kind.LENGTH, Kind.percentOfDefaultUnit(2)),
+    /// The space between signs: between the signs of a quadrat and its lines
+    /// (as in `a*b` and `a:b`), and between two quadrats of a line or of a
+    /// column.
+    SIGN_GAP("signgap", Kind.LENGTH, Kind.percentOfDefaultUnit(2)),
     /// The thickness of the line of cartouches (and of the frame of zones).
     CARTOUCHE_LINE_WIDTH("cartouchelinewidth", Kind.LENGTH, Kind.percentOfDefaultUnit(1)),
+    /// The space between an enclosure (cartouche, serekh, hwt, fortified
+    /// enclosure...) and its content, on all sides; also the space between the
+    /// frame of a zone and its content.
+    CARTOUCHE_MARGIN("cartouchemargin", Kind.LENGTH, Kind.percentOfDefaultUnit(2)),
     /// The height of the baseline of alphabetic text above the bottom of the
     /// quadrats.
     TEXT_BASELINE("textbaseline", Kind.LENGTH, Kind.percentOfDefaultUnit(4)),

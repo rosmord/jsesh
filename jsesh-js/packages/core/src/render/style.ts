@@ -34,24 +34,23 @@ export interface GeometrySpecification {
   tabUnitWidth: number;
   cartoucheLineWidth: number;
   cartoucheLoopLength: number;
-  /// Margin between a cartouche and its content.
+  /// Margin between an enclosure (cartouche, serekh, hwt, fortified enclosure...)
+  /// and its content, on all sides (the loop of a cartouche aside). Also the
+  /// space between the frame of a zone and its content.
   cartoucheMargin: number;
   /// Depth and length of the bastions of fortified enclosures.
   bastionDepth: number;
   bastionLength: number;
-  /// Margin between a hwt and its content.
-  hwtSmallMargin: number;
   hwtSquareSize: number;
   serekhDoorSize: number;
   leftMargin: number;
   topMargin: number;
   maxCadratHeight: number;
   maxCadratWidth: number;
-  /// A small space: between two quadrats of a line, and in various places (the
-  /// space between the signs of a quadrat is `innerQuadratSkip`).
+  /// The space between signs: between the signs of a quadrat (and its lines),
+  /// between two quadrats of a line or of a column, and in various places
+  /// (philology brackets, superscripts...).
   smallSkip: number;
-  /// The space between the signs of a quadrat (and between its lines).
-  innerQuadratSkip: number;
   /// Signs higher than this ratio of A1 are "large".
   largeSignSizeRatio: number;
   /// Signs smaller than this ratio of A1 are "small".
@@ -73,8 +72,6 @@ export interface GeometrySpecification {
   /// layout units. 0 (or less) means none: they are aligned on the longest column. Columns are
   /// never cut. When a page with a height is defined, its usable height is used instead.
   columnHeight: number;
-  /// The space between two quadrats of a column (that of a line is `smallSkip`).
-  columnQuadratSkip: number;
   /// The unit of the document, in points: the lengths of the document
   /// preferences and of zones are percents of it.
   unit: number;
@@ -182,7 +179,6 @@ export const DEFAULT_GEOMETRY: Readonly<GeometrySpecification> = Object.freeze<G
   cartoucheMargin: 2,
   bastionDepth: 3,
   bastionLength: 4,
-  hwtSmallMargin: 3,
   hwtSquareSize: 6,
   serekhDoorSize: 20,
   leftMargin: 6,
@@ -190,7 +186,6 @@ export const DEFAULT_GEOMETRY: Readonly<GeometrySpecification> = Object.freeze<G
   maxCadratHeight: 18,
   maxCadratWidth: 22,
   smallSkip: 2,
-  innerQuadratSkip: 2,
   largeSignSizeRatio: 0.8,
   smallSignSizeRatio: 0.4,
   smallBodyScaleLimit: 12,
@@ -200,7 +195,6 @@ export const DEFAULT_GEOMETRY: Readonly<GeometrySpecification> = Object.freeze<G
   smallTextSize: 7.2,
   wrapWidth: 0,
   columnHeight: 0,
-  columnQuadratSkip: 2,
   unit: 18,
   page: NO_PAGE,
 });
@@ -416,10 +410,9 @@ export function layoutSettingsChanges(settings: TextLayoutSettings, unit: number
     [settings.signheight, "standardSignHeight"],
     [settings.linegap, "lineSkip"],
     [settings.columngap, "columnSkip"],
-    [settings.quadratgap, "smallSkip"],
-    [settings.innerquadratgap, "innerQuadratSkip"],
-    [settings.columnquadratgap, "columnQuadratSkip"],
+    [settings.signgap, "smallSkip"],
     [settings.cartouchelinewidth, "cartoucheLineWidth"],
+    [settings.cartouchemargin, "cartoucheMargin"],
     [settings.textbaseline, "alphabeticTextBaseline"],
     [settings.underlinegap, "underlineGap"],
     [settings.smalltextsize, "smallTextSize"],
@@ -481,24 +474,24 @@ export function computeCartouchePartLength(style: JSeshStyle, type: CartoucheTyp
     case "SEREKH":
       switch (part) {
         case 1:
-          return g.hwtSmallMargin + g.cartoucheLineWidth;
+          return g.cartoucheMargin + g.cartoucheLineWidth;
         case 2:
-          return (g.hwtSmallMargin + g.cartoucheLineWidth) + g.serekhDoorSize;
+          return (g.cartoucheMargin + g.cartoucheLineWidth) + g.serekhDoorSize;
         default:
           return 0;
       }
     case "HWT":
       switch (part) {
         case 1:
-          return g.hwtSmallMargin + g.cartoucheLineWidth;
+          return g.cartoucheMargin + g.cartoucheLineWidth;
         case 2:
         case 3:
-          return (g.hwtSmallMargin + g.cartoucheLineWidth) + g.hwtSquareSize;
+          return (g.cartoucheMargin + g.cartoucheLineWidth) + g.hwtSquareSize;
         default:
           return 0;
       }
     case "CASTLE":
-      return part !== 0 ? ((g.hwtSmallMargin + g.bastionDepth) + g.cartoucheLineWidth) : 0;
+      return part !== 0 ? ((g.cartoucheMargin + g.bastionDepth) + g.cartoucheLineWidth) : 0;
   }
 }
 

@@ -39,8 +39,10 @@ import jsesh.render.style.PageTextPosition;
 /// A header without `JSesh_unit` is an old one, with every length in points
 /// (`JSesh_line_skip`, `JSesh_max_quadrantHeight`...). It is converted
 /// without loss: its maximal quadrat height becomes the unit, and the other
-/// lengths are divided by it. Its line skip, which was also the space between
-/// the quadrats of a column, gives both `linegap` and `columnquadratgap`.
+/// lengths are divided by it. Its small skip gives `signgap`. (Its line skip
+/// was also the space between the quadrats of a column; it now gives only
+/// `linegap`, and quadrats of a column are separated by `signgap`, as those
+/// of a line.)
 ///
 /// While [#WRITE_LEGACY_KEYS] is true, the old properties are written too, so
 /// that older versions of JSesh can still read the layout of a new file. A
@@ -72,8 +74,7 @@ public final class DocumentHeaderCodec {
         LEGACY_KEYS.put(LayoutSetting.SIGN_HEIGHT, JSeshInfoConstants.JSESH_STANDARD_SIGN_HEIGHT);
         LEGACY_KEYS.put(LayoutSetting.LINE_GAP, JSeshInfoConstants.JSESH_LINE_SKIP);
         LEGACY_KEYS.put(LayoutSetting.COLUMN_GAP, JSeshInfoConstants.JSESH_COLUMN_SKIP);
-        LEGACY_KEYS.put(LayoutSetting.QUADRAT_GAP, JSeshInfoConstants.JSESH_SMALL_SKIP);
-        LEGACY_KEYS.put(LayoutSetting.COLUMN_QUADRAT_GAP, JSeshInfoConstants.JSESH_LINE_SKIP);
+        LEGACY_KEYS.put(LayoutSetting.SIGN_GAP, JSeshInfoConstants.JSESH_SMALL_SKIP);
         LEGACY_KEYS.put(LayoutSetting.CARTOUCHE_LINE_WIDTH, JSeshInfoConstants.JSESH_CARTOUCHE_LINE_WIDTH);
         LEGACY_KEYS.put(LayoutSetting.TEXT_BASELINE, JSeshInfoConstants.JSESH_ALPHABETIC_TEXT_BASELINE);
         LEGACY_KEYS.put(LayoutSetting.FIT_SIGNS, JSeshInfoConstants.JSESH_FIT_LONE_SIGNS);
@@ -107,12 +108,6 @@ public final class DocumentHeaderCodec {
             // Settings introduced after the legacy format have no legacy key.
             if (value == null && legacy && LEGACY_KEYS.containsKey(setting)) {
                 value = readLegacy(setting, map.get(LEGACY_KEYS.get(setting)), unit);
-            }
-            // The space between the signs of a quadrat used to be the quadrat
-            // gap: a document which doesn't set it keeps its look. (The quadrat
-            // gap comes first in the enum, so it is already read.)
-            if (value == null && setting == LayoutSetting.INNER_QUADRAT_GAP) {
-                value = settings.get(LayoutSetting.QUADRAT_GAP);
             }
             settings = settings.with(setting, value);
         }
@@ -186,9 +181,6 @@ public final class DocumentHeaderCodec {
             String key = LEGACY_KEYS.get(setting);
             if (key == null) {
                 continue; // A setting which is more recent than the old format.
-            }
-            if (setting == LayoutSetting.COLUMN_QUADRAT_GAP) {
-                continue; // The old format has a single line skip, the line gap's.
             }
             Object value = p.settings().get(setting);
             String text = switch (setting.kind()) {

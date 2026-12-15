@@ -2360,3 +2360,14 @@ Start of the TypeScript port (`jsesh-js/`, npm workspaces, Vite + Vitest). Goal:
 
 - The kerning of cartouche loops now also applies to circular enclosures (`<g1-...-g2>`), with the same `[kern=no]` option, in Java and in the JS port. `CartoucheLoops.curve` (and `cartoucheLoopCurve`) takes the cartouche type: the double line of a second part only exists for regular cartouches.
 - `CircularEnclosureDrawer` now draws and places its bastions on that shared curve. Side effect, on purpose: in **columns**, the loops of an enclosure used `cartoucheLineWidth/3` as control offset (a flatter curve than in lines) and the bottom chord was `dy` higher than the loop's. Both are now as in lines, so the layout obstacle is exactly the drawn curve. Enclosures in columns therefore look slightly different.
+
+## Fewer spacing settings: `signgap` and `cartouchemargin` (2026-12-15)
+
+- Too many gaps to choose from in the zone and document dialogs, and the cartouche margin was missing. Merged (the user's decision; only compatibility with 8.x files is guaranteed):
+  - `quadratgap`, `innerquadratgap`, `columnquadratgap` → **`signgap`** (`LayoutSetting.SIGN_GAP`, `GeometrySpecification.smallSkip`): between the signs of a quadrat, its lines, and the quadrats of a line or of a column. `innerQuadratSkip` and `columnQuadratSkip` are gone (the first one was only a month old, see 2026-11-14).
+  - `GeometrySpecification.hwtSmallMargin` → `cartoucheMargin`, now a layout setting, **`cartouchemargin`** (`LayoutSetting.CARTOUCHE_MARGIN`, default 2 pt as before). It also gives the padding of zone frames (`Layout.zoneFramePadding`).
+- Defaults unchanged (all 2 pt), so the default rendering doesn't move. Two side effects:
+  - **8.x documents in columns**: their quadrats were separated by the line skip (6 pt by default), which `DocumentHeaderCodec` copied into `columnquadratgap`. They now use the small skip: columns are tighter. Accepted.
+  - The kerning of quadrats in columns already used `smallSkip` while the plain layout used `columnQuadratSkip`: the inconsistency disappears.
+- No alias for the 9.x keys (`quadratgap`...): they are now unknown, hence ignored. The templates of `jsesh-templates` were updated.
+- `Layout.packer` lost its `skip` parameter; `tabGap` no longer depends on the orientation.

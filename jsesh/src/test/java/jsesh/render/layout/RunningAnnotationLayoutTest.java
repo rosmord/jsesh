@@ -36,7 +36,7 @@ public class RunningAnnotationLayoutTest {
     private static final JSeshStyle STYLE = JSeshStyle.DEFAULT;
     private static final double QUADRAT = STYLE.geometry().maxCadratHeight();
     private static final double GAP = STYLE.geometry().smallSkip();
-    private static final double COLUMN_GAP = STYLE.geometry().columnQuadratSkip();
+    private static final double COLUMN_GAP = STYLE.geometry().smallSkip();
     /// The width of a zone of `width=1000`.
     private static final double TEN = 10 * QUADRAT;
 
