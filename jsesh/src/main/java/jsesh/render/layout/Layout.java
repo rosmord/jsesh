@@ -17,8 +17,8 @@ import java.util.Optional;
 import java.util.function.Function;
 
 import jsesh.render.style.CartoucheSizeHelper;
-import jsesh.render.elements.cartouche.CartoucheLoops;
-import jsesh.render.elements.cartouche.HwtSquares;
+import jsesh.render.elements.cartouche.CartoucheLoopHelper;
+import jsesh.render.elements.cartouche.HwtSquareHelper;
 import jsesh.render.style.GeometrySpecification;
 import jsesh.render.style.JSeshStyle;
 import jsesh.glyphs.shape.HorizontalGravity;
@@ -723,7 +723,7 @@ public class Layout {
 		private static boolean hasKernableEnds(Cartouche c) {
 			return switch (c.getType()) {
 				case CARTOUCHE, CIRCULAR_ENCLOSURE -> true;
-				case HWT -> HwtSquares.hasSquare(c.getStartPart()) || HwtSquares.hasSquare(c.getEndPart());
+				case HWT -> HwtSquareHelper.hasSquare(c.getStartPart()) || HwtSquareHelper.hasSquare(c.getEndPart());
 				default -> false;
 			};
 		}
@@ -741,12 +741,12 @@ public class Layout {
 				return null;
 			}
 			if (c.getType() == CartoucheType.HWT) {
-				return HwtSquares.hasSquare(part)
-						? HwtSquares.obstacle(jseshStyle, c.getHwtSquarePercent(), part, lowSide, horizontal, length, cross)
+				return HwtSquareHelper.hasSquare(part)
+						? HwtSquareHelper.obstacle(jseshStyle, c.getHwtSquarePercent(), part, lowSide, horizontal, length, cross)
 						: null;
 			}
-			CubicCurve2D loop = CartoucheLoops.curve(jseshStyle, c.getType(), part, lowSide, horizontal, length, cross);
-			return CartoucheLoops.outside(loop, lowSide, horizontal);
+			CubicCurve2D loop = CartoucheLoopHelper.curve(jseshStyle, c.getType(), part, lowSide, horizontal, length, cross);
+			return CartoucheLoopHelper.outside(loop, lowSide, horizontal);
 		}
 
 		/// Lets the content of a cartouche slip into its ends.

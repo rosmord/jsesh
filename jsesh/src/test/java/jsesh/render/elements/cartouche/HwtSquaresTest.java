@@ -111,7 +111,7 @@ public class HwtSquaresTest {
                     BufferedImage endImage = draw(none, part, direction, orientation, width, height);
                     for (boolean lowSide : new boolean[] { true, false }) {
                         BufferedImage image = lowSide ? startImage : endImage;
-                        Rectangle2D square = HwtSquares.square(STYLE, 0, part, lowSide, horizontal,
+                        Rectangle2D square = HwtSquareHelper.square(STYLE, 0, part, lowSide, horizontal,
                                 LENGTH, CROSS);
                         double[] corner = farCorner(square, lowSide, horizontal, rtl, width);
                         String what = orientation + " " + direction + " " + part + " low=" + lowSide;
@@ -130,23 +130,23 @@ public class HwtSquaresTest {
 
     @Test
     void partsWithoutSquareHaveNone() {
-        assertFalse(HwtSquares.hasSquare(CartouchePart.NONE));
-        assertFalse(HwtSquares.hasSquare(CartouchePart.FIRST));
-        assertTrue(HwtSquares.hasSquare(CartouchePart.SECOND));
-        assertTrue(HwtSquares.hasSquare(CartouchePart.THIRD));
+        assertFalse(HwtSquareHelper.hasSquare(CartouchePart.NONE));
+        assertFalse(HwtSquareHelper.hasSquare(CartouchePart.FIRST));
+        assertTrue(HwtSquareHelper.hasSquare(CartouchePart.SECOND));
+        assertTrue(HwtSquareHelper.hasSquare(CartouchePart.THIRD));
     }
 
     @Test
     void squaresAreInTheCornersOfTheirEnds() {
-        Rectangle2D bottomStart = HwtSquares.square(STYLE, 0, CartouchePart.SECOND, true, true, LENGTH, CROSS);
+        Rectangle2D bottomStart = HwtSquareHelper.square(STYLE, 0, CartouchePart.SECOND, true, true, LENGTH, CROSS);
         assertEquals(new Rectangle2D.Double(0, CROSS - SIZE, SIZE, SIZE), bottomStart);
-        Rectangle2D topEnd = HwtSquares.square(STYLE, 0, CartouchePart.THIRD, false, true, LENGTH, CROSS);
+        Rectangle2D topEnd = HwtSquareHelper.square(STYLE, 0, CartouchePart.THIRD, false, true, LENGTH, CROSS);
         assertEquals(new Rectangle2D.Double(LENGTH - SIZE, 0, SIZE, SIZE), topEnd);
     }
 
     @Test
     void obstacleIsTheSquareAndTheEndLine() {
-        var obstacle = HwtSquares.obstacle(STYLE, 0, CartouchePart.SECOND, true, true, LENGTH, CROSS);
+        var obstacle = HwtSquareHelper.obstacle(STYLE, 0, CartouchePart.SECOND, true, true, LENGTH, CROSS);
         // Beyond the end line, and in the square.
         assertTrue(obstacle.contains(-1, 5));
         assertTrue(obstacle.contains(SIZE / 2, CROSS - SIZE / 2));

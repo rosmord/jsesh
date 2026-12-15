@@ -25,9 +25,9 @@ import jsesh.sharedvocabulary.CartouchePart;
 ///
 /// Coordinates are those of the cartouche view. A cartouche is described along its
 /// *main axis* (the direction of the text: x in lines, y in columns) and across it.
-public final class CartoucheLoops {
+public final class CartoucheLoopHelper {
 
-    private CartoucheLoops() {
+    private CartoucheLoopHelper() {
     }
 
     /// The curve of a loop.

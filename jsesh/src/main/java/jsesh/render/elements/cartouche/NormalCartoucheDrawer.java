@@ -80,7 +80,7 @@ class NormalCartoucheDrawer extends AbstractCartoucheDrawer {
                 g.draw(new Line2D.Double(dx * 1.5, p1.getY(), dx * 1.5, p2
                         .getY()));
             }
-            g.draw(CartoucheLoops.curve(jseshStyle, CartoucheType.CARTOUCHE, leftElement, true, true,
+            g.draw(CartoucheLoopHelper.curve(jseshStyle, CartoucheType.CARTOUCHE, leftElement, true, true,
                     currentView.getWidth(), currentView.getHeight()));
 
         }
@@ -97,7 +97,7 @@ class NormalCartoucheDrawer extends AbstractCartoucheDrawer {
                         p3.getY(), currentView.getWidth() - dx * 1.5, p4
                         .getY()));
             }
-            g.draw(CartoucheLoops.curve(jseshStyle, CartoucheType.CARTOUCHE, rightElement, false, true,
+            g.draw(CartoucheLoopHelper.curve(jseshStyle, CartoucheType.CARTOUCHE, rightElement, false, true,
                     currentView.getWidth(), currentView.getHeight()));
         }
 
@@ -152,7 +152,7 @@ class NormalCartoucheDrawer extends AbstractCartoucheDrawer {
                 g.draw(new Line2D.Double(p2.getX(), dy * 1.5, p1.getX(), dy * 1.5));
             }
 
-            g.draw(CartoucheLoops.curve(jseshStyle, CartoucheType.CARTOUCHE, cartouche.getStartPart(), true, false,
+            g.draw(CartoucheLoopHelper.curve(jseshStyle, CartoucheType.CARTOUCHE, cartouche.getStartPart(), true, false,
                     currentView.getHeight(), currentView.getWidth()));
         }
 
@@ -168,7 +168,7 @@ class NormalCartoucheDrawer extends AbstractCartoucheDrawer {
                         - dy * 1.5, p3.getX(), currentView.getHeight() - dy
                         * 1.5));
             }
-            g.draw(CartoucheLoops.curve(jseshStyle, CartoucheType.CARTOUCHE, cartouche.getEndPart(), false, false,
+            g.draw(CartoucheLoopHelper.curve(jseshStyle, CartoucheType.CARTOUCHE, cartouche.getEndPart(), false, false,
                     currentView.getHeight(), currentView.getWidth()));
 
         }

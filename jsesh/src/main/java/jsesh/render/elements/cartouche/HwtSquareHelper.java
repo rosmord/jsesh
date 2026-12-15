@@ -29,9 +29,9 @@ import jsesh.sharedvocabulary.CartouchePart;
 /// top for lines, and left and right for columns, as `AbstractCartoucheDrawer#drawHutEnd`
 /// draws them (left-to-right columns are drawn as laid out; right-to-left ones are mirrored, and
 /// the drawer swaps the two parts to compensate).
-public final class HwtSquares {
+public final class HwtSquareHelper {
 
-    private HwtSquares() {
+    private HwtSquareHelper() {
     }
 
     /// Does this part of a hwt have a square?

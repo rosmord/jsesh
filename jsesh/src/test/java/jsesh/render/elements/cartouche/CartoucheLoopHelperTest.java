@@ -21,7 +21,7 @@ import jsesh.render.style.JSeshStyle;
 import jsesh.sharedvocabulary.CartouchePart;
 import jsesh.sharedvocabulary.CartoucheType;
 
-public class CartoucheLoopsTest {
+public class CartoucheLoopHelperTest {
 
     private static final JSeshStyle STYLE = JSeshStyle.DEFAULT;
     private static final double EPSILON = 1e-9;
@@ -33,7 +33,7 @@ public class CartoucheLoopsTest {
     @Test
     void horizontalLoopsStartOnTheirChords() {
         double halfLine = STYLE.geometry().cartoucheLineWidth() / 2;
-        CubicCurve2D start = CartoucheLoops.curve(STYLE, CartoucheType.CARTOUCHE, CartouchePart.FIRST, true, true, 100, 24);
+        CubicCurve2D start = CartoucheLoopHelper.curve(STYLE, CartoucheType.CARTOUCHE, CartouchePart.FIRST, true, true, 100, 24);
         assertEquals(part(CartouchePart.FIRST), start.getX1(), EPSILON);
         assertEquals(part(CartouchePart.FIRST), start.getX2(), EPSILON);
         assertEquals(halfLine, start.getY1(), EPSILON);
@@ -41,15 +41,15 @@ public class CartoucheLoopsTest {
         // The loop bulges towards the start of the cartouche.
         assertTrue(start.getCtrlX1() < start.getX1());
 
-        CubicCurve2D end = CartoucheLoops.curve(STYLE, CartoucheType.CARTOUCHE, CartouchePart.SECOND, false, true, 100, 24);
+        CubicCurve2D end = CartoucheLoopHelper.curve(STYLE, CartoucheType.CARTOUCHE, CartouchePart.SECOND, false, true, 100, 24);
         assertEquals(100 - part(CartouchePart.SECOND), end.getX1(), EPSILON);
         assertTrue(end.getCtrlX1() > 100 - halfLine - STYLE.geometry().cartoucheLineWidth());
     }
 
     @Test
     void verticalLoopsAreTheTransposeOfHorizontalOnes() {
-        CubicCurve2D h = CartoucheLoops.curve(STYLE, CartoucheType.CARTOUCHE, CartouchePart.SECOND, true, true, 100, 24);
-        CubicCurve2D v = CartoucheLoops.curve(STYLE, CartoucheType.CARTOUCHE, CartouchePart.SECOND, true, false, 100, 24);
+        CubicCurve2D h = CartoucheLoopHelper.curve(STYLE, CartoucheType.CARTOUCHE, CartouchePart.SECOND, true, true, 100, 24);
+        CubicCurve2D v = CartoucheLoopHelper.curve(STYLE, CartoucheType.CARTOUCHE, CartouchePart.SECOND, true, false, 100, 24);
         // Same chord position and depth, the cross axis is x, and runs the other way.
         assertEquals(h.getX1(), v.getY1(), EPSILON);
         assertEquals(h.getCtrlX1(), v.getCtrlY1(), EPSILON);
@@ -58,8 +58,8 @@ public class CartoucheLoopsTest {
 
     @Test
     void outsideDoesNotIncludeTheChord() {
-        CubicCurve2D start = CartoucheLoops.curve(STYLE, CartoucheType.CARTOUCHE, CartouchePart.FIRST, true, true, 100, 24);
-        Path2D outside = CartoucheLoops.outside(start, true, true);
+        CubicCurve2D start = CartoucheLoopHelper.curve(STYLE, CartoucheType.CARTOUCHE, CartouchePart.FIRST, true, true, 100, 24);
+        Path2D outside = CartoucheLoopHelper.outside(start, true, true);
         double chord = start.getX1();
         // Inside the cartouche, next to the chord: not in the obstacle.
         assertFalse(outside.contains(chord + 1, 12));
@@ -74,7 +74,7 @@ public class CartoucheLoopsTest {
         double halfLine = STYLE.geometry().cartoucheLineWidth() / 2;
         double loop = CartoucheSizeHelper.computeCartouchePartLength(STYLE, CartoucheType.CIRCULAR_ENCLOSURE,
                 CartouchePart.SECOND);
-        CubicCurve2D start = CartoucheLoops.curve(STYLE, CartoucheType.CIRCULAR_ENCLOSURE, CartouchePart.SECOND, true,
+        CubicCurve2D start = CartoucheLoopHelper.curve(STYLE, CartoucheType.CIRCULAR_ENCLOSURE, CartouchePart.SECOND, true,
                 true, 100, 24);
         assertEquals(loop, start.getX1(), EPSILON);
         assertEquals(halfLine - STYLE.geometry().cartoucheLoopLength() / 3, start.getCtrlX1(), EPSILON);

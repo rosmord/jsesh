@@ -93,7 +93,7 @@ class CircularEnclosureDrawer extends AbstractCartoucheDrawer {
         CubicCurve2D leftLoop = null, rightLoop = null;
         // Start
         if (leftElement != CartouchePart.NONE) {
-            leftLoop = CartoucheLoops.curve(jseshStyle, CartoucheType.CIRCULAR_ENCLOSURE, leftElement, true, true,
+            leftLoop = CartoucheLoopHelper.curve(jseshStyle, CartoucheType.CIRCULAR_ENCLOSURE, leftElement, true, true,
                     currentView.getWidth(), currentView.getHeight());
             outline.append(leftLoop, false);
         }
@@ -106,7 +106,7 @@ class CircularEnclosureDrawer extends AbstractCartoucheDrawer {
 
         // End
         if (rightElement != CartouchePart.NONE) {
-            rightLoop = CartoucheLoops.curve(jseshStyle, CartoucheType.CIRCULAR_ENCLOSURE, rightElement, false, true,
+            rightLoop = CartoucheLoopHelper.curve(jseshStyle, CartoucheType.CIRCULAR_ENCLOSURE, rightElement, false, true,
                     currentView.getWidth(), currentView.getHeight());
             outline.append(rightLoop, false);
         }
@@ -335,7 +335,7 @@ class CircularEnclosureDrawer extends AbstractCartoucheDrawer {
         CubicCurve2D topLoop = null, bottomLoop = null;
         // Start
         if (cartouche.getStartPart() != CartouchePart.NONE) {
-            topLoop = CartoucheLoops.curve(jseshStyle, CartoucheType.CIRCULAR_ENCLOSURE, cartouche.getStartPart(),
+            topLoop = CartoucheLoopHelper.curve(jseshStyle, CartoucheType.CIRCULAR_ENCLOSURE, cartouche.getStartPart(),
                     true, false, currentView.getHeight(), currentView.getWidth());
             outline.append(topLoop, false);
         }
@@ -348,7 +348,7 @@ class CircularEnclosureDrawer extends AbstractCartoucheDrawer {
 
         // End
         if (cartouche.getEndPart() != CartouchePart.NONE) {
-            bottomLoop = CartoucheLoops.curve(jseshStyle, CartoucheType.CIRCULAR_ENCLOSURE, cartouche.getEndPart(),
+            bottomLoop = CartoucheLoopHelper.curve(jseshStyle, CartoucheType.CIRCULAR_ENCLOSURE, cartouche.getEndPart(),
                     false, false, currentView.getHeight(), currentView.getWidth());
             outline.append(bottomLoop, false);
         }
