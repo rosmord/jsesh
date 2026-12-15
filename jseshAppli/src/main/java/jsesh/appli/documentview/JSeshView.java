@@ -569,11 +569,6 @@ public class JSeshView extends AbstractView {
         viewCore.setMessage(message);
     }
 
-    public void setOrientation(TextOrientation orientation) {
-        viewCore.getEditor().setTextOrientation(orientation);
-        firePropertyChange(DOCUMENT_INFO_PROPERTY, false, true);
-    }
-
     public void setSmallSignsCentered(boolean selected) {
         viewCore.setJSeshStyle(viewCore.getJSeshStyle().copy().options(o -> o.smallSignCentered(selected)).build());
         firePropertyChange(DOCUMENT_INFO_PROPERTY, false, true);
@@ -660,7 +655,7 @@ public class JSeshView extends AbstractView {
      * @see jhd.applicationframework.gui.EditableComponent#isSelectionEmpty()
      */
     public boolean isSelectionEmpty() {
-        return getEditor().hasSelection();
+        return ! getEditor().hasSelection();
     }
 
     /**
