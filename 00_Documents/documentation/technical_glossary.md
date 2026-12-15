@@ -284,6 +284,11 @@ length reserved for an end depends on it, `Layout.visitCartouche` first computes
 (`CartoucheSizeHelper.hwtSquareSize`). Menu: Format ▸ "Hwt square size" and the context menu
 (`SetCartoucheHwtSquareAction`). Not yet in the JS port.
 
+The default itself can be set for the document or for a zone: layout setting `hwtsquaresize` (`%zone[hwtsquaresize=25](...)`,
+header `++JSesh_hwtsquaresize 25 +s`; % of the unit, so of a quadrat height, not of the enclosure). It is mapped to
+`GeometrySpecification.hwtSquareSize` by `LayoutSettingsApplier`, like the other lengths; the style's default is thus
+the one of the enclosing zone, and `[square=N]` on one enclosure still wins.
+
 ### Ligature
 
 Three things share the word:
@@ -566,6 +571,7 @@ layout of a text, with the **same names and values** in zone options
 | `cartouchelinewidth` | % | 5.56 | line of cartouches and zone frames |
 | `textbaseline` | % | 22.22 | baseline of alphabetic text above the quadrats' bottom |
 | `smalltextsize` | % | 40 | font size of small texts (`"..."`), before the scale modifier: `"abc"\200` is twice as big. As for any sign, a quadrat is limited to `quadratheight`, so a small text which gets higher than that is scaled down again |
+| `hwtsquaresize` | % | 33.33 | default size of the squares of a hwt enclosure; the `[square=N]` option of an enclosure (% of its height) overrides it (see *Hwt square size*) |
 | `fitsigns` | `yes`/`no` | yes | [lone sign fitting](#lone-sign-fitting) |
 | `honourmaxquadratwidth` | `yes`/`no` | yes | in lines, scale quadrats down to `quadratwidth` (see [quadrat scaling](#quadrat-scaling)) |
 | `uniformquadratscaling` | `yes`/`no` | no | scale a too large quadrat as a whole, with a single scale (see [quadrat scaling](#quadrat-scaling)) |

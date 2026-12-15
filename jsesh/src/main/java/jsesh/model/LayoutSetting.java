@@ -72,6 +72,10 @@ public enum LayoutSetting {
     /// The font size of small texts (the texts between double quotes in MdC),
     /// before any scaling by the `\N` modifier.
     SMALL_TEXT_SIZE("smalltextsize", Kind.LENGTH, Kind.percentOfDefaultUnit(7.2)),
+    /// The default size of the small squares which close the ends of a hwt
+    /// enclosure (`<h2-...-h3>`). An enclosure with its own `square=N` option
+    /// keeps its size.
+    HWT_SQUARE_SIZE("hwtsquaresize", Kind.LENGTH, Kind.percentOfDefaultUnit(6)),
     /// Is a low broad sign alone on a line of a quadrat (as a lone `n` in a
     /// column) enlarged to the quadrat width ("scale to column width")?
     FIT_SIGNS("fitsigns", Kind.FLAG, Boolean.TRUE),

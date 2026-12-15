@@ -69,6 +69,7 @@ public final class LayoutSettingsApplier {
                         case TEXT_BASELINE -> g.alphabeticTextBaseline(p);
                         case UNDERLINE_GAP -> g.underlineGap(p);
                         case SMALL_TEXT_SIZE -> g.smallTextSize(p);
+                        case HWT_SQUARE_SIZE -> g.hwtSquareSize(p);
                         default -> throw new IllegalStateException("Not a length: " + e.getKey());
                     });
                 }
@@ -108,6 +109,7 @@ public final class LayoutSettingsApplier {
                 case TEXT_BASELINE -> percent(g.alphabeticTextBaseline(), unit);
                 case UNDERLINE_GAP -> percent(g.underlineGap(), unit);
                 case SMALL_TEXT_SIZE -> percent(g.smallTextSize(), unit);
+                case HWT_SQUARE_SIZE -> percent(g.hwtSquareSize(), unit);
             };
             result = result.with(setting, value);
         }
