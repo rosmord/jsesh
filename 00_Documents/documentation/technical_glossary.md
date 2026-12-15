@@ -269,7 +269,7 @@ cartouche). The kerning is turned off for one cartouche with the option `[kern=n
 **Hwt squares.** The same switch applies to a hwt enclosure (`<h1-...-h2>`), whose ends have no loop but
 may have a small square in a corner (`CartouchePart` `SECOND`: bottom in lines, `THIRD`: top; the
 mirror in columns). The square, *considered as filled*, and the end line are the obstacle
-(`HwtSquares.obstacle`); the margin is the one of a hwt (`hwtSmallMargin` + line width), so signs which reach
+(`HwtSquares.obstacle`); the margin is the one of a hwt (`cartoucheMargin` + line width), so signs which reach
 the square keep exactly the usual layout. Signs which stay clear of the square (the `t` of `<h1-H-bit-t:.-h2>`, lifted by the space
 under it) slip over it, up to the end line. The squares are given in layout coordinates, where `SECOND` is
 always the low side across the text (also in right-to-left text), and a test checks that they are where
@@ -565,10 +565,9 @@ layout of a text, with the **same names and values** in zone options
 | `signheight` | % | 100 | height of A1 |
 | `linegap` | % | 33.33 | space between two lines |
 | `columngap` | % | 44.44 | space between two columns |
-| `quadratgap` | % | 11.11 | space between the quadrats of a line |
-| `innerquadratgap` | % | 11.11 | space between the signs of a quadrat, and between its lines (`a*b`, `a:b`); a document header which sets only `quadratgap` uses it here too |
-| `columnquadratgap` | % | 33.33 | space between the quadrats of a column |
+| `signgap` | % | 11.11 | space between signs: between the signs of a quadrat and its lines (`a*b`, `a:b`), and between two quadrats of a line or of a column |
 | `cartouchelinewidth` | % | 5.56 | line of cartouches and zone frames |
+| `cartouchemargin` | % | 11.11 | space between an enclosure (cartouche, serekh, hwt, fortified enclosure...) and its content, on all sides; also between the frame of a zone and its content |
 | `textbaseline` | % | 22.22 | baseline of alphabetic text above the quadrats' bottom |
 | `smalltextsize` | % | 40 | font size of small texts (`"..."`), before the scale modifier: `"abc"\200` is twice as big. As for any sign, a quadrat is limited to `quadratheight`, so a small text which gets higher than that is scaled down again |
 | `hwtsquaresize` | % | 33.33 | default size of the squares of a hwt enclosure; the `[square=N]` option of an enclosure (% of its height) overrides it (see *Hwt square size*) |
@@ -579,7 +578,7 @@ layout of a text, with the **same names and values** in zone options
 
 The gaps are named by **role**, never by axis: `linegap` is always between lines, even in a
 zone in columns. (In `GeometrySpecification`, the fields are still named by axis:
-`lineSkip`, `columnSkip`, `smallSkip`, `columnQuadratSkip`; `LayoutSettingsApplier` is the
+`lineSkip`, `columnSkip`, and `smallSkip` for `signgap`; `LayoutSettingsApplier` is the
 only correspondence.)
 
 ### Unit (of a document)

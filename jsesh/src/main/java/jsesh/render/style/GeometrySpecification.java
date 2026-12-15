@@ -26,12 +26,15 @@ import jsesh.model.constants.TextDirection;
  * @param tabUnitWidth        the size of a unit in mdc tabulation (?x-)
  * @param cartoucheLineWidth  the width of the cartouche line
  * @param cartoucheLoopLength the size of the cartouche loop
- * @param cartoucheMargin     the margin between the cartouche and its content.
+ * @param cartoucheMargin     the margin between an enclosure (cartouche, serekh,
+ *                            hwt, fortified enclosure...) and its content, on
+ *                            all sides (the loop of a cartouche aside). Also
+ *                            the space between the frame of a zone and its
+ *                            content.
  * @param bastionDepth        the depth of a bastion (for square fortress
  *                            enclosures)
  * @param bastionLength       the length of a bastion (for square fortress
  *                            enclosures)
- * @param hwtSmallMargin      the margin between the hwt and its content.
  * @param hwtSquareSize       the size of the small square in the hwt.
  * @param serekhDoorSize      the size of the door in the serekh.
  * @param leftMargin          the margin on the left (and right) of the text, in
@@ -52,11 +55,10 @@ import jsesh.model.constants.TextDirection;
  *                            of each page ({@link PageDecoration#NONE} for none).
  * @param maxCadratHeight     the maximum height of a quadrat (in points)
  * @param maxCadratWidth      the maximum width of a quadrat (in points)
- * @param smallSkip           a small space: between two quadrats of a line, and
- *                            in various places (the space between the signs of
- *                            a quadrat is {@code innerQuadratSkip}).
- * @param innerQuadratSkip    the space between the signs of a quadrat (and
- *                            between its lines).
+ * @param smallSkip           the space between signs: between the signs of a
+ *                            quadrat (and its lines), between two quadrats of a
+ *                            line or of a column, and in various places
+ *                            (philology brackets, superscripts...).
  * @param largeSignSizeRatio  the ratio to base size a sign should have to be
  *                            considered a "large" sign.
  * @param smallSignSizeRatio  the ratio to base size a sign should have to be
@@ -91,9 +93,6 @@ import jsesh.model.constants.TextDirection;
  *                            on the longest column. Columns are never cut.
  *                            When a page with a height is defined, its usable
  *                            height is used instead.
- * @param columnQuadratSkip   the space between two successive quadrats of a
- *                            column (the space between two quadrats of a line is
- *                            {@code smallSkip}).
  * @param unit                the reference length of the document, in points:
  *                            the lengths of the document preferences and of
  *                            zones ({@code %zone[...]}) are percents of it (see
@@ -113,7 +112,6 @@ public record GeometrySpecification(
 		double cartoucheMargin, // 2
 		double bastionDepth, // 3
 		double bastionLength, // 4
-		double hwtSmallMargin, // 3
 		double hwtSquareSize, // 6
 		double serekhDoorSize, // 20
 		double leftMargin, // 6
@@ -123,7 +121,6 @@ public record GeometrySpecification(
 		double maxCadratHeight, // 18.0,
 		double maxCadratWidth, // 22.0,
 		double smallSkip, // 2.0,
-		double innerQuadratSkip, // 2.0,
 		double largeSignSizeRatio, // 0.8,
 		double smallSignSizeRatio, // 0.4,
 		double smallBodyScaleLimit, // 12.0,
@@ -132,7 +129,6 @@ public record GeometrySpecification(
 		double underlineGap, // 2.0
 		double wrapWidth, // 0.0 (no wrapping)
 		double columnHeight, // 0.0 (natural height)
-		double columnQuadratSkip, // 2.0
 		double unit, // 18.0
 		double smallTextSize // 7.2
 ) {
@@ -151,7 +147,6 @@ public record GeometrySpecification(
 			2,
 			3,
 			4,
-			2,
 			6,
 			20,
 			6,
@@ -161,7 +156,6 @@ public record GeometrySpecification(
 			18.0,
 			22.0,
 			2.0,
-			2.0,
 			0.8,
 			0.4,
 			12.0,
@@ -170,7 +164,6 @@ public record GeometrySpecification(
 			2.0,
 			0.0,
 			0.0,
-			2.0,
 			18.0,
 			18.0 * DEFAULT_SMALL_TEXT_RATIO);
 
@@ -307,7 +300,6 @@ public record GeometrySpecification(
 		private double cartoucheMargin; // 2
 		private double bastionDepth; // 3
 		private double bastionLength; // 4
-		private double hwtSmallMargin; // 3
 		private double hwtSquareSize; // 6
 		private double serekhDoorSize; // 20
 		private double leftMargin; // 6
@@ -317,7 +309,6 @@ public record GeometrySpecification(
 		private double maxCadratHeight; // 18.0,
 		private double maxCadratWidth; // 22.0,
 		private double smallSkip; // 2.0,
-		private double innerQuadratSkip; // 2.0,
 		private double largeSignSizeRatio; // 0.8,
 		private double smallSignSizeRatio; // 0.4,
 		private double smallBodyScaleLimit; // 12.0,
@@ -326,7 +317,6 @@ public record GeometrySpecification(
 		private double underlineGap; // 2.0;
 		private double wrapWidth; // 0.0;
 		private double columnHeight; // 0.0;
-		private double columnQuadratSkip; // 2.0;
 		private double unit; // 18.0;
 		private double smallTextSize; // 7.2;
 
@@ -341,7 +331,6 @@ public record GeometrySpecification(
 			this.cartoucheMargin = specs.cartoucheMargin;
 			this.bastionDepth = specs.bastionDepth;
 			this.bastionLength = specs.bastionLength;
-			this.hwtSmallMargin = specs.hwtSmallMargin;
 			this.hwtSquareSize = specs.hwtSquareSize;
 			this.serekhDoorSize = specs.serekhDoorSize;
 			this.leftMargin = specs.leftMargin;
@@ -351,7 +340,6 @@ public record GeometrySpecification(
 			this.maxCadratHeight = specs.maxCadratHeight;
 			this.maxCadratWidth = specs.maxCadratWidth;
 			this.smallSkip = specs.smallSkip;
-			this.innerQuadratSkip = specs.innerQuadratSkip;
 			this.largeSignSizeRatio = specs.largeSignSizeRatio;
 			this.smallSignSizeRatio = specs.smallSignSizeRatio;
 			this.smallBodyScaleLimit = specs.smallBodyScaleLimit;
@@ -360,7 +348,6 @@ public record GeometrySpecification(
 			this.underlineGap = specs.underlineGap;
 			this.wrapWidth = specs.wrapWidth;
 			this.columnHeight = specs.columnHeight;
-			this.columnQuadratSkip = specs.columnQuadratSkip;
 			this.unit = specs.unit;
 			this.smallTextSize = specs.smallTextSize;
 		}
@@ -412,11 +399,6 @@ public record GeometrySpecification(
 
 		public Builder bastionLength(double bastionLength) {
 			this.bastionLength = bastionLength;
-			return this;
-		}
-
-		public Builder hwtSmallMargin(double hwtSmallMargin) {
-			this.hwtSmallMargin = hwtSmallMargin;
 			return this;
 		}
 
@@ -481,13 +463,6 @@ public record GeometrySpecification(
 			return this;
 		}
 
-		/// @param innerQuadratSkip the space between the signs of a quadrat.
-		/// @return this builder, for chaining.
-		public Builder innerQuadratSkip(double innerQuadratSkip) {
-			this.innerQuadratSkip = innerQuadratSkip;
-			return this;
-		}
-
 		public Builder largeSignSizeRatio(double largeSignSizeRatio) {
 			this.largeSignSizeRatio = largeSignSizeRatio;
 			return this;
@@ -528,13 +503,6 @@ public record GeometrySpecification(
 			return this;
 		}
 
-		/// @param columnQuadratSkip the space between two quadrats of a column.
-		/// @return this builder, for chaining.
-		public Builder columnQuadratSkip(double columnQuadratSkip) {
-			this.columnQuadratSkip = columnQuadratSkip;
-			return this;
-		}
-
 		/// @param unit the reference length of the document, in points.
 		/// @return this builder, for chaining.
 		public Builder unit(double unit) {
@@ -561,7 +529,6 @@ public record GeometrySpecification(
 					cartoucheMargin,
 					bastionDepth,
 					bastionLength,
-					hwtSmallMargin,
 					hwtSquareSize,
 					serekhDoorSize,
 					leftMargin,
@@ -571,7 +538,6 @@ public record GeometrySpecification(
 					maxCadratHeight,
 					maxCadratWidth,
 					smallSkip,
-					innerQuadratSkip,
 					largeSignSizeRatio,
 					smallSignSizeRatio,
 					smallBodyScaleLimit,
@@ -580,7 +546,6 @@ public record GeometrySpecification(
 					underlineGap,
 					wrapWidth,
 					columnHeight,
-					columnQuadratSkip,
 					unit,
 					smallTextSize);
 		}
@@ -602,7 +567,6 @@ public record GeometrySpecification(
 			cartoucheMargin *= scale;
 			bastionDepth *= scale;
 			bastionLength *= scale;
-			hwtSmallMargin *= scale;
 			hwtSquareSize *= scale;
 			serekhDoorSize *= scale;
 			leftMargin *= scale;
@@ -611,7 +575,6 @@ public record GeometrySpecification(
 			maxCadratHeight *= scale;
 			maxCadratWidth *= scale;
 			smallSkip *= scale;
-			innerQuadratSkip *= scale;
 			largeSignSizeRatio *= scale;
 			smallSignSizeRatio *= scale;
 			smallBodyScaleLimit *= scale;
@@ -620,7 +583,6 @@ public record GeometrySpecification(
 			underlineGap *= scale;
 			wrapWidth *= scale;
 			columnHeight *= scale;
-			columnQuadratSkip *= scale;
 			unit *= scale;
 			smallTextSize *= scale;
 			return this;

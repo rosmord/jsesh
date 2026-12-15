@@ -13,6 +13,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import java.awt.font.FontRenderContext;
 
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
 
 import jsesh.glyphs.fonts.PredefinedFonts;
 import jsesh.mdcreader.MDCParserModelGenerator;
@@ -197,12 +199,11 @@ public class CartoucheKerningLayoutTest {
         return horizontal(mdc + "[kern=no]").getFirstSubView().getPosition().x;
     }
 
-    @Test
-    void tallSignKeepsTheUsualHwt() throws MDCSyntaxError {
-        for (String mdc : new String[] { "<h1-A1-h2>", "<h2-A1-h3>", "<h1-H-bit-t-h2>" }) {
-            MDCView c = horizontal(mdc);
-            assertEquals(unkernedHwtWidth(mdc), c.getWidth(), 1.0, mdc);
-        }
+    @ParameterizedTest
+    @ValueSource(strings = { "<h1-H-h2>", "<h2-H-h3>" })
+    void tallSignKeepsTheUsualHwt(String mdc) throws MDCSyntaxError {
+        MDCView c = horizontal(mdc);
+        assertEquals(unkernedHwtWidth(mdc), c.getWidth(), 1.0, mdc);
     }
 
     @Test
@@ -247,7 +248,7 @@ public class CartoucheKerningLayoutTest {
     @Test
     void hwtSquareSizeIsAPercentageOfTheHeight() throws MDCSyntaxError {
         MDCView c = horizontal("<h2-A1-h3>[kern=no,square=30]");
-        double margin = DEFAULT.geometry().hwtSmallMargin() + DEFAULT.geometry().cartoucheLineWidth();
+        double margin = DEFAULT.geometry().cartoucheMargin() + DEFAULT.geometry().cartoucheLineWidth();
         double expected = c.getFirstSubView().getWidth() + 2 * (margin + 0.3 * c.getHeight());
         assertEquals(expected, c.getWidth(), EPSILON);
     }
@@ -255,7 +256,7 @@ public class CartoucheKerningLayoutTest {
     @Test
     void hwtSquareSizeIsAPercentageOfTheWidthInColumns() throws MDCSyntaxError {
         MDCView c = cartouche("<h2-A1-h3>[kern=no,square=30]", TextOrientation.VERTICAL, TextDirection.LEFT_TO_RIGHT);
-        double margin = DEFAULT.geometry().hwtSmallMargin() + DEFAULT.geometry().cartoucheLineWidth();
+        double margin = DEFAULT.geometry().cartoucheMargin() + DEFAULT.geometry().cartoucheLineWidth();
         double expected = c.getFirstSubView().getHeight() + 2 * (margin + 0.3 * c.getWidth());
         assertEquals(expected, c.getHeight(), EPSILON);
     }

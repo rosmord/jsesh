@@ -72,11 +72,11 @@ public class CartoucheSizeHelper {
 			case SEREKH:
 				switch (element) {
 					case FIRST:
-						result = geometry.hwtSmallMargin()
+						result = geometry.cartoucheMargin()
 								+ geometry.cartoucheLineWidth();
 						break;
 					case SECOND:
-						result = geometry.hwtSmallMargin()
+						result = geometry.cartoucheMargin()
 								+ geometry.cartoucheLineWidth()
 								+ geometry.serekhDoorSize();
 						break;
@@ -89,18 +89,18 @@ public class CartoucheSizeHelper {
 					case NONE:
 						break;
 					case FIRST:
-						result = geometry.hwtSmallMargin() + geometry.cartoucheLineWidth();
+						result = geometry.cartoucheMargin() + geometry.cartoucheLineWidth();
 						break;
 					case SECOND:
 					case THIRD:
-						result = geometry.hwtSmallMargin() + geometry.cartoucheLineWidth()
+						result = geometry.cartoucheMargin() + geometry.cartoucheLineWidth()
 								+ hwtSquareSize;
 						break;
 				}
 				break;
 			case CASTLE:
 				if (element != CartouchePart.NONE) {
-					result = geometry.hwtSmallMargin()
+					result = geometry.cartoucheMargin()
 							+ geometry.bastionDepth()
 							+ geometry.cartoucheLineWidth();
 				}

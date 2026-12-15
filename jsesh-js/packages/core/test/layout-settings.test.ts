@@ -40,7 +40,6 @@ describe("layout settings in the header", () => {
     expect(g.maxCadratWidth).toBe(30);
     expect(g.standardSignHeight).toBe(20);
     expect(g.lineSkip).toBe(7);
-    expect(g.columnQuadratSkip).toBe(7);
     expect(g.columnSkip).toBe(9.5);
     expect(g.smallSkip).toBe(1.5);
     expect(g.cartoucheLineWidth).toBe(1.2);
@@ -61,7 +60,8 @@ describe("layout settings in the header", () => {
     expect(map["JSesh_unit"]).toBe("18");
     expect(map["JSesh_layout"]).toBe("columns");
     expect(map["JSesh_linegap"]).toBe("50");
-    expect(map["JSesh_columnquadratgap"]).toBe("11.111111");
+    expect(map["JSesh_signgap"]).toBe("11.111111");
+    expect(map["JSesh_cartouchemargin"]).toBe("11.111111");
     expect(map["JSesh_fitsigns"]).toBe("yes");
     expect(map["JSesh_line_skip"]).toBe("9.0");
     expect(map["JSesh_page_orientation"]).toBe("VERTICAL");
@@ -80,27 +80,24 @@ describe("layout settings in the header", () => {
     expect(documentPreferencesFromMap(documentPreferencesToMap(prefs))).toEqual(prefs);
   });
 
-  it("uses the old small skip between the signs of a quadrat", () => {
+  it("uses the old small skip between signs, and the default cartouche margin", () => {
     const { geometry: g } = applyDocumentPreferences(documentPreferencesFromMap(legacy), DEFAULT_STYLE);
-    expect(g.innerQuadratSkip).toBe(1.5);
+    expect(g.smallSkip).toBe(1.5);
+    expect(g.cartoucheMargin).toBeCloseTo(24 * 2 / 18);
   });
 
-  it("uses the quadrat gap between signs when the inner quadrat gap is unset", () => {
-    const prefs = documentPreferencesFromMap({ JSesh_unit: "18", JSesh_quadratgap: "50" });
-    expect(prefs.settings.innerquadratgap).toBe(50);
-  });
-
-  it("keeps the inner quadrat gap independent of the quadrat gap", () => {
+  it("gives the sign gap and the cartouche margin to the geometry", () => {
     const prefs = {
       ...DEFAULT_DOCUMENT_PREFERENCES,
-      settings: { ...DEFAULT_DOCUMENT_PREFERENCES.settings, quadratgap: 50, innerquadratgap: 5 },
+      settings: { ...DEFAULT_DOCUMENT_PREFERENCES.settings, signgap: 50, cartouchemargin: 5 },
     };
     const map = documentPreferencesToMap(prefs);
-    expect(map["JSesh_innerquadratgap"]).toBe("5");
+    expect(map["JSesh_signgap"]).toBe("50");
+    expect(map["JSesh_cartouchemargin"]).toBe("5");
     const back = documentPreferencesFromMap(map);
     expect(back).toEqual(prefs);
     const { geometry: g } = applyDocumentPreferences(back, DEFAULT_STYLE);
     expect(g.smallSkip).toBeCloseTo(9);
-    expect(g.innerQuadratSkip).toBeCloseTo(0.9);
+    expect(g.cartoucheMargin).toBeCloseTo(0.9);
   });
 });

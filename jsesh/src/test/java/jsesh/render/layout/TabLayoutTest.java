@@ -37,10 +37,10 @@ public class TabLayoutTest {
     private static final double EPSILON = 1e-3;
     private static final JSeshStyle STYLE = JSeshStyle.DEFAULT;
     private static final double QUADRAT = STYLE.geometry().maxCadratHeight();
-    /// The default tab gap, in lines: the space between quadrats.
+    /// The default tab gap, in lines: the space between signs.
     private static final double GAP = STYLE.geometry().smallSkip();
-    /// The default tab gap, in columns.
-    private static final double COLUMN_GAP = STYLE.geometry().columnQuadratSkip();
+    /// The default tab gap, in columns: the same.
+    private static final double COLUMN_GAP = GAP;
 
     private MDCView layout(String mdc) throws MDCSyntaxError {
         JSeshRenderContext context = new JSeshRenderContext(STYLE, PredefinedFonts.buildAllEmbeddedFonts());

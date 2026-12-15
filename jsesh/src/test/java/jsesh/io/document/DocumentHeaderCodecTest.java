@@ -63,8 +63,6 @@ public class DocumentHeaderCodecTest {
         assertEquals(30.0, g.maxCadratWidth());
         assertEquals(20.0, g.standardSignHeight());
         assertEquals(7.0, g.lineSkip());
-        // The old line skip was also the space between the quadrats of a column.
-        assertEquals(7.0, g.columnQuadratSkip());
         assertEquals(9.5, g.columnSkip());
         assertEquals(1.5, g.smallSkip());
         assertEquals(1.2, g.cartoucheLineWidth());
@@ -99,7 +97,7 @@ public class DocumentHeaderCodecTest {
         assertEquals(22.0, g.maxCadratWidth());
         assertEquals(18.0, g.standardSignHeight());
         assertEquals(6.0, g.lineSkip());
-        assertEquals(2.0, g.columnQuadratSkip());
+        assertEquals(2.0, g.cartoucheMargin());
         assertEquals(8.0, g.columnSkip());
         assertEquals(2.0, g.smallSkip());
         assertEquals(1.0, g.cartoucheLineWidth());
@@ -131,7 +129,8 @@ public class DocumentHeaderCodecTest {
         assertEquals("columns", header.get("JSesh_layout"));
         assertEquals("no", header.get("JSesh_fitsigns"));
         assertEquals("50", header.get("JSesh_linegap"));
-        assertEquals("11.111111", header.get("JSesh_columnquadratgap"));
+        assertEquals("11.111111", header.get("JSesh_signgap"));
+        assertEquals("11.111111", header.get("JSesh_cartouchemargin"));
         assertEquals("gray", header.get("JSesh_shading"));
         assertFalse(header.containsKey("JSesh_page_width"));
     }
@@ -142,7 +141,8 @@ public class DocumentHeaderCodecTest {
                 .withUnit(25)
                 .with(LayoutSetting.DIRECTION, TextDirection.RIGHT_TO_LEFT)
                 .with(LayoutSetting.COLUMN_GAP, 60.0)
-                .with(LayoutSetting.COLUMN_QUADRAT_GAP, 12.5)
+                .with(LayoutSetting.SIGN_GAP, 12.5)
+                .with(LayoutSetting.CARTOUCHE_MARGIN, 20.0)
                 .with(LayoutSetting.CENTRE_SMALL_SIGNS, true)
                 .withSmallBodyScaleLimit(9)
                 .withUseLinesForShading(true)
@@ -199,48 +199,38 @@ public class DocumentHeaderCodecTest {
     @Test
     public void aStyleSurvivesTheHeader() {
         JSeshStyle style = JSeshStyle.DEFAULT.copy()
-                .geometry(g -> g.lineSkip(6.5).columnQuadratSkip(3.0).maxCadratWidth(25.0))
+                .geometry(g -> g.lineSkip(6.5).smallSkip(3.0).cartoucheMargin(2.5).maxCadratWidth(25.0))
                 .build();
         DocumentPreferences prefs = DocumentPreferencesStyleConverter.toDocumentPreferences(style);
         JSeshStyle back = DocumentPreferencesStyleConverter.applyDocumentPreferences(
                 DocumentHeaderCodec.fromHeader(DocumentHeaderCodec.toHeader(prefs)), JSeshStyle.DEFAULT);
         assertEquals(6.5, back.geometry().lineSkip());
-        assertEquals(3.0, back.geometry().columnQuadratSkip());
+        assertEquals(3.0, back.geometry().smallSkip());
+        assertEquals(2.5, back.geometry().cartoucheMargin());
         assertEquals(25.0, back.geometry().maxCadratWidth());
     }
 
-    /// The space between the signs of a quadrat used to be the quadrat gap: an
-    /// old header gives it the old small skip.
+    /// The old small skip is the space between signs.
     @Test
     public void anOldHeaderUsesTheSmallSkipBetweenSigns() {
-        JSeshStyle style = DocumentPreferencesStyleConverter.applyDocumentPreferences(
-                DocumentHeaderCodec.fromHeader(legacyHeader()), JSeshStyle.DEFAULT);
-        assertEquals(1.5, style.geometry().innerQuadratSkip());
-    }
-
-    /// A header which sets the quadrat gap, but not the inner quadrat gap,
-    /// uses the quadrat gap between signs too.
-    @Test
-    public void theInnerQuadratGapFollowsTheQuadratGapWhenUnset() {
-        Map<String, String> map = new HashMap<>();
-        map.put("JSesh_unit", "18");
-        map.put("JSesh_quadratgap", "50");
-        DocumentPreferences prefs = DocumentHeaderCodec.fromHeader(map);
-        assertEquals(50, prefs.percent(LayoutSetting.INNER_QUADRAT_GAP), 1e-9);
+        DocumentPreferences prefs = DocumentHeaderCodec.fromHeader(legacyHeader());
+        JSeshStyle style = DocumentPreferencesStyleConverter.applyDocumentPreferences(prefs, JSeshStyle.DEFAULT);
+        assertEquals(1.5, style.geometry().smallSkip());
+        // Not set by the old format: the default.
+        assertEquals(new DocumentPreferences().percent(LayoutSetting.CARTOUCHE_MARGIN),
+                prefs.percent(LayoutSetting.CARTOUCHE_MARGIN), 1e-9);
     }
 
     @Test
-    public void theInnerQuadratGapIsIndependentOfTheQuadratGap() {
+    public void theSignGapAndTheCartoucheMarginGoToTheGeometry() {
         DocumentPreferences prefs = new DocumentPreferences()
-                .with(LayoutSetting.QUADRAT_GAP, 50.0)
-                .with(LayoutSetting.INNER_QUADRAT_GAP, 5.0);
-        Map<String, String> header = DocumentHeaderCodec.toHeader(prefs);
-        assertEquals("5", header.get("JSesh_innerquadratgap"));
-        DocumentPreferences back = DocumentHeaderCodec.fromHeader(header);
+                .with(LayoutSetting.SIGN_GAP, 50.0)
+                .with(LayoutSetting.CARTOUCHE_MARGIN, 5.0);
+        DocumentPreferences back = DocumentHeaderCodec.fromHeader(DocumentHeaderCodec.toHeader(prefs));
         assertEquals(prefs, back);
         GeometrySpecification g = DocumentPreferencesStyleConverter.applyDocumentPreferences(back,
                 JSeshStyle.DEFAULT).geometry();
         assertEquals(9.0, g.smallSkip(), 1e-9);
-        assertEquals(0.9, g.innerQuadratSkip(), 1e-9);
+        assertEquals(0.9, g.cartoucheMargin(), 1e-9);
     }
 }

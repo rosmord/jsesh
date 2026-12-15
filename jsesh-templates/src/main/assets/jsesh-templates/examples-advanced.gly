@@ -5,12 +5,10 @@
 ++JSesh_centresmallsigns no +s
 ++JSesh_column_skip 8.0 +s
 ++JSesh_columngap 44.444444 +s
-++JSesh_columnquadratgap 11.111111 +s
 ++JSesh_dir lr +s
 ++JSesh_fit_lone_signs true +s
 ++JSesh_fitsigns yes +s
 ++JSesh_honourmaxquadratwidth yes +s
-++JSesh_innerquadratgap 11.111111 +s
 ++JSesh_layout lines +s
 ++JSesh_limit_quadrat_width_in_lines true +s
 ++JSesh_line_skip 6.0 +s
@@ -27,7 +25,7 @@
 ++JSesh_page_orientation HORIZONTAL +s
 ++JSesh_page_title_position NONE +s
 ++JSesh_page_width 595.28 +s
-++JSesh_quadratgap 11.111111 +s
+++JSesh_signgap 11.111111 +s
 ++JSesh_quadratheight 100 +s
 ++JSesh_quadratwidth 122.222222 +s
 ++JSesh_redsigns colour +s

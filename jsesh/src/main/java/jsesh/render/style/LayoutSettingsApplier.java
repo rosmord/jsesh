@@ -62,10 +62,9 @@ public final class LayoutSettingsApplier {
                         case SIGN_HEIGHT -> g.standardSignHeight(p);
                         case LINE_GAP -> g.lineSkip(p);
                         case COLUMN_GAP -> g.columnSkip(p);
-                        case QUADRAT_GAP -> g.smallSkip(p);
-                        case INNER_QUADRAT_GAP -> g.innerQuadratSkip(p);
-                        case COLUMN_QUADRAT_GAP -> g.columnQuadratSkip(p);
+                        case SIGN_GAP -> g.smallSkip(p);
                         case CARTOUCHE_LINE_WIDTH -> g.cartoucheLineWidth(p);
+                        case CARTOUCHE_MARGIN -> g.cartoucheMargin(p);
                         case TEXT_BASELINE -> g.alphabeticTextBaseline(p);
                         case UNDERLINE_GAP -> g.underlineGap(p);
                         case SMALL_TEXT_SIZE -> g.smallTextSize(p);
@@ -102,10 +101,9 @@ public final class LayoutSettingsApplier {
                 case SIGN_HEIGHT -> percent(g.standardSignHeight(), unit);
                 case LINE_GAP -> percent(g.lineSkip(), unit);
                 case COLUMN_GAP -> percent(g.columnSkip(), unit);
-                case QUADRAT_GAP -> percent(g.smallSkip(), unit);
-                case INNER_QUADRAT_GAP -> percent(g.innerQuadratSkip(), unit);
-                case COLUMN_QUADRAT_GAP -> percent(g.columnQuadratSkip(), unit);
+                case SIGN_GAP -> percent(g.smallSkip(), unit);
                 case CARTOUCHE_LINE_WIDTH -> percent(g.cartoucheLineWidth(), unit);
+                case CARTOUCHE_MARGIN -> percent(g.cartoucheMargin(), unit);
                 case TEXT_BASELINE -> percent(g.alphabeticTextBaseline(), unit);
                 case UNDERLINE_GAP -> percent(g.underlineGap(), unit);
                 case SMALL_TEXT_SIZE -> percent(g.smallTextSize(), unit);
