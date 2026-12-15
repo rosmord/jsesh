@@ -687,7 +687,7 @@ public class Layout {
 
 			}
 
-			if (c.getType() == CartoucheType.CARTOUCHE && c.isKernLoops()) {
+			if (hasLoops(c) && c.isKernLoops()) {
 				kernCartoucheLoops(c, subView);
 			}
 
@@ -708,7 +708,12 @@ public class Layout {
 
 		}
 
-		/// Lets the content of a cartouche slip into the bulge of its loops.
+		/// Do the ends of this cartouche have loops (regular cartouches and circular enclosures)?
+		private static boolean hasLoops(Cartouche c) {
+			return c.getType() == CartoucheType.CARTOUCHE || c.getType() == CartoucheType.CIRCULAR_ENCLOSURE;
+		}
+
+		/// Lets the content of a cartouche (or of a circular enclosure) slip into the bulge of its loops.
 		///
 		/// The ends of a cartouche behave as if `%hkern` (`%vkern` in columns) was
 		/// active between the content and the loop: a small sign in the middle of the
@@ -736,7 +741,7 @@ public class Layout {
 			// How far the content moved towards the start.
 			double startShift = 0;
 			if (c.getStartPart() != CartouchePart.NONE) {
-				CubicCurve2D loop = CartoucheLoops.curve(jseshStyle, c.getStartPart(), true, horizontal,
+				CubicCurve2D loop = CartoucheLoops.curve(jseshStyle, c.getType(), c.getStartPart(), true, horizontal,
 						contentStart + contentLength + endLength, cross);
 				startShift = kerner(true).shiftTowardsShape(List.of(content),
 						CartoucheLoops.outside(loop, true, horizontal), true, axis, skip, contentStart);
@@ -751,7 +756,7 @@ public class Layout {
 			double length = contentStart + contentLength + endLength;
 			double endShift = 0;
 			if (c.getEndPart() != CartouchePart.NONE) {
-				CubicCurve2D loop = CartoucheLoops.curve(jseshStyle, c.getEndPart(), false, horizontal, length, cross);
+				CubicCurve2D loop = CartoucheLoops.curve(jseshStyle, c.getType(), c.getEndPart(), false, horizontal, length, cross);
 				// The chords must not cross.
 				endShift = kerner(true).shiftTowardsShape(List.of(content),
 						CartoucheLoops.outside(loop, false, horizontal), false, axis, skip,

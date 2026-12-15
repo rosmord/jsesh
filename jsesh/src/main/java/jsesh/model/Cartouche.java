@@ -150,7 +150,7 @@ public class Cartouche extends InnerGroup {
     /// Whether the content may slip into the bulge of the loops at the ends of
     /// the cartouche, as if there was a kerning between the loop and the content.
     /// On by default; `<-ra->[kern=no]` in MdC turns it off. Only regular
-    /// cartouches have loops.
+    /// cartouches and circular enclosures have loops.
     public boolean isKernLoops() {
         return kernLoops;
     }

@@ -4,11 +4,13 @@ import java.awt.Graphics2D;
 import java.awt.Shape;
 import java.awt.Stroke;
 import java.awt.geom.Area;
+import java.awt.geom.CubicCurve2D;
 import java.awt.geom.Path2D;
 import java.awt.geom.Point2D;
 
 import jsesh.model.Cartouche;
 import jsesh.sharedvocabulary.CartouchePart;
+import jsesh.sharedvocabulary.CartoucheType;
 import jsesh.model.constants.TextDirection;
 import jsesh.model.constants.TextOrientation;
 import jsesh.render.style.CartoucheSizeHelper;
@@ -82,24 +84,18 @@ class CircularEnclosureDrawer extends AbstractCartoucheDrawer {
                 .getHeight()
                 - dy);
 
-        // The necessary skip to get a nice bezier curve for our cartouche
-        // loops.
-        double loopSkip = geometry.cartoucheLoopLength() / 3;
-
         // Reference point known to be "inside" the enclosure, used to tell
         // which way is outward when placing bastions along the round ends.
         Point2D.Double center = new Point2D.Double(currentView.getWidth() / 2.0, currentView.getHeight() / 2.0);
 
+        // The loops are shared with the layout, which lets signs slip into them.
         Path2D.Double outline = new Path2D.Double();
-        Point2D.Double leftC1 = null, leftC2 = null;
+        CubicCurve2D leftLoop = null, rightLoop = null;
         // Start
         if (leftElement != CartouchePart.NONE) {
-
-            double p0x = dx;
-            leftC1 = new Point2D.Double(p0x - loopSkip, p1.y);
-            leftC2 = new Point2D.Double(p0x - loopSkip, p2.y);
-            outline.moveTo(p1.getX(), p1.getY());
-            outline.curveTo(leftC1.x, leftC1.y, leftC2.x, leftC2.y, p2.getX(), p2.getY());
+            leftLoop = CartoucheLoops.curve(jseshStyle, CartoucheType.CIRCULAR_ENCLOSURE, leftElement, true, true,
+                    currentView.getWidth(), currentView.getHeight());
+            outline.append(leftLoop, false);
         }
         // Middle part.
 
@@ -108,15 +104,11 @@ class CircularEnclosureDrawer extends AbstractCartoucheDrawer {
         outline.moveTo(p2.getX(), p2.getY());
         outline.lineTo(p4.getX(), p4.getY());
 
-        Point2D.Double rightC1 = null, rightC2 = null;
         // End
         if (rightElement != CartouchePart.NONE) {
-
-            double p0x = -dx;
-            rightC1 = new Point2D.Double(currentView.getWidth() + loopSkip + p0x, p3.y);
-            rightC2 = new Point2D.Double(currentView.getWidth() + loopSkip + p0x, p4.y);
-            outline.moveTo(p3.getX(), p3.getY());
-            outline.curveTo(rightC1.x, rightC1.y, rightC2.x, rightC2.y, p4.getX(), p4.getY());
+            rightLoop = CartoucheLoops.curve(jseshStyle, CartoucheType.CIRCULAR_ENCLOSURE, rightElement, false, true,
+                    currentView.getWidth(), currentView.getHeight());
+            outline.append(rightLoop, false);
         }
 
         // The whole enclosure (wall outline + bastions) is built as a
@@ -125,11 +117,11 @@ class CircularEnclosureDrawer extends AbstractCartoucheDrawer {
         Area enclosure = new Area(stroke.createStrokedShape(outline));
         drawBastionRow(enclosure, p1, p3, 0, -1); // top wall, bulging up
         drawBastionRow(enclosure, p2, p4, 0, 1);  // bottom wall, bulging down
-        if (leftElement != CartouchePart.NONE) {
-            drawBastionsAlongCubic(enclosure, p1, leftC1, leftC2, p2, center);
+        if (leftLoop != null) {
+            drawBastionsAlongCubic(enclosure, leftLoop, center);
         }
-        if (rightElement != CartouchePart.NONE) {
-            drawBastionsAlongCubic(enclosure, p3, rightC1, rightC2, p4, center);
+        if (rightLoop != null) {
+            drawBastionsAlongCubic(enclosure, rightLoop, center);
         }
         g.fill(enclosure);
     }
@@ -176,12 +168,15 @@ class CircularEnclosureDrawer extends AbstractCartoucheDrawer {
 
     /**
      * Places bastions evenly (by arc length) along the cubic bezier curve
-     * (p0, c1, c2, p3), each bulging away from {@code outwardReference}
+     * of a loop, each bulging away from {@code outwardReference}
      * (some point known to be inside the enclosure), and adds each of them
      * to {@code area}.
      */
-    private void drawBastionsAlongCubic(Area area, Point2D.Double p0, Point2D.Double c1, Point2D.Double c2,
-            Point2D.Double p3, Point2D.Double outwardReference) {
+    private void drawBastionsAlongCubic(Area area, CubicCurve2D loop, Point2D.Double outwardReference) {
+        Point2D.Double p0 = new Point2D.Double(loop.getX1(), loop.getY1());
+        Point2D.Double c1 = new Point2D.Double(loop.getCtrlX1(), loop.getCtrlY1());
+        Point2D.Double c2 = new Point2D.Double(loop.getCtrlX2(), loop.getCtrlY2());
+        Point2D.Double p3 = new Point2D.Double(loop.getX2(), loop.getY2());
         final int samples = 48;
         Point2D.Double[] pts = new Point2D.Double[samples + 1];
         double[] len = new double[samples + 1];
@@ -328,30 +323,21 @@ class CircularEnclosureDrawer extends AbstractCartoucheDrawer {
 
         p1 = new Point2D.Double(currentView.getWidth() - dx, w1);
         p2 = new Point2D.Double(dx, w1);
-        p3 = new Point2D.Double(currentView.getWidth() - dx, currentView
-                .getHeight()
-                - dy - w2);
-        p4 = new Point2D.Double(dx, currentView.getHeight() - dy - w2);
-
-        // The necessary skip to get a nice bezier curve for our cartouche
-        // loops.
-        double loopSkip = geometry.cartoucheLineWidth() / 3;
+        p3 = new Point2D.Double(currentView.getWidth() - dx, currentView.getHeight() - w2);
+        p4 = new Point2D.Double(dx, currentView.getHeight() - w2);
 
         // Reference point known to be "inside" the enclosure, used to tell
         // which way is outward when placing bastions along the round ends.
         Point2D.Double center = new Point2D.Double(currentView.getWidth() / 2.0, currentView.getHeight() / 2.0);
 
+        // The loops are shared with the layout, which lets signs slip into them.
         Path2D.Double outline = new Path2D.Double();
-        Point2D.Double topC1 = null, topC2 = null;
+        CubicCurve2D topLoop = null, bottomLoop = null;
         // Start
         if (cartouche.getStartPart() != CartouchePart.NONE) {
-
-            double p0x = dx;
-
-            topC1 = new Point2D.Double(p1.x, p0x - loopSkip);
-            topC2 = new Point2D.Double(p2.x, p0x - loopSkip);
-            outline.moveTo(p1.getX(), p1.getY());
-            outline.curveTo(topC1.x, topC1.y, topC2.x, topC2.y, p2.getX(), p2.getY());
+            topLoop = CartoucheLoops.curve(jseshStyle, CartoucheType.CIRCULAR_ENCLOSURE, cartouche.getStartPart(),
+                    true, false, currentView.getHeight(), currentView.getWidth());
+            outline.append(topLoop, false);
         }
 
         // Middle part.
@@ -360,16 +346,11 @@ class CircularEnclosureDrawer extends AbstractCartoucheDrawer {
         outline.moveTo(p2.getX(), p2.getY());
         outline.lineTo(p4.getX(), p4.getY());
 
-        Point2D.Double bottomC1 = null, bottomC2 = null;
         // End
         if (cartouche.getEndPart() != CartouchePart.NONE) {
-
-            double p0x = -dx;
-
-            bottomC1 = new Point2D.Double(p3.x, currentView.getHeight() + loopSkip + p0x);
-            bottomC2 = new Point2D.Double(p4.x, currentView.getHeight() + loopSkip + p0x);
-            outline.moveTo(p3.getX(), p3.getY());
-            outline.curveTo(bottomC1.x, bottomC1.y, bottomC2.x, bottomC2.y, p4.getX(), p4.getY());
+            bottomLoop = CartoucheLoops.curve(jseshStyle, CartoucheType.CIRCULAR_ENCLOSURE, cartouche.getEndPart(),
+                    false, false, currentView.getHeight(), currentView.getWidth());
+            outline.append(bottomLoop, false);
         }
 
         // The whole enclosure (wall outline + bastions) is built as a
@@ -378,11 +359,11 @@ class CircularEnclosureDrawer extends AbstractCartoucheDrawer {
         Area enclosure = new Area(s.createStrokedShape(outline));
         drawBastionRow(enclosure, p1, p3, 1, 0);  // right wall, bulging right
         drawBastionRow(enclosure, p2, p4, -1, 0); // left wall, bulging left
-        if (cartouche.getStartPart() != CartouchePart.NONE) {
-            drawBastionsAlongCubic(enclosure, p1, topC1, topC2, p2, center);
+        if (topLoop != null) {
+            drawBastionsAlongCubic(enclosure, topLoop, center);
         }
-        if (cartouche.getEndPart() != CartouchePart.NONE) {
-            drawBastionsAlongCubic(enclosure, p3, bottomC1, bottomC2, p4, center);
+        if (bottomLoop != null) {
+            drawBastionsAlongCubic(enclosure, bottomLoop, center);
         }
         g.fill(enclosure);
     }

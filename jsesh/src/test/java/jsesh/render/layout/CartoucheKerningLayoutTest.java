@@ -155,4 +155,22 @@ public class CartoucheKerningLayoutTest {
                         + 0,
                 EPSILON);
     }
+
+    @Test
+    void circularEnclosureKernsToo() throws MDCSyntaxError {
+        double loop = CartoucheSizeHelper.computeCartouchePartLength(DEFAULT, CartoucheType.CIRCULAR_ENCLOSURE,
+                CartouchePart.FIRST);
+        MDCView c = horizontal("<g1-ra-wsr-s-C10-g2>");
+        assertTrue(c.getFirstSubView().getPosition().x < loop - 1);
+        assertTrue(c.getFirstSubView().getPosition().x >= 0);
+        // A tall sign does not move, and [kern=no] keeps the chords.
+        assertEquals(loop, horizontal("<g1-A1-g2>").getFirstSubView().getPosition().x, EPSILON);
+        assertEquals(loop, horizontal("<g1-ra-wsr-s-C10-g2>[kern=no]").getFirstSubView().getPosition().x, EPSILON);
+        MDCView column = cartouche("<g1-ra-wsr-s-C10-g2>", TextOrientation.VERTICAL, TextDirection.LEFT_TO_RIGHT);
+        assertTrue(column.getFirstSubView().getPosition().y < loop - 1);
+        // The size does not depend on the direction.
+        assertEquals(c.getWidth(),
+                cartouche("<g1-ra-wsr-s-C10-g2>", TextOrientation.HORIZONTAL, TextDirection.RIGHT_TO_LEFT).getWidth(),
+                EPSILON);
+    }
 }

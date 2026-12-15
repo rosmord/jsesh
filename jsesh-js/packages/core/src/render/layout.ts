@@ -621,7 +621,7 @@ class LayoutAux extends ModelElementAdapter {
       const innerMargin = (v.width - subView.width) / 2;
       subView.position = { x: innerMargin, y: dLong };
     }
-    if (c.type === "CARTOUCHE" && c.kernLoops) this.kernCartoucheLoops(c, subView);
+    if ((c.type === "CARTOUCHE" || c.type === "CIRCULAR_ENCLOSURE") && c.kernLoops) this.kernCartoucheLoops(c, subView);
     // Align the cartouche's content with the text.
     if (this.l.orientation === "HORIZONTAL") {
       v.deltaBaseY = -dSmall;
@@ -634,7 +634,7 @@ class LayoutAux extends ModelElementAdapter {
     this.l.centered = style.options.smallSignCentered;
   }
 
-  /// Lets the content of a cartouche slip into the bulge of its loops (port of
+  /// Lets the content of a cartouche (or of a circular enclosure) slip into the bulge of its loops (port of
   /// `Layout.kernCartoucheLoops`).
   ///
   /// The ends of a cartouche behave as if `%hkern` (`%vkern` in columns) was active between the
@@ -660,7 +660,7 @@ class LayoutAux extends ModelElementAdapter {
     let contentStart = horizontal ? content.position.x : content.position.y;
     const kerner = this.l.kerner(true);
     if (c.startPart !== 0) {
-      const loop = cartoucheLoopCurve(style, c.startPart, true, horizontal, contentStart + contentLength + endLength, cross);
+      const loop = cartoucheLoopCurve(style, c.type, c.startPart, true, horizontal, contentStart + contentLength + endLength, cross);
       const startShift = kerner.shiftTowardsShape(
         [content],
         cartoucheLoopOutside(loop, true, horizontal),
@@ -677,7 +677,7 @@ class LayoutAux extends ModelElementAdapter {
     let length = contentStart + contentLength + endLength;
     let endShift = 0;
     if (c.endPart !== 0) {
-      const loop = cartoucheLoopCurve(style, c.endPart, false, horizontal, length, cross);
+      const loop = cartoucheLoopCurve(style, c.type, c.endPart, false, horizontal, length, cross);
       // The chords must not cross.
       endShift = kerner.shiftTowardsShape(
         [content],

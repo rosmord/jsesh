@@ -9,7 +9,7 @@
 ///
 /// The frame fills the cartouche's view, whose size is `width` × `height`.
 
-import type { CartouchePart, TextDirection, TextOrientation } from "../model/constants.js";
+import type { CartouchePart, CartoucheType, TextDirection, TextOrientation } from "../model/constants.js";
 import type { Cartouche } from "../model/model.js";
 import type { PathSegment } from "./path.js";
 import { computeCartouchePartLength, type JSeshStyle } from "./style.js";
@@ -27,13 +27,15 @@ export interface LoopCurve {
   readonly points: readonly [number, number, number, number, number, number, number, number];
 }
 
-/// The loops which close the ends of a regular cartouche: port of Java's `CartoucheLoops`.
+/// The loops which close the ends of a regular cartouche, or of a circular enclosure: port of Java's
+/// `CartoucheLoops`.
 ///
 /// The loop is a Bézier curve which starts and ends on a *chord*: the straight line (across the
 /// text) where the body of the cartouche stops. It bulges outwards. The same curve is drawn by
-/// `normalHorizontal`/`normalVertical` and used by the layout, which lets signs slip into the
+/// `normalHorizontal`/`normalVertical` (and `circularHorizontal`/`circularVertical`) and used by the layout, which lets signs slip into the
 /// bulge. A cartouche is described along its *main axis* (x in lines, y in columns) and across it.
 ///
+/// @param type CARTOUCHE or CIRCULAR_ENCLOSURE (only the second part of a cartouche has a double line).
 /// @param part the part of the cartouche at this end (not NONE).
 /// @param lowSide true for the loop at the low end of the main axis (left in lines, top in
 ///        columns), false for the other one.
@@ -42,6 +44,7 @@ export interface LoopCurve {
 /// @param cross the length of the cartouche view across the main axis.
 export function cartoucheLoopCurve(
   style: JSeshStyle,
+  type: CartoucheType,
   part: CartouchePart,
   lowSide: boolean,
   horizontal: boolean,
@@ -51,8 +54,8 @@ export function cartoucheLoopCurve(
   const g = style.geometry;
   const halfLine = g.cartoucheLineWidth / 2;
   const loopSkip = g.cartoucheLoopLength / 3;
-  const partLength = computeCartouchePartLength(style, "CARTOUCHE", part);
-  const doubleLine = part === 2 ? g.cartoucheLineWidth : 0;
+  const partLength = computeCartouchePartLength(style, type, part);
+  const doubleLine = type === "CARTOUCHE" && part === 2 ? g.cartoucheLineWidth : 0;
   let chord: number;
   let control: number;
   if (lowSide) {
@@ -184,13 +187,13 @@ class CartoucheDrawer {
     const dx = g.cartoucheLineWidth / 2;
     if (leftElement !== 0) {
       if (leftElement === 2) this.lines.line(dx * 1.5, p1.y, dx * 1.5, p2.y);
-      this.loop(cartoucheLoopCurve(this.style, leftElement, true, true, this.width, this.height));
+      this.loop(cartoucheLoopCurve(this.style, "CARTOUCHE", leftElement, true, true, this.width, this.height));
     }
     this.line(p1, p3);
     this.line(p2, p4);
     if (rightElement !== 0) {
       if (rightElement === 2) this.lines.line(this.width - dx * 1.5, p3.y, this.width - dx * 1.5, p4.y);
-      this.loop(cartoucheLoopCurve(this.style, rightElement, false, true, this.width, this.height));
+      this.loop(cartoucheLoopCurve(this.style, "CARTOUCHE", rightElement, false, true, this.width, this.height));
     }
     return this.result();
   }
@@ -209,13 +212,13 @@ class CartoucheDrawer {
     const p4 = pt(dx, this.height - w2);
     if (c.startPart !== 0) {
       if (c.startPart === 2) this.lines.line(p2.x, dy * 1.5, p1.x, dy * 1.5);
-      this.loop(cartoucheLoopCurve(this.style, c.startPart, true, false, this.height, this.width));
+      this.loop(cartoucheLoopCurve(this.style, "CARTOUCHE", c.startPart, true, false, this.height, this.width));
     }
     this.line(p1, p3);
     this.line(p2, p4);
     if (c.endPart !== 0) {
       if (c.endPart === 2) this.lines.line(p4.x, this.height - dy * 1.5, p3.x, this.height - dy * 1.5);
-      this.loop(cartoucheLoopCurve(this.style, c.endPart, false, false, this.height, this.width));
+      this.loop(cartoucheLoopCurve(this.style, "CARTOUCHE", c.endPart, false, false, this.height, this.width));
     }
     return this.result();
   }
@@ -509,55 +512,56 @@ class CartoucheDrawer {
   // ---- Circular enclosures (CircularEnclosureDrawer)
 
   circularHorizontal(c: Cartouche): string {
-    const g = this.style.geometry;
     const [leftElement, rightElement] = this.sides(c);
     const [p1, p2, p3, p4] = this.horizontalCorners(this.partLength(c, leftElement), this.partLength(c, rightElement));
-    const dx = g.cartoucheLineWidth / 2;
-    const loopSkip = g.cartoucheLoopLength / 3;
     const center = pt(this.width / 2, this.height / 2);
-    let leftC: [Point, Point] | null = null;
-    if (leftElement !== 0) {
-      leftC = [pt(dx - loopSkip, p1.y), pt(dx - loopSkip, p2.y)];
-      this.lines.moveTo(p1.x, p1.y).curveTo(leftC[0].x, leftC[0].y, leftC[1].x, leftC[1].y, p2.x, p2.y);
-    }
+    const leftLoop =
+      leftElement !== 0
+        ? cartoucheLoopCurve(this.style, "CIRCULAR_ENCLOSURE", leftElement, true, true, this.width, this.height)
+        : null;
+    const rightLoop =
+      rightElement !== 0
+        ? cartoucheLoopCurve(this.style, "CIRCULAR_ENCLOSURE", rightElement, false, true, this.width, this.height)
+        : null;
+    if (leftLoop !== null) this.loop(leftLoop);
     this.line(p1, p3);
     this.line(p2, p4);
-    let rightC: [Point, Point] | null = null;
-    if (rightElement !== 0) {
-      rightC = [pt(this.width + loopSkip - dx, p3.y), pt(this.width + loopSkip - dx, p4.y)];
-      this.lines.moveTo(p3.x, p3.y).curveTo(rightC[0].x, rightC[0].y, rightC[1].x, rightC[1].y, p4.x, p4.y);
-    }
+    if (rightLoop !== null) this.loop(rightLoop);
     this.bastionRow(p1, p3, 0, -1);
     this.bastionRow(p2, p4, 0, 1);
-    if (leftC !== null) this.bastionsAlongCubic(p1, leftC[0], leftC[1], p2, center);
-    if (rightC !== null) this.bastionsAlongCubic(p3, rightC[0], rightC[1], p4, center);
+    if (leftLoop !== null) this.bastionsAlongCubic(leftLoop, center);
+    if (rightLoop !== null) this.bastionsAlongCubic(rightLoop, center);
     return this.result();
   }
 
   circularVertical(c: Cartouche): string {
-    const g = this.style.geometry;
-    const [p1, p2, p3, p4] = this.verticalCorners(this.partLength(c, c.startPart), this.partLength(c, c.endPart));
-    const d = g.cartoucheLineWidth / 2;
-    // Java quirk: the loop skip uses the line width, not the loop length.
-    const loopSkip = g.cartoucheLineWidth / 3;
+    const [p1, p2, p3, p4] = this.circularVerticalCorners(c);
     const center = pt(this.width / 2, this.height / 2);
-    let topC: [Point, Point] | null = null;
-    if (c.startPart !== 0) {
-      topC = [pt(p1.x, d - loopSkip), pt(p2.x, d - loopSkip)];
-      this.lines.moveTo(p1.x, p1.y).curveTo(topC[0].x, topC[0].y, topC[1].x, topC[1].y, p2.x, p2.y);
-    }
+    const topLoop =
+      c.startPart !== 0
+        ? cartoucheLoopCurve(this.style, "CIRCULAR_ENCLOSURE", c.startPart, true, false, this.height, this.width)
+        : null;
+    const bottomLoop =
+      c.endPart !== 0
+        ? cartoucheLoopCurve(this.style, "CIRCULAR_ENCLOSURE", c.endPart, false, false, this.height, this.width)
+        : null;
+    if (topLoop !== null) this.loop(topLoop);
     this.line(p1, p3);
     this.line(p2, p4);
-    let bottomC: [Point, Point] | null = null;
-    if (c.endPart !== 0) {
-      bottomC = [pt(p3.x, this.height + loopSkip - d), pt(p4.x, this.height + loopSkip - d)];
-      this.lines.moveTo(p3.x, p3.y).curveTo(bottomC[0].x, bottomC[0].y, bottomC[1].x, bottomC[1].y, p4.x, p4.y);
-    }
+    if (bottomLoop !== null) this.loop(bottomLoop);
     this.bastionRow(p1, p3, 1, 0);
     this.bastionRow(p2, p4, -1, 0);
-    if (topC !== null) this.bastionsAlongCubic(p1, topC[0], topC[1], p2, center);
-    if (bottomC !== null) this.bastionsAlongCubic(p3, bottomC[0], bottomC[1], p4, center);
+    if (topLoop !== null) this.bastionsAlongCubic(topLoop, center);
+    if (bottomLoop !== null) this.bastionsAlongCubic(bottomLoop, center);
     return this.result();
+  }
+
+  /// The corners of a vertical circular enclosure: the walls end on the chords of the loops.
+  private circularVerticalCorners(c: Cartouche): [Point, Point, Point, Point] {
+    const d = this.style.geometry.cartoucheLineWidth / 2;
+    const w1 = this.partLength(c, c.startPart);
+    const w2 = this.partLength(c, c.endPart);
+    return [pt(this.width - d, w1), pt(d, w1), pt(this.width - d, this.height - w2), pt(d, this.height - w2)];
   }
 
   private bastionRadius(): number {
@@ -581,7 +585,12 @@ class CartoucheDrawer {
 
   /// Bastions evenly placed (by arc length) along a cubic curve, bulging
   /// away from `inside`.
-  private bastionsAlongCubic(p0: Point, c1: Point, c2: Point, p3: Point, inside: Point): void {
+  private bastionsAlongCubic(loop: LoopCurve, inside: Point): void {
+    const [x1, y1, c1x, c1y, c2x, c2y, x2, y2] = loop.points;
+    const p0 = pt(x1, y1);
+    const c1 = pt(c1x, c1y);
+    const c2 = pt(c2x, c2y);
+    const p3 = pt(x2, y2);
     const samples = 48;
     const pts: Point[] = [];
     const len: number[] = [];

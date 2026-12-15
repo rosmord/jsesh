@@ -117,4 +117,15 @@ describe.skipIf(!glyphDataAvailable)("cartouche loop kerning layout", () => {
     expect(end.width).toBeCloseTo(end.firstSubView.position.x + end.firstSubView.width + END, 6);
     expect((await cartouche("<-..-d->")).firstSubView.position.x).toBeCloseTo(LOOP, 6);
   });
+
+  it("kerns circular enclosures too", async () => {
+    const loop = computeCartouchePartLength(DEFAULT_STYLE, "CIRCULAR_ENCLOSURE", 1);
+    const c = await cartouche("<g1-ra-wsr-s-C10-g2>");
+    expect(c.firstSubView.position.x).toBeLessThan(loop - 1);
+    expect(c.firstSubView.position.x).toBeGreaterThanOrEqual(0);
+    expect((await cartouche("<g1-A1-g2>")).firstSubView.position.x).toBeCloseTo(loop, 6);
+    expect((await cartouche("<g1-ra-wsr-s-C10-g2>[kern=no]")).firstSubView.position.x).toBeCloseTo(loop, 6);
+    expect((await cartouche("<g1-ra-wsr-s-C10-g2>", "VERTICAL")).firstSubView.position.y).toBeLessThan(loop - 1);
+    expect((await cartouche("<g1-ra-wsr-s-C10-g2>", "HORIZONTAL", "RIGHT_TO_LEFT")).width).toBeCloseTo(c.width, 6);
+  });
 });

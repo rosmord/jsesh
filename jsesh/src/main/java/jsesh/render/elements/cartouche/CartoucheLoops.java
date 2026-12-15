@@ -16,12 +16,12 @@ import jsesh.render.style.JSeshStyle;
 import jsesh.sharedvocabulary.CartoucheType;
 import jsesh.sharedvocabulary.CartouchePart;
 
-/// The loops which close the ends of a regular cartouche.
+/// The loops which close the ends of a regular cartouche, or of a circular enclosure.
 ///
 /// The loop is a Bézier curve which starts and ends on a *chord*: the straight
 /// line (across the text) where the body of the cartouche stops. It bulges outwards.
-/// The same curve is drawn by `NormalCartoucheDrawer` and used by the layout, which lets
-/// signs slip into the bulge (see [jsesh.render.layout.Layout]).
+/// The same curve is drawn by `NormalCartoucheDrawer` and `CircularEnclosureDrawer`, and used by
+/// the layout, which lets signs slip into the bulge (see [jsesh.render.layout.Layout]).
 ///
 /// Coordinates are those of the cartouche view. A cartouche is described along its
 /// *main axis* (the direction of the text: x in lines, y in columns) and across it.
@@ -33,6 +33,8 @@ public final class CartoucheLoops {
     /// The curve of a loop.
     ///
     /// @param style the style.
+    /// @param type the type of the cartouche: [CartoucheType#CARTOUCHE] or [CartoucheType#CIRCULAR_ENCLOSURE]
+    ///        (the second part of a cartouche has a double line, not that of an enclosure).
     /// @param part the part of the cartouche at this end (not [CartouchePart#NONE]).
     /// @param lowSide true for the loop at the low end of the main axis (left in lines, top in
     ///        columns), false for the other one.
@@ -40,13 +42,13 @@ public final class CartoucheLoops {
     /// @param length the length of the cartouche view along the main axis.
     /// @param cross the length of the cartouche view across the main axis.
     /// @return the curve, from the first corner of its chord to the second one.
-    public static CubicCurve2D curve(JSeshStyle style, CartouchePart part, boolean lowSide, boolean horizontal,
+    public static CubicCurve2D curve(JSeshStyle style, CartoucheType type, CartouchePart part, boolean lowSide, boolean horizontal,
             double length, double cross) {
         GeometrySpecification geometry = style.geometry();
         double halfLine = geometry.cartoucheLineWidth() / 2.0;
         double loopSkip = geometry.cartoucheLoopLength() / 3;
-        double partLength = CartoucheSizeHelper.computeCartouchePartLength(style, CartoucheType.CARTOUCHE, part);
-        double doubleLine = part == CartouchePart.SECOND ? geometry.cartoucheLineWidth() : 0;
+        double partLength = CartoucheSizeHelper.computeCartouchePartLength(style, type, part);
+        double doubleLine = type == CartoucheType.CARTOUCHE && part == CartouchePart.SECOND ? geometry.cartoucheLineWidth() : 0;
 
         double chord, control;
         if (lowSide) {

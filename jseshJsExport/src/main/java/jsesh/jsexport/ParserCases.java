@@ -327,6 +327,12 @@ final class ParserCases {
         "<1-ra-wsr-s-C10-0>",
         "<-ra-wsr-s-C10->[fill,kern=no]",
         "%zone(%tab-<-ra->[fill]-%tab-B1-!%tab-<-ra-wsr-s-C10->[fill]-%tab-B1)",
+        // Circular enclosures kern like cartouches.
+        "<g1-ra-wsr-s-C10-g2>",
+        "<g1-ra-wsr-s-C10-g2>[kern=no]",
+        "<g1-A1-g2>",
+        "<g1-mn-ra-g2>",
+        "<g1-ra-wsr-s-C10-g2>[fill]",
         // Lone low broad signs enlarged (or not) to the column width.
         "%zone[layout=columns](n-A1-n:t)",
         "%zone[layout=columns,fitsigns=no](n-A1-n:t)",

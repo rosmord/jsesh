@@ -250,15 +250,15 @@ ignored. *View > Show Kerning Marks* is an *editor only* option.
 
 ### Cartouche loop kerning
 
-The ends of a regular cartouche (`CartoucheType.CARTOUCHE`) act as if a kerning (`%hkern`, `%vkern`
+The ends of a regular cartouche (`CartoucheType.CARTOUCHE`) and of a circular enclosure (`CIRCULAR_ENCLOSURE`) act as if a kerning (`%hkern`, `%vkern`
 in columns) was active between the loop and the content, as in Nederhof's RES: a small sign
 in the middle of the line (the `ra` of `<-ra-wsr-s-C10->`) slips into the bulge of the loop, instead of
-stopping at its chord. It is always on, and independent of `Kerning` elements. `Layout.visitCartouche`
+stopping at its chord. It is on by default (`[kern=no]` turns it off), and independent of `Kerning` elements. `Layout.visitCartouche`
 moves the content towards each end, up to the usual margin (`cartoucheMargin`) from the curve, and the view gets
 shorter accordingly; the drawing only depends on the view's size. The curve is shared with the
 drawing (`CartoucheLoops`), and the computation uses `Kerner.shiftTowardsShape`. The chords never
 cross. The *chord* is the straight line across the text where the body of the cartouche stops, and
-where the loop starts. Other types (hwt, serekh, castle, circular enclosure) are not concerned.
+where the loop starts. Other types (hwt, serekh, castle) have no loops, and are not concerned. `CartoucheLoops.curve` is given the type, because only the second part of a cartouche has a double line.
 
 Spaces (`.`, `..`) count here, unlike for `%hkern`: a space at the start or the end of a cartouche
 is room the user asked for, and the loop does not enter it (this also keeps the cursor inside the
