@@ -5,6 +5,7 @@ import jsesh.glyphs.shape.LigatureZone;
 import jsesh.glyphs.shape.ShapeChar;
 import jsesh.glyphs.shape.VerticalGravity;
 import jsesh.signcodes.GardinerCode;
+import jsesh.utils.io.SecureXml;
 
 import java.awt.BasicStroke;
 import java.awt.geom.*;
@@ -142,29 +143,10 @@ public class SVGSignSource implements SimpleSignSourceModel {
 			code = signCode;
 			if (code == null)
 				code = "";
-			// read SVG
-			SAXParserFactory parserFactory = SAXParserFactory.newInstance();
-			parserFactory.setValidating(false);
-			parserFactory.setFeature("http://xml.org/sax/features/namespaces",
-					true);
-			parserFactory.setFeature(
-					"http://xml.org/sax/features/namespace-prefixes", false);
-			// The SVG may come from an untrusted document: no XXE.
-			// DOCTYPE is still accepted (old Illustrator files have one),
-			// but nothing external is ever fetched.
-			parserFactory.setFeature(XMLConstants.FEATURE_SECURE_PROCESSING, true);
-			parserFactory.setFeature(
-					"http://xml.org/sax/features/external-general-entities", false);
-			parserFactory.setFeature(
-					"http://xml.org/sax/features/external-parameter-entities", false);
-			parserFactory.setFeature(
-					"http://apache.org/xml/features/nonvalidating/load-external-dtd", false);
-			parserFactory.setXIncludeAware(false);
-			SAXParser parser = parserFactory.newSAXParser();
-
+			// read SVG. It may come from an untrusted document: no XXE
+			// (see SecureXml).
 			SVGReader handler = new SVGReader();
-			XMLReader reader = parser.getXMLReader();
-			reader.setEntityResolver((publicId, systemId) -> new InputSource(new StringReader("")));
+			XMLReader reader = SecureXml.newXmlReader();
 			reader.setContentHandler(handler);
 			reader.setErrorHandler(handler);
 			reader.parse(new InputSource(in));
@@ -187,10 +169,8 @@ public class SVGSignSource implements SimpleSignSourceModel {
 			simplifyShape();
 			shape.setAuthor(handler.author);
 			shape.setDocumentation(handler.description);
-		} catch (ParserConfigurationException e) {
-			processError(e, ressourceName);
-			// In a future life, throw some kind of "BadFontException".
 		} catch (SAXException e) {
+			// In a future life, throw some kind of "BadFontException".
 			processError(e, ressourceName);
 		} catch (IOException e) {
 			processError(e, ressourceName);

@@ -3,6 +3,7 @@ package jsesh.document;
 import java.io.File;
 import java.io.Reader;
 
+import jsesh.document.pictures.EmbeddedPictureList;
 import jsesh.document.embeddedsigns.EmbeddedSignList;
 import jsesh.model.constants.Dialect;
 import jsesh.model.HieroglyphicText;
@@ -25,6 +26,7 @@ public class MDCDocument {
 	private DocumentPreferences documentPreferences = new DocumentPreferences();
 	private HieroglyphicTextModel hieroglyphicTextModel = new HieroglyphicTextModel();
 	private EmbeddedSignList embeddedSigns = new EmbeddedSignList();
+	private EmbeddedPictureList pictures = new EmbeddedPictureList();
 
 	public MDCDocument() {
 		hieroglyphicTextModel.setPhilologyIsSign(true);
@@ -125,6 +127,19 @@ public class MDCDocument {
 		if (embeddedSigns == null)
 			throw new NullPointerException("EmbeddedSignList must not be null");
 		this.embeddedSigns = embeddedSigns;
+	}
+
+	/// The SVG pictures stored in this document (`pic1`...), drawn by
+	/// `%picture[ref=pic1,...]`.
+	public EmbeddedPictureList getPictures() {
+		return pictures;
+	}
+
+	/// Replaces the pictures of this document.
+	public void setPictures(EmbeddedPictureList pictures) {
+		if (pictures == null)
+			throw new NullPointerException("EmbeddedPictureList must not be null");
+		this.pictures = pictures;
 	}
 
 }

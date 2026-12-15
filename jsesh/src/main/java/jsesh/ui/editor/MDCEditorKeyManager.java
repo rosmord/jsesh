@@ -336,6 +336,7 @@ class MDCEditorKeyManager {
             addDelegateAction(ActionsID.REVERSE_SIGN, editor, "reverseSign", editorEnabler);
             addDelegateAction(ActionsID.TOGGLE_SIGN_IS_RED, editor, "toggleRedSign", editorEnabler);
             addDelegateAction(ActionsID.TOGGLE_SIGN_IS_WIDE, editor, "toggleWideSign", editorEnabler);
+            addDelegateAction(ActionsID.TOGGLE_DETERMINATIVE_SIGN, editor, "toggleDeterminativeSign", editorEnabler);
             addDelegateAction(ActionsID.TOGGLE_IGNORED_SIGN, editor, "toggleIgnoredSign", editorEnabler);
             addDelegateAction(ActionsID.TOGGLE_GRAMMAR, editor, "toggleGrammar", editorEnabler);
 

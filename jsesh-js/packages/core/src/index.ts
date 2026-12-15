@@ -35,6 +35,23 @@ export {
   type EmbeddedSigns,
 } from "./document/embedded-signs.js";
 export { EmbeddedSignGlyphProvider, withEmbeddedSigns } from "./render/embedded-glyphs.js";
+export {
+  PICTURE_FORMAT_VERSION,
+  pictureId,
+  pictureRendering,
+  picturesFromMap,
+  picturesToMap,
+  type EmbeddedPicture,
+  type EmbeddedPictures,
+  type PictureRendering,
+} from "./document/pictures.js";
+export {
+  DocumentPictureProvider,
+  documentPictures,
+  NO_PICTURES,
+  type PictureData,
+  type PictureProvider,
+} from "./render/pictures.js";
 
 // Lower level: the literal AST and the parser.
 export { MdcParser, MdcSyntaxError, parseMdcAst, type MdcParserOptions } from "./parser/parser.js";

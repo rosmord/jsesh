@@ -66,6 +66,8 @@ public interface AstVisitor {
 
     void visitMarginNote(AstMarginNote node);
 
+    void visitPicture(AstPicture node);
+
     void visitModifierList(AstModifierList node);
 
     void visitModifier(AstModifier node);

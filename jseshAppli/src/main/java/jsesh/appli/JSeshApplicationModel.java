@@ -35,6 +35,7 @@ package jsesh.appli;
 
 import java.awt.Component;
 import java.awt.datatransfer.DataFlavor;
+import java.awt.event.ActionEvent;
 import java.io.File;
 import java.io.IOException;
 import java.nio.file.Files;
@@ -93,6 +94,7 @@ import jsesh.appli.actions.file.ExportAsRTFAction;
 import jsesh.appli.actions.file.ExportDialogAction;
 import jsesh.appli.actions.file.ExportEmbeddedSignsAction;
 import jsesh.appli.actions.file.ExportFormat;
+import jsesh.appli.actions.file.ExportPicturesAction;
 import jsesh.appli.actions.file.ExportTextLibraryAction;
 import jsesh.appli.actions.file.GenericExportAction;
 import jsesh.appli.actions.file.ImportNewSignAction;
@@ -109,11 +111,14 @@ import jsesh.appli.actions.help.MenuChangesAction;
 import jsesh.appli.actions.text.AddEmbeddedSignAction;
 import jsesh.appli.actions.text.EditGroupAction;
 import jsesh.appli.actions.text.EditMarginNoteAction;
+import jsesh.appli.actions.text.EditPictureAction;
 import jsesh.appli.actions.text.EditZoneAction;
 import jsesh.appli.actions.text.InsertElementAction;
 import jsesh.appli.actions.text.InsertMarginNoteAction;
+import jsesh.appli.actions.text.InsertPictureAction;
 import jsesh.appli.actions.text.InsertRunningAnnotationAction;
 import jsesh.appli.actions.text.InsertZoneWithOptionsAction;
+import jsesh.appli.actions.text.ReplacePictureAction;
 import jsesh.appli.actions.text.ToggleCartoucheFillAction;
 import jsesh.appli.actions.view.ToggleToolbarAction;
 import jsesh.appli.actions.view.ZoomAction;
@@ -242,6 +247,10 @@ public class JSeshApplicationModel extends DefaultApplicationModel<JSeshView> im
         bindShortcutInWindow(a, v, ExportAsBitmapAction.ID);
         // Right-click opens a context menu; Shift-click extends the selection.
         jSeshView.getEditor().setContextMenuProvider(new EditorContextMenu(a, v));
+        // Double-clicking a picture edits it, as Group ▸ Edit Picture does.
+        Action editPicture = a.getActionMap(v).get(EditPictureAction.ID);
+        jSeshView.getEditor().setPictureActivationHandler(editor -> editPicture
+                .actionPerformed(new ActionEvent(editor, ActionEvent.ACTION_PERFORMED, EditPictureAction.ID)));
         // The toolbar (View ▸ Toolbar).
         JSeshViewComponent<?> component = jSeshView.getViewComponent();
         ActionMap viewActions = a.getActionMap(v);
@@ -396,6 +405,10 @@ public class JSeshApplicationModel extends DefaultApplicationModel<JSeshView> im
             map.put(ExportEmbeddedSignsAction.ID, new ExportEmbeddedSignsAction(a, v));
             map.put(InsertZoneWithOptionsAction.ID, new InsertZoneWithOptionsAction(a, v));
             map.put(InsertMarginNoteAction.ID, new InsertMarginNoteAction(a, v));
+            map.put(InsertPictureAction.ID, new InsertPictureAction(a, v));
+            map.put(EditPictureAction.ID, new EditPictureAction(a, v));
+            map.put(ReplacePictureAction.ID, new ReplacePictureAction(a, v));
+            map.put(ExportPicturesAction.ID, new ExportPicturesAction(a, v));
             map.put(InsertRunningAnnotationAction.HAPLOGRAPHY_ID,
                     InsertRunningAnnotationAction.haplography(a, v));
             map.put(InsertRunningAnnotationAction.LACUNA_ID, InsertRunningAnnotationAction.lacuna(a, v));

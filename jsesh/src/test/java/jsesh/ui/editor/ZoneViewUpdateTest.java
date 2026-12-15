@@ -95,6 +95,33 @@ class ZoneViewUpdateTest {
             w.setCursor(pos(2, 0, 0));
             w.addSign("D21");
         }));
+        String free = "A1!%zone[layout=free](%picture[ref=pic1,width=500]-%zone[x=100,y=200](" + BODY
+                + ")-%zone[x=900,y=0,dir=rl](B1-B2))-C1";
+        result.add(edit("free zone, insertion in a child zone", free, w -> {
+            w.setCursor(pos(2, 0, 1, 0, 3));
+            w.addSign("D21");
+        }));
+        result.add(edit("free zone, line break in a child zone", free, w -> {
+            w.setCursor(pos(2, 0, 1, 0, 3));
+            w.insertNewLine();
+        }));
+        result.add(edit("free zone, deletion of the picture", free, w -> {
+            w.setCursor(pos(2, 0, 1));
+            w.doBackspace();
+        }));
+        result.add(edit("free zone, typing outside the child zones is refused", free, w -> {
+            w.setCursor(pos(2, 0, 1));
+            w.addSign("D21");
+        }));
+        result.add(edit("free zone, insertion of a zone", free, w -> {
+            w.setCursor(pos(2, 0, 3));
+            w.insertMDC("%zone[x=10,y=500](D21-D21)");
+        }));
+        result.add(edit("nested free zone", "A1!%zone[layout=free](%zone[layout=free,x=50,y=50](%zone[x=10,y=10]("
+                + BODY + ")))-C1", w -> {
+                    w.setCursor(pos(2, 0, 0, 0, 0, 0, 2));
+                    w.addSign("D21");
+                }));
         result.add(edit("first sign of an empty zone", "A1!%zone()-C1", w -> {
             w.setCursor(pos(2, 0, 0));
             w.addSign("D21");

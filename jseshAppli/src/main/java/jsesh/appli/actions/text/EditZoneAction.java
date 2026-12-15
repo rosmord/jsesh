@@ -44,7 +44,8 @@ public class EditZoneAction extends AbstractCoreViewAction {
         if (current.isEmpty()) {
             return;
         }
-        ZoneParametersPanel panel = new ZoneParametersPanel(current.get());
+        ZoneParametersPanel panel = new ZoneParametersPanel(current.get(),
+                editor.getWorkflow().isZoneAtCaretInFreeZone());
         JSimpleDialog dialog = new JSimpleDialog(editor, panel,
                 BundleHelper.getInstance().getLabel("zone.dialog.editTitle"));
         int choice = dialog.show();

@@ -16,6 +16,7 @@ import java.util.Optional;
 abstract public class TopItem extends EmbeddedModelElement{
 	private static final long serialVersionUID = 658832630365366776L;
 	private TopItemState state;
+	private int sid = 0;
 	
 	public TopItem() {
 		state= new TopItemState();
@@ -37,6 +38,33 @@ abstract public class TopItem extends EmbeddedModelElement{
 		this.state= state;
 	}
 	
+	/// The id of this item (see `jsesh.document.SignIdManager`).
+	///
+	/// Only pictures and zones hold their id here; signs keep theirs in the
+	/// `\sid` modifier. The id is not part of the item's content: it is
+	/// ignored by [#equalsIgnoreId(ModelElement)] and by comparisons.
+	///
+	/// @return the id, or 0 if the item has none.
+	public int getSid() {
+		return sid;
+	}
+
+	/// Sets the id of this item, in place. In a text, the ids are given by
+	/// `jsesh.document.SignIdManager`; don't call this on an item which is
+	/// already in a text model.
+	///
+	/// @param sid the id, or 0 for none.
+	public void setSid(int sid) {
+		this.sid = Math.max(0, sid);
+	}
+
+	/// Copies the id of this item to another one. A deep copy keeps the id of
+	/// the original: it is up to the text model to give fresh ids to inserted
+	/// items.
+	protected void copySidTo(TopItem it) {
+		it.sid = sid;
+	}
+
 	protected void copyStateTo(TopItem it) {
 		try {
 			it.state= (TopItemState) state.clone();

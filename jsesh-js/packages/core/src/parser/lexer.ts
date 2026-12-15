@@ -31,6 +31,7 @@ enum TokenType {
   ALPHABETIC_TEXT,
   ZONE,
   MARGIN_NOTE,
+  PICTURE,
   QUADRAT,
   INSERT,
   STACK,
@@ -199,6 +200,7 @@ const INITIAL_RULES: Rule[] = [
   { type: TokenType.ALPHABETIC_TEXT, match: alphabeticText },
   { type: TokenType.ZONE, match: lit("%zone") },
   { type: TokenType.MARGIN_NOTE, match: lit("%inmargin") },
+  { type: TokenType.PICTURE, match: lit("%picture") },
   { type: TokenType.TAB, match: lit("%tab") },
   { type: TokenType.QUADRAT, match: lit("%quadrat") },
   { type: TokenType.INSERT, match: lit("%insert") },
@@ -398,6 +400,8 @@ export class MdcLexer {
         return emit(MdcSymbolCode.ZONE);
       case TokenType.MARGIN_NOTE:
         return emit(MdcSymbolCode.MARGIN_NOTE);
+      case TokenType.PICTURE:
+        return emit(MdcSymbolCode.PICTURE);
       case TokenType.TAB:
         return emit(MdcSymbolCode.TAB);
       case TokenType.QUADRAT:

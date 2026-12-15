@@ -78,8 +78,10 @@ import jsesh.appli.actions.help.JSeshTutorialsAction;
 import jsesh.appli.actions.help.MenuChangesAction;
 import jsesh.appli.actions.text.EditGroupAction;
 import jsesh.appli.actions.text.EditMarginNoteAction;
+import jsesh.appli.actions.text.EditPictureAction;
 import jsesh.appli.actions.text.EditZoneAction;
 import jsesh.appli.actions.text.InsertMarginNoteAction;
+import jsesh.appli.actions.text.InsertPictureAction;
 import jsesh.appli.actions.text.InsertRunningAnnotationAction;
 import jsesh.appli.actions.text.InsertZoneWithOptionsAction;
 import jsesh.appli.actions.text.ToggleCartoucheFillAction;
@@ -111,10 +113,12 @@ import jsesh.ui.editor.actions.text.EditorSignShadeAction;
 /// organisation follows `00_Documents/documentation/ui-design.md`:
 ///
 /// - **Insert**: what creates a new element (spaces, marks, tabs, cartouches,
-///   zones, lone philological markers...), plus the input modes;
+///   zones, pictures, lone philological markers...), plus the input modes. Free
+///   zones are made by the *Free placement* box of the zone dialog;
 /// - **Format**: what changes the look of the selection (size, rotation,
 ///   colour, shading, philological markup around the selection, sign flags);
-/// - **Group**: the structure of quadrats and zones.
+/// - **Group**: the structure of quadrats and zones, and the settings of a
+///   group, a zone or a picture.
 ///
 /// In File, the formats of export, the settings of the document and its
 /// resources are each one entry, which opens a dialog: *Export…*, *Document
@@ -205,6 +209,7 @@ public class JSeshMenuBuilder extends DefaultMenuBuilder<JSeshView> {
                 insertMenu.add(buildCartoucheMenu(app, view));
                 addToMenu(insertMenu, app, view, InsertZoneWithOptionsAction.ID);
                 addToMenu(insertMenu, app, view, InsertMarginNoteAction.ID);
+                addToMenu(insertMenu, app, view, InsertPictureAction.ID);
                 insertMenu.add(buildPhilologicalMarkersMenu(app, view));
                 insertMenu.addSeparator();
 
@@ -274,6 +279,7 @@ public class JSeshMenuBuilder extends DefaultMenuBuilder<JSeshView> {
                 JMenu flagsMenu = bundle.configure(new JMenu(), "formatMenu.signFlags");
                 addToMenu(flagsMenu, a, v, ActionsID.TOGGLE_SIGN_IS_RED);
                 addToMenu(flagsMenu, a, v, ActionsID.TOGGLE_SIGN_IS_WIDE);
+                addToMenu(flagsMenu, a, v, ActionsID.TOGGLE_DETERMINATIVE_SIGN);
                 addToMenu(flagsMenu, a, v, ActionsID.TOGGLE_IGNORED_SIGN);
                 menu.add(flagsMenu);
                 JMenu grammarMenu = bundle.configure(new JMenu(), "formatMenu.wordAndGrammar");
@@ -325,6 +331,7 @@ public class JSeshMenuBuilder extends DefaultMenuBuilder<JSeshView> {
                 addToMenu(groupMenu, app, view, ActionsID.UNWRAP_ZONE);
                 addToMenu(groupMenu, app, view, ActionsID.SELECT_CURRENT_ZONE);
                 addToMenu(groupMenu, app, view, ActionsID.MOVE_TO_PARENT_ZONE);
+                addToMenu(groupMenu, app, view, EditPictureAction.ID);
                 groupMenu.addSeparator();
                 addToMenu(groupMenu, app, view, EditMarginNoteAction.ID);
                 groupMenu.addSeparator();groupMenu.addSeparator();

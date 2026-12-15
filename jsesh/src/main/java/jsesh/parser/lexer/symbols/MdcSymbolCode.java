@@ -19,6 +19,7 @@ public enum MdcSymbolCode {
     HRULE,
     ZONE,
     MARGIN_NOTE,
+    PICTURE,
     TAB,
     QUADRAT,
     INSERT,

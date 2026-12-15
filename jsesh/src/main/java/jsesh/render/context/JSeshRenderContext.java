@@ -8,18 +8,30 @@ import jsesh.render.style.JSeshStyle;
 import jsesh.render.style.LayoutSettingsApplier;
 import jsesh.render.style.PageSpecification;
 import jsesh.glyphs.fonts.HieroglyphShapeRepository;
+import jsesh.document.pictures.PictureSource;
 
-/**
- * A place to store rendering context technical information.
- * Currently, only FontRenderContext is stored here.
- * If it appears that it's always the only thing needed, we might
- * remove this class and use FontRenderContext directly.
- * The main point of this class is to be able to pass rendering context information
- * 
- * @param jseshStyle the style in use.
- * @param hieroglyphShapeRepository the current font catalogue.
- */
-public record JSeshRenderContext(JSeshStyle jseshStyle, HieroglyphShapeRepository hieroglyphShapeRepository) {
+/// What the layout and the drawing of a text need, besides the text itself.
+///
+/// @param jseshStyle the style in use.
+/// @param hieroglyphShapeRepository the current font catalogue.
+/// @param pictureSource the pictures of the document (`%picture`), or
+///        [PictureSource#NONE].
+public record JSeshRenderContext(JSeshStyle jseshStyle, HieroglyphShapeRepository hieroglyphShapeRepository,
+        PictureSource pictureSource) {
+
+    /// A null picture source is [PictureSource#NONE].
+    public JSeshRenderContext {
+        pictureSource = pictureSource == null ? PictureSource.NONE : pictureSource;
+    }
+
+    /// A context without pictures (`%picture` items are drawn as empty
+    /// frames).
+    ///
+    /// @param jseshStyle the style.
+    /// @param hieroglyphShapeRepository the signs.
+    public JSeshRenderContext(JSeshStyle jseshStyle, HieroglyphShapeRepository hieroglyphShapeRepository) {
+        this(jseshStyle, hieroglyphShapeRepository, PictureSource.NONE);
+    }
 
     /**
      * Returns a copy builder.
@@ -37,10 +49,12 @@ public record JSeshRenderContext(JSeshStyle jseshStyle, HieroglyphShapeRepositor
     public static class Builder {
         private JSeshStyle jseshStyle;
         private HieroglyphShapeRepository hieroglyphShapeRepository;
+        private PictureSource pictureSource;
 
         public Builder(JSeshRenderContext original) {
             this.jseshStyle = original.jseshStyle();
             this.hieroglyphShapeRepository = original.hieroglyphShapeRepository();
+            this.pictureSource = original.pictureSource();
         }
 
         public Builder jseshStyle(Function<JSeshStyle.Builder, JSeshStyle.Builder> styleFuntion) {
@@ -58,8 +72,14 @@ public record JSeshRenderContext(JSeshStyle jseshStyle, HieroglyphShapeRepositor
             return this;
         }
 
+        /// @param pictureSource where the pictures of the text are found.
+        public Builder pictureSource(PictureSource pictureSource) {
+            this.pictureSource = pictureSource;
+            return this;
+        }
+
         public JSeshRenderContext build() {
-            return new JSeshRenderContext(jseshStyle, hieroglyphShapeRepository);
+            return new JSeshRenderContext(jseshStyle, hieroglyphShapeRepository, pictureSource);
         }
     }
 

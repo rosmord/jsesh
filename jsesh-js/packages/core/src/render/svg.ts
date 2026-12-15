@@ -30,6 +30,7 @@ import {
   Zone,
   ZoneContent,
   isTextBlock,
+  Picture,
   ZONE_UNSET,
   zoneScaleFactor,
 } from "../model/model.js";
@@ -43,6 +44,7 @@ import { configurableSignAnnotator, type SignAnnotator, type SvgSignAnnotationOp
 import { drawSpecialSymbol } from "./symbols.js";
 import { displayString, type TextMeasurer } from "./text.js";
 import { Rect, type MDCView } from "./view.js";
+import { NO_PICTURES, type PictureProvider } from "./pictures.js";
 
 
 /// The colour of the marks of dynamic tabs.
@@ -52,6 +54,8 @@ export interface DrawContext {
   style: JSeshStyle;
   drawer: HieroglyphDrawer;
   measurer: TextMeasurer;
+  /// The pictures of the text (`%picture`); none by default.
+  pictures?: PictureProvider;
 }
 
 export interface SvgOptions {
@@ -131,6 +135,7 @@ class SvgViewDrawer {
   private style: JSeshStyle;
   private readonly drawer: HieroglyphDrawer;
   private readonly measurer: TextMeasurer;
+  readonly pictures: PictureProvider;
   private drawingState = new TopItemState();
   /// The underline of the next view drawn (see `underlineFor`).
   private pendingUnderline: { left: number; right: number } | undefined;
@@ -151,6 +156,7 @@ class SvgViewDrawer {
     this.style = context.style;
     this.drawer = context.drawer;
     this.measurer = context.measurer;
+    this.pictures = context.pictures ?? NO_PICTURES;
   }
 
   draw(view: MDCView): string {
@@ -227,7 +233,7 @@ class SvgViewDrawer {
     // The subviews, in the view's inner system.
     let inner = "";
     const innerPage = { sx: page.sx * v.xScale, sy: page.sy * v.yScale, tx: page.tx, ty: page.ty };
-    for (let i = 0; i < v.numberOfSubviews; i++) {
+    for (const i of drawingOrder(v)) {
       const b = v.getSubViewBounds(i);
       const subPage = {
         sx: innerPage.sx,
@@ -317,6 +323,18 @@ function text(s: string, x: number, y: number, font: FontDescription, color: str
 /// Draws the element of one view (port of `DefaultElementDrawer`). Like in
 /// Java, an element can draw before its subviews (`postfix` false: shading
 /// of signs) and after them.
+/// The order in which the subviews of a view are drawn: in a free zone, the pictures first, behind
+/// the zones; elsewhere, the order of the text.
+function drawingOrder(v: MDCView): number[] {
+  const all = [...Array(v.numberOfSubviews).keys()];
+  if (!(v.model instanceof ZoneContent && v.model.isFree)) return all;
+  const isPicture = (i: number) => v.getSubView(i).model instanceof Picture;
+  return [...all.filter(isPicture), ...all.filter((i) => !isPicture(i))];
+}
+
+/// The colour of the frame of a picture which can't be found.
+const MISSING_PICTURE_COLOR = "#999999";
+
 class ElementDrawer extends ModelElementAdapter {
   private postfix = false;
   private out = "";
@@ -603,6 +621,22 @@ class ElementDrawer extends ModelElementAdapter {
   }
 
   override visitHieroglyphicText(_t: HieroglyphicText): void {}
+
+  /// A picture, scaled to fit its view, as an `<image>` of its SVG (so the browser runs no script
+  /// and loads nothing external). A picture which can't be found is drawn as a crossed frame.
+  override visitPicture(picture: Picture): void {
+    if (this.postfix) return;
+    const v = this.view;
+    const data = this.d.pictures.picture(picture.ref);
+    if (data !== undefined) {
+      this.out +=
+        `<image x="0" y="0" width="${num(v.width)}" height="${num(v.height)}" preserveAspectRatio="xMidYMid meet" ` +
+        `href="data:image/svg+xml;base64,${data.svgBase64}"/>`;
+    } else {
+      const d = new PathBuilder().rect(0, 0, v.width, v.height).line(0, 0, v.width, v.height).line(0, v.height, v.width, 0);
+      this.out += strokedPath(d, MISSING_PICTURE_COLOR, this.d.s.geometry.fineLineWidth);
+    }
+  }
 
   /// Draws the frame of the zone and the rules between its lines (or
   /// columns), if it has them.

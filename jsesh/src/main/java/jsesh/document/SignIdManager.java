@@ -9,7 +9,9 @@ import jsesh.model.Hieroglyph;
 import jsesh.model.HieroglyphicText;
 import jsesh.model.ModelElementDeepAdapter;
 import jsesh.model.ModifiersList;
+import jsesh.model.Picture;
 import jsesh.model.TopItem;
+import jsesh.model.Zone;
 import jsesh.model.constants.SymbolCodes;
 
 /// Gives and keeps the *sign ids* (`A1\sid2424`) of a text.
@@ -112,6 +114,47 @@ public final class SignIdManager {
 		}
 	}
 
+	/// Something which holds an id: a sign, a picture or a zone. All of them
+	/// share the same counter, so an id designates one object of the text,
+	/// whatever its type.
+	private interface IdHolder {
+		int id();
+
+		void setId(int id);
+	}
+
+	private static IdHolder holder(Hieroglyph h) {
+		return new IdHolder() {
+			public int id() {
+				return getId(h);
+			}
+
+			public void setId(int id) {
+				SignIdManager.setId(h, id);
+			}
+		};
+	}
+
+	private static IdHolder holder(TopItem item) {
+		return new IdHolder() {
+			public int id() {
+				return item.getSid();
+			}
+
+			public void setId(int id) {
+				item.setSid(id);
+			}
+		};
+	}
+
+	/// The id of any numberable item.
+	///
+	/// @param item a picture or a zone (signs: see [#getId(Hieroglyph)]).
+	/// @return the id, or 0 if the item has none.
+	public static int getId(TopItem item) {
+		return item.getSid();
+	}
+
 	// --- Called by the model before an edition -------------------------------
 
 	/// Prepares items which are about to be *inserted* in the text.
@@ -120,8 +163,8 @@ public final class SignIdManager {
 	public void prepareInsertion(List<TopItem> inserted) {
 		switch (policy) {
 			case NUMBERED:
-				for (Hieroglyph h : signsOf(inserted)) {
-					setId(h, ++maxId);
+				for (IdHolder h : holdersOf(inserted)) {
+					h.setId(++maxId);
 				}
 				break;
 			case STRIP:
@@ -140,19 +183,19 @@ public final class SignIdManager {
 		switch (policy) {
 			case NUMBERED:
 				Set<Integer> available = new HashSet<>();
-				for (Hieroglyph h : signsOf(removed)) {
-					int id = getId(h);
+				for (IdHolder h : holdersOf(removed)) {
+					int id = h.id();
 					if (id > 0) {
 						available.add(id);
 					}
 				}
-				for (Hieroglyph h : signsOf(inserted)) {
-					int id = getId(h);
+				for (IdHolder h : holdersOf(inserted)) {
+					int id = h.id();
 					if (id > 0 && available.remove(id)) {
 						// Kept. It can't be kept twice, as it is no longer available.
 						raiseMaxId(id);
 					} else {
-						setId(h, ++maxId);
+						h.setId(++maxId);
 					}
 				}
 				break;
@@ -166,8 +209,8 @@ public final class SignIdManager {
 
 	/// Removes the ids of the signs of the items.
 	public static void strip(List<? extends TopItem> items) {
-		for (Hieroglyph h : signsOf(items)) {
-			setId(h, 0);
+		for (IdHolder h : holdersOf(items)) {
+			h.setId(0);
 		}
 	}
 
@@ -192,10 +235,10 @@ public final class SignIdManager {
 		for (int i = 0; i < text.getNumberOfChildren(); i++) {
 			items.add(text.getTopItemAt(i));
 		}
-		List<Hieroglyph> signs = signsOf(items);
+		List<IdHolder> signs = holdersOf(items);
 		boolean hasIds = false;
-		for (Hieroglyph h : signs) {
-			if (getId(h) > 0) {
+		for (IdHolder h : signs) {
+			if (h.id() > 0) {
 				hasIds = true;
 				break;
 			}
@@ -206,29 +249,41 @@ public final class SignIdManager {
 		}
 		policy = Policy.NUMBERED;
 		numberedInHeader = false;
-		for (Hieroglyph h : signs) {
-			raiseMaxId(getId(h));
+		for (IdHolder h : signs) {
+			raiseMaxId(h.id());
 		}
 		Set<Integer> seen = new HashSet<>();
-		for (Hieroglyph h : signs) {
-			int id = getId(h);
+		for (IdHolder h : signs) {
+			int id = h.id();
 			if (id > 0 && !seen.add(id)) {
 				// A duplicate: keep the first.
-				setId(h, ++maxId);
+				h.setId(++maxId);
 			}
 		}
 	}
 
-	/// All the numberable signs of some items, in text order, whatever their
-	/// depth (ligatures, cartouches, zones...).
-	static List<Hieroglyph> signsOf(List<? extends TopItem> items) {
-		List<Hieroglyph> result = new ArrayList<>();
+	/// All the items which get an id (numberable signs, pictures and zones) in
+	/// some items, in text order, whatever their depth (ligatures, cartouches,
+	/// zones...).
+	private static List<IdHolder> holdersOf(List<? extends TopItem> items) {
+		List<IdHolder> result = new ArrayList<>();
 		ModelElementDeepAdapter collector = new ModelElementDeepAdapter() {
 			@Override
 			public void visitHieroglyph(Hieroglyph h) {
 				if (isNumberable(h)) {
-					result.add(h);
+					result.add(holder(h));
 				}
+			}
+
+			@Override
+			public void visitPicture(Picture picture) {
+				result.add(holder(picture));
+			}
+
+			@Override
+			public void visitZone(Zone zone) {
+				result.add(holder(zone));
+				super.visitZone(zone);
 			}
 		};
 		for (TopItem item : items) {

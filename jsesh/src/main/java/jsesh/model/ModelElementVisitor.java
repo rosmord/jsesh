@@ -33,6 +33,7 @@ public interface ModelElementVisitor {
 	void visitZone(Zone zone);
 	void visitZoneContent(ZoneContent content);
 	void visitMarginNote(MarginNote marginNote);
+	void visitPicture(Picture picture);
 	void visitComplexLigature(ComplexLigature ligature);
 	void visitInsert(Insert insert);
 

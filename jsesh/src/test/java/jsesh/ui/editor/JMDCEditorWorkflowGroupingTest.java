@@ -15,6 +15,8 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import jsesh.document.HieroglyphicTextModel;
+import jsesh.model.MDCPosition;
+import jsesh.model.TextScope;
 import jsesh.parser.MDCSyntaxError;
 
 /// Horizontal (`*`) and vertical (`:`) grouping from the editor, with and
@@ -60,6 +62,17 @@ class JMDCEditorWorkflowGroupingTest {
         assertFalse(workflow.groupHorizontally());
         assertFalse(workflow.groupVertically());
         assertEquals("D36", workflow.getMDCCode());
+    }
+
+    @Test
+    void nothingIsGroupedInAFreeZone() throws MDCSyntaxError {
+        workflow.setMDCCode("%zone[layout=free](%zone(A1)-%zone(B1))");
+        String before = workflow.getMDCCode();
+        MDCPosition end = TextScope.of(0, 0).positionAt(2);
+        workflow.setCursor(end);
+        assertFalse(workflow.groupHorizontally());
+        assertFalse(workflow.groupVertically());
+        assertEquals(before, workflow.getMDCCode());
     }
 
     @Test

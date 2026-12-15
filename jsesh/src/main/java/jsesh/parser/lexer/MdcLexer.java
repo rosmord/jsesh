@@ -117,6 +117,7 @@ public final class MdcLexer {
             case ALPHABETIC_TEXT -> emit(MdcSymbolCode.TEXT, parseAlphabeticText(text), text, start);
             case ZONE -> emit(MdcSymbolCode.ZONE, null, text, start);
             case MARGIN_NOTE -> emit(MdcSymbolCode.MARGIN_NOTE, null, text, start);
+            case PICTURE -> emit(MdcSymbolCode.PICTURE, null, text, start);
             case TAB -> emit(MdcSymbolCode.TAB, null, text, start);
             case QUADRAT -> emit(MdcSymbolCode.QUADRAT, null, text, start);
             case INSERT -> emit(MdcSymbolCode.INSERT, null, text, start);

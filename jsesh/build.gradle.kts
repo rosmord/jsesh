@@ -14,6 +14,8 @@ dependencies {
     implementation(project(":mdwlexer"))
     implementation(libs.itext)
     implementation(libs.jvectclipboard)
+    // SVG pictures included in documents (%picture).
+    implementation(libs.jsvg)
     implementation(libs.miglayout) {
         artifact {
             classifier = "swing"

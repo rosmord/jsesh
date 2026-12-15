@@ -9,9 +9,9 @@ package jsesh.model;
 
 import java.io.Serializable;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
-import java.util.Comparator;
 
 import jsesh.model.constants.TextDirection;
 import jsesh.model.constants.TextOrientation;
@@ -53,8 +53,20 @@ import jsesh.model.constants.TextOrientation;
 ///        columns) is then computed by the parent, and the zone is laid out as
 ///        if it had that `width` (or `height`). Ignored when the zone has a
 ///        fixed size along that axis.
+/// @param free is it a *free zone* (`layout=free`)? Its content is not laid
+///        out in lines or columns: it holds zones and pictures ([Picture]),
+///        each placed at its own `x`, `y` position. The pictures are drawn
+///        behind the zones. The orientation of a free zone is only inherited
+///        by the zones it contains.
+/// @param x the position of the zone in its parent, if the parent is a free
+///        zone: distance from the start edge of the parent (the left edge, or
+///        the right edge in right-to-left text), or [#UNSET] for 0. Ignored
+///        elsewhere.
+/// @param y the position of the zone in its parent free zone: distance from
+///        the top edge, or [#UNSET] for 0. Ignored elsewhere.
 public record ZoneParameters(TextLayoutSettings settings, int scale,
-        int width, int height, int tabGap, int separator, boolean frame, boolean fill)
+        int width, int height, int tabGap, int separator, boolean frame, boolean fill,
+        boolean free, int x, int y)
         implements Serializable {
 
     /// The value of an unset length.
@@ -62,7 +74,10 @@ public record ZoneParameters(TextLayoutSettings settings, int scale,
 
     /// Everything inherited, natural size, no frame.
     public static final ZoneParameters DEFAULT = new ZoneParameters(TextLayoutSettings.INHERIT_ALL,
-            UNSET, UNSET, UNSET, UNSET, UNSET, false, false);
+            UNSET, UNSET, UNSET, UNSET, UNSET, false, false, false, UNSET, UNSET);
+
+    /// An empty free zone (`%zone[layout=free]`), of natural size.
+    public static final ZoneParameters FREE = DEFAULT.withFree(true);
 
     private static final Comparator<ZoneParameters> ORDER = Comparator
             .comparing(ZoneParameters::settings)
@@ -72,10 +87,19 @@ public record ZoneParameters(TextLayoutSettings settings, int scale,
             .thenComparingInt(ZoneParameters::tabGap)
             .thenComparingInt(ZoneParameters::separator)
             .thenComparing(ZoneParameters::frame)
-            .thenComparing(ZoneParameters::fill);
+            .thenComparing(ZoneParameters::fill)
+            .thenComparing(ZoneParameters::free)
+            .thenComparingInt(ZoneParameters::x)
+            .thenComparingInt(ZoneParameters::y);
+
+    /// A zone which is not free, and has no position.
+    public ZoneParameters(TextLayoutSettings settings, int scale,
+            int width, int height, int tabGap, int separator, boolean frame, boolean fill) {
+        this(settings, scale, width, height, tabGap, separator, frame, fill, false, UNSET, UNSET);
+    }
 
     /// Normalises the lengths: a scale, a size or a separator of 0 or less, or
-    /// a negative gap, is [#UNSET]; a scale of 100 is [#UNSET] too.
+    /// a negative gap or position, is [#UNSET]; a scale of 100 is [#UNSET] too.
     public ZoneParameters {
         settings = settings == null ? TextLayoutSettings.INHERIT_ALL : settings;
         scale = scale > 0 && scale != 100 ? scale : UNSET;
@@ -83,6 +107,8 @@ public record ZoneParameters(TextLayoutSettings settings, int scale,
         height = height > 0 ? height : UNSET;
         tabGap = tabGap >= 0 ? tabGap : UNSET;
         separator = separator > 0 ? separator : UNSET;
+        x = x >= 0 ? x : UNSET;
+        y = y >= 0 ? y : UNSET;
     }
 
     /// @return the orientation of the zone, or null if inherited.
@@ -101,7 +127,7 @@ public record ZoneParameters(TextLayoutSettings settings, int scale,
     }
 
     public ZoneParameters withSettings(TextLayoutSettings settings) {
-        return new ZoneParameters(settings, scale, width, height, tabGap, separator, frame, fill);
+        return new ZoneParameters(settings, scale, width, height, tabGap, separator, frame, fill, free, x, y);
     }
 
     /// @param setting a shared layout setting.
@@ -120,31 +146,52 @@ public record ZoneParameters(TextLayoutSettings settings, int scale,
     }
 
     public ZoneParameters withScale(int scale) {
-        return new ZoneParameters(settings, scale, width, height, tabGap, separator, frame, fill);
+        return new ZoneParameters(settings, scale, width, height, tabGap, separator, frame, fill, free, x, y);
     }
 
     public ZoneParameters withWidth(int width) {
-        return new ZoneParameters(settings, scale, width, height, tabGap, separator, frame, fill);
+        return new ZoneParameters(settings, scale, width, height, tabGap, separator, frame, fill, free, x, y);
     }
 
     public ZoneParameters withHeight(int height) {
-        return new ZoneParameters(settings, scale, width, height, tabGap, separator, frame, fill);
+        return new ZoneParameters(settings, scale, width, height, tabGap, separator, frame, fill, free, x, y);
     }
 
     public ZoneParameters withTabGap(int tabGap) {
-        return new ZoneParameters(settings, scale, width, height, tabGap, separator, frame, fill);
+        return new ZoneParameters(settings, scale, width, height, tabGap, separator, frame, fill, free, x, y);
     }
 
     public ZoneParameters withSeparator(int separator) {
-        return new ZoneParameters(settings, scale, width, height, tabGap, separator, frame, fill);
+        return new ZoneParameters(settings, scale, width, height, tabGap, separator, frame, fill, free, x, y);
     }
 
     public ZoneParameters withFrame(boolean frame) {
-        return new ZoneParameters(settings, scale, width, height, tabGap, separator, frame, fill);
+        return new ZoneParameters(settings, scale, width, height, tabGap, separator, frame, fill, free, x, y);
     }
 
     public ZoneParameters withFill(boolean fill) {
-        return new ZoneParameters(settings, scale, width, height, tabGap, separator, frame, fill);
+        return new ZoneParameters(settings, scale, width, height, tabGap, separator, frame, fill, free, x, y);
+    }
+
+    public ZoneParameters withFree(boolean free) {
+        return new ZoneParameters(settings, scale, width, height, tabGap, separator, frame, fill, free, x, y);
+    }
+
+    /// @param x the new x position (see [#x()]).
+    /// @param y the new y position (see [#y()]).
+    /// @return a copy at this position in a free zone.
+    public ZoneParameters withPosition(int x, int y) {
+        return new ZoneParameters(settings, scale, width, height, tabGap, separator, frame, fill, free, x, y);
+    }
+
+    /// @return the x position, 0 if unset.
+    public int xOrZero() {
+        return x == UNSET ? 0 : x;
+    }
+
+    /// @return the y position, 0 if unset.
+    public int yOrZero() {
+        return y == UNSET ? 0 : y;
     }
 
     /// Does the zone fill its line, in a parent of a given orientation? Only
@@ -153,7 +200,7 @@ public record ZoneParameters(TextLayoutSettings settings, int scale,
     ///
     /// @param parentHorizontal is the parent of the zone (zone or text) in lines?
     public boolean fills(boolean parentHorizontal) {
-        return fill && (parentHorizontal ? width : height) == UNSET;
+        return fill && !free && (parentHorizontal ? width : height) == UNSET;
     }
 
     /// An arbitrary but consistent order, for [ModelElement#compareTo].
@@ -165,9 +212,15 @@ public record ZoneParameters(TextLayoutSettings settings, int scale,
     /// (`layout=columns,dir=rl`), without the brackets. Empty when no option
     /// is set.
     ///
+    /// @param inFreeZone is the zone placed in a free zone (see
+    ///        [ZoneContent#isInFreeZone(TopItem)])? Its position, `x` and
+    ///        `y`, is only written there.
     /// @return the options, comma-separated.
-    public String toMdcOptions() {
+    public String toMdcOptions(boolean inFreeZone) {
         List<String> options = new ArrayList<>();
+        if (free()) {
+            options.add("layout=free");
+        }
         for (Map.Entry<LayoutSetting, Object> e : settings().asMap().entrySet()) {
             LayoutSetting setting = e.getKey();
             // The lexer only reads integer option values.
@@ -186,6 +239,10 @@ public record ZoneParameters(TextLayoutSettings settings, int scale,
         }
         if (fill()) {
             options.add("fill=yes");
+        }
+        if (inFreeZone) {
+            addLengthOption(options, "x", x());
+            addLengthOption(options, "y", y());
         }
         return String.join(",", options);
     }

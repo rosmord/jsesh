@@ -24,30 +24,69 @@ The TypeScript port has its own lexer and parser in `jsesh-js/packages/core/src/
 
 ## Contents <!-- omit from toc -->
 
-- [Part I. The language in current use](#part-i-the-language-in-current-use)
-  - [1. A text at a glance](#1-a-text-at-a-glance)
-  - [2. Signs](#2-signs)
-  - [3. Quadrats](#3-quadrats)
-  - [4. Sign modifiers and sign properties](#4-sign-modifiers-and-sign-properties)
-  - [5. Combining signs](#5-combining-signs)
-  - [6. Cartouches and other enclosures](#6-cartouches-and-other-enclosures)
-  - [7. Colour and shading](#7-colour-and-shading)
-  - [8. Philological marks](#8-philological-marks)
-  - [9. Alphabetic text, superscripts, comments](#9-alphabetic-text-superscripts-comments)
-  - [10. Lines, pages and zones](#10-lines-pages-and-zones)
-  - [11. Forms accepted without effect](#11-forms-accepted-without-effect)
-  - [12. Files](#12-files)
-  - [13. The form JSesh writes](#13-the-form-jsesh-writes)
-- [Part II. Legacy constructs](#part-ii-legacy-constructs)
-  - [14. How a legacy file is recognised](#14-how-a-legacy-file-is-recognised)
-  - [15. Legacy forms still read](#15-legacy-forms-still-read)
-  - [16. MacScribe forms that are not supported](#16-macscribe-forms-that-are-not-supported)
-- [Part III. Annotated grammar](#part-iii-annotated-grammar)
-  - [17. Notation and overview](#17-notation-and-overview)
-  - [18. Lexical level](#18-lexical-level)
-  - [19. Syntax](#19-syntax)
-  - [20. Rules outside the grammar](#20-rules-outside-the-grammar)
-  - [21. Traps](#21-traps)
+- [1. A text at a glance](#1-a-text-at-a-glance)
+- [2. Signs](#2-signs)
+  - [2.1. Sign codes](#21-sign-codes)
+  - [2.2. Special signs](#22-special-signs)
+- [3. Quadrats](#3-quadrats)
+- [4. Sign modifiers and sign properties](#4-sign-modifiers-and-sign-properties)
+  - [4.1. Modifiers](#41-modifiers)
+  - [4.2. Explicit position](#42-explicit-position)
+  - [4.3. Word ends and grammatical signs](#43-word-ends-and-grammatical-signs)
+- [5. Combining signs](#5-combining-signs)
+  - [5.1. Ligatures](#51-ligatures)
+  - [5.2. Ligatures with a group](#52-ligatures-with-a-group)
+  - [5.3. Insertions](#53-insertions)
+  - [5.4. Kerning](#54-kerning)
+  - [5.5. Absolute groups](#55-absolute-groups)
+  - [5.6. Overwriting](#56-overwriting)
+- [6. Cartouches and other enclosures](#6-cartouches-and-other-enclosures)
+- [7. Colour and shading](#7-colour-and-shading)
+  - [7.1. Colour and shading toggles](#71-colour-and-shading-toggles)
+  - [7.2. Shading](#72-shading)
+- [8. Philological marks](#8-philological-marks)
+- [9. Alphabetic text, superscripts, comments](#9-alphabetic-text-superscripts-comments)
+  - [9.1. Alphabetic text](#91-alphabetic-text)
+  - [9.2. Superscripts](#92-superscripts)
+  - [9.3. Comments](#93-comments)
+- [10. Lines, pages and zones](#10-lines-pages-and-zones)
+  - [10.1. Lines and pages](#101-lines-and-pages)
+  - [10.2. Zones](#102-zones)
+  - [10.3. Running annotations](#103-running-annotations)
+  - [10.4. Cartouches which fill](#104-cartouches-which-fill)
+  - [10.5. Margin notes](#105-margin-notes)
+  - [10.5. Free zones and pictures](#105-free-zones-and-pictures)
+- [11. Forms accepted without effect](#11-forms-accepted-without-effect)
+- [12. Files](#12-files)
+- [13. The form JSesh writes](#13-the-form-jsesh-writes)
+- [14. How a legacy file is recognised](#14-how-a-legacy-file-is-recognised)
+- [15. Legacy forms still read](#15-legacy-forms-still-read)
+  - [15.1. Sign codes](#151-sign-codes)
+  - [15.2. Modifiers](#152-modifiers)
+  - [15.3. Operators](#153-operators)
+  - [15.4. Cartouches](#154-cartouches)
+  - [15.5. Philological marks as parentheses (tksesh)](#155-philological-marks-as-parentheses-tksesh)
+  - [15.6. Tab stops and horizontal rules](#156-tab-stops-and-horizontal-rules)
+  - [15.7. Toggles which are dropped](#157-toggles-which-are-dropped)
+  - [15.8. Running variant and running lacuna](#158-running-variant-and-running-lacuna)
+  - [15.8. Transliteration encoding](#158-transliteration-encoding)
+- [16. MacScribe forms that are not supported](#16-macscribe-forms-that-are-not-supported)
+- [17. Notation and overview](#17-notation-and-overview)
+- [18. Lexical level](#18-lexical-level)
+  - [18.1. Scanning rules](#181-scanning-rules)
+  - [18.2. Character classes](#182-character-classes)
+  - [18.3. Tokens](#183-tokens)
+  - [18.4. Context-dependent tokens](#184-context-dependent-tokens)
+  - [18.5. Spaces and separators](#185-spaces-and-separators)
+- [19. Syntax](#19-syntax)
+  - [19.1. Text and top-level items](#191-text-and-top-level-items)
+  - [19.2. Zones and options](#192-zones-and-options)
+  - [19.3. Quadrats](#193-quadrats)
+  - [19.4. Groups](#194-groups)
+  - [19.5. Cartouches and quadrat lists](#195-cartouches-and-quadrat-lists)
+  - [19.6. Signs](#196-signs)
+- [20. Rules outside the grammar](#20-rules-outside-the-grammar)
+- [21. Traps](#21-traps)
 
 ---
 
@@ -137,7 +176,7 @@ Modifiers come right after the sign code, each one starting with `\`.
 | `\i` | draws the sign in gray | `A1\i` |
 | `\shadingN` | shades part of the sign; `N` is a list of digits, as in [§7.2](#72-shading) | `A1\shading12` |
 | `\?` | marks a doubtful reading; stored, but not drawn | `A1\?` |
-| `\sidN` | sign id, a unique number given by the editor on request, used to quote a part of a text (see the glossary, *sign id*); stored, not drawn | `A1\sid2424` |
+| `\sidN` | sign id (pictures and zones take it as an option, `%picture[ref=pic1,sid=12]`), a unique number given by the editor on request, used to quote a part of a text (see the glossary, *sign id*); stored, not drawn | `A1\sid2424` |
 | `\name`, `\nameN` | any other name is stored and written back; if the name is in the colour map of the style, the sign is drawn in that colour | `A1\col50` |
 
 If a modifier is repeated, the last one wins (`A1\50\200` has scale 200). `\name` and `\name3` are different modifiers. `\R` and `\r` need a value: without one they have no effect.
@@ -531,6 +570,36 @@ Both cartouches end up as wide as the larger one, and the signs of the shorter a
 - Its text doesn't wrap; use a zone with a `width` inside it for that.
 - The content inherits the orientation and direction of the text, and may contain anything a zone does.
 
+### 10.5. Free zones and pictures
+
+A *free zone*, `%zone[layout=free]`, doesn't lay out its content in lines or columns. It holds zones and pictures, each one placed at its own position, `x` and `y`. Pictures are SVG drawings stored in the header of the document (see §12), and named by their `ref`:
+
+```
+%zone[layout=free,width=2000,height=1200,frame](
+  %picture[ref=pic1,x=0,y=0,width=2000]
+  -%zone[x=150,y=300](i-w-!-A1)
+  -%zone[x=900,y=100,layout=columns](ra:Z1)
+)
+```
+
+- `x` is the distance from the start edge of the free zone (the left edge, or the right edge in a `dir=rl` free zone), `y` from its top edge. Both are lengths, in percent of a quadrat; an unset one is 0. As the lexer only reads integers, positions can't be negative.
+- `x` and `y` are read on the zones and pictures of a free zone only. Elsewhere, they are ignored and not written.
+- Without `width` or `height`, the free zone is as large as the bounding box of its items (from the origin).
+- The **pictures are drawn behind the zones** of the free zone, whatever their order in the text. Two pictures are drawn in the order of the text. A free zone inside a free zone does the same for its own items.
+- A free zone has no orientation of its own: `layout=free` replaces `lines`/`columns`. Its zones inherit the orientation of its parent, unless they set one. `fill` is ignored on a free zone, and inside it.
+- A free zone only holds zones and pictures. When reading, any other run of items is wrapped in a zone at (0, 0), written back explicitly: `%zone[layout=free](A1-B1-%picture[ref=pic1])` is read as `%zone[layout=free](%zone(A1-B1)-%picture[ref=pic1])`.
+
+`%picture[ref=picN,...]` is a top-level item. Outside a free zone, it sits in its line like a large quadrat.
+
+| Option | Value | Meaning |
+|---|---|---|
+| `ref` | `pic1`, `pic2`... | the picture, in the header |
+| `x`, `y` | length | position, in a free zone |
+| `width` | length | width of the picture |
+| `height` | length | height of the picture |
+
+With `width` and `height`, the picture is scaled to fit in this box, keeping its proportions, and centred in it. With one of them, the other follows from the proportions of the picture. With neither, the picture has its own size (one SVG unit is one point). A picture which isn't in the header is drawn as a crossed grey frame, one quadrat wide and high unless its options give a size.
+
 ## 11. Forms accepted without effect
 
 These forms are not legacy, but they do nothing yet.
@@ -556,6 +625,20 @@ A1-B1-!
 Each header line is `++`, a property name starting with `JSesh_`, a value, and ` +s`. Property names are in `jsesh.model.constants.JSeshInfoConstants`. They hold the document preferences: page direction and orientation, maximum quadrat size, line and column skip, and so on.
 
 The header can also hold signs drawn by the user, used in the text as `sign1`, `sign2`... ("embedded signs"). The appendix [embedded_signs.md](embedded_signs.md) describes how to read them.
+
+It can also hold SVG pictures, used in the text as `%picture[ref=pic1]` (see §10.5):
+
+```
+++JSesh_max_picture_id 2 +s
+++JSesh_picture_pic1 v0 <description> <svg> <rendering> +s
+```
+
+- `v0` is the version of the storage format of the picture; a picture in another version is skipped;
+- `description` is a free description, in UTF-8, base64-encoded, or `-`;
+- `svg` is the user's SVG file, byte for byte, base64-encoded (not compressed);
+- `rendering` is `{"w":...,"h":...}`, base64-encoded: the own size of the picture, in SVG units, as JSesh reads it. It is written for the JavaScript port, which doesn't read the SVG itself. JSesh recomputes it at each writing, and ignores it when reading.
+
+Picture numbers are never reused (`JSesh_max_picture_id`). Only the pictures the text uses are written. As with embedded signs, the SVG is untrusted data: JSesh cleans it before drawing it (`jsesh.document.pictures.SvgSanitizer`: no script, no external resource, no XML external entity).
 
 `00_Documents/formats/jseshHeader.txt` describes a JSON header starting with `++JSESH_FILE`. That format was never implemented.
 
@@ -808,6 +891,7 @@ Initial state, by function. The name on the right is the symbol given to the par
 -- Keywords
 "%zone"  "%quadrat"  "%insert"             ZONE  QUADRAT  INSERT
 "%tab"                                     TAB
+"%picture"                                 PICTURE
 "%haplography"  "%lacuna"                  HAPLOGRAPHY  LACUNA
 "%hkern" "%vkern"                          HKERN  VKERN
 
@@ -936,6 +1020,7 @@ topitem  ::= shadedCadrat
            | TOGGLE
            | LINE_END [optionList] | PAGE_END [optionList]
            | ABSOLUTE_TAB | TAB [optionList] | HRULE
+           | PICTURE [optionList]
            | (HAPLOGRAPHY | LACUNA) [optionList] ;
 ```
 

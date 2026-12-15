@@ -8,7 +8,7 @@
 
 import { describe, expect, it } from "vitest";
 import { parseMdc } from "../src/mdcreader/builder.js";
-import { Hieroglyph, type ModelElement } from "../src/model/model.js";
+import { Hieroglyph, type ModelElement, type Zone } from "../src/model/model.js";
 import { ApproximateTextMeasurer } from "../src/render/measurers.js";
 import { renderToSvg } from "../src/render/render.js";
 import {
@@ -66,6 +66,14 @@ describe("configurableSignAnnotator", () => {
     expect(annotate({ exportedModifiers: "col" }, "A1\\col50", 0)).toEqual({ "data-jsesh-col": "50" });
     expect(annotate({ exportedModifiers: "?=doubtful" }, "A1\\?", 0)).toEqual({ "data-jsesh-doubtful": "true" });
     expect(annotate({ exportedModifiers: "Det" }, "A1\\Det", 0)).toEqual({ "data-jsesh-det": "true" });
+  });
+
+  it("describes free zones and the positions in them", () => {
+    const free = parseMdc("%zone[layout=free](%zone[x=600,y=300](A1))").children[0] as Zone;
+    const placed = free.content.children[0] as Zone;
+    const annotator = configurableSignAnnotator(DEFAULT_SIGN_ANNOTATIONS, identity);
+    expect(annotator.zone!(free)).toEqual({ "data-jsesh-zone": "layout=free" });
+    expect(annotator.zone!(placed)).toEqual({ "data-jsesh-zone": "x=600,y=300" });
   });
 
   it("rejects incorrect lists", () => {

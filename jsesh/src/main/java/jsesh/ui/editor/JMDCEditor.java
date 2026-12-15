@@ -51,16 +51,19 @@ import java.awt.Graphics2D;
 import java.awt.Insets;
 import java.awt.Point;
 import java.awt.Rectangle;
+import java.awt.Shape;
 import java.awt.datatransfer.Clipboard;
 import java.awt.datatransfer.DataFlavor;
 import java.awt.datatransfer.StringSelection;
 import java.awt.datatransfer.Transferable;
 import java.awt.datatransfer.UnsupportedFlavorException;
+import java.awt.geom.Point2D;
 import java.awt.geom.Rectangle2D;
 import java.beans.PropertyChangeListener;
 import java.io.IOException;
 import java.util.List;
 import java.util.Optional;
+import java.util.function.Consumer;
 import java.util.Objects;
 import java.lang.System.Logger;
 import java.lang.System.Logger.Level;
@@ -82,6 +85,10 @@ import javax.swing.SwingUtilities;
 import org.qenherkhopeshef.observable.ObservableEventListener;
 
 import jsesh.document.embeddedsigns.EmbeddedSignImport;
+import jsesh.document.pictures.EmbeddedPictureImport;
+import jsesh.document.pictures.EmbeddedPictureListChangedEvent;
+import jsesh.document.pictures.PictureRepository;
+import jsesh.document.pictures.PictureSource;
 import jsesh.document.embeddedsigns.EmbeddedSignList;
 import jsesh.document.embeddedsigns.EmbeddedSignShapeRepository;
 import jsesh.ui.clipboard.JSeshFragment;
@@ -90,6 +97,8 @@ import jsesh.ui.clipboard.MDCModelTransferable;
 import jsesh.render.style.GeometrySpecification;
 import jsesh.render.style.JSeshStyle;
 import jsesh.render.style.PageSpecification;
+import jsesh.render.draw.FreeItemLocator;
+import jsesh.render.draw.FreeItemLocator.FreeItem;
 import jsesh.render.draw.PageDecorationDrawer;
 import jsesh.ui.editor.actions.text.EditorShadeAction;
 import jsesh.glyphs.fonts.HieroglyphShapeRepository;
@@ -208,6 +217,14 @@ public class JMDCEditor extends JPanel implements Scrollable {
      */
     private HieroglyphShapeRepository hieroglyphShapeRepository;
 
+    /// The outline of an item of a free zone being moved with the mouse, in
+    /// the root system of the view (see [FreeItemLocator]), or null.
+    private Shape freeMoveOutline;
+
+    /// The pictures of the document (`%picture`), [PictureSource#NONE] by
+    /// default.
+    private PictureSource pictureSource = PictureSource.NONE;
+
     // /**
     // * The code to draw the glyphs from the hieroglyphShapeRepository.
     // *
@@ -257,6 +274,8 @@ public class JMDCEditor extends JPanel implements Scrollable {
     private PropertyChangeListener styleChangeListener = evt -> invalidateView();
 
     private ObservableEventListener<HieroglyphShapeRepositoryChangedEvent> shapeRepositoryListener = evt -> invalidateView();
+
+    private final ObservableEventListener<EmbeddedPictureListChangedEvent> pictureListener = evt -> invalidateView();
 
     /**
      * Icon factory for building menus.
@@ -358,19 +377,84 @@ public class JMDCEditor extends JPanel implements Scrollable {
         return contextMenuProvider;
     }
 
+    /// What a double-click on a picture does, or null for nothing.
+    private Consumer<JMDCEditor> pictureActivationHandler;
+
+    /// Sets what a double-click on a picture (`%picture`) does: typically,
+    /// editing it. The picture is selected before the handler is called, so
+    /// that the picture commands of the workflow act on it.
+    ///
+    /// @param handler the handler, or null for nothing.
+    public void setPictureActivationHandler(Consumer<JMDCEditor> handler) {
+        this.pictureActivationHandler = handler;
+    }
+
+    /// A double-click: if there is a handler and a picture under the mouse,
+    /// selects the picture and calls the handler.
+    ///
+    /// @param p where the user clicked.
+    void activatePictureAt(Point p) {
+        if (pictureActivationHandler == null) {
+            return;
+        }
+        Optional<MDCPosition> picture = pictureAtMouse(p);
+        if (picture.isPresent()) {
+            selectItem(picture.get());
+            requestFocusInWindow();
+            pictureActivationHandler.accept(this);
+        }
+    }
+
+    /// The picture drawn under a point of the component.
+    private Optional<MDCPosition> pictureAtMouse(Point p) {
+        return new TextGeometry(getView(), getJSeshStyle()).pictureAt(toViewPoint(p));
+    }
+
+    /// Selects one item.
+    ///
+    /// @param item the path of the item (the position just before it).
+    private void selectItem(MDCPosition item) {
+        int[] after = item.getPath();
+        after[after.length - 1]++;
+        workflow.setCursor(item);
+        workflow.setMark(MDCPosition.of(after));
+    }
+
+    /// Is an item (or the item it is part of) one of the selected items?
+    ///
+    /// @param item the path of the item.
+    private boolean isSelectedItem(MDCPosition item) {
+        MDCCaret caret = workflow.getCaret();
+        if (!caret.hasSelection() || !caret.getScope().contains(item)) {
+            return false;
+        }
+        int index = caret.getScope().localIndexOf(item);
+        return caret.getLocalMinPosition().getIndex() <= index
+                && index < caret.getLocalMaxPosition().getIndex();
+    }
+
     /// Opens the context menu, if there is a provider.
     ///
     /// @param p where the user clicked, or null to open it at the cursor (from
     ///          the keyboard). A click outside the selection first moves the
     ///          cursor there, and clears the selection; a click inside it
-    ///          keeps it, so that the commands act on it.
+    ///          keeps it, so that the commands act on it. A click on a picture
+    ///          which isn't selected selects it.
     void showContextMenu(Point p) {
         if (contextMenuProvider == null) {
             return;
         }
-        if (p != null && !isInSelection(p)) {
-            moveCursorToMouse(p);
-            workflow.clearMark();
+        if (p != null) {
+            // On a picture, the cursor alone wouldn't tell which one is meant.
+            Optional<MDCPosition> picture = pictureAtMouse(p);
+            if (picture.isPresent()) {
+                if (!isSelectedItem(picture.get())) {
+                    selectItem(picture.get());
+                }
+            } else if (!isInSelection(p)) {
+                moveCursorToMouse(p);
+                workflow.clearMark();
+            }
         }
         requestFocusInWindow();
         JPopupMenu menu = contextMenuProvider.createContextMenu(this);
@@ -573,6 +657,30 @@ public class JMDCEditor extends JPanel implements Scrollable {
         return workflow;
     }
 
+    /// A point of the component (in pixels), in the root system of the view
+    /// of the text (see [FreeItemLocator]).
+    Point2D toViewPoint(Point p) {
+        return new Point2D.Double(p.x / getScale(), p.y / getScale());
+    }
+
+    /// The item of a free zone (zone or picture) drawn on top at a point of
+    /// the component.
+    ///
+    /// @param p a point of the component, in pixels.
+    /// @return the item, or empty if there is none.
+    Optional<FreeItem> freeItemAt(Point p) {
+        return new FreeItemLocator(getView()).itemAt(toViewPoint(p));
+    }
+
+    /// Shows (or hides, with null) the outline of an item of a free zone being
+    /// moved with the mouse.
+    ///
+    /// @param outline the outline, in the root system of the view, or null.
+    void setFreeMoveOutline(Shape outline) {
+        this.freeMoveOutline = outline;
+        repaint();
+    }
+
     /**
      * Moves cursor to screen position p.
      *
@@ -660,6 +768,14 @@ public class JMDCEditor extends JPanel implements Scrollable {
         JSeshStyle cursorStyle = getRenderContext().jseshStyle();
         new TextGeometry(getView(), cursorStyle).cursorAt(getMDCCaret())
                 .ifPresent(cursor -> cursor.paint(g2d, cursorStyle));
+        if (freeMoveOutline != null) {
+            // An item of a free zone being moved with the mouse.
+            float dash = (float) (4 / scale);
+            g2d.setColor(cursorStyle.painting().cursorColor());
+            g2d.setStroke(new BasicStroke((float) (1.5 / scale), BasicStroke.CAP_BUTT, BasicStroke.JOIN_MITER, 10f,
+                    new float[] { dash, dash }, 0f));
+            g2d.draw(freeMoveOutline);
+        }
 
         if (caretChanged) {
             // Disarm caret change updates.
@@ -1000,15 +1116,18 @@ public class JMDCEditor extends JPanel implements Scrollable {
 
     }
 
-    /// Pastes text with its embedded signs. The signs are added only if the
-    /// text could be inserted. Without embedded signs in this editor, the
-    /// codes are pasted as they are.
+    /// Pastes text with its embedded signs and pictures. They are added only
+    /// if the text could be inserted. Without embedded signs (or pictures) in
+    /// this editor, the codes are pasted as they are.
     private void pasteFragment(JSeshFragment fragment) {
         Optional<EmbeddedSignImport> plan = EmbeddedSignShapeRepository
                 .find(getRenderContext().hieroglyphShapeRepository())
                 .map(fragment::adaptTo);
+        Optional<EmbeddedPictureImport> picturePlan = pictureSource.getPictureList()
+                .map(fragment::adaptPicturesTo);
         if (workflow.insertElements(fragment.items())) {
             plan.ifPresent(EmbeddedSignImport::commit);
+            picturePlan.ifPresent(EmbeddedPictureImport::commit);
         }
     }
 
@@ -1405,7 +1524,28 @@ public class JMDCEditor extends JPanel implements Scrollable {
      * @return
      */
     public JSeshRenderContext getRenderContext() {
-        return new JSeshRenderContext(getJSeshStyle(), hieroglyphShapeRepository);
+        return new JSeshRenderContext(getJSeshStyle(), hieroglyphShapeRepository, pictureSource);
+    }
+
+    /// The pictures this editor draws (`%picture`).
+    public PictureSource getPictureSource() {
+        return pictureSource;
+    }
+
+    /// Sets where this editor finds the pictures of its text (`%picture`).
+    /// When it is a [PictureRepository], the view is laid out again whenever
+    /// its pictures change.
+    ///
+    /// @param newSource the pictures, or null for none.
+    public void setPictureSource(PictureSource newSource) {
+        if (pictureSource instanceof PictureRepository r && isDisplayable()) {
+            r.removeListener(pictureListener);
+        }
+        pictureSource = newSource == null ? PictureSource.NONE : newSource;
+        if (pictureSource instanceof PictureRepository r && isDisplayable()) {
+            r.addListener(pictureListener);
+        }
+        invalidateView();
     }
 
     /// The render context used to build the editor's own view: the document's
@@ -1425,7 +1565,7 @@ public class JMDCEditor extends JPanel implements Scrollable {
         // The display is optimised for reading, not WYSIWYG: the lines are not aligned.
         JSeshStyle style = getJSeshStyle().copy().geometry(g -> g.wrapWidth(wrapWidth))
                 .options(o -> o.ignoreLineAlignment(true)).build();
-        return new JSeshRenderContext(style, hieroglyphShapeRepository);
+        return new JSeshRenderContext(style, hieroglyphShapeRepository, pictureSource);
     }
 
     /// The wrapping width implied by the component's size, in layout units.
@@ -1522,6 +1662,9 @@ public class JMDCEditor extends JPanel implements Scrollable {
             LOGGER.log(Level.DEBUG, () -> "registering listener " + this);
             hieroglyphShapeRepository.addListener(shapeRepositoryListener);
         }
+        if (pictureSource instanceof PictureRepository r) {
+            r.addListener(pictureListener);
+        }
     }
 
     /**
@@ -1538,6 +1681,9 @@ public class JMDCEditor extends JPanel implements Scrollable {
         if (hieroglyphShapeRepository != null) {
             LOGGER.log(Level.DEBUG, () -> "unregistering listener " + this);
             hieroglyphShapeRepository.removeListener(shapeRepositoryListener);
+        }
+        if (pictureSource instanceof PictureRepository r) {
+            r.removeListener(pictureListener);
         }
         super.removeNotify();
     }

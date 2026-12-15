@@ -34,6 +34,7 @@ import jsesh.appli.actions.file.ExportAsPDFAction;
 import jsesh.appli.actions.file.ExportAsRTFAction;
 import jsesh.appli.actions.file.ExportDialogAction;
 import jsesh.appli.actions.file.ExportEmbeddedSignsAction;
+import jsesh.appli.actions.file.ExportPicturesAction;
 import jsesh.appli.actions.file.ImportNewSignAction;
 import jsesh.appli.actions.file.QuickPDFExportAction;
 import jsesh.appli.actions.file.QuickPDFSelectExportFolderAction;
@@ -133,6 +134,7 @@ public final class MenuHistory {
             { QuickPDFSelectExportFolderAction.ID, EXPORT },
             { AddEmbeddedSignAction.ID, RESOURCES },
             { ExportEmbeddedSignsAction.ID, RESOURCES },
+            { ExportPicturesAction.ID, RESOURCES },
             { ImportNewSignAction.ID, RESOURCES },
             { NumberSignsAction.ID, RESOURCES },
             { RemoveSignIdsAction.ID, RESOURCES },
@@ -197,7 +199,7 @@ public final class MenuHistory {
         m.add(group("signRotation", EditorSignRotationAction.getActionNames().toArray(String[]::new)));
         m.add(group("signShading", EditorSignShadeAction.getActionNames().toArray(String[]::new)));
         m.add(perItem("sign", ActionsID.TOGGLE_SIGN_IS_RED, ActionsID.TOGGLE_SIGN_IS_WIDE,
-                ActionsID.TOGGLE_IGNORED_SIGN, ActionsID.SIGN_IS_INSIDE_WORD, ActionsID.SIGN_IS_WORD_END,
+                ActionsID.TOGGLE_DETERMINATIVE_SIGN, ActionsID.TOGGLE_IGNORED_SIGN, ActionsID.SIGN_IS_INSIDE_WORD, ActionsID.SIGN_IS_WORD_END,
                 ActionsID.SIGN_IS_SENTENCE_END, ActionsID.TOGGLE_GRAMMAR));
         return List.copyOf(m);
     }

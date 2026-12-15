@@ -26,16 +26,16 @@ import javax.swing.WindowConstants;
 
 import jsesh.resources.JSeshMessages;
 import jsesh.ui.widgets.embeddedsigns.EmbeddedSignsPanel;
+import jsesh.ui.widgets.pictures.PicturesPanel;
 import net.miginfocom.swing.MigLayout;
 
 /// The *Document Resources* window: what a document stores besides its text.
 ///
 /// - *Signs*: the text-specific signs ([EmbeddedSignsPanel]), and, apart, the
 ///   import of a sign into the user's own font folder;
+/// - *Pictures*: the SVG pictures of the document
+///   ([jsesh.ui.widgets.pictures.PicturesPanel]);
 /// - *Sign Ids*: numbering the signs, or removing their ids.
-///
-/// Other tabs can be added with [#addTab(String, Component)] (the pictures of
-/// the document, for instance).
 ///
 /// The window is modal: it always shows the resources of the document it was
 /// opened for.
@@ -49,26 +49,21 @@ public final class DocumentResourcesDialog {
 
     /// @param parent        the component the window is centred on.
     /// @param signsPanel    the list of the text-specific signs.
+    /// @param picturesPanel the list of the pictures.
     /// @param importNewSign imports a sign in the user's font folder, or null.
     /// @param numberSigns   gives an id to each sign.
     /// @param removeSignIds removes the sign ids (the window asks first).
     /// @param numbered      tells if the document gives ids to its signs.
-    public DocumentResourcesDialog(Component parent, EmbeddedSignsPanel signsPanel, Action importNewSign,
-            Runnable numberSigns, Runnable removeSignIds, BooleanSupplier numbered) {
+    public DocumentResourcesDialog(Component parent, EmbeddedSignsPanel signsPanel, PicturesPanel picturesPanel,
+            Action importNewSign, Runnable numberSigns, Runnable removeSignIds, BooleanSupplier numbered) {
         this.parent = parent;
         this.numbered = numbered;
         tabs.addTab(JSeshMessages.getString("documentResources.tab.signs"),
                 buildSignsTab(signsPanel, importNewSign));
+        picturesPanel.setBorder(BorderFactory.createEmptyBorder(8, 8, 8, 8));
+        tabs.addTab(JSeshMessages.getString("documentResources.tab.pictures"), picturesPanel);
         tabs.addTab(JSeshMessages.getString("documentResources.tab.signIds"),
                 buildSignIdsTab(numberSigns, removeSignIds));
-    }
-
-    /// Adds a tab after the others.
-    ///
-    /// @param title     the title of the tab.
-    /// @param component its content.
-    public void addTab(String title, Component component) {
-        tabs.addTab(title, component);
     }
 
     private Component buildSignsTab(EmbeddedSignsPanel signsPanel, Action importNewSign) {

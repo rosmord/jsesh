@@ -252,4 +252,9 @@ public class ModelElementDeepAdapter implements ModelElementVisitor {
 	public void visitZoneContent(ZoneContent content) {
 		visitDefault(content);
 	}
+
+        @Override
+	public void visitPicture(Picture picture) {
+		visitTopItem(picture);
+	}
 }

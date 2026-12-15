@@ -76,6 +76,7 @@ public class Zone extends TopItem implements TextBlock {
     public Zone deepCopy() {
         Zone result = new Zone(parameters, getContent().deepCopy());
         copyStateTo(result);
+        copySidTo(result);
         return result;
     }
 

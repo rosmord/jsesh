@@ -13,6 +13,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
+import jsesh.document.pictures.PictureSource;
 import jsesh.glyphs.fonts.HieroglyphShapeRepository;
 import jsesh.glyphs.fonts.PredefinedFonts;
 import jsesh.model.AlphabeticCharacter;
@@ -54,6 +55,8 @@ final class LayoutExporter {
 
     private final HieroglyphShapeRepository fonts;
 
+    private final PictureSource pictures;
+
     private final HieroglyphDrawer drawer;
 
     private final List<Object> measures = new ArrayList<>();
@@ -67,8 +70,15 @@ final class LayoutExporter {
     /// An exporter drawing the signs from `fonts` (for documents with
     /// embedded signs).
     LayoutExporter(JSeshStyle style, HieroglyphShapeRepository fonts) {
+        this(style, fonts, PictureSource.NONE);
+    }
+
+    /// An exporter drawing the signs from `fonts` and the pictures from
+    /// `pictures` (for documents with pictures).
+    LayoutExporter(JSeshStyle style, HieroglyphShapeRepository fonts, PictureSource pictures) {
         this.style = style;
         this.fonts = fonts;
+        this.pictures = pictures;
         this.drawer = new HieroglyphDrawer(fonts);
     }
 
@@ -79,7 +89,7 @@ final class LayoutExporter {
 
     /// Lays out `text` and returns `{view, measures}`.
     Map<String, Object> export(HieroglyphicText text) {
-        MDCView view = new ViewBuilder().buildView(text, new JSeshRenderContext(style, fonts), TECH);
+        MDCView view = new ViewBuilder().buildView(text, new JSeshRenderContext(style, fonts, pictures), TECH);
         Map<String, Object> result = new LinkedHashMap<>();
         result.put("view", exportView(view));
         result.put("measures", measures);

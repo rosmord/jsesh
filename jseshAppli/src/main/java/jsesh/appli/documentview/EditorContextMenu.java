@@ -21,11 +21,12 @@ import jhd.applicationframework.app.View;
 import jhd.applicationframework.app.action.edit.CopyAction;
 import jhd.applicationframework.app.action.edit.CutAction;
 import jhd.applicationframework.app.action.edit.PasteAction;
-
 import jsesh.appli.actions.BundleHelper;
 import jsesh.appli.actions.text.EditGroupAction;
 import jsesh.appli.actions.text.EditMarginNoteAction;
+import jsesh.appli.actions.text.EditPictureAction;
 import jsesh.appli.actions.text.EditZoneAction;
+import jsesh.appli.actions.text.ReplacePictureAction;
 import jsesh.ui.editor.ActionsID;
 import jsesh.ui.editor.ContextMenuProvider;
 import jsesh.ui.editor.JMDCEditor;
@@ -42,11 +43,13 @@ import jsesh.ui.editor.actions.sign.EditorSignSizeAction;
 /// - on a sign: Size ▸, Rotation ▸, Reverse Sign, Choose Sign from List…;
 /// - on a group: Paint in Red, Group Horizontally / Vertically (with a
 ///   selection), Explode, Edit Group…;
+/// - on a picture: Edit Picture…, Replace SVG…;
 /// - in a zone: Edit Zone Settings…, Select Zone, Unwrap Zone;
 /// - always: Cut, Copy, Copy as ▸, Paste.
 ///
-/// All of them are the actions of the menu bar (the same objects, from the
-/// action map of the view): nothing is only here.
+/// All of them are actions of the view's action map, those of the menu bar
+/// when they are in it: nothing is only here (*Replace SVG* is also in the
+/// *Pictures* tab of the *Document Resources* window).
 public final class EditorContextMenu implements ContextMenuProvider {
 
     private final Application app;
@@ -88,6 +91,13 @@ public final class EditorContextMenu implements ContextMenuProvider {
             add(groupSection, map, ActionsID.EXPLODE_GROUP);
             add(groupSection, map, EditGroupAction.ID);
             sections.add(groupSection);
+        }
+
+        if (workflow.getPictureParametersAtCaret().isPresent()) {
+            List<JComponent> pictureSection = new ArrayList<>();
+            add(pictureSection, map, EditPictureAction.ID);
+            add(pictureSection, map, ReplacePictureAction.ID);
+            sections.add(pictureSection);
         }
 
         if (workflow.getCurrentZone().isPresent()) {

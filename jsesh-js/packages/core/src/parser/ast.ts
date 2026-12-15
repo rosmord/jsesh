@@ -259,6 +259,13 @@ export interface AstMarginNote {
   list: AstTopItemList;
 }
 
+/// `%picture[ref=pic1,...]`.
+export interface AstPicture {
+  nodeType: "Picture";
+  /// The raw options given between brackets (empty if none).
+  options: AstOptionList;
+}
+
 export type AstTopItem =
   | AstBasicItem
   | AstSuperscript
@@ -269,6 +276,7 @@ export type AstTopItem =
   | AstHRule
   | AstZone
   | AstMarginNote
+  | AstPicture
   | AstRunningAnnotation;
 
 export interface AstTopItemList {

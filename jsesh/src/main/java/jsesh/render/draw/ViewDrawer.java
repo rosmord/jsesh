@@ -16,6 +16,7 @@ import jsesh.model.MDCPosition;
 import jsesh.model.TextScope;
 import jsesh.model.TopItem;
 import jsesh.model.Zone;
+import jsesh.model.Picture;
 import jsesh.model.ZoneContent;
 import jsesh.render.context.JSeshRenderContext;
 import jsesh.render.context.JSeshTechRenderContext;
@@ -501,8 +502,14 @@ public class ViewDrawer {
                     : v
                             .getNumberOfSubviews());
 
+            // In a free zone, the pictures are drawn first, behind the zones.
+            boolean free = v.getModel() instanceof ZoneContent content && content.isFree();
+            for (int pass = free ? 0 : 1; pass < 2; pass++) {
             for (int i = startPos; i < endPos && i < end; i++) {
                 MDCView subv = v.getSubView(i);
+                if (free && (pass == 0) != (subv.getModel() instanceof Picture)) {
+                    continue;
+                }
 
                 // Graphics2D subViewG = (Graphics2D) g;
                 // Find the position of the subview's top-left point.
@@ -519,6 +526,7 @@ public class ViewDrawer {
                     drawSelection(g, renderContext, i, subv);
                 }
                 g.translate(-subvx, -subvy);
+            }
             }
         }
     }

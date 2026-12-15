@@ -26,7 +26,10 @@ import {
   MarginNote,
   marginNoteMdcOptions,
   isTextBlock,
+  PICTURE_UNSET,
+  isInFreeZone,
   zoneMdcOptions,
+  type Picture,
   type AbsoluteGroup,
   type BasicItemList,
   type Cadrat,
@@ -297,7 +300,7 @@ class ModelWriter implements ModelElementVisitor<void> {
 
   /// Writes `%zone[options](content)`, with only the options which are set.
   visitZone(zone: Zone): void {
-    const options = zoneMdcOptions(zone.parameters);
+    const options = zoneMdcOptions(zone.parameters, isInFreeZone(zone));
     this.write("%zone");
     if (options !== "") this.write("[" + options + "]");
     this.write("(");
@@ -319,6 +322,19 @@ class ModelWriter implements ModelElementVisitor<void> {
 
   visitZoneContent(content: ZoneContent): void {
     this.writeSequence(content, 0, content.numberOfChildren);
+  }
+
+  /// Writes `%picture[ref=pic1,x=..,y=..,width=..,height=..]`. The position is
+  /// only written in a free zone, and the lengths only when they are set.
+  visitPicture(picture: Picture): void {
+    const p = picture.parameters;
+    const options: string[] = [];
+    if (p.ref !== "") options.push("ref=" + p.ref);
+    const lengths: [string, number][] = isInFreeZone(picture) ? [["x", p.x], ["y", p.y]] : [];
+    lengths.push(["width", p.width], ["height", p.height]);
+    for (const [name, value] of lengths) if (value !== PICTURE_UNSET) options.push(name + "=" + value);
+    this.write("%picture");
+    if (options.length > 0) this.write("[" + options.join(",") + "]");
   }
 
   /// Writes the toggles needed to go from `state` to `newState`, avoiding

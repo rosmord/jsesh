@@ -19,5 +19,5 @@ package jsesh.parser.ast;
 /// @author rosmord
 public sealed interface AstTopItem extends AstNode
         permits AstBasicItem, AstSuperscript, AstLineBreak, AstPageBreak, AstAbsoluteTab,
-        AstTab, AstHRule, AstZone, AstMarginNote, AstRunningAnnotation {
+        AstTab, AstHRule, AstZone, AstMarginNote, AstPicture, AstRunningAnnotation {
 }

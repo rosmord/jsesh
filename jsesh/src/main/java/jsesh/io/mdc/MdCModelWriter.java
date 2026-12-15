@@ -11,7 +11,6 @@ import java.io.StringWriter;
 import java.io.Writer;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Map;
 import java.util.Locale;
 
 import jsesh.model.tools.AlphabeticRuns;
@@ -45,6 +44,8 @@ import jsesh.model.OptionsMap;
 import jsesh.model.Insert;
 import jsesh.model.Kerning;
 import jsesh.model.Overwrite;
+import jsesh.model.Picture;
+import jsesh.model.PictureParameters;
 import jsesh.model.Stack;
 import jsesh.model.PageBreak;
 import jsesh.model.Philology;
@@ -61,8 +62,6 @@ import jsesh.model.MarginNote;
 import jsesh.model.TextBlock;
 import jsesh.model.Zone;
 import jsesh.model.ZoneContent;
-import jsesh.model.ZoneParameters;
-import jsesh.model.LayoutSetting;
 
 /**
  * A MdCModelWriter knows how to write a MDCModel to a file, in the manuel de
@@ -649,7 +648,10 @@ public class MdCModelWriter {
 		/// set.
 		@Override
 		public void visitZone(Zone zone) {
-			String options = zone.getParameters().toMdcOptions();
+			String options = zone.getParameters().toMdcOptions(ZoneContent.isInFreeZone(zone));
+			if (zone.getSid() > 0) {
+				options = options.isEmpty() ? "sid=" + zone.getSid() : options + ",sid=" + zone.getSid();
+			}
 			write("%zone");
 			if (!options.isEmpty()) {
 				write("[" + options + "]");
@@ -672,6 +674,37 @@ public class MdCModelWriter {
 			marginNote.getContent().accept(this);
 			write(")");
 			wantsMinus = true;
+		}
+
+		/// Writes `%picture[ref=pic1,x=..,y=..,width=..,height=..]`. The
+		/// position is only written in a free zone, and the lengths only when
+		/// they are set.
+		@Override
+		public void visitPicture(Picture picture) {
+			PictureParameters p = picture.getParameters();
+			List<String> options = new ArrayList<>();
+			if (!p.ref().isEmpty()) {
+				options.add("ref=" + p.ref());
+			}
+			if (ZoneContent.isInFreeZone(picture)) {
+				addLengthOption(options, "x", p.x());
+				addLengthOption(options, "y", p.y());
+			}
+			addLengthOption(options, "width", p.width());
+			addLengthOption(options, "height", p.height());
+			if (picture.getSid() > 0) {
+				options.add("sid=" + picture.getSid());
+			}
+			write("%picture");
+			if (!options.isEmpty()) {
+				write("[" + String.join(",", options) + "]");
+			}
+		}
+
+		private void addLengthOption(List<String> options, String name, int value) {
+			if (value != PictureParameters.UNSET) {
+				options.add(name + "=" + value);
+			}
 		}
 
 		@Override

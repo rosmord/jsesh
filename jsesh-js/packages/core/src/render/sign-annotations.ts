@@ -10,7 +10,7 @@
 /// Each annotated sign is drawn in a `<g>` whose attributes are the
 /// annotations (`data-jsesh-code`, `data-jsesh-sid`...).
 
-import { zoneMdcOptions, type Hieroglyph, type Zone } from "../model/model.js";
+import { isInFreeZone, zoneMdcOptions, type Hieroglyph, type Zone } from "../model/model.js";
 
 /// Computes the attributes of the groups of signs and zones (full attribute
 /// names, e.g. `data-jsesh-code`). An empty result means no group. The
@@ -103,6 +103,6 @@ export function configurableSignAnnotator(
     }
     return result;
   };
-  const zone = (z: Zone): Record<string, string> => (options.zone ? { [p + "zone"]: zoneMdcOptions(z.parameters) } : {});
+  const zone = (z: Zone): Record<string, string> => (options.zone ? { [p + "zone"]: zoneMdcOptions(z.parameters, isInFreeZone(z)) } : {});
   return { sign, zone };
 }

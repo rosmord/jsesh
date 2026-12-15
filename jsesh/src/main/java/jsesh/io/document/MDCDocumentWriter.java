@@ -16,6 +16,7 @@ import jsesh.utils.io.FileUtils;
 import jsesh.utils.io.SystemUtils;
 import jsesh.document.DocumentPreferences;
 import jsesh.document.MDCDocument;
+import jsesh.document.pictures.EmbeddedPictureList;
 import jsesh.document.embeddedsigns.EmbeddedSignList;
 import jsesh.model.HieroglyphicText;
 
@@ -157,11 +158,12 @@ public class MDCDocumentWriter {
 	public void prepareForSaving(MDCDocument document) {
 		String correctExtension;
 		// Ensure there is an encoding !
-		// A page, embedded signs and sign ids can only be saved in the header of the
-		// JSESH1 dialect.
+		// A page, embedded signs, pictures and sign ids can only be saved in the
+		// header of the JSESH1 dialect.
 		if (!document.isPhilologyIsSign()
 				&& !document.getDocumentPreferences().hasPage()
 				&& document.getEmbeddedSigns().getMaxId() == 0
+				&& EmbeddedPictureList.usedIn(document.getHieroglyphicText()).isEmpty()
 				&& !document.getHieroglyphicTextModel().getSignIds().isNumbered()) {
 			document.setEncoding("iso-8859-1");
 			correctExtension = "hie";
@@ -192,6 +194,13 @@ public class MDCDocumentWriter {
 			Map<String, String> signs = EmbeddedSignsHeaderCodec.toHeader(document.getEmbeddedSigns());
 			for (String key : signs.keySet()) {
 				writeEntry(f, key, signs.get(key));
+			}
+			// Only the pictures the text uses.
+			EmbeddedPictureList used = document.getPictures()
+					.restrictedTo(EmbeddedPictureList.usedIn(document.getHieroglyphicText()));
+			Map<String, String> pictures = PicturesHeaderCodec.toHeader(used);
+			for (String key : pictures.keySet()) {
+				writeEntry(f, key, pictures.get(key));
 			}
 		}
 	}

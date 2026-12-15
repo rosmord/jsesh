@@ -11,6 +11,7 @@ import { AlphabeticCharacter, HieroglyphicText, LineBreak } from "../model/model
 import { toMdc } from "../writer/writer.js";
 import { embeddedSignsFromMap, embeddedSignsToMap, type EmbeddedSigns } from "./embedded-signs.js";
 import { stripJSeshHeader, writeJSeshHeader } from "./header.js";
+import { picturesFromMap, picturesToMap, type EmbeddedPictures } from "./pictures.js";
 import {
   DEFAULT_DOCUMENT_PREFERENCES,
   documentPreferencesFromMap,
@@ -23,6 +24,8 @@ export interface MdcDocument {
   text: HieroglyphicText;
   /// The signs stored in the document (`sign1`...), if it has ever had any.
   embeddedSigns?: EmbeddedSigns;
+  /// The SVG pictures stored in the document (`pic1`...), if it has ever had any.
+  pictures?: EmbeddedPictures;
   /// The highest sign id (`\\sid`) ever given, if the document is numbered: the file header has
   /// `JSesh_max_sign_id` (see `SignIdManager` in the Java code). The port doesn't give ids itself; it
   /// keeps the `\\sid` modifiers and this value, so that a round trip doesn't lose them.
@@ -62,6 +65,8 @@ export function readMdcDocument(source: string, options: ReadDocumentOptions = {
   }
   const embeddedSigns = embeddedSignsFromMap(properties);
   const result: MdcDocument = embeddedSigns.maxId > 0 ? { preferences, text, embeddedSigns } : { preferences, text };
+  const pictures = picturesFromMap(properties);
+  if (pictures.maxId > 0) result.pictures = pictures;
   const maxSignId = properties[MAX_SIGN_ID];
   if (maxSignId !== undefined) {
     const n = Number.parseInt(maxSignId.trim(), 10);
@@ -78,6 +83,11 @@ export function writeMdcDocument(document: MdcDocument): string {
     // Written after the preferences, sorted, as Java does.
     const signs = embeddedSignsToMap(document.embeddedSigns);
     for (const key of Object.keys(signs).sort()) properties[key] = signs[key]!;
+  }
+  if (document.pictures !== undefined) {
+    // After the embedded signs, sorted, as Java does.
+    const pictures = picturesToMap(document.pictures);
+    for (const key of Object.keys(pictures).sort()) properties[key] = pictures[key]!;
   }
   return writeJSeshHeader(properties) + toMdc(document.text);
 }

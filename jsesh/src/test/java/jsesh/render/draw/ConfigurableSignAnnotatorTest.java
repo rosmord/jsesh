@@ -15,6 +15,7 @@ import org.junit.jupiter.api.Test;
 import jsesh.mdcreader.MDCParserModelGenerator;
 import jsesh.model.Hieroglyph;
 import jsesh.model.ModelElement;
+import jsesh.model.Zone;
 import jsesh.parser.MDCSyntaxError;
 
 /// The annotations computed for the signs in the SVG export.
@@ -89,6 +90,16 @@ class ConfigurableSignAnnotatorTest {
     void renamedModifiers() throws MDCSyntaxError {
         assertEquals(Map.of("data-jsesh-doubtful", "true"), annotate(modifiers("?=doubtful"), "A1\\?", 0));
         assertEquals(Map.of("data-jsesh-det", "true"), annotate(modifiers("Det"), "A1\\Det", 0));
+    }
+
+    @Test
+    void freeZonesAndTheirPositions() throws MDCSyntaxError {
+        Zone free = (Zone) new MDCParserModelGenerator()
+                .parse("%zone[layout=free](%zone[x=600,y=300](A1))").getChildAt(0);
+        Zone placed = (Zone) free.getContent().getItemAt(0);
+        ConfigurableSignAnnotator annotator = new ConfigurableSignAnnotator(SvgSignAnnotationOptions.DEFAULT);
+        assertEquals(Map.of("data-jsesh-zone", "layout=free"), annotator.annotateZone(free));
+        assertEquals(Map.of("data-jsesh-zone", "x=600,y=300"), annotator.annotateZone(placed));
     }
 
     @Test

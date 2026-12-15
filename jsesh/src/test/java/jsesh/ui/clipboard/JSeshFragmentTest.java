@@ -27,6 +27,9 @@ import jsesh.document.HieroglyphicTextModel;
 import jsesh.document.embeddedsigns.EmbeddedSignImport;
 import jsesh.document.embeddedsigns.EmbeddedSignList;
 import jsesh.document.embeddedsigns.EmbeddedSignShapeRepository;
+import jsesh.document.pictures.EmbeddedPictureImport;
+import jsesh.document.pictures.EmbeddedPictureList;
+import jsesh.document.pictures.PictureRepository;
 import jsesh.glyphs.fonts.CompositeHieroglyphShapeRepository;
 import jsesh.io.mdc.MdcTextHelper;
 import jsesh.model.HieroglyphicText;
@@ -105,6 +108,38 @@ public class JSeshFragmentTest {
         assertArrayEquals(SVG_A, target.get("sign3").orElseThrow().svg());
         assertEquals("A1", target.get("sign3").orElseThrow().variantOf());
         assertEquals("mine", target.get("sign1").orElseThrow().description());
+    }
+
+    @Test
+    public void picturesTravelWithTheCopiedText() throws Exception {
+        byte[] svgA = "<svg xmlns='http://www.w3.org/2000/svg' width='10' height='10'/>".getBytes(StandardCharsets.UTF_8);
+        byte[] svgB = "<svg xmlns='http://www.w3.org/2000/svg' width='20' height='10'/>".getBytes(StandardCharsets.UTF_8);
+        EmbeddedPictureList source = new EmbeddedPictureList();
+        source.add(svgA, "a");   // pic1
+        source.add(svgB, null);  // pic2, not used
+        CompositeHieroglyphShapeRepository repository = new CompositeHieroglyphShapeRepository();
+        MDCModelTransferable t = new MDCModelTransferable(FLAVORS,
+                MdcTextHelper.parse("%zone[layout=free](%picture[ref=pic1,x=10,y=10]-%zone(A1))"), null,
+                new JSeshRenderContext(JSeshStyle.DEFAULT, repository, new PictureRepository(source)));
+        assertTrue(t.isDataFlavorSupported(JSeshPasteFlavors.JSeshFragmentFlavor));
+        JSeshFragment fragment = serializedCopy(
+                (JSeshFragment) t.getTransferData(JSeshPasteFlavors.JSeshFragmentFlavor));
+        assertEquals(List.of("pic1"), fragment.pictures().stream().map(p -> p.code()).toList());
+
+        // The target already has another picture as pic1.
+        EmbeddedPictureList target = new EmbeddedPictureList();
+        target.add(svgB, "mine");
+        JMDCEditorWorkflow workflow = new JMDCEditorWorkflow(new HieroglyphicTextModel(), code -> null);
+        workflow.setMDCCode("A1");
+        workflow.cursorToEndOfLine();
+        EmbeddedPictureImport plan = fragment.adaptPicturesTo(target);
+        assertTrue(workflow.insertElements(fragment.items()));
+        plan.commit();
+
+        assertEquals(Map.of("pic1", "pic2"), plan.renaming());
+        assertTrue(workflow.getMDCCode().contains("%picture[ref=pic2,x=10,y=10]"), workflow.getMDCCode());
+        assertArrayEquals(svgA, target.get("pic2").orElseThrow().svg());
+        assertEquals("mine", target.get("pic1").orElseThrow().description());
     }
 
     private static JSeshFragment serializedCopy(JSeshFragment fragment) throws Exception {
