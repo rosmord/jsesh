@@ -23,7 +23,7 @@ import type { HieroglyphDrawer } from "../glyphs.js";
 import { concatenate, IDENTITY, translation, type Matrix, type PathSegment } from "../path.js";
 import type { MDCView } from "../view.js";
 import { flattenPath } from "./shape-mask.js";
-import { ViewOutlineExtractor } from "./view-outline-extractor.js";
+import { ViewOutlineExtractor, type Spaces } from "./view-outline-extractor.js";
 
 /// Number of bands along the cross axis.
 export const BANDS = 64;
@@ -35,10 +35,10 @@ export class Kerner {
   /// @param drawer used to find the shape of signs.
   /// @param baseSignScale the scale from the font to the style.
   /// @param textDirection the direction of the text.
-  /// @param spacesCount true if spaces count as their box (an explicit space is room the user
+  /// @param spaces how spaces are seen (see `Spaces`; true is `ALL`): true if spaces count as their box (an explicit space is room the user
   ///        wants, as at the end of a cartouche), false if they count as nothing.
-  constructor(drawer: HieroglyphDrawer, baseSignScale: number, textDirection: TextDirection, spacesCount = false) {
-    this.outlineExtractor = new ViewOutlineExtractor(drawer, baseSignScale, textDirection, spacesCount);
+  constructor(drawer: HieroglyphDrawer, baseSignScale: number, textDirection: TextDirection, spaces: Spaces | boolean = false) {
+    this.outlineExtractor = new ViewOutlineExtractor(drawer, baseSignScale, textDirection, spaces);
     this.rightToLeft = textDirection === "RIGHT_TO_LEFT";
   }
 

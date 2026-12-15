@@ -87,6 +87,64 @@ export function cartoucheLoopOutside(curve: LoopCurve, lowSide: boolean, horizon
   ];
 }
 
+/// Does this part of a hwt have a square? (Port of Java's `HwtSquares.hasSquare`.)
+export function hwtHasSquare(part: CartouchePart): boolean {
+  return part === 2 || part === 3;
+}
+
+/// The small square at one end of a hwt, as `[x, y, size]` (the position of its top-left corner),
+/// in layout coordinates of the cartouche view, where the start is at the low end of the main axis
+/// also in right-to-left text. `SECOND` is on the low side across the text in columns (left) and on
+/// the high side in lines (bottom); `THIRD` has the other one. Port of Java's `HwtSquares.square`.
+export function hwtSquare(
+  style: JSeshStyle,
+  part: CartouchePart,
+  lowSide: boolean,
+  horizontal: boolean,
+  length: number,
+  cross: number,
+): [number, number, number] {
+  const size = style.geometry.hwtSquareSize;
+  const main = lowSide ? 0 : length - size;
+  const across = (part === 2) === horizontal ? cross - size : 0;
+  return horizontal ? [main, across, size] : [across, main, size];
+}
+
+/// The end of a hwt with a square, as an obstacle for the signs: the square, and the whole area
+/// beyond the end line, as a single polygon (port of Java's `HwtSquares.obstacle`).
+export function hwtObstacle(
+  style: JSeshStyle,
+  part: CartouchePart,
+  lowSide: boolean,
+  horizontal: boolean,
+  length: number,
+  cross: number,
+): PathSegment[] {
+  const far = 1e4;
+  const size = style.geometry.hwtSquareSize;
+  const [sx, sy] = hwtSquare(style, part, lowSide, horizontal, length, cross);
+  const a = horizontal ? sy : sx; // the square's position across the text
+  const edge = lowSide ? 0 : length; // the end line
+  const dir = lowSide ? 1 : -1; // from the end line into the cartouche
+  const inner = edge + dir * size; // the far side of the square
+  const out = edge - dir * far;
+  // (main, cross) points, going round the wall and the square.
+  const ring: [number, number][] = [
+    [out, -far],
+    [edge, -far],
+    [edge, a],
+    [inner, a],
+    [inner, a + size],
+    [edge, a + size],
+    [edge, cross + far],
+    [out, cross + far],
+  ];
+  return ring.map(([m, c], i) => {
+    const points = horizontal ? [m, c] : [c, m];
+    return i === 0 ? { type: "M", points } : { type: "L", points };
+  }).concat([{ type: "Z" }] as never[]) as PathSegment[];
+}
+
 /// Returns the SVG elements of a cartouche's frame. `direction` and
 /// `orientation` are those of the cartouche's view (inside a zone they may
 /// differ from the document's).

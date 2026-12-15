@@ -173,4 +173,98 @@ public class CartoucheKerningLayoutTest {
                 cartouche("<g1-ra-wsr-s-C10-g2>", TextOrientation.HORIZONTAL, TextDirection.RIGHT_TO_LEFT).getWidth(),
                 EPSILON);
     }
+
+    /// The width of a hwt as laid out without any kerning.
+    private double unkernedHwtWidth(String mdc) throws MDCSyntaxError {
+        MDCView c = horizontal(mdc + "[kern=no]");
+        return c.getWidth();
+    }
+
+    @Test
+    void signAboveTheSquareSlipsOverIt() throws MDCSyntaxError {
+        // t:. has the t at the top: it can go over the square of the bottom corner.
+        String mdc = "<h1-H-bit-t:.-h2>";
+        assertTrue(horizontal(mdc).getWidth() < unkernedHwtWidth(mdc) - 5);
+        // Not with a square at the top, where the t is.
+        String top = "<h1-H-bit-t:.-h3>";
+        assertTrue(horizontal(top).getWidth() > unkernedHwtWidth(top) - 5);
+        // The square at the start works too.
+        String start = "<h2-t:.-bit-h1>";
+        assertTrue(horizontal(start).getFirstSubView().getPosition().x < unkernedHwtStart(start) - 5);
+    }
+
+    private double unkernedHwtStart(String mdc) throws MDCSyntaxError {
+        return horizontal(mdc + "[kern=no]").getFirstSubView().getPosition().x;
+    }
+
+    @Test
+    void tallSignKeepsTheUsualHwt() throws MDCSyntaxError {
+        for (String mdc : new String[] { "<h1-A1-h2>", "<h2-A1-h3>", "<h1-H-bit-t-h2>" }) {
+            MDCView c = horizontal(mdc);
+            assertEquals(unkernedHwtWidth(mdc), c.getWidth(), 1.0, mdc);
+        }
+    }
+
+    @Test
+    void hwtWithoutSquareIsNotKerned() throws MDCSyntaxError {
+        assertEquals(unkernedHwtWidth("<h1-ra-h1>"), horizontal("<h1-ra-h1>").getWidth(), EPSILON);
+    }
+
+    @Test
+    void hwtSpacesAtTheEndAreRespectedButNotInAStack() throws MDCSyntaxError {
+        // A space of its own is room the user asked for.
+        assertEquals(unkernedHwtWidth("<h1-t-..-h2>"), horizontal("<h1-t-..-h2>").getWidth(), EPSILON);
+        // The space of a stack only lifts the sign.
+        assertTrue(horizontal("<h1-t:..-h2>").getWidth() < unkernedHwtWidth("<h1-t:..-h2>") - 5);
+    }
+
+    @Test
+    void hwtKerningIsTheSameInRightToLeftText() throws MDCSyntaxError {
+        for (String mdc : new String[] { "<h1-H-bit-t:.-h2>", "<h1-H-bit-t:.-h3>", "<h3-ra-h2>" }) {
+            assertEquals(horizontal(mdc).getWidth(),
+                    cartouche(mdc, TextOrientation.HORIZONTAL, TextDirection.RIGHT_TO_LEFT).getWidth(), EPSILON, mdc);
+        }
+    }
+
+    @Test
+    void hwtInColumnsKernsAlongTheColumn() throws MDCSyntaxError {
+        String mdc = "<h2-ra-h3>";
+        MDCView c = cartouche(mdc, TextOrientation.VERTICAL, TextDirection.LEFT_TO_RIGHT);
+        MDCView unkerned = cartouche(mdc + "[kern=no]", TextOrientation.VERTICAL, TextDirection.LEFT_TO_RIGHT);
+        assertTrue(c.getHeight() <= unkerned.getHeight() + EPSILON);
+        assertEquals(unkerned.getWidth(), c.getWidth(), EPSILON);
+        assertTrue(c.getFirstSubView().getPosition().y >= 0);
+    }
+
+    @Test
+    void hwtEndsNeverCross() throws MDCSyntaxError {
+        MDCView c = horizontal("<h2-ra-h3>");
+        double parts = 2 * CartoucheSizeHelper.computeCartouchePartLength(DEFAULT, CartoucheType.HWT,
+                CartouchePart.SECOND);
+        assertTrue(c.getWidth() >= parts - EPSILON, "width " + c.getWidth());
+    }
+
+    @Test
+    void hwtSquareSizeIsAPercentageOfTheHeight() throws MDCSyntaxError {
+        MDCView c = horizontal("<h2-A1-h3>[kern=no,square=30]");
+        double margin = DEFAULT.geometry().hwtSmallMargin() + DEFAULT.geometry().cartoucheLineWidth();
+        double expected = c.getFirstSubView().getWidth() + 2 * (margin + 0.3 * c.getHeight());
+        assertEquals(expected, c.getWidth(), EPSILON);
+    }
+
+    @Test
+    void hwtSquareSizeIsAPercentageOfTheWidthInColumns() throws MDCSyntaxError {
+        MDCView c = cartouche("<h2-A1-h3>[kern=no,square=30]", TextOrientation.VERTICAL, TextDirection.LEFT_TO_RIGHT);
+        double margin = DEFAULT.geometry().hwtSmallMargin() + DEFAULT.geometry().cartoucheLineWidth();
+        double expected = c.getFirstSubView().getHeight() + 2 * (margin + 0.3 * c.getWidth());
+        assertEquals(expected, c.getHeight(), EPSILON);
+    }
+
+    @Test
+    void hwtWithoutSquareSizeKeepsTheStyleSize() throws MDCSyntaxError {
+        MDCView c = horizontal("<h2-A1-h3>[kern=no]");
+        double expected = c.getFirstSubView().getWidth() + 2 * CartoucheSizeHelper
+                .computeCartouchePartLength(DEFAULT, CartoucheType.HWT, CartouchePart.SECOND);
+        assertEquals(expected, c.getWidth(), EPSILON);
+    }
 }

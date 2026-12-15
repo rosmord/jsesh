@@ -238,6 +238,7 @@ class AstModelBuilder implements AstVisitor {
         Cartouche cartouche = new Cartouche(node.type(), node.startPart(), node.endPart(), content,
                 isFlagSet(node.options(), "fill"));
         cartouche.setKernLoops(flagOr(node.options(), "kern", true));
+        cartouche.setHwtSquarePercent(node.options().getInt("square", 0));
         push(cartouche);
     }
 

@@ -13,6 +13,7 @@ import java.awt.geom.Rectangle2D;
 import java.util.ArrayList;
 import java.util.List;
 
+import jsesh.model.Cadrat;
 import jsesh.model.Hieroglyph;
 import jsesh.model.Kerning;
 import jsesh.model.constants.SymbolCodes;
@@ -43,7 +44,18 @@ public final class ViewOutlineExtractor {
     private final HieroglyphDrawer hieroglyphDrawer;
     private final double baseSignScale;
     private final TextDirection textDirection;
-    private final boolean spacesCount;
+    private final Spaces spaces;
+
+    /// How spaces (`.` and `..`) are seen.
+    public enum Spaces {
+        /// Spaces have no outline: they are only there to push the signs apart.
+        IGNORED,
+        /// Spaces have their box as outline: an explicit space is room the user wants.
+        ALL,
+        /// Only spaces which make a whole quadrat have their box as outline. The space
+        /// of a stack (`t:.`) only lifts the sign above it, and counts as nothing.
+        STANDALONE
+    }
 
     /// @param hieroglyphDrawer used to find the shape of signs.
     /// @param baseSignScale the scale from the font to the style.
@@ -58,7 +70,16 @@ public final class ViewOutlineExtractor {
     /// @param spacesCount true if spaces have their box as outline, false if they have none.
     public ViewOutlineExtractor(HieroglyphDrawer hieroglyphDrawer, double baseSignScale, TextDirection textDirection,
             boolean spacesCount) {
-        this.spacesCount = spacesCount;
+        this(hieroglyphDrawer, baseSignScale, textDirection, spacesCount ? Spaces.ALL : Spaces.IGNORED);
+    }
+
+    /// @param hieroglyphDrawer used to find the shape of signs.
+    /// @param baseSignScale the scale from the font to the style.
+    /// @param textDirection the direction of the text: signs are mirrored in right-to-left text.
+    /// @param spaces how spaces are seen.
+    public ViewOutlineExtractor(HieroglyphDrawer hieroglyphDrawer, double baseSignScale, TextDirection textDirection,
+            Spaces spaces) {
+        this.spaces = spaces;
         this.hieroglyphDrawer = hieroglyphDrawer;
         this.baseSignScale = baseSignScale;
         this.textDirection = textDirection;
@@ -97,7 +118,7 @@ public final class ViewOutlineExtractor {
         if (view.getModel() instanceof Hieroglyph h) {
             switch (h.getType()) {
                 case SymbolCodes.HALFSPACE, SymbolCodes.FULLSPACE:
-                    if (!spacesCount) {
+                    if (spaces == Spaces.IGNORED || (spaces == Spaces.STANDALONE && !isWholeQuadrat(view))) {
                         return;
                     }
                     break;
@@ -113,6 +134,28 @@ public final class ViewOutlineExtractor {
         }
         Rectangle2D box = new Rectangle2D.Double(0, 0, view.getWidth(), view.getHeight());
         result.add(toRoot.createTransformedShape(box));
+    }
+
+    /// Is this view the only content of its quadrat, or of a group of spaces only?
+    private static boolean isWholeQuadrat(MDCView view) {
+        MDCView quadrat = view;
+        while (quadrat.getParent() != null && !(quadrat.getModel() instanceof Cadrat)) {
+            quadrat = quadrat.getParent();
+        }
+        return onlySpaces(quadrat);
+    }
+
+    private static boolean onlySpaces(MDCView view) {
+        if (view.getNumberOfSubviews() == 0) {
+            return view.getModel() instanceof Hieroglyph h
+                    && (h.getType() == SymbolCodes.HALFSPACE || h.getType() == SymbolCodes.FULLSPACE);
+        }
+        for (int i = 0; i < view.getNumberOfSubviews(); i++) {
+            if (!onlySpaces(view.getSubView(i))) {
+                return false;
+            }
+        }
+        return true;
     }
 
     private void collectSign(Hieroglyph h, MDCView view, AffineTransform toRoot, List<Shape> result) {

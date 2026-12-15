@@ -1,6 +1,7 @@
 package jsesh.render.layout;
 
 import java.awt.Font;
+import java.awt.Shape;
 import java.awt.font.FontRenderContext;
 import java.awt.font.TextLayout;
 import java.awt.geom.Dimension2D;
@@ -17,6 +18,7 @@ import java.util.function.Function;
 
 import jsesh.render.style.CartoucheSizeHelper;
 import jsesh.render.elements.cartouche.CartoucheLoops;
+import jsesh.render.elements.cartouche.HwtSquares;
 import jsesh.render.style.GeometrySpecification;
 import jsesh.render.style.JSeshStyle;
 import jsesh.glyphs.shape.HorizontalGravity;
@@ -72,6 +74,7 @@ import jsesh.render.elements.HieroglyphDrawer;
 import jsesh.render.layout.insert.InsertPlacer;
 import jsesh.render.layout.insert.InsertionFitter;
 import jsesh.render.layout.insert.Kerner;
+import jsesh.render.layout.insert.ViewOutlineExtractor.Spaces;
 import jsesh.render.layout.insert.ViewOutlineExtractor;
 import jsesh.render.elements.PhilologyHelper;
 import jsesh.render.view.MDCView;
@@ -658,11 +661,19 @@ public class Layout {
 			double dLong, dSmall;
 			dSmall = CartoucheSizeHelper.computeCartoucheSecondaryLength(jseshStyle, c.getType());
 
-			longDim += CartoucheSizeHelper.computeCartouchePartLength(jseshStyle, c.getType(), c.getStartPart());
+			// The size of the squares of a hwt depends on the dimension across the text.
+			double crossDim = currentTextOrientation.isHorizontal()
+					? Math.max(subView.getHeight(), jseshStyle.geometry().maxCadratHeight()) + smallDim
+					: Math.max(subView.getWidth() + smallDim, jseshStyle.geometry().maxCadratWidth() + smallDim);
+			double squareSize = CartoucheSizeHelper.hwtSquareSize(jseshStyle, c.getHwtSquarePercent(), crossDim);
+
+			longDim += CartoucheSizeHelper.computeCartouchePartLength(jseshStyle, c.getType(), c.getStartPart(),
+					squareSize);
 
 			dLong = longDim;
 
-			longDim += CartoucheSizeHelper.computeCartouchePartLength(jseshStyle, c.getType(), c.getEndPart());
+			longDim += CartoucheSizeHelper.computeCartouchePartLength(jseshStyle, c.getType(), c.getEndPart(),
+					squareSize);
 
 			if (currentTextOrientation.isHorizontal()) {
 				currentView.setWidth(subView.getWidth() + longDim);
@@ -687,8 +698,8 @@ public class Layout {
 
 			}
 
-			if (hasLoops(c) && c.isKernLoops()) {
-				kernCartoucheLoops(c, subView);
+			if (hasKernableEnds(c) && c.isKernLoops()) {
+				kernCartoucheEnds(c, subView);
 			}
 
 			// Move the cartouche so that its inner part is
@@ -708,43 +719,76 @@ public class Layout {
 
 		}
 
-		/// Do the ends of this cartouche have loops (regular cartouches and circular enclosures)?
-		private static boolean hasLoops(Cartouche c) {
-			return c.getType() == CartoucheType.CARTOUCHE || c.getType() == CartoucheType.CIRCULAR_ENCLOSURE;
+		/// Can the content of this cartouche slip into its ends? Regular cartouches and circular
+		/// enclosures have loops, and hwt enclosures may have a small square in a corner.
+		private static boolean hasKernableEnds(Cartouche c) {
+			return switch (c.getType()) {
+				case CARTOUCHE, CIRCULAR_ENCLOSURE -> true;
+				case HWT -> HwtSquares.hasSquare(c.getStartPart()) || HwtSquares.hasSquare(c.getEndPart());
+				default -> false;
+			};
 		}
 
-		/// Lets the content of a cartouche (or of a circular enclosure) slip into the bulge of its loops.
+		/// The obstacle which an end of a cartouche is for the signs, if any.
 		///
-		/// The ends of a cartouche behave as if `%hkern` (`%vkern` in columns) was
-		/// active between the content and the loop: a small sign in the middle of the
-		/// line gets closer to the end than the chord of the loop, but never closer than
-		/// the usual margin to the curve. The cartouche gets shorter accordingly. The
-		/// drawing does not change: it only depends on the size of the view.
+		/// @param part the part at this end.
+		/// @param lowSide true for the end at the low end of the main axis.
+		/// @param length the length of the cartouche, supposing the signs against this end.
+		/// @return the obstacle (in layout coordinates), or null if this end doesn't let signs in.
+		private Shape cartoucheEndObstacle(Cartouche c, CartouchePart part, boolean lowSide, boolean horizontal,
+				double length, double cross) {
+			JSeshStyle jseshStyle = renderContext.jseshStyle();
+			if (part == CartouchePart.NONE) {
+				return null;
+			}
+			if (c.getType() == CartoucheType.HWT) {
+				return HwtSquares.hasSquare(part)
+						? HwtSquares.obstacle(jseshStyle, c.getHwtSquarePercent(), part, lowSide, horizontal, length, cross)
+						: null;
+			}
+			CubicCurve2D loop = CartoucheLoops.curve(jseshStyle, c.getType(), part, lowSide, horizontal, length, cross);
+			return CartoucheLoops.outside(loop, lowSide, horizontal);
+		}
+
+		/// Lets the content of a cartouche slip into its ends.
+		///
+		/// The ends of a regular cartouche or of a circular enclosure behave as if `%hkern`
+		/// (`%vkern` in columns) was active between the content and the loop: a small sign in
+		/// the middle of the line gets closer to the end than the chord of the loop, but never
+		/// closer than the usual margin to the curve. The ends of a hwt enclosure with a square
+		/// do the same: the square is an obstacle (considered as filled), and signs which stay
+		/// clear of it slip into the corner, up to the end line. The cartouche gets shorter
+		/// accordingly. The drawing does not change: it only depends on the size of the view.
 		///
 		/// The cartouche is supposed to be laid out as if the content was against the chords.
 		/// Positions are in layout coordinates: the start of the cartouche is at the low end,
 		/// also in right-to-left text.
-		private void kernCartoucheLoops(Cartouche c, MDCView content) {
+		private void kernCartoucheEnds(Cartouche c, MDCView content) {
 			JSeshStyle jseshStyle = renderContext.jseshStyle();
 			GeometrySpecification geometry = jseshStyle.geometry();
 			boolean horizontal = currentTextOrientation.isHorizontal();
 			KerningAxis axis = horizontal ? KerningAxis.HORIZONTAL : KerningAxis.VERTICAL;
 			double cross = horizontal ? currentView.getHeight() : currentView.getWidth();
 			// The same margin as between the cartouche body and its content.
-			double skip = geometry.cartoucheMargin() + geometry.cartoucheLineWidth() / 2.0;
+			double skip = c.getType() == CartoucheType.HWT
+					? geometry.hwtSmallMargin() + geometry.cartoucheLineWidth()
+					: geometry.cartoucheMargin() + geometry.cartoucheLineWidth() / 2.0;
+			// An explicit space at the start or the end is room the user asked for. In a hwt, the
+			// space of a stack such as `t:.` is only there to lift the sign: it does not count.
+			Spaces spaces = c.getType() == CartoucheType.HWT ? Spaces.STANDALONE : Spaces.ALL;
+			double squareSize = CartoucheSizeHelper.hwtSquareSize(jseshStyle, c.getHwtSquarePercent(), cross);
 			double startLength = CartoucheSizeHelper.computeCartouchePartLength(jseshStyle, c.getType(),
-					c.getStartPart());
+					c.getStartPart(), squareSize);
 			double endLength = CartoucheSizeHelper.computeCartouchePartLength(jseshStyle, c.getType(),
-					c.getEndPart());
+					c.getEndPart(), squareSize);
 			double contentLength = horizontal ? content.getWidth() : content.getHeight();
 			double contentStart = horizontal ? content.getPosition().x : content.getPosition().y;
 			// How far the content moved towards the start.
-			double startShift = 0;
-			if (c.getStartPart() != CartouchePart.NONE) {
-				CubicCurve2D loop = CartoucheLoops.curve(jseshStyle, c.getType(), c.getStartPart(), true, horizontal,
-						contentStart + contentLength + endLength, cross);
-				startShift = kerner(true).shiftTowardsShape(List.of(content),
-						CartoucheLoops.outside(loop, true, horizontal), true, axis, skip, contentStart);
+			Shape startObstacle = cartoucheEndObstacle(c, c.getStartPart(), true, horizontal,
+					contentStart + contentLength + endLength, cross);
+			if (startObstacle != null) {
+				double startShift = kerner(spaces).shiftTowardsShape(List.of(content), startObstacle, true, axis, skip,
+						contentStart);
 				contentStart -= startShift;
 				if (horizontal) {
 					content.getPosition().x = contentStart;
@@ -752,17 +796,15 @@ public class Layout {
 					content.getPosition().y = contentStart;
 				}
 			}
-			// The end loop is drawn against the end of the (moved) content.
+			// The end is drawn against the end of the (moved) content.
 			double length = contentStart + contentLength + endLength;
-			double endShift = 0;
-			if (c.getEndPart() != CartouchePart.NONE) {
-				CubicCurve2D loop = CartoucheLoops.curve(jseshStyle, c.getType(), c.getEndPart(), false, horizontal, length, cross);
+			Shape endObstacle = cartoucheEndObstacle(c, c.getEndPart(), false, horizontal, length, cross);
+			if (endObstacle != null) {
 				// The chords must not cross.
-				endShift = kerner(true).shiftTowardsShape(List.of(content),
-						CartoucheLoops.outside(loop, false, horizontal), false, axis, skip,
+				double endShift = kerner(spaces).shiftTowardsShape(List.of(content), endObstacle, false, axis, skip,
 						contentStart + contentLength - startLength);
+				length -= endShift;
 			}
-			length -= endShift;
 			if (horizontal) {
 				currentView.setWidth(length);
 			} else {
@@ -1531,12 +1573,12 @@ public class Layout {
 		}
 
 		private Kerner kerner() {
-			return kerner(false);
+			return kerner(Spaces.IGNORED);
 		}
 
-		/// @param spacesCount true if spaces are obstacles (see [Kerner]).
-		private Kerner kerner(boolean spacesCount) {
-			return new Kerner(hieroglyphsDrawer, computeScale(), currentQuadratDirection(), spacesCount);
+		/// @param spaces how spaces count as obstacles (see [Kerner]).
+		private Kerner kerner(Spaces spaces) {
+			return new Kerner(hieroglyphsDrawer, computeScale(), currentQuadratDirection(), spaces);
 		}
 
 		/// @param axis the axis of the kerning.

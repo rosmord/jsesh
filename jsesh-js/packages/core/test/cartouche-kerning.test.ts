@@ -128,4 +128,46 @@ describe.skipIf(!glyphDataAvailable)("cartouche loop kerning layout", () => {
     expect((await cartouche("<g1-ra-wsr-s-C10-g2>", "VERTICAL")).firstSubView.position.y).toBeLessThan(loop - 1);
     expect((await cartouche("<g1-ra-wsr-s-C10-g2>", "HORIZONTAL", "RIGHT_TO_LEFT")).width).toBeCloseTo(c.width, 6);
   });
+
+  describe("hwt squares", () => {
+    const unkernedWidth = async (mdc: string) => (await cartouche(mdc + "[kern=no]")).width;
+
+    it("lets a sign above the square slip over it", async () => {
+      const mdc = "<h1-H-bit-t:.-h2>";
+      expect((await cartouche(mdc)).width).toBeLessThan((await unkernedWidth(mdc)) - 5);
+      // Not with the square at the top, where the t is.
+      const top = "<h1-H-bit-t:.-h3>";
+      expect((await cartouche(top)).width).toBeGreaterThan((await unkernedWidth(top)) - 5);
+      // The start works too.
+      const start = "<h2-t:.-bit-h1>";
+      expect((await cartouche(start)).firstSubView.position.x).toBeLessThan((await cartouche(start + "[kern=no]")).firstSubView.position.x - 5);
+    });
+
+    it("keeps the usual layout for a tall sign, or without a square", async () => {
+      for (const mdc of ["<h1-A1-h2>", "<h2-A1-h3>", "<h1-H-bit-t-h2>"]) {
+        expect(Math.abs((await cartouche(mdc)).width - (await unkernedWidth(mdc)))).toBeLessThan(1);
+      }
+      expect((await cartouche("<h1-ra-h1>")).width).toBeCloseTo(await unkernedWidth("<h1-ra-h1>"), 6);
+    });
+
+    it("respects a space of its own, but not the one of a stack", async () => {
+      expect((await cartouche("<h1-t-..-h2>")).width).toBeCloseTo(await unkernedWidth("<h1-t-..-h2>"), 6);
+      expect((await cartouche("<h1-t:..-h2>")).width).toBeLessThan((await unkernedWidth("<h1-t:..-h2>")) - 5);
+    });
+
+    it("has the same size in right-to-left text, and never crosses its ends", async () => {
+      for (const mdc of ["<h1-H-bit-t:.-h2>", "<h1-H-bit-t:.-h3>", "<h3-ra-h2>"]) {
+        expect((await cartouche(mdc, "HORIZONTAL", "RIGHT_TO_LEFT")).width).toBeCloseTo((await cartouche(mdc)).width, 6);
+      }
+      const parts = 2 * computeCartouchePartLength(DEFAULT_STYLE, "HWT", 2);
+      expect((await cartouche("<h2-ra-h3>")).width).toBeGreaterThanOrEqual(parts - 1e-6);
+    });
+
+    it("kerns along the column", async () => {
+      const c = await cartouche("<h2-ra-h3>", "VERTICAL");
+      const unkerned = await cartouche("<h2-ra-h3>[kern=no]", "VERTICAL");
+      expect(c.height).toBeLessThanOrEqual(unkerned.height + 1e-6);
+      expect(c.width).toBeCloseTo(unkerned.width, 6);
+    });
+  });
 });

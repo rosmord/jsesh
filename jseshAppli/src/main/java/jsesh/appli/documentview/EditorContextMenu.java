@@ -29,6 +29,7 @@ import jsesh.appli.actions.text.EditPictureAction;
 import jsesh.appli.actions.text.EditZoneAction;
 import jsesh.appli.actions.text.ReplacePictureAction;
 import jsesh.appli.actions.text.ToggleCartoucheFillAction;
+import jsesh.appli.actions.text.SetCartoucheHwtSquareAction;
 import jsesh.appli.actions.text.ToggleCartoucheKernAction;
 import jsesh.ui.editor.ActionsID;
 import jsesh.ui.editor.ContextMenuProvider;
@@ -110,6 +111,9 @@ public final class EditorContextMenu implements ContextMenuProvider {
             List<JComponent> cartoucheSection = new ArrayList<>();
             addCheck(cartoucheSection, map, ToggleCartoucheFillAction.ID);
             addCheck(cartoucheSection, map, ToggleCartoucheKernAction.ID);
+            if (workflow.getCartoucheHwtSquareAtCaret() != JMDCEditorWorkflow.HWT_SQUARE_NONE) {
+                cartoucheSection.add(SetCartoucheHwtSquareAction.buildMenu(map));
+            }
             sections.add(cartoucheSection);
         }
 

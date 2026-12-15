@@ -85,6 +85,7 @@ import jsesh.appli.actions.text.InsertPictureAction;
 import jsesh.appli.actions.text.InsertRunningAnnotationAction;
 import jsesh.appli.actions.text.InsertZoneWithOptionsAction;
 import jsesh.appli.actions.text.ToggleCartoucheFillAction;
+import jsesh.appli.actions.text.SetCartoucheHwtSquareAction;
 import jsesh.appli.actions.text.ToggleCartoucheKernAction;
 import jsesh.appli.actions.view.ToggleKerningMarksAction;
 import jsesh.appli.actions.view.ToggleLineBreakMarksAction;
@@ -299,12 +300,15 @@ public class JSeshMenuBuilder extends DefaultMenuBuilder<JSeshView> {
                 ToggleCartoucheKernAction kernAction = (ToggleCartoucheKernAction) actionMap
                                 .get(ToggleCartoucheKernAction.ID);
                 menu.add(new JCheckBoxMenuItem(kernAction));
+                // The size of the squares of the hwt enclosures.
+                menu.add(SetCartoucheHwtSquareAction.buildMenu(actionMap));
                 // Its state depends on the cursor.
                 menu.addMenuListener(new MenuListener() {
                         @Override
                         public void menuSelected(MenuEvent e) {
                                 fillAction.refresh();
                                 kernAction.refresh();
+                                SetCartoucheHwtSquareAction.refreshAll(actionMap);
                         }
 
                         @Override

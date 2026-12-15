@@ -54,12 +54,13 @@ abstract class AbstractCartoucheDrawer {
      * in a serekh too).
      *
      * @param part the part code (as of MdC).
+     * @param squareLength the size of the square.
      * @param pa
      * @param pb
      * @param p1
      * @param p2
      */
-    protected void drawHutEnd(CartouchePart part, Point2D pa, Point2D pb, Point2D p1,
+    protected void drawHutEnd(CartouchePart part, double squareLength, Point2D pa, Point2D pb, Point2D p1,
             Point2D p2) {
         if (part != CartouchePart.NONE) {
             /**
@@ -73,7 +74,7 @@ abstract class AbstractCartoucheDrawer {
 
             // squareSize is either negative or positive :
             // it's positive for start of hut-sign, and negative for end.
-            double squareSize = jseshStyle.geometry().hwtSquareSize()
+            double squareSize = squareLength
                     - jseshStyle.geometry().cartoucheLineWidth() / 2.0;
 
             if (currentTextOrientation.isHorizontal()) {

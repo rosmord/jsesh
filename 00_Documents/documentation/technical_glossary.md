@@ -258,13 +258,31 @@ moves the content towards each end, up to the usual margin (`cartoucheMargin`) f
 shorter accordingly; the drawing only depends on the view's size. The curve is shared with the
 drawing (`CartoucheLoops`), and the computation uses `Kerner.shiftTowardsShape`. The chords never
 cross. The *chord* is the straight line across the text where the body of the cartouche stops, and
-where the loop starts. Other types (hwt, serekh, castle) have no loops, and are not concerned. `CartoucheLoops.curve` is given the type, because only the second part of a cartouche has a double line.
+where the loop starts. Serekh and castle have no loops, and are not concerned (hwt: see below). `CartoucheLoops.curve` is given the type, because only the second part of a cartouche has a double line.
 
 Spaces (`.`, `..`) count here, unlike for `%hkern`: a space at the start or the end of a cartouche
 is room the user asked for, and the loop does not enter it (this also keeps the cursor inside the
 cartouche). The kerning is turned off for one cartouche with the option `[kern=no]` after it
 (`<-ra->[kern=no]`, `<-ra->[fill,kern=no]`; `Cartouche.isKernLoops()`), or with the menu item
-*Fit signs into the loops* (a toggle, next to *Fill the tab cell*, with the same targets).
+*Fit signs into the ends* (a toggle, next to *Fill the tab cell*, with the same targets).
+
+**Hwt squares.** The same switch applies to a hwt enclosure (`<h1-...-h2>`), whose ends have no loop but
+may have a small square in a corner (`CartouchePart` `SECOND`: bottom in lines, `THIRD`: top; the
+mirror in columns). The square, *considered as filled*, and the end line are the obstacle
+(`HwtSquares.obstacle`); the margin is the one of a hwt (`hwtSmallMargin` + line width), so signs which reach
+the square keep exactly the usual layout. Signs which stay clear of the square (the `t` of `<h1-H-bit-t:.-h2>`, lifted by the space
+under it) slip over it, up to the end line. The squares are given in layout coordinates, where `SECOND` is
+always the low side across the text (also in right-to-left text), and a test checks that they are where
+`HwtDrawer` draws them. Spaces are seen differently: only a space which makes a whole quadrat counts (`..` at the
+end of the hwt is room the user asked for), the one of a stack such as `t:.` is only there to lift the sign
+(`ViewOutlineExtractor.Spaces.STANDALONE`). Hwt ends without a square (`h1`) are not kerned.
+
+**Hwt square size.** By default the squares of a hwt have the size `hwtSquareSize` of the style. `[square=N]` after the
+enclosure (`<h2-i-h3>[square=30]`, combinable: `[fill,kern=no,square=30]`; `Cartouche.getHwtSquarePercent()`, 0 = default)
+makes it N % of the dimension *across* the text (the height of the enclosure in a line, its width in a column). As the
+length reserved for an end depends on it, `Layout.visitCartouche` first computes the cross dimension, then the end lengths
+(`CartoucheSizeHelper.hwtSquareSize`). Menu: Format ▸ "Hwt square size" and the context menu
+(`SetCartoucheHwtSquareAction`). Not yet in the JS port.
 
 ### Ligature
 

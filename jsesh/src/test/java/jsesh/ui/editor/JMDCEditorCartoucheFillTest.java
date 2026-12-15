@@ -157,4 +157,24 @@ class JMDCEditorCartoucheFillTest {
         assertEquals(NONE, w.getCartoucheKernAtCaret());
         assertFalse(w.setCartoucheKernAtCaret(false));
     }
+
+    @Test
+    void hwtSquareSizeCanBeChangedAndUndone() throws Exception {
+        JMDCEditorWorkflow w = workflow("X1-<h2-A1-h3>-C1");
+        w.setCursor(p(1, 0, 0, 0, 1));
+        assertEquals(0, w.getCartoucheHwtSquareAtCaret());
+        assertTrue(w.setCartoucheHwtSquareAtCaret(30));
+        assertEquals("X1-<h2-A1-h3>[square=30]-C1", w.getMDCCode());
+        assertEquals(30, w.getCartoucheHwtSquareAtCaret());
+        assertTrue(w.setCartoucheHwtSquareAtCaret(0));
+        assertEquals("X1-<h2-A1-h3>-C1", w.getMDCCode());
+    }
+
+    @Test
+    void hwtSquareSizeIgnoresOtherCartouches() throws Exception {
+        JMDCEditorWorkflow w = workflow("X1-<-A1-B1->-C1");
+        w.setCursor(p(2));
+        assertEquals(JMDCEditorWorkflow.HWT_SQUARE_NONE, w.getCartoucheHwtSquareAtCaret());
+        assertFalse(w.setCartoucheHwtSquareAtCaret(30));
+    }
 }

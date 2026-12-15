@@ -54,6 +54,10 @@ public class Cartouche extends InnerGroup {
      */
     private boolean kernLoops = true;
 
+    /// The size of the small squares of a hwt enclosure, as a percentage of the
+    /// dimension across the text; 0 means the size given by the style.
+    private int hwtSquarePercent = 0;
+
     /**
      * <p>
      * Creates a cartouche.
@@ -149,14 +153,29 @@ public class Cartouche extends InnerGroup {
 
     /// Whether the content may slip into the bulge of the loops at the ends of
     /// the cartouche, as if there was a kerning between the loop and the content.
-    /// On by default; `<-ra->[kern=no]` in MdC turns it off. Only regular
-    /// cartouches and circular enclosures have loops.
+    /// On by default; `<-ra->[kern=no]` in MdC turns it off. It concerns
+    /// regular cartouches and circular enclosures (the loops), and hwt enclosures (the
+    /// small square of an end, considered as filled).
     public boolean isKernLoops() {
         return kernLoops;
     }
 
     public void setKernLoops(boolean kernLoops) {
         this.kernLoops = kernLoops;
+    }
+
+    /// The size of the small squares of a hwt enclosure, as a percentage of the
+    /// dimension across the text (the height in a line, the width in a column).
+    /// `<h2-i-h3>[square=30]` in MdC.
+    ///
+    /// @return the percentage (1 to 100), or 0 for the default size, given by the style.
+    public int getHwtSquarePercent() {
+        return hwtSquarePercent;
+    }
+
+    /// @param hwtSquarePercent the percentage; values outside 1..100 mean the default size (0).
+    public void setHwtSquarePercent(int hwtSquarePercent) {
+        this.hwtSquarePercent = hwtSquarePercent >= 1 && hwtSquarePercent <= 100 ? hwtSquarePercent : 0;
     }
 
     /*
@@ -203,6 +222,9 @@ public class Cartouche extends InnerGroup {
                         result = Boolean.compare(fill, c.fill);
                         if (result == 0) {
                             result = Boolean.compare(kernLoops, c.kernLoops);
+                            if (result == 0) {
+                                result = Integer.compare(hwtSquarePercent, c.hwtSquarePercent);
+                            }
                         }
                     }
 // As cartouches are no more top-level items, they don't have state anymore
@@ -222,6 +244,7 @@ public class Cartouche extends InnerGroup {
         BasicItemList l = (BasicItemList) getBasicItemList().deepCopy();
         Cartouche c = new Cartouche(type, startPart, endPart, l, fill);
         c.kernLoops = kernLoops;
+        c.hwtSquarePercent = hwtSquarePercent;
         // As cartouches are no more top-level items, they don't have state anymore
         //copyStateTo(c);
         return c;

@@ -120,6 +120,7 @@ import jsesh.appli.actions.text.InsertRunningAnnotationAction;
 import jsesh.appli.actions.text.InsertZoneWithOptionsAction;
 import jsesh.appli.actions.text.ReplacePictureAction;
 import jsesh.appli.actions.text.ToggleCartoucheFillAction;
+import jsesh.appli.actions.text.SetCartoucheHwtSquareAction;
 import jsesh.appli.actions.text.ToggleCartoucheKernAction;
 import jsesh.appli.actions.view.ToggleToolbarAction;
 import jsesh.appli.actions.view.ZoomAction;
@@ -417,6 +418,10 @@ public class JSeshApplicationModel extends DefaultApplicationModel<JSeshView> im
             map.put(EditMarginNoteAction.ID, new EditMarginNoteAction(a, v));
             map.put(ToggleCartoucheFillAction.ID, new ToggleCartoucheFillAction(a, v));
             map.put(ToggleCartoucheKernAction.ID, new ToggleCartoucheKernAction(a, v));
+            for (int percent : SetCartoucheHwtSquareAction.PRESETS) {
+                map.put(SetCartoucheHwtSquareAction.idFor(percent), new SetCartoucheHwtSquareAction(a, v, percent));
+            }
+            map.put(SetCartoucheHwtSquareAction.CUSTOM_ID, new SetCartoucheHwtSquareAction(a, v, -1));
 
             map.remove(DuplicateAction.ID);
 

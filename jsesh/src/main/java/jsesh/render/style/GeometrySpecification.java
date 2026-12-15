@@ -114,7 +114,7 @@ public record GeometrySpecification(
 		double bastionDepth, // 3
 		double bastionLength, // 4
 		double hwtSmallMargin, // 3
-		double hwtSquareSize, // 10
+		double hwtSquareSize, // 6
 		double serekhDoorSize, // 20
 		double leftMargin, // 6
 		double topMargin, // 5
@@ -152,7 +152,7 @@ public record GeometrySpecification(
 			3,
 			4,
 			3,
-			10,
+			6,
 			20,
 			6,
 			5,
@@ -308,7 +308,7 @@ public record GeometrySpecification(
 		private double bastionDepth; // 3
 		private double bastionLength; // 4
 		private double hwtSmallMargin; // 3
-		private double hwtSquareSize; // 10
+		private double hwtSquareSize; // 6
 		private double serekhDoorSize; // 20
 		private double leftMargin; // 6
 		private double topMargin; // 5

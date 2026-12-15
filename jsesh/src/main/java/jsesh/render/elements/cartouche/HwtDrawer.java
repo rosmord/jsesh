@@ -51,11 +51,13 @@ class HwtDrawer extends AbstractCartoucheDrawer {
             rightElement = cartouche.getStartPart();
         }
 
+        double squareSize = CartoucheSizeHelper.hwtSquareSize(jseshStyle, cartouche.getHwtSquarePercent(),
+                currentView.getHeight());
         // Compute horizontal space before and after the cartouche's body :
         w1 = CartoucheSizeHelper.computeCartouchePartLength(jseshStyle,
-                cartouche.getType(), leftElement);
+                cartouche.getType(), leftElement, squareSize);
         w2 = CartoucheSizeHelper.computeCartouchePartLength(jseshStyle,
-                cartouche.getType(), rightElement);
+                cartouche.getType(), rightElement, squareSize);
 
         // Half line width : allows to have a close bounding box.
         double dy = geometry.cartoucheLineWidth() / 2.0;
@@ -84,7 +86,7 @@ class HwtDrawer extends AbstractCartoucheDrawer {
 
             Point2D pa = new Point2D.Double(dx, dy);
             Point2D pb = new Point2D.Double(dx, currentView.getHeight() - dy);
-            drawHutEnd(leftElement, pa, pb, p1, p2);
+            drawHutEnd(leftElement, squareSize, pa, pb, p1, p2);
 
         }
         // Middle part.
@@ -98,7 +100,7 @@ class HwtDrawer extends AbstractCartoucheDrawer {
             Point2D pa = new Point2D.Double(currentView.getWidth() - dx, dy);
             Point2D pb = new Point2D.Double(currentView.getWidth() - dx,
                     currentView.getHeight() - dy);
-            drawHutEnd(rightElement, pa, pb, p3, p4);
+            drawHutEnd(rightElement, squareSize, pa, pb, p3, p4);
         }
     }
 
@@ -107,11 +109,13 @@ class HwtDrawer extends AbstractCartoucheDrawer {
         GeometrySpecification geometry = jseshStyle.geometry();
         Stroke s = geometry.cartoucheStroke();
         double w1, w2;
+        double squareSize = CartoucheSizeHelper.hwtSquareSize(jseshStyle, cartouche.getHwtSquarePercent(),
+                currentView.getWidth());
         // Compute vertical space before and after the cartouche's body :
         w1 = CartoucheSizeHelper.computeCartouchePartLength(jseshStyle,
-                cartouche.getType(), cartouche.getStartPart());
+                cartouche.getType(), cartouche.getStartPart(), squareSize);
         w2 = CartoucheSizeHelper.computeCartouchePartLength(jseshStyle,
-                cartouche.getType(), cartouche.getEndPart());
+                cartouche.getType(), cartouche.getEndPart(), squareSize);
 
         // Half line width : allows to have a close bounding box.
         double dy = geometry.cartoucheLineWidth() / 2.0;
@@ -133,7 +137,7 @@ class HwtDrawer extends AbstractCartoucheDrawer {
 
             Point2D pa = new Point2D.Double(currentView.getWidth() - dx, dy);
             Point2D pb = new Point2D.Double(dx, dy);
-            drawHutEnd(cartouche.getStartPart(), pa, pb, p1, p2);
+            drawHutEnd(cartouche.getStartPart(), squareSize, pa, pb, p1, p2);
 
         }
         // Middle part.
@@ -147,7 +151,7 @@ class HwtDrawer extends AbstractCartoucheDrawer {
             Point2D pb = new Point2D.Double(dx, currentView.getHeight() - dy);
             Point2D pa = new Point2D.Double(currentView.getWidth() - dx,
                     currentView.getHeight() - dy);
-            drawHutEnd(cartouche.getEndPart(), pa, pb, p3, p4);
+            drawHutEnd(cartouche.getEndPart(), squareSize, pa, pb, p3, p4);
         }
         // end
     }

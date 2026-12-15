@@ -721,6 +721,42 @@ public class JMDCEditorWorkflow implements MDCCaretChangeListener {
         return cartoucheFlagAtCaret(Cartouche::isKernLoops);
     }
 
+    /// Value of [#getCartoucheHwtSquareAtCaret()] when no hwt enclosure is concerned.
+    public static final int HWT_SQUARE_NONE = -1;
+    /// Value of [#getCartoucheHwtSquareAtCaret()] when the hwt enclosures concerned differ.
+    public static final int HWT_SQUARE_MIXED = -2;
+
+    /// The size of the squares of the hwt enclosures of the selection (or around the
+    /// cursor), see [Cartouche#getHwtSquarePercent()].
+    ///
+    /// @return the common percentage (0 for the default size), [#HWT_SQUARE_MIXED] if
+    ///         the enclosures differ, [#HWT_SQUARE_NONE] if there is no hwt enclosure there.
+    public int getCartoucheHwtSquareAtCaret() {
+        FillTargets targets = fillTargets();
+        EditingScope scope = new EditingScope(hieroglyphicTextModel, targets.scope());
+        List<Cartouche> hwts = lonelyCartouches(scope.getTopItemsBetween(targets.from(), targets.to())).stream()
+                .filter(c -> c.getType() == CartoucheType.HWT).toList();
+        if (hwts.isEmpty()) {
+            return HWT_SQUARE_NONE;
+        }
+        int percent = hwts.get(0).getHwtSquarePercent();
+        return hwts.stream().allMatch(c -> c.getHwtSquarePercent() == percent) ? percent : HWT_SQUARE_MIXED;
+    }
+
+    /// Sets the size of the squares of the hwt enclosures of the selection (or around
+    /// the cursor): `<h2-i-h3>[square=30]`. The change can be undone in one step, and the
+    /// cursor and selection stay where they were.
+    ///
+    /// @param percent the size, as a percentage of the dimension across the text; 0 for the default size.
+    /// @return false if there is no hwt enclosure there.
+    public boolean setCartoucheHwtSquareAtCaret(int percent) {
+        return setCartoucheFlagAtCaret(c -> {
+            if (c.getType() == CartoucheType.HWT) {
+                c.setHwtSquarePercent(percent);
+            }
+        }, c -> c.getType() == CartoucheType.HWT);
+    }
+
     private CartoucheFlagState cartoucheFlagAtCaret(Predicate<Cartouche> flag) {
         FillTargets targets = fillTargets();
         EditingScope scope = new EditingScope(hieroglyphicTextModel, targets.scope());
@@ -756,12 +792,16 @@ public class JMDCEditorWorkflow implements MDCCaretChangeListener {
     }
 
     private boolean setCartoucheFlagAtCaret(Consumer<Cartouche> change) {
+        return setCartoucheFlagAtCaret(change, c -> true);
+    }
+
+    private boolean setCartoucheFlagAtCaret(Consumer<Cartouche> change, Predicate<Cartouche> concerned) {
         FillTargets targets = fillTargets();
         EditingScope scope = new EditingScope(hieroglyphicTextModel, targets.scope());
         // These are copies.
         List<TopItem> items = scope.getTopItemsBetween(targets.from(), targets.to());
         List<Cartouche> cartouches = lonelyCartouches(items);
-        if (cartouches.isEmpty()) {
+        if (cartouches.stream().noneMatch(concerned)) {
             return false;
         }
         cartouches.forEach(change);

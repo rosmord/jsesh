@@ -333,6 +333,17 @@ final class ParserCases {
         "<g1-A1-g2>",
         "<g1-mn-ra-g2>",
         "<g1-ra-wsr-s-C10-g2>[fill]",
+        // Hwt enclosures: signs which stay clear of the small square slip over it (stack spaces do not count).
+        "<h1-H-bit-t:.-h2>",
+        "<h1-H-bit-t:.-h3>",
+        "<h1-H-bit-t:.-h2>[kern=no]",
+        "<h2-t:.-bit-h1>",
+        "<h2-ra-h3>",
+        "<h1-A1-h2>",
+        "<h1-t-..-h2>",
+        "<h1-t:..-h2>",
+        "<h1-ra-h1>",
+        "%zone[layout=columns](<h2-t:.-bit-h3>)",
         // Lone low broad signs enlarged (or not) to the column width.
         "%zone[layout=columns](n-A1-n:t)",
         "%zone[layout=columns,fitsigns=no](n-A1-n:t)",

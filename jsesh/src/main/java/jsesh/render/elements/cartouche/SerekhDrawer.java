@@ -87,7 +87,7 @@ class SerekhDrawer extends AbstractCartoucheDrawer {
             Point2D pa = new Point2D.Double(dx, dy);
             Point2D pb = new Point2D.Double(dx, currentView.getHeight() - dy);
             if (leftElement == CartouchePart.FIRST) {
-                drawHutEnd(leftElement, pa, pb, p1, p2);
+                drawHutEnd(leftElement, jseshStyle.geometry().hwtSquareSize(), pa, pb, p1, p2);
             } else {
                 drawSerekhEnd(p1, p2, pa, pb);
             }
@@ -106,7 +106,7 @@ class SerekhDrawer extends AbstractCartoucheDrawer {
                     currentView.getHeight() - dy);
 
             if (rightElement == CartouchePart.FIRST) {
-                drawHutEnd(rightElement, pa, pb, p3, p4);
+                drawHutEnd(rightElement, jseshStyle.geometry().hwtSquareSize(), pa, pb, p3, p4);
             } else {
                 drawSerekhEnd(p3, p4, pa, pb);
             }
@@ -166,7 +166,7 @@ class SerekhDrawer extends AbstractCartoucheDrawer {
             Point2D pb = new Point2D.Double(dx, dy);
             Point2D pa = new Point2D.Double(currentView.getWidth() - dx, dy);
             if (cartouche.getStartPart() == CartouchePart.FIRST) {
-                drawHutEnd(CartouchePart.FIRST, pa, pb, p1, p2);
+                drawHutEnd(CartouchePart.FIRST, jseshStyle.geometry().hwtSquareSize(), pa, pb, p1, p2);
             } else {
                 drawSerekhEnd(p1, p2, pa, pb);
             }
@@ -185,7 +185,7 @@ class SerekhDrawer extends AbstractCartoucheDrawer {
                     currentView.getHeight() - dy);
 
             if (cartouche.getEndPart() == CartouchePart.FIRST) {
-                drawHutEnd(CartouchePart.FIRST, pa, pb, p3, p4);
+                drawHutEnd(CartouchePart.FIRST, jseshStyle.geometry().hwtSquareSize(), pa, pb, p3, p4);
             } else {
                 drawSerekhEnd(p3, p4, pa, pb);
             }

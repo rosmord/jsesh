@@ -18,6 +18,7 @@ import java.util.List;
 import jsesh.sharedvocabulary.KerningAxis;
 import jsesh.model.constants.TextDirection;
 import jsesh.render.elements.HieroglyphDrawer;
+import jsesh.render.layout.insert.ViewOutlineExtractor.Spaces;
 import jsesh.render.view.MDCView;
 
 /// Computes how much two groups can be kerned: how far the second one can be
@@ -59,7 +60,16 @@ public final class Kerner {
     ///        user wants, as at the end of a cartouche), false if they count as nothing.
     public Kerner(HieroglyphDrawer hieroglyphDrawer, double baseSignScale, TextDirection textDirection,
             boolean spacesCount) {
-        this.outlineExtractor = new ViewOutlineExtractor(hieroglyphDrawer, baseSignScale, textDirection, spacesCount);
+        this(hieroglyphDrawer, baseSignScale, textDirection, spacesCount ? Spaces.ALL : Spaces.IGNORED);
+    }
+
+    /// @param hieroglyphDrawer used to find the shape of signs.
+    /// @param baseSignScale the scale from the font to the style.
+    /// @param textDirection the direction of the text.
+    /// @param spaces how spaces are seen.
+    public Kerner(HieroglyphDrawer hieroglyphDrawer, double baseSignScale, TextDirection textDirection,
+            Spaces spaces) {
+        this.outlineExtractor = new ViewOutlineExtractor(hieroglyphDrawer, baseSignScale, textDirection, spaces);
         this.rightToLeft = TextDirection.RIGHT_TO_LEFT.equals(textDirection);
     }
 

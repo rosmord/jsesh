@@ -21,6 +21,23 @@ public class CartoucheSizeHelper {
 	 * @return a size.
 	 */
 	public static double computeCartouchePartLength(JSeshStyle jseshStyle, CartoucheType type, CartouchePart element) {
+		return computeCartouchePartLength(jseshStyle, type, element, jseshStyle.geometry().hwtSquareSize());
+	}
+
+	/// The size of the small squares of a hwt enclosure.
+	///
+	/// @param jseshStyle the style.
+	/// @param percent the size as a percentage of `cross`; 0 for the default size of the style.
+	/// @param cross the dimension of the enclosure across the text.
+	/// @return the size of the squares.
+	public static double hwtSquareSize(JSeshStyle jseshStyle, int percent, double cross) {
+		return percent > 0 ? cross * percent / 100.0 : jseshStyle.geometry().hwtSquareSize();
+	}
+
+	/// Like [#computeCartouchePartLength(JSeshStyle, CartoucheType, CartouchePart)], with an
+	/// explicit size for the squares of a hwt enclosure (see [#hwtSquareSize]).
+	public static double computeCartouchePartLength(JSeshStyle jseshStyle, CartoucheType type, CartouchePart element,
+			double hwtSquareSize) {
 		GeometrySpecification geometry = jseshStyle.geometry();
 		double result = 0;
 		switch (type) {
@@ -77,7 +94,7 @@ public class CartoucheSizeHelper {
 					case SECOND:
 					case THIRD:
 						result = geometry.hwtSmallMargin() + geometry.cartoucheLineWidth()
-								+ geometry.hwtSquareSize();
+								+ hwtSquareSize;
 						break;
 				}
 				break;

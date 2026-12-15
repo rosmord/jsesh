@@ -10,7 +10,7 @@
 /// The code follows Java closely (names included), so that the two can be
 /// compared view by view.
 
-import type { KerningAxis, LineAlignment, TextDirection, TextOrientation } from "../model/constants.js";
+import type { CartouchePart, KerningAxis, LineAlignment, TextDirection, TextOrientation } from "../model/constants.js";
 import { isHorizontalInsertion, isStartInsertion, isTopInsertion, isVerticalInsertion, SymbolCodes } from "../model/constants.js";
 import {
   AbsoluteGroup,
@@ -63,7 +63,9 @@ import {
   type HorizontalSide,
   type VerticalSide,
 } from "./insert/insertion-fitter.js";
-import { cartoucheLoopCurve, cartoucheLoopOutside } from "./cartouches.js";
+import { cartoucheLoopCurve, cartoucheLoopOutside, hwtHasSquare, hwtObstacle } from "./cartouches.js";
+import type { PathSegment } from "./path.js";
+import type { Spaces } from "./insert/view-outline-extractor.js";
 import { Kerner } from "./insert/kerner.js";
 import type { Outline } from "./insert/shape-mask.js";
 import { ViewOutlineExtractor } from "./insert/view-outline-extractor.js";
@@ -430,9 +432,9 @@ class Layout {
     return this.hieroglyphsDrawer.getGroupUnitLength() * this.computeScale();
   }
 
-  /// @param spacesCount true if spaces are obstacles (see `Kerner`).
-  kerner(spacesCount = false): Kerner {
-    return new Kerner(this.hieroglyphsDrawer, this.computeScale(), quadratDirection(this.style.options), spacesCount);
+  /// @param spaces how spaces count as obstacles (see `Kerner`; true is `ALL`).
+  kerner(spaces: Spaces | boolean = false): Kerner {
+    return new Kerner(this.hieroglyphsDrawer, this.computeScale(), quadratDirection(this.style.options), spaces);
   }
 
   /// @param skip the space between the elements which are not kerned: the quadrat gap
@@ -621,7 +623,7 @@ class LayoutAux extends ModelElementAdapter {
       const innerMargin = (v.width - subView.width) / 2;
       subView.position = { x: innerMargin, y: dLong };
     }
-    if ((c.type === "CARTOUCHE" || c.type === "CIRCULAR_ENCLOSURE") && c.kernLoops) this.kernCartoucheLoops(c, subView);
+    if (hasKernableEnds(c) && c.kernLoops) this.kernCartoucheEnds(c, subView);
     // Align the cartouche's content with the text.
     if (this.l.orientation === "HORIZONTAL") {
       v.deltaBaseY = -dSmall;
@@ -634,61 +636,65 @@ class LayoutAux extends ModelElementAdapter {
     this.l.centered = style.options.smallSignCentered;
   }
 
-  /// Lets the content of a cartouche (or of a circular enclosure) slip into the bulge of its loops (port of
-  /// `Layout.kernCartoucheLoops`).
+  /// The obstacle which an end of a cartouche is for the signs, if any.
+  private cartoucheEndObstacle(
+    c: Cartouche,
+    part: CartouchePart,
+    lowSide: boolean,
+    horizontal: boolean,
+    length: number,
+    cross: number,
+  ): PathSegment[] | null {
+    if (part === 0) return null;
+    const style = this.l.s;
+    if (c.type === "HWT") return hwtHasSquare(part) ? hwtObstacle(style, part, lowSide, horizontal, length, cross) : null;
+    return cartoucheLoopOutside(cartoucheLoopCurve(style, c.type, part, lowSide, horizontal, length, cross), lowSide, horizontal);
+  }
+
+  /// Lets the content of a cartouche slip into its ends (port of `Layout.kernCartoucheEnds`).
   ///
-  /// The ends of a cartouche behave as if `%hkern` (`%vkern` in columns) was active between the
-  /// content and the loop: a small sign in the middle of the line gets closer to the end than the
-  /// chord of the loop, but never closer than the usual margin to the curve. The cartouche gets
-  /// shorter accordingly. The drawing does not change: it only depends on the size of the view.
+  /// The ends of a regular cartouche or of a circular enclosure behave as if `%hkern` (`%vkern` in
+  /// columns) was active between the content and the loop: a small sign in the middle of the line
+  /// gets closer to the end than the chord of the loop, but never closer than the usual margin to
+  /// the curve. The ends of a hwt enclosure with a square do the same: the square is an obstacle
+  /// (considered as filled), and signs which stay clear of it slip into the corner, up to the end
+  /// line. The cartouche gets shorter accordingly. The drawing does not change: it only depends on
+  /// the size of the view.
   ///
   /// The cartouche is supposed to be laid out as if the content was against the chords. Positions
   /// are in layout coordinates: the start of the cartouche is at the low end, also in right-to-left
   /// text.
-  private kernCartoucheLoops(c: Cartouche, content: MDCView): void {
+  private kernCartoucheEnds(c: Cartouche, content: MDCView): void {
     const style = this.l.s;
     const v = this.l.v;
     const g = style.geometry;
     const horizontal = this.l.orientation === "HORIZONTAL";
     const axis: KerningAxis = horizontal ? "HORIZONTAL" : "VERTICAL";
     const cross = horizontal ? v.height : v.width;
+    const hwt = c.type === "HWT";
     // The same margin as between the cartouche body and its content.
-    const skip = g.cartoucheMargin + g.cartoucheLineWidth / 2;
+    const skip = hwt ? g.hwtSmallMargin + g.cartoucheLineWidth : g.cartoucheMargin + g.cartoucheLineWidth / 2;
+    // An explicit space at the start or the end is room the user asked for. In a hwt, the space of
+    // a stack such as `t:.` is only there to lift the sign: it does not count.
+    const kerner = this.l.kerner(hwt ? "STANDALONE" : "ALL");
     const endLength = computeCartouchePartLength(style, c.type, c.endPart);
     const startLength = computeCartouchePartLength(style, c.type, c.startPart);
     const contentLength = horizontal ? content.width : content.height;
     let contentStart = horizontal ? content.position.x : content.position.y;
-    const kerner = this.l.kerner(true);
-    if (c.startPart !== 0) {
-      const loop = cartoucheLoopCurve(style, c.type, c.startPart, true, horizontal, contentStart + contentLength + endLength, cross);
-      const startShift = kerner.shiftTowardsShape(
-        [content],
-        cartoucheLoopOutside(loop, true, horizontal),
-        true,
-        axis,
-        skip,
-        contentStart,
-      );
+    const startObstacle = this.cartoucheEndObstacle(c, c.startPart, true, horizontal, contentStart + contentLength + endLength, cross);
+    if (startObstacle !== null) {
+      const startShift = kerner.shiftTowardsShape([content], startObstacle, true, axis, skip, contentStart);
       contentStart -= startShift;
       if (horizontal) content.position.x = contentStart;
       else content.position.y = contentStart;
     }
-    // The end loop is drawn against the end of the (moved) content.
+    // The end is drawn against the end of the (moved) content.
     let length = contentStart + contentLength + endLength;
-    let endShift = 0;
-    if (c.endPart !== 0) {
-      const loop = cartoucheLoopCurve(style, c.type, c.endPart, false, horizontal, length, cross);
+    const endObstacle = this.cartoucheEndObstacle(c, c.endPart, false, horizontal, length, cross);
+    if (endObstacle !== null) {
       // The chords must not cross.
-      endShift = kerner.shiftTowardsShape(
-        [content],
-        cartoucheLoopOutside(loop, false, horizontal),
-        false,
-        axis,
-        skip,
-        contentStart + contentLength - startLength,
-      );
+      length -= kerner.shiftTowardsShape([content], endObstacle, false, axis, skip, contentStart + contentLength - startLength);
     }
-    length -= endShift;
     if (horizontal) v.width = length;
     else v.height = length;
   }
@@ -3217,4 +3223,18 @@ class ColumnLayout extends ModelElementAdapter implements TopItemLayout {
 /// Mirrors outlines across the vertical axis of a box of a given width.
 function mirrorOutlines(outlines: Outline[], width: number): Outline[] {
   return outlines.map((o) => ({ ...o, path: transformPath(o.path, [-1, 0, 0, 1, width, 0]) }));
+}
+
+/// Can the content of this cartouche slip into its ends? Regular cartouches and circular enclosures
+/// have loops, and hwt enclosures may have a small square in a corner.
+function hasKernableEnds(c: Cartouche): boolean {
+  switch (c.type) {
+    case "CARTOUCHE":
+    case "CIRCULAR_ENCLOSURE":
+      return true;
+    case "HWT":
+      return hwtHasSquare(c.startPart) || hwtHasSquare(c.endPart);
+    default:
+      return false;
+  }
 }

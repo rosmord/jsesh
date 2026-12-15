@@ -19,7 +19,7 @@
 
 import type { TextDirection } from "../../model/constants.js";
 import { SymbolCodes } from "../../model/constants.js";
-import { Hieroglyph, Kerning } from "../../model/model.js";
+import { Cadrat, Hieroglyph, Kerning } from "../../model/model.js";
 import type { HieroglyphDrawer } from "../glyphs.js";
 import { concatenate, IDENTITY, parsePath, pathBounds, rotation, scaling, transformPath, translation, type Matrix } from "../path.js";
 import { Rect, type MDCView } from "../view.js";
@@ -32,6 +32,34 @@ export function glyphToView(reversed: boolean, viewWidth: number, baseSignScale:
   return concatenate(concatenate(reversed ? mirror : IDENTITY, scaling(baseSignScale, baseSignScale)), scaling(xScale, yScale));
 }
 
+/// How spaces (`.` and `..`) are seen by the extractor.
+///
+/// - `IGNORED`: spaces have no outline, they are only there to push the signs apart;
+/// - `ALL`: spaces have their box as outline: an explicit space is room the user wants;
+/// - `STANDALONE`: only spaces which make a whole quadrat have their box as outline. The space of a
+///   stack (`t:.`) only lifts the sign above it, and counts as nothing.
+export type Spaces = "IGNORED" | "ALL" | "STANDALONE";
+
+function isSpace(view: MDCView): boolean {
+  const h = view.model;
+  return h instanceof Hieroglyph && (h.type === SymbolCodes.HALFSPACE || h.type === SymbolCodes.FULLSPACE);
+}
+
+function onlySpaces(view: MDCView): boolean {
+  if (view.numberOfSubviews === 0) return isSpace(view);
+  for (let i = 0; i < view.numberOfSubviews; i++) {
+    if (!onlySpaces(view.getSubView(i))) return false;
+  }
+  return true;
+}
+
+/// Is this view the only content of its quadrat, or of a group of spaces only?
+function isWholeQuadrat(view: MDCView): boolean {
+  let quadrat = view;
+  while (quadrat.parent !== null && !(quadrat.model instanceof Cadrat)) quadrat = quadrat.parent;
+  return onlySpaces(quadrat);
+}
+
 export class ViewOutlineExtractor {
   /// @param drawer used to find the shape of signs.
   /// @param baseSignScale the scale from the font to the style.
@@ -40,9 +68,13 @@ export class ViewOutlineExtractor {
     private readonly drawer: HieroglyphDrawer,
     private readonly baseSignScale: number,
     private readonly textDirection: TextDirection,
-    /// True if spaces have their box as outline, false if they have none.
-    private readonly spacesCount: boolean = false,
-  ) {}
+    /// How spaces are seen (a boolean is `ALL` or `IGNORED`).
+    spaces: Spaces | boolean = "IGNORED",
+  ) {
+    this.spaces = typeof spaces === "boolean" ? (spaces ? "ALL" : "IGNORED") : spaces;
+  }
+
+  private readonly spaces: Spaces;
 
   /// The outlines of a view, which should be filled separately (each one has its own winding rule).
   outlines(view: MDCView): Outline[] {
@@ -68,7 +100,7 @@ export class ViewOutlineExtractor {
     const h = view.model;
     if (h instanceof Kerning) return;
     if (h instanceof Hieroglyph) {
-      if ((h.type === SymbolCodes.HALFSPACE || h.type === SymbolCodes.FULLSPACE) && !this.spacesCount) return;
+      if (isSpace(view) && (this.spaces === "IGNORED" || (this.spaces === "STANDALONE" && !isWholeQuadrat(view)))) return;
       if (h.type === SymbolCodes.MDCCODE && this.drawer.isKnown(h.code) && this.collectSign(h, view, toRoot, result)) return;
     }
     result.push(rectOutline(new Rect(0, 0, view.width, view.height), toRoot));

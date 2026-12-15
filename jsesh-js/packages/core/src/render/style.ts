@@ -183,7 +183,7 @@ export const DEFAULT_GEOMETRY: Readonly<GeometrySpecification> = Object.freeze<G
   bastionDepth: 3,
   bastionLength: 4,
   hwtSmallMargin: 3,
-  hwtSquareSize: 10,
+  hwtSquareSize: 6,
   serekhDoorSize: 20,
   leftMargin: 6,
   topMargin: 5,

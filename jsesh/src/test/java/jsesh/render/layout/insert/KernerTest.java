@@ -135,4 +135,27 @@ public class KernerTest {
         assertEquals(0, new ViewOutlineExtractor(null, 1.0, TextDirection.LEFT_TO_RIGHT).outlines(s).size());
         assertEquals(1, new ViewOutlineExtractor(null, 1.0, TextDirection.LEFT_TO_RIGHT, true).outlines(s).size());
     }
+
+    private static MDCView space() {
+        MDCView s = new MDCView(new jsesh.model.Hieroglyph(jsesh.model.constants.SymbolCodes.FULLSPACE));
+        s.setWidth(10);
+        s.setHeight(10);
+        return s;
+    }
+
+    @Test
+    public void standaloneSpacesCountButNotThoseOfAStack() {
+        ViewOutlineExtractor extractor = new ViewOutlineExtractor(null, 1.0, TextDirection.LEFT_TO_RIGHT,
+                ViewOutlineExtractor.Spaces.STANDALONE);
+        // A quadrat with just a space.
+        MDCView alone = new MDCView(new jsesh.model.Cadrat());
+        alone.add(space());
+        assertEquals(1, extractor.outlines(alone).size());
+        // A quadrat with a space under a sign (the sign has no known outline: its box counts).
+        MDCView stack = new MDCView(new jsesh.model.Cadrat());
+        MDCView sign = box(0, 0, 10, 10);
+        stack.add(sign);
+        stack.add(space());
+        assertEquals(1, extractor.outlines(stack).size());
+    }
 }

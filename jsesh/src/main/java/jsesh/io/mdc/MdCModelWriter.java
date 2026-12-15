@@ -286,9 +286,18 @@ public class MdCModelWriter {
 			write(start);
 			c.getBasicItemList().accept(this);
 			write(end);
-			if (c.isFill() || !c.isKernLoops()) {
-				write("[" + (c.isFill() ? "fill" : "") + (c.isFill() && !c.isKernLoops() ? "," : "")
-						+ (c.isKernLoops() ? "" : "kern=no") + "]");
+			List<String> options = new ArrayList<>();
+			if (c.isFill()) {
+				options.add("fill");
+			}
+			if (!c.isKernLoops()) {
+				options.add("kern=no");
+			}
+			if (c.getHwtSquarePercent() != 0) {
+				options.add("square=" + c.getHwtSquarePercent());
+			}
+			if (!options.isEmpty()) {
+				write("[" + String.join(",", options) + "]");
 			}
 		}
 

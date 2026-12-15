@@ -126,4 +126,15 @@ public class MdCModelWriterCartoucheTest {
         assertFalse(c.deepCopy().isKernLoops());
         assertNotEquals(0, c.compareTo(cartouche(parse("<-A1->"))));
     }
+
+    @Test
+    public void hwtSquareSizeSurvivesAWriteAndReadCycle() throws MDCSyntaxError {
+        Cartouche c = cartouche(parse("<h2-A1-h3>[square=30]"));
+        assertEquals(30, c.getHwtSquarePercent());
+        assertEquals(30, c.deepCopy().getHwtSquarePercent());
+        assertNotEquals(0, c.compareTo(cartouche(parse("<h2-A1-h3>"))));
+        assertEquals("<h2-A1-h3>[square=30]", write(parse("<h2-A1-h3>[square=30]")));
+        assertEquals("<h2-A1-h3>[fill,kern=no,square=25]", write(parse("<h2-A1-h3>[fill,kern=no,square=25]")));
+        assertEquals("<h2-A1-h3>", write(parse("<h2-A1-h3>[square=0]")));
+    }
 }
