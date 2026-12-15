@@ -12,6 +12,7 @@ import java.util.List;
 
 import javax.swing.Action;
 import javax.swing.ActionMap;
+import javax.swing.JCheckBoxMenuItem;
 import javax.swing.JComponent;
 import javax.swing.JMenu;
 import javax.swing.JPopupMenu;
@@ -27,10 +28,13 @@ import jsesh.appli.actions.text.EditMarginNoteAction;
 import jsesh.appli.actions.text.EditPictureAction;
 import jsesh.appli.actions.text.EditZoneAction;
 import jsesh.appli.actions.text.ReplacePictureAction;
+import jsesh.appli.actions.text.ToggleCartoucheFillAction;
+import jsesh.appli.actions.text.ToggleCartoucheKernAction;
 import jsesh.ui.editor.ActionsID;
 import jsesh.ui.editor.ContextMenuProvider;
 import jsesh.ui.editor.JMDCEditor;
 import jsesh.ui.editor.JMDCEditorWorkflow;
+import jsesh.ui.editor.JMDCEditorWorkflow.CartoucheFlagState;
 import jsesh.ui.editor.actions.sign.EditorSignRotationAction;
 import jsesh.ui.editor.actions.sign.EditorSignSizeAction;
 
@@ -44,6 +48,8 @@ import jsesh.ui.editor.actions.sign.EditorSignSizeAction;
 /// - on a group: Paint in Red, Group Horizontally / Vertically (with a
 ///   selection), Explode, Edit Group…;
 /// - on a picture: Edit Picture…, Replace SVG…;
+/// - in a cartouche (or circular enclosure): Fill the Tab Cell, Fit Signs into
+///   the Loops (check boxes);
 /// - in a zone: Edit Zone Settings…, Select Zone, Unwrap Zone;
 /// - always: Cut, Copy, Copy as ▸, Paste.
 ///
@@ -100,6 +106,13 @@ public final class EditorContextMenu implements ContextMenuProvider {
             sections.add(pictureSection);
         }
 
+        if (workflow.getCartoucheFillAtCaret() != CartoucheFlagState.NONE) {
+            List<JComponent> cartoucheSection = new ArrayList<>();
+            addCheck(cartoucheSection, map, ToggleCartoucheFillAction.ID);
+            addCheck(cartoucheSection, map, ToggleCartoucheKernAction.ID);
+            sections.add(cartoucheSection);
+        }
+
         if (workflow.getCurrentZone().isPresent()) {
             List<JComponent> zoneSection = new ArrayList<>();
             add(zoneSection, map, EditZoneAction.ID);
@@ -144,6 +157,21 @@ public final class EditorContextMenu implements ContextMenuProvider {
         if (action != null) {
             section.add(new javax.swing.JMenuItem(action));
         }
+    }
+
+    /// Adds a check box item for a cartouche toggle. The menu is built anew each
+    /// time it is shown, so the state is refreshed here, not by a menu listener.
+    private static void addCheck(List<JComponent> section, ActionMap map, String id) {
+        Action action = map.get(id);
+        if (action == null) {
+            return;
+        }
+        if (action instanceof ToggleCartoucheFillAction fill) {
+            fill.refresh();
+        } else if (action instanceof ToggleCartoucheKernAction kern) {
+            kern.refresh();
+        }
+        section.add(new JCheckBoxMenuItem(action));
     }
 
     private static JMenu submenu(JMenu menu, ActionMap map, List<String> ids) {
