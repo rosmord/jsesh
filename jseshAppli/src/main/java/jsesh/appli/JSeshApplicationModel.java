@@ -34,7 +34,6 @@ knowledge of the CeCILL license and that you accept its terms.
 package jsesh.appli;
 
 import java.awt.Component;
-import java.awt.datatransfer.DataFlavor;
 import java.awt.event.ActionEvent;
 import java.io.File;
 import java.io.IOException;
@@ -140,16 +139,12 @@ import jsesh.appli.utils.WindowsHelper;
 import jsesh.defaults.HieroglyphResources;
 import jsesh.defaults.UserFontDirectoryManager;
 import jsesh.glossary.GlossaryManager;
-import jsesh.model.HieroglyphicText;
 import jsesh.model.Kerning;
 import jsesh.model.constants.SymbolCodes;
-import jsesh.render.context.JSeshRenderContext;
 import jsesh.render.draw.MDCIconFactory;
 import jsesh.search.clientApi.CorpusSearchHit;
 import jsesh.sharedvocabulary.KerningAxis;
 import jsesh.ui.clipboard.MDCClipboardPreferences;
-import jsesh.ui.clipboard.MDCModelTransferable;
-import jsesh.ui.editor.MDCModelTransferableBroker;
 import jsesh.ui.export.emf.EMFExporter;
 import jsesh.ui.export.eps.EPSExporter;
 import jsesh.ui.export.html.HTMLExporter;
@@ -215,11 +210,6 @@ public class JSeshApplicationModel extends DefaultApplicationModel<JSeshView> im
      */
     private final JSeshApplicationCore jseshApplicationCore;
 
-    /**
-     * Deals with copy/paste. Needs to know the current view to work correctly.
-     */
-    private final MyTransferableBroker transferableBroker = new MyTransferableBroker();
-
     private boolean canOpenNewView = true;
 
     public JSeshApplicationModel(HieroglyphResources hieroglyphResources, UserFontDirectoryManager userFontDirectoryManager, GlossaryManager glossaryManager, MDCIconFactory mdcIconFactory) {
@@ -241,9 +231,6 @@ public class JSeshApplicationModel extends DefaultApplicationModel<JSeshView> im
         super.initView(a, v);
         JSeshView jSeshView = v;
         jSeshView.initWithResources(jseshApplicationCore);
-        // TODO: the following should be handled by initWithResources.
-        // TODO: Which means moving the corresponding data to JSeshApplicationBase.
-        jSeshView.setMDCModelTransferableBroker(transferableBroker); // Might be performed by initWithResources
         // Export as JPEG or PNG is no longer in the menus (see File ▸ Export…),
         // but keeps its shortcut.
         bindShortcutInWindow(a, v, ExportAsBitmapAction.ID);
@@ -636,34 +623,6 @@ public class JSeshApplicationModel extends DefaultApplicationModel<JSeshView> im
     public void destroyApplication(Application a) {
         jseshApplicationCore.palettePresenter().getDialog().savePreferences();
         jseshApplicationCore.savePreferences();
-    }
-
-    private class MyTransferableBroker implements MDCModelTransferableBroker {
-
-        @Override
-        public MDCModelTransferable buildTransferable(HieroglyphicText top, JSeshRenderContext renderContext) {
-            // Plain text follows the preferences (MdC or Unicode)...
-            return buildTransferable(top, renderContext,
-                    getClipboardPreferences().getTransferDataFlavors())
-                    .withUnicodeText(getClipboardPreferences().isUnicodeText())
-                    .withUnicodeFormatControls(getClipboardPreferences().isUnicodeFormatControls())
-                    .withUnicodeApproximations(getClipboardPreferences().isUnicodeApproximations());
-        }
-
-        @Override
-        public boolean isUnicodeApproximationsWanted() {
-            return getClipboardPreferences().isUnicodeApproximations();
-        }
-
-        @Override
-        public MDCModelTransferable buildTransferable(HieroglyphicText top, JSeshRenderContext renderContext,
-                DataFlavor[] dataFlavors) {
-
-            RTFExportPreferences rtfExportPreferences = jseshApplicationCore.getCurrentRTFPreferences();
-            MDCModelTransferable result = new MDCModelTransferable(dataFlavors, top, rtfExportPreferences,
-                    renderContext);            
-            return result;
-        }
     }
 
     /**

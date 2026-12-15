@@ -41,6 +41,7 @@ import java.util.prefs.BackingStoreException;
 import java.util.prefs.Preferences;
 
 import jsesh.ui.clipboard.MDCClipboardPreferences;
+import jsesh.ui.editor.MDCModelTransferableBroker;
 import jsesh.render.draw.MDCIconFactory;
 import jsesh.render.style.FontSpecification;
 import jsesh.render.style.JSeshStyle;
@@ -172,6 +173,9 @@ public class JSeshApplicationCore {
      * Other information for copy/paste (file formats, for instance).
      */
     private MDCClipboardPreferences clipboardPreferences = new MDCClipboardPreferences();
+
+    /// The copy/paste broker shared by all the views.
+    private final MDCModelTransferableBroker transferableBroker = new ApplicationTransferableBroker(this);
 
     /**
      * Information about the HTML export.
@@ -452,6 +456,14 @@ public class JSeshApplicationCore {
      */
     public void setClipboardPreferences(MDCClipboardPreferences prefs) {
         this.clipboardPreferences = prefs;
+    }
+
+    /// The copy/paste broker shared by all the views, which follows the clipboard
+    /// preferences.
+    ///
+    /// @return the broker.
+    public MDCModelTransferableBroker transferableBroker() {
+        return transferableBroker;
     }
 
     /**

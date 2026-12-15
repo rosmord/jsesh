@@ -416,6 +416,7 @@ export function layoutSettingsChanges(settings: TextLayoutSettings, unit: number
     [settings.textbaseline, "alphabeticTextBaseline"],
     [settings.underlinegap, "underlineGap"],
     [settings.smalltextsize, "smallTextSize"],
+    [settings.hwtsquaresize, "hwtSquareSize"],
   ];
   for (const [value, field] of lengths) {
     const points = length(value);

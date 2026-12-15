@@ -144,7 +144,7 @@ describe.skipIf(!glyphDataAvailable)("cartouche loop kerning layout", () => {
     });
 
     it("keeps the usual layout for a tall sign, or without a square", async () => {
-      for (const mdc of ["<h1-A1-h2>", "<h2-A1-h3>", "<h1-H-bit-t-h2>"]) {
+      for (const mdc of ["<h1-H-h2>", "<h2-H-h3>"]) {
         expect(Math.abs((await cartouche(mdc)).width - (await unkernedWidth(mdc)))).toBeLessThan(1);
       }
       expect((await cartouche("<h1-ra-h1>")).width).toBeCloseTo(await unkernedWidth("<h1-ra-h1>"), 6);

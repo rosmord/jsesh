@@ -64,7 +64,6 @@ import org.qenherkhopeshef.swingUtils.errorHandler.UserMessage;
 
 import jsesh.ui.editor.ActionsID;
 import jsesh.ui.editor.JMDCEditor;
-import jsesh.ui.editor.MDCModelTransferableBroker;
 import jsesh.document.events.TextEvent;
 import jsesh.ui.export.pdfExport.PDFExportPreferences;
 import jsesh.ui.export.pdfExport.PDFExporter;
@@ -138,6 +137,7 @@ public class JSeshView extends AbstractView {
         setFocusable(false); // Focus should go to the editor, not to the view.
         setLayout(new BorderLayout());
         add(viewCore.getViewComponent(), BorderLayout.CENTER);
+        viewCore.getEditor().setMdcModelTransferableBroker(appBase.transferableBroker());
         viewCore.setOwner(viewModelListener);
         viewCore.setEmbeddedSignsObserver(this::updateViewData);
         initActions();
@@ -504,18 +504,6 @@ public class JSeshView extends AbstractView {
             focusPendingUntilEnabled = false;
             focusEditor();
         }
-    }
-
-    /**
-     * Sets the object which will be used to generate copy/paste information.
-     * This object must handle the current copy/paste selection.
-     *
-     * @param mdcModelTransferableBroker
-     */
-    public void setMDCModelTransferableBroker(
-            MDCModelTransferableBroker mdcModelTransferableBroker) {
-        viewCore.getEditor().setMdcModelTransferableBroker(
-                mdcModelTransferableBroker);
     }
 
     // TODO : move to core.
