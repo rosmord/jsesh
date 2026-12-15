@@ -278,6 +278,7 @@ class AstModelBuilder {
           CARTOUCHE_PARTS[g.endPart],
           this.buildBasicItemList(g.content),
           flagOf(g.options, "fill"),
+          flagOr(g.options, "kern", true),
         );
       case "Ligature":
         return new Ligature(g.hieroglyphs.map((h) => this.buildHieroglyph(h)));
@@ -334,6 +335,11 @@ function flagOf(options: AstOptionList, name: string): boolean {
   if (!hasOption(options, name)) return false;
   const text = optionString(options, name, null);
   return text === null || (parseFlag(text) ?? false);
+}
+
+/// Like `flagOf`, but with the value to use when the option is not given.
+function flagOr(options: AstOptionList, name: string, defaultValue: boolean): boolean {
+  return hasOption(options, name) ? flagOf(options, name) : defaultValue;
 }
 
 /// The alignment given by the `align` option of a line or page break.

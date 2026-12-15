@@ -5,6 +5,7 @@ import java.awt.font.FontRenderContext;
 import java.awt.font.TextLayout;
 import java.awt.geom.Dimension2D;
 import java.awt.geom.Rectangle2D;
+import java.awt.geom.CubicCurve2D;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Deque;
@@ -15,11 +16,14 @@ import java.util.Optional;
 import java.util.function.Function;
 
 import jsesh.render.style.CartoucheSizeHelper;
+import jsesh.render.elements.cartouche.CartoucheLoops;
 import jsesh.render.style.GeometrySpecification;
 import jsesh.render.style.JSeshStyle;
 import jsesh.glyphs.shape.HorizontalGravity;
 import jsesh.glyphs.shape.LigatureZone;
 import jsesh.glyphs.shape.VerticalGravity;
+import jsesh.sharedvocabulary.CartouchePart;
+import jsesh.sharedvocabulary.CartoucheType;
 import jsesh.sharedvocabulary.KerningAxis;
 import jsesh.document.pictures.SvgPicture;
 import jsesh.model.constants.SymbolCodes;
@@ -683,6 +687,10 @@ public class Layout {
 
 			}
 
+			if (c.getType() == CartoucheType.CARTOUCHE && c.isKernLoops()) {
+				kernCartoucheLoops(c, subView);
+			}
+
 			// Move the cartouche so that its inner part is
 			// aligned
 			// with
@@ -698,6 +706,63 @@ public class Layout {
 			// Reset centering conditions (potentially changed in preLayoutHook)
 			centerSigns = jseshStyle.options().smallSignCentered();
 
+		}
+
+		/// Lets the content of a cartouche slip into the bulge of its loops.
+		///
+		/// The ends of a cartouche behave as if `%hkern` (`%vkern` in columns) was
+		/// active between the content and the loop: a small sign in the middle of the
+		/// line gets closer to the end than the chord of the loop, but never closer than
+		/// the usual margin to the curve. The cartouche gets shorter accordingly. The
+		/// drawing does not change: it only depends on the size of the view.
+		///
+		/// The cartouche is supposed to be laid out as if the content was against the chords.
+		/// Positions are in layout coordinates: the start of the cartouche is at the low end,
+		/// also in right-to-left text.
+		private void kernCartoucheLoops(Cartouche c, MDCView content) {
+			JSeshStyle jseshStyle = renderContext.jseshStyle();
+			GeometrySpecification geometry = jseshStyle.geometry();
+			boolean horizontal = currentTextOrientation.isHorizontal();
+			KerningAxis axis = horizontal ? KerningAxis.HORIZONTAL : KerningAxis.VERTICAL;
+			double cross = horizontal ? currentView.getHeight() : currentView.getWidth();
+			// The same margin as between the cartouche body and its content.
+			double skip = geometry.cartoucheMargin() + geometry.cartoucheLineWidth() / 2.0;
+			double startLength = CartoucheSizeHelper.computeCartouchePartLength(jseshStyle, c.getType(),
+					c.getStartPart());
+			double endLength = CartoucheSizeHelper.computeCartouchePartLength(jseshStyle, c.getType(),
+					c.getEndPart());
+			double contentLength = horizontal ? content.getWidth() : content.getHeight();
+			double contentStart = horizontal ? content.getPosition().x : content.getPosition().y;
+			// How far the content moved towards the start.
+			double startShift = 0;
+			if (c.getStartPart() != CartouchePart.NONE) {
+				CubicCurve2D loop = CartoucheLoops.curve(jseshStyle, c.getStartPart(), true, horizontal,
+						contentStart + contentLength + endLength, cross);
+				startShift = kerner(true).shiftTowardsShape(List.of(content),
+						CartoucheLoops.outside(loop, true, horizontal), true, axis, skip, contentStart);
+				contentStart -= startShift;
+				if (horizontal) {
+					content.getPosition().x = contentStart;
+				} else {
+					content.getPosition().y = contentStart;
+				}
+			}
+			// The end loop is drawn against the end of the (moved) content.
+			double length = contentStart + contentLength + endLength;
+			double endShift = 0;
+			if (c.getEndPart() != CartouchePart.NONE) {
+				CubicCurve2D loop = CartoucheLoops.curve(jseshStyle, c.getEndPart(), false, horizontal, length, cross);
+				// The chords must not cross.
+				endShift = kerner(true).shiftTowardsShape(List.of(content),
+						CartoucheLoops.outside(loop, false, horizontal), false, axis, skip,
+						contentStart + contentLength - startLength);
+			}
+			length -= endShift;
+			if (horizontal) {
+				currentView.setWidth(length);
+			} else {
+				currentView.setHeight(length);
+			}
 		}
 
 		@Override
@@ -1461,7 +1526,12 @@ public class Layout {
 		}
 
 		private Kerner kerner() {
-			return new Kerner(hieroglyphsDrawer, computeScale(), currentQuadratDirection());
+			return kerner(false);
+		}
+
+		/// @param spacesCount true if spaces are obstacles (see [Kerner]).
+		private Kerner kerner(boolean spacesCount) {
+			return new Kerner(hieroglyphsDrawer, computeScale(), currentQuadratDirection(), spacesCount);
 		}
 
 		/// @param axis the axis of the kerning.

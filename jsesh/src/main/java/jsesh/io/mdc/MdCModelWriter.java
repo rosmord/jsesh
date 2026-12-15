@@ -286,8 +286,9 @@ public class MdCModelWriter {
 			write(start);
 			c.getBasicItemList().accept(this);
 			write(end);
-			if (c.isFill()) {
-				write("[fill]");
+			if (c.isFill() || !c.isKernLoops()) {
+				write("[" + (c.isFill() ? "fill" : "") + (c.isFill() && !c.isKernLoops() ? "," : "")
+						+ (c.isKernLoops() ? "" : "kern=no") + "]");
 			}
 		}
 

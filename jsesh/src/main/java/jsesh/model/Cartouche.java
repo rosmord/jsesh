@@ -49,6 +49,12 @@ public class Cartouche extends InnerGroup {
     private boolean fill;
 
     /**
+     * Whether the signs may slip into the loops of the cartouche
+     * ({@code <-ra->[kern=no]} in MdC turns it off). On by default.
+     */
+    private boolean kernLoops = true;
+
+    /**
      * <p>
      * Creates a cartouche.
      * </p>
@@ -141,6 +147,18 @@ public class Cartouche extends InnerGroup {
         this.fill = fill;
     }
 
+    /// Whether the content may slip into the bulge of the loops at the ends of
+    /// the cartouche, as if there was a kerning between the loop and the content.
+    /// On by default; `<-ra->[kern=no]` in MdC turns it off. Only regular
+    /// cartouches have loops.
+    public boolean isKernLoops() {
+        return kernLoops;
+    }
+
+    public void setKernLoops(boolean kernLoops) {
+        this.kernLoops = kernLoops;
+    }
+
     /*
 	 * @see jsesh.model.ModelElement#Accept(jsesh.model.ModelElementVisitor)
      */
@@ -183,6 +201,9 @@ public class Cartouche extends InnerGroup {
                     result = Integer.compare(endPart.digit(), c.endPart.digit());
                     if (result == 0) {
                         result = Boolean.compare(fill, c.fill);
+                        if (result == 0) {
+                            result = Boolean.compare(kernLoops, c.kernLoops);
+                        }
                     }
 // As cartouches are no more top-level items, they don't have state anymore
 //					if (result == 0) {
@@ -200,6 +221,7 @@ public class Cartouche extends InnerGroup {
     public Cartouche deepCopy() {
         BasicItemList l = (BasicItemList) getBasicItemList().deepCopy();
         Cartouche c = new Cartouche(type, startPart, endPart, l, fill);
+        c.kernLoops = kernLoops;
         // As cartouches are no more top-level items, they don't have state anymore
         //copyStateTo(c);
         return c;
@@ -224,6 +246,7 @@ public class Cartouche extends InnerGroup {
                 && this.startPart == c.startPart
                 && this.endPart == c.endPart
                 && this.fill == c.fill
+                && this.kernLoops == c.kernLoops
                 );
     }
 

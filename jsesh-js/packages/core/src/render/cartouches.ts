@@ -11,6 +11,7 @@
 
 import type { CartouchePart, TextDirection, TextOrientation } from "../model/constants.js";
 import type { Cartouche } from "../model/model.js";
+import type { PathSegment } from "./path.js";
 import { computeCartouchePartLength, type JSeshStyle } from "./style.js";
 import { filledPath, PathBuilder, strokedPath } from "./svg-writer.js";
 
@@ -20,6 +21,68 @@ interface Point {
 }
 
 const pt = (x: number, y: number): Point => ({ x, y });
+
+/// A cubic Bézier curve: start, two control points, end.
+export interface LoopCurve {
+  readonly points: readonly [number, number, number, number, number, number, number, number];
+}
+
+/// The loops which close the ends of a regular cartouche: port of Java's `CartoucheLoops`.
+///
+/// The loop is a Bézier curve which starts and ends on a *chord*: the straight line (across the
+/// text) where the body of the cartouche stops. It bulges outwards. The same curve is drawn by
+/// `normalHorizontal`/`normalVertical` and used by the layout, which lets signs slip into the
+/// bulge. A cartouche is described along its *main axis* (x in lines, y in columns) and across it.
+///
+/// @param part the part of the cartouche at this end (not NONE).
+/// @param lowSide true for the loop at the low end of the main axis (left in lines, top in
+///        columns), false for the other one.
+/// @param horizontal true if the cartouche is in a line.
+/// @param length the length of the cartouche view along the main axis.
+/// @param cross the length of the cartouche view across the main axis.
+export function cartoucheLoopCurve(
+  style: JSeshStyle,
+  part: CartouchePart,
+  lowSide: boolean,
+  horizontal: boolean,
+  length: number,
+  cross: number,
+): LoopCurve {
+  const g = style.geometry;
+  const halfLine = g.cartoucheLineWidth / 2;
+  const loopSkip = g.cartoucheLoopLength / 3;
+  const partLength = computeCartouchePartLength(style, "CARTOUCHE", part);
+  const doubleLine = part === 2 ? g.cartoucheLineWidth : 0;
+  let chord: number;
+  let control: number;
+  if (lowSide) {
+    chord = partLength;
+    control = halfLine + doubleLine - loopSkip;
+  } else {
+    chord = length - partLength;
+    control = length + loopSkip - halfLine - doubleLine;
+  }
+  return {
+    points: horizontal
+      ? [chord, halfLine, control, halfLine, control, cross - halfLine, chord, cross - halfLine]
+      : [cross - halfLine, chord, cross - halfLine, control, halfLine, control, halfLine, chord],
+  };
+}
+
+/// The region outside a loop, as an obstacle for the signs: the curve, closed on the far side of
+/// the cartouche, so that the chord itself is not an obstacle.
+export function cartoucheLoopOutside(curve: LoopCurve, lowSide: boolean, horizontal: boolean): PathSegment[] {
+  const [x1, y1, c1x, c1y, c2x, c2y, x2, y2] = curve.points;
+  const far = 1e4;
+  const out = lowSide ? -far : far;
+  return [
+    { type: "M", points: [x1, y1] },
+    { type: "C", points: [c1x, c1y, c2x, c2y, x2, y2] },
+    { type: "L", points: horizontal ? [out, y2] : [x2, out] },
+    { type: "L", points: horizontal ? [out, y1] : [x1, out] },
+    { type: "Z" },
+  ];
+}
 
 /// Returns the SVG elements of a cartouche's frame. `direction` and
 /// `orientation` are those of the cartouche's view (inside a zone they may
@@ -109,31 +172,25 @@ class CartoucheDrawer {
 
   // ---- Cartouches (NormalCartoucheDrawer)
 
+  private loop(curve: LoopCurve): void {
+    const [x1, y1, c1x, c1y, c2x, c2y, x2, y2] = curve.points;
+    this.lines.moveTo(x1, y1).curveTo(c1x, c1y, c2x, c2y, x2, y2);
+  }
+
   normalHorizontal(c: Cartouche): string {
     const g = this.style.geometry;
     const [leftElement, rightElement] = this.sides(c);
     const [p1, p2, p3, p4] = this.horizontalCorners(this.partLength(c, leftElement), this.partLength(c, rightElement));
     const dx = g.cartoucheLineWidth / 2;
-    const loopSkip = g.cartoucheLoopLength / 3;
     if (leftElement !== 0) {
-      let p0x = dx;
-      if (leftElement === 2) {
-        p0x += g.cartoucheLineWidth;
-        this.lines.line(dx * 1.5, p1.y, dx * 1.5, p2.y);
-      }
-      this.lines.moveTo(p1.x, p1.y).curveTo(p0x - loopSkip, p1.y, p0x - loopSkip, p2.y, p2.x, p2.y);
+      if (leftElement === 2) this.lines.line(dx * 1.5, p1.y, dx * 1.5, p2.y);
+      this.loop(cartoucheLoopCurve(this.style, leftElement, true, true, this.width, this.height));
     }
     this.line(p1, p3);
     this.line(p2, p4);
     if (rightElement !== 0) {
-      let p0x = -dx;
-      if (rightElement === 2) {
-        p0x += -g.cartoucheLineWidth;
-        this.lines.line(this.width - dx * 1.5, p3.y, this.width - dx * 1.5, p4.y);
-      }
-      this.lines
-        .moveTo(p3.x, p3.y)
-        .curveTo(this.width + loopSkip + p0x, p3.y, this.width + loopSkip + p0x, p4.y, p4.x, p4.y);
+      if (rightElement === 2) this.lines.line(this.width - dx * 1.5, p3.y, this.width - dx * 1.5, p4.y);
+      this.loop(cartoucheLoopCurve(this.style, rightElement, false, true, this.width, this.height));
     }
     return this.result();
   }
@@ -150,26 +207,15 @@ class CartoucheDrawer {
     const p2 = pt(dx, w1);
     const p3 = pt(this.width - dx, this.height - w2);
     const p4 = pt(dx, this.height - w2);
-    const loopSkip = g.cartoucheLoopLength / 3;
     if (c.startPart !== 0) {
-      let p0x = dy;
-      if (c.startPart === 2) {
-        p0x += g.cartoucheLineWidth;
-        this.lines.line(p2.x, dy * 1.5, p1.x, dy * 1.5);
-      }
-      this.lines.moveTo(p1.x, p1.y).curveTo(p1.x, p0x - loopSkip, p2.x, p0x - loopSkip, p2.x, p2.y);
+      if (c.startPart === 2) this.lines.line(p2.x, dy * 1.5, p1.x, dy * 1.5);
+      this.loop(cartoucheLoopCurve(this.style, c.startPart, true, false, this.height, this.width));
     }
     this.line(p1, p3);
     this.line(p2, p4);
     if (c.endPart !== 0) {
-      let p0x = -dy;
-      if (c.endPart === 2) {
-        p0x += -g.cartoucheLineWidth;
-        this.lines.line(p4.x, this.height - dy * 1.5, p3.x, this.height - dy * 1.5);
-      }
-      this.lines
-        .moveTo(p3.x, p3.y)
-        .curveTo(p3.x, this.height + loopSkip + p0x, p4.x, this.height + loopSkip + p0x, p4.x, p4.y);
+      if (c.endPart === 2) this.lines.line(p4.x, this.height - dy * 1.5, p3.x, this.height - dy * 1.5);
+      this.loop(cartoucheLoopCurve(this.style, c.endPart, false, false, this.height, this.width));
     }
     return this.result();
   }

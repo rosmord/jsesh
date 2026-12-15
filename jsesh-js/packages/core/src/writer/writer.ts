@@ -164,7 +164,9 @@ class ModelWriter implements ModelElementVisitor<void> {
     this.write(start);
     c.basicItemList.accept(this);
     this.write(end);
-    if (c.fill) this.write("[fill]");
+    if (c.fill || !c.kernLoops) {
+      this.write(`[${c.fill ? "fill" : ""}${c.fill && !c.kernLoops ? "," : ""}${c.kernLoops ? "" : "kern=no"}]`);
+    }
   }
 
   visitHBox(b: HBox): void {

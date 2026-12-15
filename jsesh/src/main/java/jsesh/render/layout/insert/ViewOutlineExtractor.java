@@ -37,17 +37,28 @@ import jsesh.render.view.MDCView;
 /// - the standard body of signs is always used, even though drawing may select a small body
 ///   depending on the final zoom, which layout can't know;
 /// - views without a known outline (text, unknown signs, shading) count as their box;
-/// - spaces and kerning operators count as nothing.
+/// - kerning operators count as nothing, and so do spaces, unless the extractor is told otherwise.
 public final class ViewOutlineExtractor {
 
     private final HieroglyphDrawer hieroglyphDrawer;
     private final double baseSignScale;
     private final TextDirection textDirection;
+    private final boolean spacesCount;
 
     /// @param hieroglyphDrawer used to find the shape of signs.
     /// @param baseSignScale the scale from the font to the style.
     /// @param textDirection the direction of the text: signs are mirrored in right-to-left text.
     public ViewOutlineExtractor(HieroglyphDrawer hieroglyphDrawer, double baseSignScale, TextDirection textDirection) {
+        this(hieroglyphDrawer, baseSignScale, textDirection, false);
+    }
+
+    /// @param hieroglyphDrawer used to find the shape of signs.
+    /// @param baseSignScale the scale from the font to the style.
+    /// @param textDirection the direction of the text: signs are mirrored in right-to-left text.
+    /// @param spacesCount true if spaces have their box as outline, false if they have none.
+    public ViewOutlineExtractor(HieroglyphDrawer hieroglyphDrawer, double baseSignScale, TextDirection textDirection,
+            boolean spacesCount) {
+        this.spacesCount = spacesCount;
         this.hieroglyphDrawer = hieroglyphDrawer;
         this.baseSignScale = baseSignScale;
         this.textDirection = textDirection;
@@ -86,7 +97,10 @@ public final class ViewOutlineExtractor {
         if (view.getModel() instanceof Hieroglyph h) {
             switch (h.getType()) {
                 case SymbolCodes.HALFSPACE, SymbolCodes.FULLSPACE:
-                    return;
+                    if (!spacesCount) {
+                        return;
+                    }
+                    break;
                 case SymbolCodes.MDCCODE:
                     if (hieroglyphDrawer.isKnown(h.getCode())) {
                         collectSign(h, view, toRoot, result);

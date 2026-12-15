@@ -235,7 +235,18 @@ class AstModelBuilder implements AstVisitor {
     @Override
     public void visitCartouche(AstCartouche node) {
         BasicItemList content = build(node.content(), BasicItemList.class);
-        push(new Cartouche(node.type(), node.startPart(), node.endPart(), content, isFlagSet(node.options(), "fill")));
+        Cartouche cartouche = new Cartouche(node.type(), node.startPart(), node.endPart(), content,
+                isFlagSet(node.options(), "fill"));
+        cartouche.setKernLoops(flagOr(node.options(), "kern", true));
+        push(cartouche);
+    }
+
+    /// Like [#isFlagSet], but with the value to use when the option is not given.
+    private static boolean flagOr(AstOptionList options, String name, boolean defaultValue) {
+        if (!options.hasOption(name)) {
+            return defaultValue;
+        }
+        return isFlagSet(options, name);
     }
 
     /// A boolean option: a bare `name` means yes, and `name=yes`/`name=no` are

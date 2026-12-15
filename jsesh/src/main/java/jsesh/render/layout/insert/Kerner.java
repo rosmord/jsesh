@@ -11,6 +11,7 @@ import java.awt.Shape;
 import java.awt.geom.AffineTransform;
 import java.awt.geom.FlatteningPathIterator;
 import java.awt.geom.PathIterator;
+import java.awt.geom.Rectangle2D;
 import java.util.Arrays;
 import java.util.List;
 
@@ -48,7 +49,17 @@ public final class Kerner {
     /// @param baseSignScale the scale from the font to the style.
     /// @param textDirection the direction of the text.
     public Kerner(HieroglyphDrawer hieroglyphDrawer, double baseSignScale, TextDirection textDirection) {
-        this.outlineExtractor = new ViewOutlineExtractor(hieroglyphDrawer, baseSignScale, textDirection);
+        this(hieroglyphDrawer, baseSignScale, textDirection, false);
+    }
+
+    /// @param hieroglyphDrawer used to find the shape of signs.
+    /// @param baseSignScale the scale from the font to the style.
+    /// @param textDirection the direction of the text.
+    /// @param spacesCount true if spaces count as their box (an explicit space is room the
+    ///        user wants, as at the end of a cartouche), false if they count as nothing.
+    public Kerner(HieroglyphDrawer hieroglyphDrawer, double baseSignScale, TextDirection textDirection,
+            boolean spacesCount) {
+        this.outlineExtractor = new ViewOutlineExtractor(hieroglyphDrawer, baseSignScale, textDirection, spacesCount);
         this.rightToLeft = TextDirection.RIGHT_TO_LEFT.equals(textDirection);
     }
 
@@ -82,7 +93,56 @@ public final class Kerner {
         }
         Profile second = new Profile(crossMin, crossMax, horizontal);
         second.add(after);
+        return Math.min(shiftBetween(first, second, skip), maxShift);
+    }
 
+    /// How far some views can be moved towards an obstacle which is not a view: the
+    /// curve closing a cartouche, for instance.
+    ///
+    /// @param views the views, placed in the same coordinates as the obstacle.
+    /// @param obstacle the outline of the obstacle, in the same (layout) coordinates as the views.
+    ///        Only its side facing the views counts, but it should be a closed shape.
+    /// @param obstacleFirst true if the obstacle is before the views along the axis (and the
+    ///        views move back towards it), false if it is after them.
+    /// @param axis the kerning axis.
+    /// @param skip the space to leave between the signs and the obstacle.
+    /// @param maxShift the largest distance allowed.
+    /// @return the distance the views can move towards the obstacle, between 0 and `maxShift`.
+    public double shiftTowardsShape(List<MDCView> views, Shape obstacle, boolean obstacleFirst, KerningAxis axis,
+            double skip, double maxShift) {
+        boolean horizontal = axis == KerningAxis.HORIZONTAL;
+        Rectangle2D bounds = obstacle.getBounds2D();
+        double crossMin = horizontal ? bounds.getMinY() : bounds.getMinX();
+        double crossMax = horizontal ? bounds.getMaxY() : bounds.getMaxX();
+        if (views.isEmpty() || maxShift <= 0 || crossMax <= crossMin) {
+            return 0;
+        }
+        // The cross range is the one of the views: the obstacle is much larger.
+        double viewsMin = Double.POSITIVE_INFINITY, viewsMax = Double.NEGATIVE_INFINITY;
+        for (MDCView v : views) {
+            viewsMin = Math.min(viewsMin, cross(v, horizontal));
+            viewsMax = Math.max(viewsMax, cross(v, horizontal) + crossLength(v, horizontal));
+        }
+        // Beyond the views, only what is within `skip` of them matters.
+        crossMin = Math.max(crossMin, viewsMin - skip);
+        crossMax = Math.min(crossMax, viewsMax + skip);
+        if (crossMax <= crossMin) {
+            return 0;
+        }
+        Profile viewsProfile = new Profile(crossMin, crossMax, horizontal);
+        for (MDCView v : views) {
+            viewsProfile.add(v);
+        }
+        Profile obstacleProfile = new Profile(crossMin, crossMax, horizontal);
+        obstacleProfile.addShape(obstacle, new AffineTransform());
+        double shift = obstacleFirst ? shiftBetween(obstacleProfile, viewsProfile, skip)
+                : shiftBetween(viewsProfile, obstacleProfile, skip);
+        return Math.min(shift, maxShift);
+    }
+
+    /// The distance by which the second profile can be moved back towards the first one,
+    /// not counting the limit due to the extent of the first group.
+    private static double shiftBetween(Profile first, Profile second, double skip) {
         double[] firstMax = first.dilatedMax(skip);
         double gap = Double.POSITIVE_INFINITY;
         for (int b = 0; b < BANDS; b++) {
@@ -90,8 +150,7 @@ public final class Kerner {
                 gap = Math.min(gap, second.min[b] - firstMax[b]);
             }
         }
-        double shift = gap == Double.POSITIVE_INFINITY ? maxShift : gap - skip;
-        return Math.max(0, Math.min(shift, maxShift));
+        return gap == Double.POSITIVE_INFINITY ? Double.MAX_VALUE : Math.max(0, gap - skip);
     }
 
     private static double main(MDCView v, boolean horizontal) {

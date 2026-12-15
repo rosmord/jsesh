@@ -1327,6 +1327,8 @@ export class Cartouche extends InnerGroup {
     content: BasicItemList = new BasicItemList(),
     /// Stretched to fill its tab cell (or the free space of its line): `<-ra->[fill]`.
     public fill: boolean = false,
+    /// The content may slip into the bulge of the loops (`<-ra->[kern=no]` turns it off).
+    public kernLoops: boolean = true,
   ) {
     super();
     this.addChild(content);
@@ -1345,7 +1347,7 @@ export class Cartouche extends InnerGroup {
   }
 
   deepCopy(): Cartouche {
-    return new Cartouche(this.type, this.startPart, this.endPart, this.basicItemList.deepCopy(), this.fill);
+    return new Cartouche(this.type, this.startPart, this.endPart, this.basicItemList.deepCopy(), this.fill, this.kernLoops);
   }
 }
 

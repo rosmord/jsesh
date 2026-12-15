@@ -85,6 +85,7 @@ import jsesh.appli.actions.text.InsertPictureAction;
 import jsesh.appli.actions.text.InsertRunningAnnotationAction;
 import jsesh.appli.actions.text.InsertZoneWithOptionsAction;
 import jsesh.appli.actions.text.ToggleCartoucheFillAction;
+import jsesh.appli.actions.text.ToggleCartoucheKernAction;
 import jsesh.appli.actions.view.ToggleKerningMarksAction;
 import jsesh.appli.actions.view.ToggleLineBreakMarksAction;
 import jsesh.appli.actions.view.TogglePageLimitsAction;
@@ -294,11 +295,16 @@ public class JSeshMenuBuilder extends DefaultMenuBuilder<JSeshView> {
                 ToggleCartoucheFillAction fillAction = (ToggleCartoucheFillAction) actionMap
                                 .get(ToggleCartoucheFillAction.ID);
                 menu.add(new JCheckBoxMenuItem(fillAction));
+                // Letting the signs slip into the loops of the cartouches.
+                ToggleCartoucheKernAction kernAction = (ToggleCartoucheKernAction) actionMap
+                                .get(ToggleCartoucheKernAction.ID);
+                menu.add(new JCheckBoxMenuItem(kernAction));
                 // Its state depends on the cursor.
                 menu.addMenuListener(new MenuListener() {
                         @Override
                         public void menuSelected(MenuEvent e) {
                                 fillAction.refresh();
+                                kernAction.refresh();
                         }
 
                         @Override

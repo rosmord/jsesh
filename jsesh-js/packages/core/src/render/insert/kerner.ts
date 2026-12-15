@@ -20,7 +20,7 @@
 
 import type { KerningAxis, TextDirection } from "../../model/constants.js";
 import type { HieroglyphDrawer } from "../glyphs.js";
-import { concatenate, translation, type Matrix } from "../path.js";
+import { concatenate, IDENTITY, translation, type Matrix, type PathSegment } from "../path.js";
 import type { MDCView } from "../view.js";
 import { flattenPath } from "./shape-mask.js";
 import { ViewOutlineExtractor } from "./view-outline-extractor.js";
@@ -35,8 +35,10 @@ export class Kerner {
   /// @param drawer used to find the shape of signs.
   /// @param baseSignScale the scale from the font to the style.
   /// @param textDirection the direction of the text.
-  constructor(drawer: HieroglyphDrawer, baseSignScale: number, textDirection: TextDirection) {
-    this.outlineExtractor = new ViewOutlineExtractor(drawer, baseSignScale, textDirection);
+  /// @param spacesCount true if spaces count as their box (an explicit space is room the user
+  ///        wants, as at the end of a cartouche), false if they count as nothing.
+  constructor(drawer: HieroglyphDrawer, baseSignScale: number, textDirection: TextDirection, spacesCount = false) {
+    this.outlineExtractor = new ViewOutlineExtractor(drawer, baseSignScale, textDirection, spacesCount);
     this.rightToLeft = textDirection === "RIGHT_TO_LEFT";
   }
 
@@ -67,15 +69,64 @@ export class Kerner {
     const second = new Profile(crossMin, crossMax, horizontal);
     this.addView(second, after);
 
-    const firstMax = first.dilatedMax(skip);
-    let gap = Infinity;
-    for (let b = 0; b < BANDS; b++) {
-      if (second.min[b] !== Infinity && firstMax[b] !== -Infinity) {
-        gap = Math.min(gap, second.min[b]! - firstMax[b]!);
+    return Math.min(shiftBetween(first, second, skip), maxShift);
+  }
+
+  /// How far some views can be moved towards an obstacle which is not a view: the curve closing a
+  /// cartouche, for instance.
+  ///
+  /// @param views the views, placed in the same coordinates as the obstacle.
+  /// @param obstacle the outline of the obstacle, in the same (layout) coordinates as the views.
+  ///        Only its side facing the views counts, but it should be a closed shape.
+  /// @param obstacleFirst true if the obstacle is before the views along the axis (and the views
+  ///        move back towards it), false if it is after them.
+  /// @param axis the kerning axis.
+  /// @param skip the space to leave between the signs and the obstacle.
+  /// @param maxShift the largest distance allowed.
+  /// @returns the distance the views can move towards the obstacle, between 0 and `maxShift`.
+  shiftTowardsShape(
+    views: readonly MDCView[],
+    obstacle: PathSegment[],
+    obstacleFirst: boolean,
+    axis: KerningAxis,
+    skip: number,
+    maxShift: number,
+  ): number {
+    const horizontal = axis === "HORIZONTAL";
+    // The cross range of the obstacle: the cross coordinate of all its points.
+    let crossMin = Infinity;
+    let crossMax = -Infinity;
+    for (const s of obstacle) {
+      if (s.type === "Z") continue;
+      for (let i = 0; i < s.points.length; i += 2) {
+        const c = s.points[horizontal ? i + 1 : i]!;
+        crossMin = Math.min(crossMin, c);
+        crossMax = Math.max(crossMax, c);
       }
     }
-    const shift = gap === Infinity ? maxShift : gap - skip;
-    return Math.max(0, Math.min(shift, maxShift));
+    if (views.length === 0 || maxShift <= 0 || !(crossMax > crossMin)) return 0;
+    // The cross range is the one of the views: the obstacle is much larger.
+    let viewsMin = Infinity;
+    let viewsMax = -Infinity;
+    for (const v of views) {
+      viewsMin = Math.min(viewsMin, cross(v, horizontal));
+      viewsMax = Math.max(viewsMax, cross(v, horizontal) + crossLength(v, horizontal));
+    }
+    // Beyond the views, only what is within `skip` of them matters.
+    crossMin = Math.max(crossMin, viewsMin - skip);
+    crossMax = Math.min(crossMax, viewsMax + skip);
+    if (crossMax <= crossMin) return 0;
+    const viewsProfile = new Profile(crossMin, crossMax, horizontal);
+    for (const v of views) this.addView(viewsProfile, v);
+    const obstacleProfile = new Profile(crossMin, crossMax, horizontal);
+    const edges = flattenPath(obstacle, IDENTITY, obstacleProfile.bandSize / 4);
+    for (let i = 0; i < edges.length; i += 4) {
+      obstacleProfile.addEdge(edges[i]!, edges[i + 1]!, edges[i + 2]!, edges[i + 3]!);
+    }
+    const shift = obstacleFirst
+      ? shiftBetween(obstacleProfile, viewsProfile, skip)
+      : shiftBetween(viewsProfile, obstacleProfile, skip);
+    return Math.min(shift, maxShift);
   }
 
   /// Adds the outlines of a view, at its position.
@@ -90,6 +141,19 @@ export class Kerner {
       for (let i = 0; i < edges.length; i += 4) profile.addEdge(edges[i]!, edges[i + 1]!, edges[i + 2]!, edges[i + 3]!);
     }
   }
+}
+
+/// The distance by which the second profile can be moved back towards the first one, not counting
+/// the limit due to the extent of the first group.
+function shiftBetween(first: Profile, second: Profile, skip: number): number {
+  const firstMax = first.dilatedMax(skip);
+  let gap = Infinity;
+  for (let b = 0; b < BANDS; b++) {
+    if (second.min[b] !== Infinity && firstMax[b] !== -Infinity) {
+      gap = Math.min(gap, second.min[b]! - firstMax[b]!);
+    }
+  }
+  return gap === Infinity ? Number.MAX_VALUE : Math.max(0, gap - skip);
 }
 
 function main(v: MDCView, horizontal: boolean): number {

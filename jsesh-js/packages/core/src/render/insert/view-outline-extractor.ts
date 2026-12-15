@@ -15,7 +15,7 @@
 /// - the standard body of signs is always used;
 /// - views without a known outline (text, unknown signs, shading, signs whose shape is not
 ///   loaded) count as their box;
-/// - spaces and kerning operators count as nothing.
+/// - kerning operators count as nothing, and so do spaces, unless the extractor is told otherwise.
 
 import type { TextDirection } from "../../model/constants.js";
 import { SymbolCodes } from "../../model/constants.js";
@@ -40,6 +40,8 @@ export class ViewOutlineExtractor {
     private readonly drawer: HieroglyphDrawer,
     private readonly baseSignScale: number,
     private readonly textDirection: TextDirection,
+    /// True if spaces have their box as outline, false if they have none.
+    private readonly spacesCount: boolean = false,
   ) {}
 
   /// The outlines of a view, which should be filled separately (each one has its own winding rule).
@@ -66,7 +68,7 @@ export class ViewOutlineExtractor {
     const h = view.model;
     if (h instanceof Kerning) return;
     if (h instanceof Hieroglyph) {
-      if (h.type === SymbolCodes.HALFSPACE || h.type === SymbolCodes.FULLSPACE) return;
+      if ((h.type === SymbolCodes.HALFSPACE || h.type === SymbolCodes.FULLSPACE) && !this.spacesCount) return;
       if (h.type === SymbolCodes.MDCCODE && this.drawer.isKnown(h.code) && this.collectSign(h, view, toRoot, result)) return;
     }
     result.push(rectOutline(new Rect(0, 0, view.width, view.height), toRoot));

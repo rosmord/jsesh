@@ -120,6 +120,7 @@ import jsesh.appli.actions.text.InsertRunningAnnotationAction;
 import jsesh.appli.actions.text.InsertZoneWithOptionsAction;
 import jsesh.appli.actions.text.ReplacePictureAction;
 import jsesh.appli.actions.text.ToggleCartoucheFillAction;
+import jsesh.appli.actions.text.ToggleCartoucheKernAction;
 import jsesh.appli.actions.view.ToggleToolbarAction;
 import jsesh.appli.actions.view.ZoomAction;
 import jsesh.appli.actions.windows.ToggleGlossaryEditorAction;
@@ -415,6 +416,7 @@ public class JSeshApplicationModel extends DefaultApplicationModel<JSeshView> im
             map.put(EditZoneAction.ID, new EditZoneAction(a, v));
             map.put(EditMarginNoteAction.ID, new EditMarginNoteAction(a, v));
             map.put(ToggleCartoucheFillAction.ID, new ToggleCartoucheFillAction(a, v));
+            map.put(ToggleCartoucheKernAction.ID, new ToggleCartoucheKernAction(a, v));
 
             map.remove(DuplicateAction.ID);
 

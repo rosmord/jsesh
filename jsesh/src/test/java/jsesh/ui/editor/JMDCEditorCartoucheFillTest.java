@@ -7,10 +7,10 @@
  */
 package jsesh.ui.editor;
 
-import static jsesh.ui.editor.JMDCEditorWorkflow.CartoucheFillState.MIXED;
-import static jsesh.ui.editor.JMDCEditorWorkflow.CartoucheFillState.NONE;
-import static jsesh.ui.editor.JMDCEditorWorkflow.CartoucheFillState.OFF;
-import static jsesh.ui.editor.JMDCEditorWorkflow.CartoucheFillState.ON;
+import static jsesh.ui.editor.JMDCEditorWorkflow.CartoucheFlagState.MIXED;
+import static jsesh.ui.editor.JMDCEditorWorkflow.CartoucheFlagState.NONE;
+import static jsesh.ui.editor.JMDCEditorWorkflow.CartoucheFlagState.OFF;
+import static jsesh.ui.editor.JMDCEditorWorkflow.CartoucheFlagState.ON;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -122,5 +122,39 @@ class JMDCEditorCartoucheFillTest {
         w.setMark(p(1));
         assertEquals(NONE, w.getCartoucheFillAtCaret());
         assertFalse(w.setCartoucheFillAtCaret(true));
+    }
+
+    @Test
+    void kernCanBeTurnedOffAndOn() throws Exception {
+        JMDCEditorWorkflow w = workflow("X1-<-A1-B1->-C1");
+        w.setCursor(p(1, 0, 0, 0, 1));
+        // On by default.
+        assertEquals(ON, w.getCartoucheKernAtCaret());
+        assertTrue(w.setCartoucheKernAtCaret(false));
+        assertEquals("X1-<-A1-B1->[kern=no]-C1", w.getMDCCode());
+        assertEquals(OFF, w.getCartoucheKernAtCaret());
+        assertEquals(p(1, 0, 0, 0, 1), w.getCaret().getInsertExactPosition());
+        assertTrue(w.setCartoucheKernAtCaret(true));
+        assertEquals("X1-<-A1-B1->-C1", w.getMDCCode());
+    }
+
+    @Test
+    void kernAndFillAreIndependent() throws Exception {
+        JMDCEditorWorkflow w = workflow("X1-<-A1-B1->-C1");
+        w.setCursor(p(2));
+        assertTrue(w.setCartoucheFillAtCaret(true));
+        assertTrue(w.setCartoucheKernAtCaret(false));
+        assertEquals("X1-<-A1-B1->[fill,kern=no]-C1", w.getMDCCode());
+        assertTrue(w.setCartoucheFillAtCaret(false));
+        assertEquals("X1-<-A1-B1->[kern=no]-C1", w.getMDCCode());
+        assertEquals(OFF, w.getCartoucheKernAtCaret());
+    }
+
+    @Test
+    void kernHasNoCartoucheToChange() throws Exception {
+        JMDCEditorWorkflow w = workflow("X1-C1");
+        w.setCursor(p(1));
+        assertEquals(NONE, w.getCartoucheKernAtCaret());
+        assertFalse(w.setCartoucheKernAtCaret(false));
     }
 }

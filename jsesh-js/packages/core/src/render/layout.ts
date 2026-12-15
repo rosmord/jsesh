@@ -63,6 +63,7 @@ import {
   type HorizontalSide,
   type VerticalSide,
 } from "./insert/insertion-fitter.js";
+import { cartoucheLoopCurve, cartoucheLoopOutside } from "./cartouches.js";
 import { Kerner } from "./insert/kerner.js";
 import type { Outline } from "./insert/shape-mask.js";
 import { ViewOutlineExtractor } from "./insert/view-outline-extractor.js";
@@ -429,8 +430,9 @@ class Layout {
     return this.hieroglyphsDrawer.getGroupUnitLength() * this.computeScale();
   }
 
-  kerner(): Kerner {
-    return new Kerner(this.hieroglyphsDrawer, this.computeScale(), quadratDirection(this.style.options));
+  /// @param spacesCount true if spaces are obstacles (see `Kerner`).
+  kerner(spacesCount = false): Kerner {
+    return new Kerner(this.hieroglyphsDrawer, this.computeScale(), quadratDirection(this.style.options), spacesCount);
   }
 
   /// @param skip the space between the elements which are not kerned: the quadrat gap
@@ -619,6 +621,7 @@ class LayoutAux extends ModelElementAdapter {
       const innerMargin = (v.width - subView.width) / 2;
       subView.position = { x: innerMargin, y: dLong };
     }
+    if (c.type === "CARTOUCHE" && c.kernLoops) this.kernCartoucheLoops(c, subView);
     // Align the cartouche's content with the text.
     if (this.l.orientation === "HORIZONTAL") {
       v.deltaBaseY = -dSmall;
@@ -629,6 +632,65 @@ class LayoutAux extends ModelElementAdapter {
     }
     // Reset the centering, changed by preLayoutHook.
     this.l.centered = style.options.smallSignCentered;
+  }
+
+  /// Lets the content of a cartouche slip into the bulge of its loops (port of
+  /// `Layout.kernCartoucheLoops`).
+  ///
+  /// The ends of a cartouche behave as if `%hkern` (`%vkern` in columns) was active between the
+  /// content and the loop: a small sign in the middle of the line gets closer to the end than the
+  /// chord of the loop, but never closer than the usual margin to the curve. The cartouche gets
+  /// shorter accordingly. The drawing does not change: it only depends on the size of the view.
+  ///
+  /// The cartouche is supposed to be laid out as if the content was against the chords. Positions
+  /// are in layout coordinates: the start of the cartouche is at the low end, also in right-to-left
+  /// text.
+  private kernCartoucheLoops(c: Cartouche, content: MDCView): void {
+    const style = this.l.s;
+    const v = this.l.v;
+    const g = style.geometry;
+    const horizontal = this.l.orientation === "HORIZONTAL";
+    const axis: KerningAxis = horizontal ? "HORIZONTAL" : "VERTICAL";
+    const cross = horizontal ? v.height : v.width;
+    // The same margin as between the cartouche body and its content.
+    const skip = g.cartoucheMargin + g.cartoucheLineWidth / 2;
+    const endLength = computeCartouchePartLength(style, c.type, c.endPart);
+    const startLength = computeCartouchePartLength(style, c.type, c.startPart);
+    const contentLength = horizontal ? content.width : content.height;
+    let contentStart = horizontal ? content.position.x : content.position.y;
+    const kerner = this.l.kerner(true);
+    if (c.startPart !== 0) {
+      const loop = cartoucheLoopCurve(style, c.startPart, true, horizontal, contentStart + contentLength + endLength, cross);
+      const startShift = kerner.shiftTowardsShape(
+        [content],
+        cartoucheLoopOutside(loop, true, horizontal),
+        true,
+        axis,
+        skip,
+        contentStart,
+      );
+      contentStart -= startShift;
+      if (horizontal) content.position.x = contentStart;
+      else content.position.y = contentStart;
+    }
+    // The end loop is drawn against the end of the (moved) content.
+    let length = contentStart + contentLength + endLength;
+    let endShift = 0;
+    if (c.endPart !== 0) {
+      const loop = cartoucheLoopCurve(style, c.endPart, false, horizontal, length, cross);
+      // The chords must not cross.
+      endShift = kerner.shiftTowardsShape(
+        [content],
+        cartoucheLoopOutside(loop, false, horizontal),
+        false,
+        axis,
+        skip,
+        contentStart + contentLength - startLength,
+      );
+    }
+    length -= endShift;
+    if (horizontal) v.width = length;
+    else v.height = length;
   }
 
   override visitComplexLigature(ligature: ComplexLigature): void {

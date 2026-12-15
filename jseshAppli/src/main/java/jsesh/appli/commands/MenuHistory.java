@@ -45,6 +45,7 @@ import jsesh.appli.actions.text.EditZoneAction;
 import jsesh.appli.actions.text.InsertMarginNoteAction;
 import jsesh.appli.actions.text.InsertZoneWithOptionsAction;
 import jsesh.appli.actions.text.ToggleCartoucheFillAction;
+import jsesh.appli.actions.text.ToggleCartoucheKernAction;
 import jsesh.appli.actions.view.ToggleKerningMarksAction;
 import jsesh.appli.actions.view.ToggleLineBreakMarksAction;
 import jsesh.appli.actions.view.TogglePageLimitsAction;
@@ -189,7 +190,7 @@ public final class MenuHistory {
         m.add(perItem("text", ActionsID.SHADE_ZONE, ActionsID.UNSHADE_ZONE, ActionsID.RED_ZONE, ActionsID.BLACK_ZONE));
         m.add(group("groupShading", EditorShadeAction.getActionNames().toArray(String[]::new)));
         m.add(group("cartouches", cartoucheIds()));
-        m.add(perItem("textCartouches", ToggleCartoucheFillAction.ID));
+        m.add(perItem("textCartouches", ToggleCartoucheFillAction.ID, ToggleCartoucheKernAction.ID));
         m.add(group("philologyAround", AddPhilologicalMarkupAction.philologyActionNames));
         m.add(group("philologyMarkers", philologyMarkerIds()));
         m.add(perItem("text", AddToGlossaryAction.ID));

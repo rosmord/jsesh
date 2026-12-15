@@ -18,7 +18,7 @@ import jsesh.appli.actions.BundleHelper;
 import jsesh.appli.documentview.JSeshView;
 import jsesh.appli.utils.AbstractCoreViewAction;
 import jsesh.ui.editor.JMDCEditorWorkflow;
-import jsesh.ui.editor.JMDCEditorWorkflow.CartoucheFillState;
+import jsesh.ui.editor.JMDCEditorWorkflow.CartoucheFlagState;
 
 /// Makes the cartouches of the selection (or the cartouche around the cursor)
 /// fill their tab cell, or not: `<-ra-ms->[fill]`.
@@ -46,9 +46,9 @@ public class ToggleCartoucheFillAction extends AbstractCoreViewAction {
     /// concerned fill; disabled if there is no cartouche which can fill.
     public void refresh() {
         JMDCEditorWorkflow workflow = workflow();
-        CartoucheFillState state = workflow == null ? CartoucheFillState.NONE : workflow.getCartoucheFillAtCaret();
-        setEnabled(state != CartoucheFillState.NONE);
-        putValue(Action.SELECTED_KEY, state == CartoucheFillState.ON);
+        CartoucheFlagState state = workflow == null ? CartoucheFlagState.NONE : workflow.getCartoucheFillAtCaret();
+        setEnabled(state != CartoucheFlagState.NONE);
+        putValue(Action.SELECTED_KEY, state == CartoucheFlagState.ON);
     }
 
     @Override
@@ -58,7 +58,7 @@ public class ToggleCartoucheFillAction extends AbstractCoreViewAction {
             return;
         }
         // Mixed selections are made to fill.
-        boolean fill = workflow.getCartoucheFillAtCaret() != CartoucheFillState.ON;
+        boolean fill = workflow.getCartoucheFillAtCaret() != CartoucheFlagState.ON;
         workflow.setCartoucheFillAtCaret(fill);
         refresh();
     }

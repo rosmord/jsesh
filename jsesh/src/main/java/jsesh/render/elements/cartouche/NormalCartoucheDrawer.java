@@ -12,7 +12,6 @@ package jsesh.render.elements.cartouche;
 
 import java.awt.Graphics2D;
 import java.awt.Stroke;
-import java.awt.geom.CubicCurve2D;
 import java.awt.geom.Line2D;
 import java.awt.geom.Point2D;
 
@@ -72,23 +71,16 @@ class NormalCartoucheDrawer extends AbstractCartoucheDrawer {
                 .getHeight()
                 - dy);
 
-        // The necessary skip to get a nice bezier curve for our cartouche
-        // loops.
-        double loopSkip = geometry.cartoucheLoopLength() / 3;
-
         g.setStroke(stroke);
         // Start
         if (leftElement != CartouchePart.NONE) {
 
-            double p0x = dx;
             if (leftElement == CartouchePart.SECOND) {
-                p0x += geometry.cartoucheLineWidth();
                 g.draw(new Line2D.Double(dx * 1.5, p1.getY(), dx * 1.5, p2
                         .getY()));
             }
-            g.draw(new CubicCurve2D.Double(p1.getX(), p1.getY(), p0x
-                    - loopSkip, p1.getY(), p0x - loopSkip, p2.getY(), p2
-                    .getX(), p2.getY()));
+            g.draw(CartoucheLoops.curve(jseshStyle, leftElement, true, true,
+                    currentView.getWidth(), currentView.getHeight()));
 
         }
         // Middle part.
@@ -99,17 +91,13 @@ class NormalCartoucheDrawer extends AbstractCartoucheDrawer {
         // End
         if (rightElement != CartouchePart.NONE) {
 
-            double p0x = -dx;
             if (rightElement == CartouchePart.SECOND) {
-                p0x += -geometry.cartoucheLineWidth();
                 g.draw(new Line2D.Double(currentView.getWidth() - dx * 1.5,
                         p3.getY(), currentView.getWidth() - dx * 1.5, p4
                         .getY()));
             }
-            g.draw(new CubicCurve2D.Double(p3.getX(), p3.getY(),
-                    currentView.getWidth() + loopSkip + p0x, p3.getY(),
-                    currentView.getWidth() + loopSkip + p0x, p4.getY(), p4
-                    .getX(), p4.getY()));
+            g.draw(CartoucheLoops.curve(jseshStyle, rightElement, false, true,
+                    currentView.getWidth(), currentView.getHeight()));
         }
 
     }
@@ -155,23 +143,16 @@ class NormalCartoucheDrawer extends AbstractCartoucheDrawer {
                 .getHeight() - w2);
         p4 = new Point2D.Double(dx, currentView.getHeight() - w2);
 
-        // The necessary skip to get a nice bezier curve for our cartouche
-        // loops.
-        double loopSkip = geometry.cartoucheLoopLength() / 3;
-
         g.setStroke(s);
         // Start
         if (cartouche.getStartPart() != CartouchePart.NONE) {
 
-            double p0x = dx;
             if (cartouche.getStartPart() == CartouchePart.SECOND) {
-                p0x += geometry.cartoucheLineWidth();
                 g.draw(new Line2D.Double(p2.getX(), dy * 1.5, p1.getX(), dy * 1.5));
             }
 
-            g.draw(new CubicCurve2D.Double(p1.getX(), p1.getY(), p1.getX(),
-                    p0x - loopSkip, p2.getX(), p0x - loopSkip, p2.getX(),
-                    p2.getY()));
+            g.draw(CartoucheLoops.curve(jseshStyle, cartouche.getStartPart(), true, false,
+                    currentView.getHeight(), currentView.getWidth()));
         }
 
         // Middle part.
@@ -181,17 +162,13 @@ class NormalCartoucheDrawer extends AbstractCartoucheDrawer {
         // End
         if (cartouche.getEndPart() != CartouchePart.NONE) {
 
-            double p0x = -dx;
             if (cartouche.getEndPart() == CartouchePart.SECOND) {
-                p0x += -geometry.cartoucheLineWidth();
                 g.draw(new Line2D.Double(p4.getX(), currentView.getHeight()
                         - dy * 1.5, p3.getX(), currentView.getHeight() - dy
                         * 1.5));
             }
-            g.draw(new CubicCurve2D.Double(p3.getX(), p3.getY(), p3.getX(),
-                    currentView.getHeight() + loopSkip + p0x, p4.getX(),
-                    currentView.getHeight() + loopSkip + p0x, p4.getX(), p4
-                    .getY()));
+            g.draw(CartoucheLoops.curve(jseshStyle, cartouche.getEndPart(), false, false,
+                    currentView.getHeight(), currentView.getWidth()));
 
         }
     }

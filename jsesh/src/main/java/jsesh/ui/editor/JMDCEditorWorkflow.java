@@ -54,6 +54,7 @@ import java.util.Set;
 import java.util.function.BiFunction;
 import java.util.function.Consumer;
 import java.util.function.Function;
+import java.util.function.Predicate;
 
 import org.qenherkhopeshef.observable.ObservableEventListener;
 
@@ -641,16 +642,17 @@ public class JMDCEditorWorkflow implements MDCCaretChangeListener {
 
     // ---- cartouches which fill ----
 
-    /// Whether the cartouches of the selection (or the cartouche around the
-    /// cursor) fill their tab cell.
-    public enum CartoucheFillState {
-        /// There is no cartouche which can fill.
+    /// Whether a setting is on for the cartouches of the selection (or the
+    /// cartouche around the cursor): they fill their tab cell, or their content
+    /// slips into their loops.
+    public enum CartoucheFlagState {
+        /// There is no cartouche concerned.
         NONE,
-        /// None of the cartouches fills.
+        /// The setting is off for all the cartouches.
         OFF,
-        /// All of the cartouches fill.
+        /// The setting is on for all the cartouches.
         ON,
-        /// Some of them fill, some don't.
+        /// It is on for some, off for some.
         MIXED
     }
 
@@ -707,17 +709,29 @@ public class JMDCEditorWorkflow implements MDCCaretChangeListener {
     ///
     /// @return the state; [CartoucheFillState#NONE] if there is no cartouche
     ///         which can fill there.
-    public CartoucheFillState getCartoucheFillAtCaret() {
+    public CartoucheFlagState getCartoucheFillAtCaret() {
+        return cartoucheFlagAtCaret(Cartouche::isFill);
+    }
+
+    /// Does the content of the cartouches of the selection (or of the cartouche
+    /// around the cursor) slip into their loops (see [Cartouche#isKernLoops()])?
+    ///
+    /// @return the state; [CartoucheFlagState#NONE] if there is no cartouche there.
+    public CartoucheFlagState getCartoucheKernAtCaret() {
+        return cartoucheFlagAtCaret(Cartouche::isKernLoops);
+    }
+
+    private CartoucheFlagState cartoucheFlagAtCaret(Predicate<Cartouche> flag) {
         FillTargets targets = fillTargets();
         EditingScope scope = new EditingScope(hieroglyphicTextModel, targets.scope());
         List<Cartouche> cartouches = lonelyCartouches(scope.getTopItemsBetween(targets.from(), targets.to()));
-        long filling = cartouches.stream().filter(Cartouche::isFill).count();
+        long on = cartouches.stream().filter(flag).count();
         if (cartouches.isEmpty()) {
-            return CartoucheFillState.NONE;
-        } else if (filling == 0) {
-            return CartoucheFillState.OFF;
+            return CartoucheFlagState.NONE;
+        } else if (on == 0) {
+            return CartoucheFlagState.OFF;
         } else {
-            return filling == cartouches.size() ? CartoucheFillState.ON : CartoucheFillState.MIXED;
+            return on == cartouches.size() ? CartoucheFlagState.ON : CartoucheFlagState.MIXED;
         }
     }
 
@@ -728,6 +742,20 @@ public class JMDCEditorWorkflow implements MDCCaretChangeListener {
     /// @param fill the new setting.
     /// @return false if there is no cartouche which can fill there.
     public boolean setCartoucheFillAtCaret(boolean fill) {
+        return setCartoucheFlagAtCaret(c -> c.setFill(fill));
+    }
+
+    /// Makes the content of the cartouches of the selection (or of the cartouche
+    /// around the cursor) slip into their loops, or not (`<-ra->[kern=no]`). The
+    /// change can be undone in one step, and the cursor and selection stay.
+    ///
+    /// @param kern the new setting.
+    /// @return false if there is no cartouche there.
+    public boolean setCartoucheKernAtCaret(boolean kern) {
+        return setCartoucheFlagAtCaret(c -> c.setKernLoops(kern));
+    }
+
+    private boolean setCartoucheFlagAtCaret(Consumer<Cartouche> change) {
         FillTargets targets = fillTargets();
         EditingScope scope = new EditingScope(hieroglyphicTextModel, targets.scope());
         // These are copies.
@@ -736,7 +764,7 @@ public class JMDCEditorWorkflow implements MDCCaretChangeListener {
         if (cartouches.isEmpty()) {
             return false;
         }
-        cartouches.forEach(c -> c.setFill(fill));
+        cartouches.forEach(change);
         MDCPosition insert = caret.getInsertExactPosition();
         MDCPosition mark = caret.hasSelection() ? caret.getMark().getPosition() : null;
         scope.replaceElement(targets.from(), targets.to(), items);

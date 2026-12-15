@@ -27,7 +27,7 @@ is *not* when there is a trap. Entries are alphabetical inside each section.
   width, wrap to component width, pagination, line alignment, logical line, justification,
   wrap in zone
 - [Text and model](#text-and-model): quadrat, hbox, inner group, ligature, insert,
-  overwrite (overlay), stack, Unicode export, absolute group, philology, kerning, absolute tab, tab (tab stop, tab cell, tab
+  overwrite (overlay), stack, Unicode export, absolute group, philology, kerning, cartouche loop kerning, absolute tab, tab (tab stop, tab cell, tab
   column), running annotation, margin note, text block, retrograde writing, quadrat direction, zone, free zone, picture, layout settings, unit, document header, scope, position, range,
   mark, caret granularity, alphabetic text, superscript, sign id
 - [Parsing and writing MdC](#parsing-and-writing-mdc): MdC, literal AST, model builder, lexer
@@ -247,6 +247,24 @@ In Unicode, the container always comes first, whatever the reading order: see
 `Kerning` (`%hkern`, `%vkern`): an operator which moves the groups before and after it
 closer. It has no content, and acts only on its own axis (`KerningAxis`); elsewhere it is
 ignored. *View > Show Kerning Marks* is an *editor only* option.
+
+### Cartouche loop kerning
+
+The ends of a regular cartouche (`CartoucheType.CARTOUCHE`) act as if a kerning (`%hkern`, `%vkern`
+in columns) was active between the loop and the content, as in Nederhof's RES: a small sign
+in the middle of the line (the `ra` of `<-ra-wsr-s-C10->`) slips into the bulge of the loop, instead of
+stopping at its chord. It is always on, and independent of `Kerning` elements. `Layout.visitCartouche`
+moves the content towards each end, up to the usual margin (`cartoucheMargin`) from the curve, and the view gets
+shorter accordingly; the drawing only depends on the view's size. The curve is shared with the
+drawing (`CartoucheLoops`), and the computation uses `Kerner.shiftTowardsShape`. The chords never
+cross. The *chord* is the straight line across the text where the body of the cartouche stops, and
+where the loop starts. Other types (hwt, serekh, castle, circular enclosure) are not concerned.
+
+Spaces (`.`, `..`) count here, unlike for `%hkern`: a space at the start or the end of a cartouche
+is room the user asked for, and the loop does not enter it (this also keeps the cursor inside the
+cartouche). The kerning is turned off for one cartouche with the option `[kern=no]` after it
+(`<-ra->[kern=no]`, `<-ra->[fill,kern=no]`; `Cartouche.isKernLoops()`), or with the menu item
+*Fit signs into the loops* (a toggle, next to *Fill the tab cell*, with the same targets).
 
 ### Ligature
 

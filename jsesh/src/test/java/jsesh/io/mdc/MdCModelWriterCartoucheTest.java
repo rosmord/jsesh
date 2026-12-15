@@ -88,4 +88,42 @@ public class MdCModelWriterCartoucheTest {
         assertNotEquals(0, filling.compareTo(plain));
         assertFalse(filling.equalsIgnoreId(plain));
     }
+
+    @Test
+    public void kernIsOnByDefault() throws MDCSyntaxError {
+        assertTrue(cartouche(parse("<-A1->")).isKernLoops());
+        assertTrue(cartouche(parse("<-A1->[kern]")).isKernLoops());
+        assertTrue(cartouche(parse("<-A1->[kern=yes]")).isKernLoops());
+        assertTrue(cartouche(parse("<-A1->[fill]")).isKernLoops());
+    }
+
+    @Test
+    public void kernCanBeTurnedOff() throws MDCSyntaxError {
+        assertFalse(cartouche(parse("<-A1->[kern=no]")).isKernLoops());
+        assertFalse(cartouche(parse("<s1-A1-s2>[kern=no]")).isKernLoops());
+        Cartouche both = cartouche(parse("<-A1->[fill,kern=no]"));
+        assertTrue(both.isFill());
+        assertFalse(both.isKernLoops());
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = { "<-A1->[kern=no]", "<-A1-B1->[fill,kern=no]", "<s1-A1-s2>[kern=no]",
+            "%tab-<-A1->[kern=no]-B1" })
+    public void noKernSurvivesAWriteAndReadCycle(String mdc) throws MDCSyntaxError {
+        String written = write(parse(mdc));
+        assertTrue(written.contains("kern=no"), written);
+        assertEquals(written, write(parse(written)));
+    }
+
+    @Test
+    public void kernIsNotWrittenWhenOn() throws MDCSyntaxError {
+        assertEquals("<-A1->[fill]", write(parse("<-A1->[fill,kern=yes]")));
+    }
+
+    @Test
+    public void kernIsCopiedAndCompared() throws MDCSyntaxError {
+        Cartouche c = cartouche(parse("<-A1->[kern=no]"));
+        assertFalse(c.deepCopy().isKernLoops());
+        assertNotEquals(0, c.compareTo(cartouche(parse("<-A1->"))));
+    }
 }

@@ -9,6 +9,7 @@ package jsesh.render.layout.insert;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
+import java.awt.geom.Rectangle2D;
 import java.util.List;
 
 import org.junit.jupiter.api.Test;
@@ -78,5 +79,60 @@ public class KernerTest {
         MDCView b = box(20, 10, 10, 10);
         assertEquals(20, kerner(TextDirection.LEFT_TO_RIGHT).shift(List.of(a), b, KerningAxis.HORIZONTAL, 2),
                 1e-9);
+    }
+
+    @Test
+    public void viewsMoveTowardsAnObstacleBefore() {
+        // The obstacle is a wall x < 10, over the whole height.
+        Rectangle2D wall = new Rectangle2D.Double(-100, -100, 110, 300);
+        MDCView a = box(30, 0, 10, 10);
+        assertEquals(18, kerner(TextDirection.LEFT_TO_RIGHT).shiftTowardsShape(List.of(a), wall, true,
+                KerningAxis.HORIZONTAL, 2, 100), EPSILON);
+    }
+
+    @Test
+    public void viewsMoveTowardsAnObstacleAfter() {
+        Rectangle2D wall = new Rectangle2D.Double(50, -100, 100, 300);
+        MDCView a = box(30, 0, 10, 10);
+        assertEquals(8, kerner(TextDirection.LEFT_TO_RIGHT).shiftTowardsShape(List.of(a), wall, false,
+                KerningAxis.HORIZONTAL, 2, 100), EPSILON);
+    }
+
+    @Test
+    public void shiftTowardsAnObstacleIsLimited() {
+        Rectangle2D wall = new Rectangle2D.Double(-100, -100, 110, 300);
+        MDCView a = box(30, 0, 10, 10);
+        assertEquals(5, kerner(TextDirection.LEFT_TO_RIGHT).shiftTowardsShape(List.of(a), wall, true,
+                KerningAxis.HORIZONTAL, 2, 5), 1e-9);
+        assertEquals(0, kerner(TextDirection.LEFT_TO_RIGHT).shiftTowardsShape(List.of(a), wall, true,
+                KerningAxis.HORIZONTAL, 2, 0), 1e-9);
+    }
+
+    @Test
+    public void viewsTouchingTheObstacleDoNotMove() {
+        Rectangle2D wall = new Rectangle2D.Double(-100, -100, 110, 300);
+        MDCView a = box(10, 0, 10, 10);
+        assertEquals(0, kerner(TextDirection.LEFT_TO_RIGHT).shiftTowardsShape(List.of(a), wall, true,
+                KerningAxis.HORIZONTAL, 2, 100), 1e-9);
+    }
+
+    @Test
+    public void verticalShiftTowardsAnObstacle() {
+        Rectangle2D floor = new Rectangle2D.Double(-100, 50, 300, 100);
+        MDCView a = box(0, 20, 10, 10);
+        assertEquals(18, kerner(TextDirection.LEFT_TO_RIGHT).shiftTowardsShape(List.of(a), floor, false,
+                KerningAxis.VERTICAL, 2, 100), EPSILON);
+    }
+
+    @Test
+    public void spacesCountOnlyIfAsked() {
+        // A space is a Hieroglyph; here a box would count anyway: check the extractor flag instead.
+        jsesh.model.Hieroglyph space = new jsesh.model.Hieroglyph(jsesh.model.constants.SymbolCodes.FULLSPACE);
+        MDCView s = new MDCView(space);
+        s.setWidth(10);
+        s.setHeight(10);
+        s.getPosition().setLocation(0, 0);
+        assertEquals(0, new ViewOutlineExtractor(null, 1.0, TextDirection.LEFT_TO_RIGHT).outlines(s).size());
+        assertEquals(1, new ViewOutlineExtractor(null, 1.0, TextDirection.LEFT_TO_RIGHT, true).outlines(s).size());
     }
 }
