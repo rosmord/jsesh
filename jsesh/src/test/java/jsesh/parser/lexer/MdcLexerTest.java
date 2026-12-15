@@ -1,5 +1,6 @@
 package jsesh.parser.lexer;
 
+import static org.junit.jupiter.api.Assertions.assertAll;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -418,5 +419,15 @@ class MdcLexerTest {
     void dubiousPhilologyMarksAreStillRead() {
         assertEquals(MdcSymbolCode.BEGIN_PHIL, codesOf("[?-A1-?]").get(0));
         assertEquals(MdcSymbolCode.END_PHIL, codesOf("[?-A1-?]").get(codesOf("[?-A1-?]").size() - 1));
+    }
+
+    @Test
+    void testAlphabeticWithUnicodeNonBMP() {
+        String mdc= "+lꜥnḫ wḏꜣ snb 𓀀+s";
+        MdcSymbol code = scanAll(mdc).get(0 );
+        assertAll(
+            () -> code.code().equals(MdcSymbolCode.TEXT),
+            () -> code.text().equals(mdc)
+        );
     }
 }
