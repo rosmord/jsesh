@@ -50,7 +50,7 @@ public class InsertMarginNoteAction extends AbstractCoreViewAction {
         int choice = dialog.show();
         dialog.dispose();
         if (choice == JOptionPane.OK_OPTION) {
-            editor.getWorkflow().addMarginNote(panel.getParameters());
+            editor.getWorkflow().zones().addMarginNote(panel.getParameters());
         }
     }
 }

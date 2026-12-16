@@ -123,7 +123,7 @@ elsewhere.
 - Size ▸ (the 10 sizes, 240 % to 1 %)
 - Rotation…: a popup grid of the 16 angles, built like the shading popup opened by `#`.
 - ─ Paint in Red (Mod-R), Paint in Black (Mod-Shift-R)
-- Shade, Unshade, Shading…: the existing 4×4 popup (`JMDCEditor.showShadingPopup`).
+- Shade, Unshade, Shading…: the existing 4×4 popup (`editor.popups().showShading()`).
 - ─ Philology ▸: the seven kinds, "around the selection" ─ Start/End Marker…, which
   opens a 7×2 grid of lone markers, plus the five arrows.
 - ─ Sign Flags ▸ (Red, Wide, Ignored)

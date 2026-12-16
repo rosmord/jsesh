@@ -61,7 +61,7 @@ class JMDCEditorPictureClickTest {
     }
 
     private String pictureAtCaret() {
-        return editor.getWorkflow().getPictureParametersAtCaret().map(PictureParameters::ref).orElse("");
+        return editor.getWorkflow().pictures().getParametersAtCaret().map(PictureParameters::ref).orElse("");
     }
 
     /// A point of a view of the text, as a mouse position in the editor.
@@ -138,7 +138,7 @@ class JMDCEditorPictureClickTest {
     @Test
     void aContextMenuOnASelectedPictureKeepsTheSelection() {
         editor.setMDCText("A1-%picture[ref=pic1,width=400]-A1");
-        editor.getWorkflow().selectAll();
+        editor.getWorkflow().moves().selectAll();
         editor.showContextMenu(mouseIn(0.5, 1));
         assertEquals(3, editor.getWorkflow().getSelectionAsHieroglyphicText().getNumberOfChildren());
     }

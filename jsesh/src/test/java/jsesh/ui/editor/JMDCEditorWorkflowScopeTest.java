@@ -41,22 +41,22 @@ class JMDCEditorWorkflowScopeTest {
     @Test
     void arrowsEnterCartouchesWithQuadratGranularity() throws Exception {
         JMDCEditorWorkflow w = workflow("<-A1-B1->-C1");
-        assertEquals(CaretGranularity.QUADRAT, w.getCaretGranularity());
-        w.setCursor(p(0));
-        w.cursorNext();
+        assertEquals(CaretGranularity.QUADRAT, w.moves().getGranularity());
+        w.moves().setCursor(p(0));
+        w.moves().next();
         assertEquals(inCartouche(0), w.getCaret().getInsertExactPosition());
-        w.cursorNext();
-        w.cursorNext();
-        w.cursorNext();
+        w.moves().next();
+        w.moves().next();
+        w.moves().next();
         assertEquals(p(1), w.getCaret().getInsertExactPosition());
-        w.cursorPrevious();
+        w.moves().previous();
         assertEquals(inCartouche(2), w.getCaret().getInsertExactPosition());
     }
 
     @Test
     void typedSignsAreGroupedInACartouche() throws Exception {
         JMDCEditorWorkflow w = workflow("<-A1->");
-        w.setCursor(inCartouche(1));
+        w.moves().setCursor(inCartouche(1));
         type(w, "B1*C1 D1:E1 ");
         assertEquals("<-A1-B1*C1-D1:E1->", w.getMDCCode());
         assertEquals(inCartouche(3), w.getCaret().getInsertExactPosition());
@@ -65,7 +65,7 @@ class JMDCEditorWorkflowScopeTest {
     @Test
     void ligaturesAreTypedInACartouche() throws Exception {
         JMDCEditorWorkflow w = workflow("<-A1->");
-        w.setCursor(inCartouche(1));
+        w.moves().setCursor(inCartouche(1));
         type(w, "B1&C1 ");
         assertEquals("<-A1-B1&C1->", w.getMDCCode());
     }
@@ -73,7 +73,7 @@ class JMDCEditorWorkflowScopeTest {
     @Test
     void undoKeepsTheCursorInTheCartouche() throws Exception {
         JMDCEditorWorkflow w = workflow("<-A1-B1->");
-        w.setCursor(inCartouche(1));
+        w.moves().setCursor(inCartouche(1));
         type(w, "C1 ");
         assertEquals("<-A1-C1-B1->", w.getMDCCode());
         w.undo();
@@ -88,10 +88,10 @@ class JMDCEditorWorkflowScopeTest {
     void backspaceInACartouche() throws Exception {
         JMDCEditorWorkflow w = workflow("X1-<-A1-B1->");
         // At the start of the cartouche, there is nothing to erase in it.
-        w.setCursor(p(1, 0, 0, 0, 0));
+        w.moves().setCursor(p(1, 0, 0, 0, 0));
         type(w, "\b");
         assertEquals("X1-<-A1-B1->", w.getMDCCode());
-        w.setCursor(p(1, 0, 0, 0, 2));
+        w.moves().setCursor(p(1, 0, 0, 0, 2));
         type(w, "\b");
         assertEquals("X1-<-A1->", w.getMDCCode());
         assertEquals(p(1, 0, 0, 0, 1), w.getCaret().getInsertExactPosition());
@@ -100,19 +100,19 @@ class JMDCEditorWorkflowScopeTest {
     @Test
     void groupingASelectionInACartouche() throws Exception {
         JMDCEditorWorkflow w = workflow("<-A1-B1-C1->");
-        w.setCursor(inCartouche(0));
-        w.setMark(inCartouche(2));
+        w.moves().setCursor(inCartouche(0));
+        w.moves().setMark(inCartouche(2));
         assertTrue(w.getCaret().hasSelection());
         assertEquals(CARTOUCHE, w.getCaret().getScope());
-        assertTrue(w.groupVertically());
+        assertTrue(w.groups().groupVertically());
         assertEquals("<-A1:B1-C1->", w.getMDCCode());
     }
 
     @Test
     void aSelectionLeavingTheCartoucheCoversIt() throws Exception {
         JMDCEditorWorkflow w = workflow("X1-<-A1-B1->-Y1");
-        w.setCursor(p(1, 0, 0, 0, 1));
-        w.setMark(p(2));
+        w.moves().setCursor(p(1, 0, 0, 0, 1));
+        w.moves().setMark(p(2));
         assertEquals(TextScope.ROOT, w.getCaret().getScope());
         assertEquals(1, w.getSelectionAsHieroglyphicText().getNumberOfChildren());
         w.removeSelectedText();
@@ -122,15 +122,15 @@ class JMDCEditorWorkflowScopeTest {
     @Test
     void lineBreaksAreRefusedInACartouche() throws Exception {
         JMDCEditorWorkflow w = workflow("<-A1-B1->");
-        w.setCursor(inCartouche(1));
-        w.insertNewLine();
+        w.moves().setCursor(inCartouche(1));
+        w.lines().insertLineBreak();
         assertEquals("<-A1-B1->", w.getMDCCode());
     }
 
     @Test
     void mdcIsInsertedInACartouche() throws Exception {
         JMDCEditorWorkflow w = workflow("<-A1-B1->");
-        w.setCursor(inCartouche(1));
+        w.moves().setCursor(inCartouche(1));
         w.insertMDC("C1-D1");
         assertEquals("<-A1-C1-D1-B1->", w.getMDCCode());
     }
@@ -138,8 +138,8 @@ class JMDCEditorWorkflowScopeTest {
     @Test
     void signModificationsInACartouche() throws Exception {
         JMDCEditorWorkflow w = workflow("<-A1-B1->-C1");
-        w.setCursor(inCartouche(1));
-        w.reverseSign();
+        w.moves().setCursor(inCartouche(1));
+        w.signs().reverse();
         String code = w.getMDCCode();
         assertTrue(code.startsWith("<-A1\\"), code);
         assertFalse(code.contains("C1\\"), code);
@@ -148,10 +148,10 @@ class JMDCEditorWorkflowScopeTest {
     @Test
     void quadratGranularitySnapsToTheGapOfTheCartouche() throws Exception {
         JMDCEditorWorkflow w = workflow("<-A1*B1->");
-        w.setCaretGranularity(CaretGranularity.INNER);
-        w.setCursor(p(0, 0, 0, 0, 0, 0, 1));
+        w.moves().setGranularity(CaretGranularity.INNER);
+        w.moves().setCursor(p(0, 0, 0, 0, 0, 0, 1));
         assertTrue(w.getCaret().isInsertInner());
-        w.setCaretGranularity(CaretGranularity.QUADRAT);
+        w.moves().setGranularity(CaretGranularity.QUADRAT);
         assertEquals(inCartouche(0), w.getCaret().getInsertExactPosition());
         assertFalse(w.getCaret().isInsertInner());
     }
@@ -163,9 +163,9 @@ class JMDCEditorWorkflowScopeTest {
         java.util.List<MDCPosition> inner = nav.stops(0, CaretGranularity.INNER);
         assertFalse(inner.isEmpty());
         for (MDCPosition stop : inner) {
-            w.setCaretGranularity(CaretGranularity.INNER);
-            w.setCursor(stop);
-            w.setCaretGranularity(CaretGranularity.QUADRAT);
+            w.moves().setGranularity(CaretGranularity.INNER);
+            w.moves().setCursor(stop);
+            w.moves().setGranularity(CaretGranularity.QUADRAT);
             assertTrue(w.getCaret().getInsertExactPosition().isTop(), stop + " -> " + w.getCaret().getInsertExactPosition());
         }
     }
@@ -173,7 +173,7 @@ class JMDCEditorWorkflowScopeTest {
     @Test
     void topLevelEditingIsUnchanged() throws Exception {
         JMDCEditorWorkflow w = workflow("A1");
-        w.setCursor(p(1));
+        w.moves().setCursor(p(1));
         type(w, "B1*C1 ");
         assertEquals("A1-B1*C1", w.getMDCCode());
         type(w, "\b");

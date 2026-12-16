@@ -39,8 +39,8 @@ public class TogglePageLimitsAction extends AbstractViewAction {
     public void actionPerformed(ActionEvent e) {
         JSeshView view = (JSeshView) getActiveView();
         if (view != null) {
-            boolean show = !view.getEditor().isShowPageLimits();
-            view.getEditor().setShowPageLimits(show);
+            boolean show = !view.getEditor().getDisplayOptions().isShowPageLimits();
+            view.getEditor().getDisplayOptions().setShowPageLimits(show);
             putValue(Action.SELECTED_KEY, show);
         }
     }

@@ -31,7 +31,7 @@ class ExportDataTest {
     @Test
     void topLevelSelection() throws Exception {
         JMDCEditorWorkflow w = workflow("A1-%zone(B1-B2)-A2");
-        w.setCursor(MDCPosition.of(2));
+        w.moves().setCursor(MDCPosition.of(2));
         w.getCaret().setMarkPosition(MDCPosition.of(0));
         assertRange(0, 2, exportData(w));
     }
@@ -41,8 +41,8 @@ class ExportDataTest {
     @Test
     void pageInsideAZoneExportsTheZone() throws Exception {
         JMDCEditorWorkflow w = workflow("A1-%zone(B1-B2)-A2");
-        w.setCursor(MDCPosition.of(1, 0, 0));
-        w.selectCurrentPage();
+        w.moves().setCursor(MDCPosition.of(1, 0, 0));
+        w.moves().selectCurrentPage();
         assertRange(1, 2, exportData(w));
     }
 
@@ -52,15 +52,15 @@ class ExportDataTest {
     void textPageAroundACaretInAZone() throws Exception {
         JMDCEditorWorkflow w = workflow("A1-!!B1-%zone(C1-!!C2)-B2-!!D1");
         // 0 |A1| 1 |!!| 2 |B1| 3 |zone| 4 |B2| 5 |!!| 6 |D1| 7
-        w.setCursor(MDCPosition.of(3, 0, 0));
-        w.selectCurrentTextPage();
+        w.moves().setCursor(MDCPosition.of(3, 0, 0));
+        w.moves().selectCurrentTextPage();
         assertRange(2, 5, exportData(w));
     }
 
     @Test
     void selectionFromOutsideToInsideAZone() throws Exception {
         JMDCEditorWorkflow w = workflow("A1-%zone(B1-B2)-A2");
-        w.setCursor(MDCPosition.of(0));
+        w.moves().setCursor(MDCPosition.of(0));
         w.getCaret().setMarkPosition(MDCPosition.of(1, 0, 1));
         assertRange(0, 2, exportData(w));
     }
@@ -68,7 +68,7 @@ class ExportDataTest {
     @Test
     void selectionInsideACartouche() throws Exception {
         JMDCEditorWorkflow w = workflow("A1-<-B1-B2->-A2");
-        w.setCursor(MDCPosition.of(1, 0, 0, 0));
+        w.moves().setCursor(MDCPosition.of(1, 0, 0, 0));
         w.getCaret().setMarkPosition(MDCPosition.of(1, 0, 0, 1));
         assertRange(1, 2, exportData(w));
     }

@@ -203,7 +203,7 @@ public final class JSeshViewCore {
         CodeModel codeModel = new CodeModel();
         MDCLineManager mdcLineManager = new MDCLineManager();
 
-        getEditor().addCodeChangeListener(codeModel);
+        getEditor().getWorkflow().addMDCModelListener(codeModel);
         codeModel.inputModeChanged(getEditor().getWorkflow().getMode());
         getEditor().getWorkflow().addMDCModelListener(mdcLineManager);
         viewComponent.getMdcField().addActionListener(mdcLineManager);
@@ -268,13 +268,13 @@ public final class JSeshViewCore {
         JComboBox<LineAlignment> box = viewComponent.getLineAlignmentComboBox();
         JSeshStyle style = getEditor().getJSeshStyle();
         TextOrientation orientation = getEditor().getWorkflow()
-                .getTextOrientationAtCaret(style.options().textOrientation());
+                .zones().getTextOrientationAtCaret(style.options().textOrientation());
         TextDirection direction = getEditor().getWorkflow()
-                .getTextDirectionAtCaret(style.options().textDirection());
+                .zones().getTextDirectionAtCaret(style.options().textDirection());
         updatingLineAlignment = true;
         try {
             viewComponent.setLineAlignmentLayout(!direction.isLeftToRight(), !orientation.isHorizontal());
-            box.setSelectedItem(getEditor().getWorkflow().getLineAlignmentAtCaret().orElse(null));
+            box.setSelectedItem(getEditor().getWorkflow().lines().getAlignmentAtCaret().orElse(null));
         } finally {
             updatingLineAlignment = false;
         }
@@ -288,7 +288,7 @@ public final class JSeshViewCore {
         }
         LineAlignment alignment = (LineAlignment) viewComponent.getLineAlignmentComboBox().getSelectedItem();
         if (alignment != null) {
-            getEditor().getWorkflow().setLineAlignment(alignment);
+            getEditor().getWorkflow().lines().setAlignment(alignment);
         }
         getEditor().requestFocusInWindow();
     }
@@ -341,7 +341,7 @@ public final class JSeshViewCore {
     }
 
     public void insertLineNumber(String line) {
-        getEditor().insertLineNumber(line);
+        getEditor().getWorkflow().lines().insertLineNumber(line);
     }
 
     /**
@@ -405,7 +405,7 @@ public final class JSeshViewCore {
             textLineRefreshAsked = true;
             programmaticMdcUpdate = true;
             try {
-                String s = getEditor().getWorkflow().getCurrentLineAsString();
+                String s = getEditor().getWorkflow().lines().getCurrentLineAsMdc();
                 viewComponent.getMdcField().setText(s);
             } finally {
                 programmaticMdcUpdate = false;
@@ -442,7 +442,7 @@ public final class JSeshViewCore {
          */
         @Override
         public void actionPerformed(ActionEvent e) {
-            getEditor().getWorkflow().setCurrentLineTo(viewComponent.getMdcField().getText());
+            getEditor().getWorkflow().lines().setCurrentLineFromMdc(viewComponent.getMdcField().getText());
         }
 
         /**
@@ -479,11 +479,11 @@ public final class JSeshViewCore {
     private class CodeModel extends MDCModelEditionAdapter {
 
         public void separatorChanged() {
-            viewComponent.getSeparatorField().setText("" + getEditor().getCurrentSeparator());
+            viewComponent.getSeparatorField().setText("" + getEditor().getWorkflow().getCurrentSeparator());
         }
 
         public void codeChanged(StringBuffer code) {
-            viewComponent.getCodeField().setText(getEditor().getCodeBuffer());
+            viewComponent.getCodeField().setText(getEditor().getWorkflow().getCurrentCode().toString());
         }
 
         @Override
@@ -593,7 +593,7 @@ public final class JSeshViewCore {
          * Insert the sign in the document.
          */
         public void codeSelected(String code) {
-            getEditor().insert(code);
+            getEditor().getWorkflow().addSign(code);
 
         }
 
@@ -680,7 +680,7 @@ public final class JSeshViewCore {
             if (!this.lastSearchResults.isEmpty()) {
                 MDCPosition nextPos = this.lastSearchResults.get(0);
                 this.lastSearchResults.remove(0); // not efficient. But who cares.
-                getEditor().getWorkflow().setCursor(nextPos);
+                getEditor().getWorkflow().moves().setCursor(nextPos);
             } else {
                 this.lastSearchResults = null;
             }
@@ -751,7 +751,7 @@ public final class JSeshViewCore {
      */
     public void insertCode(String code) {
         LOGGER.log(Level.TRACE, () -> "insertCode(" + code + ")");
-        getEditor().insert(code);
+        getEditor().getWorkflow().addSign(code);
     }
 
     /**
@@ -767,20 +767,20 @@ public final class JSeshViewCore {
     /// Selects the page of the whole text around the cursor, even when the
     /// cursor is inside a zone or a cartouche.
     public void selectCurrentTextPage() {
-        getEditor().getWorkflow().selectCurrentTextPage();
+        getEditor().getWorkflow().moves().selectCurrentTextPage();
     }
 
     /**
      * Select the current page. 
      */
     public void selectCurrentPage() {
-        getEditor().getWorkflow().selectCurrentPage();
+        getEditor().getWorkflow().moves().selectCurrentPage();
     }
 
     /**
      * Select the current line.
      */
      public void selectCurrentLine() {
-        getEditor().getWorkflow().selectCurrentLine();
+        getEditor().getWorkflow().moves().selectCurrentLine();
     }
 }

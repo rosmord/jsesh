@@ -23,7 +23,7 @@ public class JSeshSelectAllAction extends AbstractViewAction {
 	public void actionPerformed(ActionEvent e) {
 		JSeshView v= (JSeshView) getActiveView();
 		if (v != null) {
-			v.getEditor().getWorkflow().selectAll();
+			v.getEditor().getWorkflow().moves().selectAll();
 		}
 	}
 

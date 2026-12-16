@@ -29,15 +29,15 @@ public class ToggleInnerCursorAction extends EditorAction {
 	public ToggleInnerCursorAction(JMDCEditor editor) {
 		super(editor);
 		if (editor != null) {
-			editor.getWorkflow().setCaretGranularity(CaretGranularity.QUADRAT);
+			editor.getWorkflow().moves().setGranularity(CaretGranularity.QUADRAT);
 			putValue(Action.SELECTED_KEY, false);
 		}
 	}
 
 	@Override
 	public void actionPerformed(ActionEvent e) {
-		boolean inner = editor.getWorkflow().getCaretGranularity() == CaretGranularity.QUADRAT;
-		editor.getWorkflow().setCaretGranularity(inner ? CaretGranularity.INNER : CaretGranularity.QUADRAT);
+		boolean inner = editor.getWorkflow().moves().getGranularity() == CaretGranularity.QUADRAT;
+		editor.getWorkflow().moves().setGranularity(inner ? CaretGranularity.INNER : CaretGranularity.QUADRAT);
 		putValue(Action.SELECTED_KEY, inner);
 	}
 }

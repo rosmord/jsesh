@@ -47,16 +47,16 @@ public record LogicalArrowKeyPolicy(ArrowKeyMode mode, boolean switchable) imple
     public void move(JMDCEditor editor, ArrowKey key) {
         JMDCEditorWorkflow workflow = editor.getWorkflow();
         switch (mode.resolve(key)) {
-            case NEXT -> workflow.cursorNext();
-            case PREVIOUS -> workflow.cursorPrevious();
-            case NEXT_LINE -> workflow.cursorDown();
-            case PREVIOUS_LINE -> workflow.cursorUp();
+            case NEXT -> workflow.moves().next();
+            case PREVIOUS -> workflow.moves().previous();
+            case NEXT_LINE -> workflow.moves().down();
+            case PREVIOUS_LINE -> workflow.moves().up();
         }
     }
 
     @Override
     public void extendSelection(JMDCEditor editor, ArrowKey key) {
-        editor.getWorkflow().expandSelection(mode.resolve(key).expandDirection());
+        editor.getWorkflow().moves().expandSelection(mode.resolve(key).expandDirection());
     }
 
     @Override

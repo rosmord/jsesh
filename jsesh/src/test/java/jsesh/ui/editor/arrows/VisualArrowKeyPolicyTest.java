@@ -42,23 +42,23 @@ class VisualArrowKeyPolicyTest {
     void arrowsFollowTheScreenAtTheBoundariesOfAZoneWithAnotherDirection() throws Exception {
         JMDCEditorWorkflow w = workflow("A1-%zone[dir=rl](B1-B2)-A2");
         // Right edge of the zone: right leaves it, to its right.
-        w.setCursor(pos(1, 0, 0));
+        w.moves().setCursor(pos(1, 0, 0));
         horizontally(w, true);
         assertEquals(pos(2), w.getCaret().getInsertExactPosition());
         // Left edge of the zone: left leaves it, to its left.
-        w.setCursor(pos(1, 0, 2));
+        w.moves().setCursor(pos(1, 0, 2));
         horizontally(w, false);
         assertEquals(pos(1), w.getCaret().getInsertExactPosition());
         // From after the zone, left enters it by its right edge.
-        w.setCursor(pos(2));
+        w.moves().setCursor(pos(2));
         horizontally(w, false);
         assertEquals(pos(1, 0, 0), w.getCaret().getInsertExactPosition());
         // From before the zone, right enters it by its left edge.
-        w.setCursor(pos(1));
+        w.moves().setCursor(pos(1));
         horizontally(w, true);
         assertEquals(pos(1, 0, 2), w.getCaret().getInsertExactPosition());
         // Inside, right goes towards the right, that is backwards in the zone.
-        w.setCursor(pos(1, 0, 2));
+        w.moves().setCursor(pos(1, 0, 2));
         horizontally(w, true);
         assertEquals(pos(1, 0, 1), w.getCaret().getInsertExactPosition());
     }
@@ -66,10 +66,10 @@ class VisualArrowKeyPolicyTest {
     @Test
     void arrowsAreUnchangedAtTheBoundariesOfAZoneWithTheSameDirection() throws Exception {
         JMDCEditorWorkflow w = workflow("A1-%zone(B1-B2)-A2");
-        w.setCursor(pos(1));
+        w.moves().setCursor(pos(1));
         horizontally(w, true);
         assertEquals(pos(1, 0, 0), w.getCaret().getInsertExactPosition());
-        w.setCursor(pos(1, 0, 2));
+        w.moves().setCursor(pos(1, 0, 2));
         horizontally(w, true);
         assertEquals(pos(2), w.getCaret().getInsertExactPosition());
     }
@@ -77,8 +77,8 @@ class VisualArrowKeyPolicyTest {
     @Test
     void crossingAZoneBoundaryClearsTheSelection() throws Exception {
         JMDCEditorWorkflow w = workflow("A1-%zone[dir=rl](B1-B2)-A2");
-        w.setCursor(pos(1, 0, 1));
-        w.expandSelection(-1);
+        w.moves().setCursor(pos(1, 0, 1));
+        w.moves().expandSelection(-1);
         horizontally(w, true);
         assertEquals(pos(2), w.getCaret().getInsertExactPosition());
         assertFalse(w.getCaret().hasMark());

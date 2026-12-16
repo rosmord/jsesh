@@ -77,9 +77,9 @@ class TabRenderingTest {
         };
         JMDCEditor editor = new JMDCEditor();
         editor.setMDCText("%zone" + options + "(A1-%tab-B1-%tab[n=3,align=end]-C1-!G17-G17-G17-%tab-D1)");
-        editor.getWorkflow().setCursor(new jsesh.model.MDCPosition(1));
+        editor.getWorkflow().moves().setCursor(new jsesh.model.MDCPosition(1));
         BufferedImage hidden = render(editor, variant + "-hidden");
-        editor.setShowTabs(true);
+        editor.getDisplayOptions().setShowTabs(true);
         BufferedImage shown = render(editor, variant + "-shown");
         assertTrue(tabPixels(shown) > tabPixels(hidden) + 10, "tab marks when shown");
         assertFalse(sameImage(hidden, shown));

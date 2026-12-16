@@ -31,11 +31,12 @@ import jsesh.appli.actions.text.ReplacePictureAction;
 import jsesh.appli.actions.text.ToggleCartoucheFillAction;
 import jsesh.appli.actions.text.SetCartoucheHwtSquareAction;
 import jsesh.appli.actions.text.ToggleCartoucheKernAction;
+import jsesh.ui.editor.workflow.CartoucheEditing;
 import jsesh.ui.editor.ActionsID;
 import jsesh.ui.editor.ContextMenuProvider;
 import jsesh.ui.editor.JMDCEditor;
 import jsesh.ui.editor.JMDCEditorWorkflow;
-import jsesh.ui.editor.JMDCEditorWorkflow.CartoucheFlagState;
+import jsesh.ui.editor.workflow.CartoucheFlagState;
 import jsesh.ui.editor.actions.sign.EditorSignRotationAction;
 import jsesh.ui.editor.actions.sign.EditorSignSizeAction;
 
@@ -73,7 +74,7 @@ public final class EditorContextMenu implements ContextMenuProvider {
         BundleHelper bundle = BundleHelper.getInstance();
         JMDCEditorWorkflow workflow = editor.getWorkflow();
         boolean selection = editor.hasSelection();
-        boolean sign = workflow.hasSignAtCaret();
+        boolean sign = workflow.signs().hasSignAtCaret();
 
         List<List<JComponent>> sections = new ArrayList<>();
 
@@ -100,24 +101,24 @@ public final class EditorContextMenu implements ContextMenuProvider {
             sections.add(groupSection);
         }
 
-        if (workflow.getPictureParametersAtCaret().isPresent()) {
+        if (workflow.pictures().getParametersAtCaret().isPresent()) {
             List<JComponent> pictureSection = new ArrayList<>();
             add(pictureSection, map, EditPictureAction.ID);
             add(pictureSection, map, ReplacePictureAction.ID);
             sections.add(pictureSection);
         }
 
-        if (workflow.getCartoucheFillAtCaret() != CartoucheFlagState.NONE) {
+        if (workflow.cartouches().getFillAtCaret() != CartoucheFlagState.NONE) {
             List<JComponent> cartoucheSection = new ArrayList<>();
             addCheck(cartoucheSection, map, ToggleCartoucheFillAction.ID);
             addCheck(cartoucheSection, map, ToggleCartoucheKernAction.ID);
-            if (workflow.getCartoucheHwtSquareAtCaret() != JMDCEditorWorkflow.HWT_SQUARE_NONE) {
+            if (workflow.cartouches().getHwtSquareAtCaret() != CartoucheEditing.HWT_SQUARE_NONE) {
                 cartoucheSection.add(SetCartoucheHwtSquareAction.buildMenu(map));
             }
             sections.add(cartoucheSection);
         }
 
-        if (workflow.getCurrentZone().isPresent()) {
+        if (workflow.zones().getCurrent().isPresent()) {
             List<JComponent> zoneSection = new ArrayList<>();
             add(zoneSection, map, EditZoneAction.ID);
             add(zoneSection, map, ActionsID.SELECT_CURRENT_ZONE);
@@ -125,7 +126,7 @@ public final class EditorContextMenu implements ContextMenuProvider {
             sections.add(zoneSection);
         }
 
-        if (workflow.getMarginNoteParametersAtCaret().isPresent()) {
+        if (workflow.zones().getMarginNoteParametersAtCaret().isPresent()) {
             List<JComponent> noteSection = new ArrayList<>();
             add(noteSection, map, EditMarginNoteAction.ID);
             sections.add(noteSection);

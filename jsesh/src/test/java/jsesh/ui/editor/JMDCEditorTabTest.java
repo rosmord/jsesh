@@ -36,8 +36,8 @@ class JMDCEditorTabTest {
     @Test
     void aTabIsInsertedAtTheCursor() throws Exception {
         JMDCEditorWorkflow w = workflow("%zone(A1-B1)");
-        w.setCursor(pos(0, 0, 1));
-        assertTrue(w.insertTab());
+        w.moves().setCursor(pos(0, 0, 1));
+        assertTrue(w.lines().insertTab());
         assertEquals("%zone(A1-%tab-B1)", code(w));
         assertEquals(pos(0, 0, 2), w.getCaret().getInsertExactPosition());
     }
@@ -46,8 +46,8 @@ class JMDCEditorTabTest {
     void aTabCannotGoInACartouche() throws Exception {
         JMDCEditorWorkflow w = workflow("<-A1-B1->");
         // Between A1 and B1, in the cartouche.
-        w.setCursor(pos(0, 0, 0, 0, 0, 1));
-        assertFalse(w.insertTab());
+        w.moves().setCursor(pos(0, 0, 0, 0, 0, 1));
+        assertFalse(w.lines().insertTab());
         assertEquals("<-A1-B1->", code(w));
     }
 
@@ -55,38 +55,38 @@ class JMDCEditorTabTest {
     void theTabBeforeTheCursorMoves() throws Exception {
         // Zone content: 0 |A1| 1 |%tab| 2 |B1| 3 |%tab| 4 |C1| 5
         JMDCEditorWorkflow w = workflow("%zone(A1-%tab-B1-%tab-C1)");
-        w.setCursor(pos(0, 0, 2));
-        assertTrue(w.moveTabToNextStop());
+        w.moves().setCursor(pos(0, 0, 2));
+        assertTrue(w.lines().moveTabToNextStop());
         assertEquals("%zone(A1-%tab[n=2]-B1-%tab-C1)", code(w));
         assertEquals(pos(0, 0, 2), w.getCaret().getInsertExactPosition());
-        assertTrue(w.moveTabToPreviousStop());
+        assertTrue(w.lines().moveTabToPreviousStop());
         assertEquals("%zone(A1-%tab-B1-%tab[n=3]-C1)", code(w));
     }
 
     @Test
     void theTabAfterTheCursorMovesIfThereIsNoneBefore() throws Exception {
         JMDCEditorWorkflow w = workflow("A1-%tab-B1");
-        w.setCursor(pos(1));
-        assertTrue(w.moveTabToNextStop());
+        w.moves().setCursor(pos(1));
+        assertTrue(w.lines().moveTabToNextStop());
         assertEquals("A1-%tab[n=2]-B1", code(w));
     }
 
     @Test
     void nothingHappensWithoutATab() throws Exception {
         JMDCEditorWorkflow w = workflow("A1-B1-%tab-C1");
-        w.setCursor(pos(1));
-        assertFalse(w.moveTabToNextStop());
-        assertFalse(w.moveTabToPreviousStop());
-        w.setCursor(pos(2));
-        assertFalse(w.moveTabToPreviousStop(), "the tab is at stop 1");
+        w.moves().setCursor(pos(1));
+        assertFalse(w.lines().moveTabToNextStop());
+        assertFalse(w.lines().moveTabToPreviousStop());
+        w.moves().setCursor(pos(2));
+        assertFalse(w.lines().moveTabToPreviousStop(), "the tab is at stop 1");
         assertEquals("A1-B1-%tab-C1", code(w));
     }
 
     @Test
     void aMoveIsUndoneInOneStep() throws Exception {
         JMDCEditorWorkflow w = workflow("A1-%tab-B1-%tab[n=2]-C1");
-        w.setCursor(pos(2));
-        assertTrue(w.moveTabToNextStop());
+        w.moves().setCursor(pos(2));
+        assertTrue(w.lines().moveTabToNextStop());
         assertEquals("A1-%tab[n=2]-B1-%tab[n=3]-C1", code(w));
         w.undo();
         assertEquals("A1-%tab-B1-%tab[n=2]-C1", code(w));
@@ -95,19 +95,19 @@ class JMDCEditorTabTest {
     @Test
     void theFirstTabOfTheSelectionMoves() throws Exception {
         JMDCEditorWorkflow w = workflow("A1-B1-%tab-C1-%tab-D1");
-        w.setCursor(pos(0));
-        w.setMark(pos(6));
-        assertTrue(w.moveTabToNextStop());
+        w.moves().setCursor(pos(0));
+        w.moves().setMark(pos(6));
+        assertTrue(w.lines().moveTabToNextStop());
         assertEquals("A1-B1-%tab[n=2]-C1-%tab-D1", code(w));
     }
 
     @Test
     void theAlignmentOfTheCellBeforeTheTabChanges() throws Exception {
         JMDCEditorWorkflow w = workflow("%zone(A1-%tab-B1)");
-        w.setCursor(pos(0, 0, 2));
-        assertTrue(w.setTabAlignment(jsesh.sharedvocabulary.LineAlignment.END));
+        w.moves().setCursor(pos(0, 0, 2));
+        assertTrue(w.lines().setTabAlignment(jsesh.sharedvocabulary.LineAlignment.END));
         assertEquals("%zone(A1-%tab[align=end]-B1)", code(w));
-        assertFalse(w.setTabAlignment(jsesh.sharedvocabulary.LineAlignment.END), "already end");
+        assertFalse(w.lines().setTabAlignment(jsesh.sharedvocabulary.LineAlignment.END), "already end");
         w.undo();
         assertEquals("%zone(A1-%tab-B1)", code(w));
     }

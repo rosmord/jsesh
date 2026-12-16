@@ -87,7 +87,7 @@ classes stay untouched. Deprecating them is a separate decision.
   `canonicalize`: the model decides which stops exist.
 - `ItemSequence`, `TextScope`, `EditingScope`: nested sequences (cartouche
   content = `BasicItemList`) are full editing scopes.
-- `cursorUp`/`cursorDown` use `getDownPosition`, which works on the model.
+- `moves().up()`/`down()` (`CaretMoves`) use `getDownPosition`, which works on the model.
   `END_OF_LINE` exists. Up/down inside stacked quadrats is still to do
   (todo 0072).
 
@@ -461,11 +461,10 @@ Internally:
   base class and call `ScenePainter`.
 - `MDCViewUpdater` becomes a thin adapter: model operation →
   `BoxTreeUpdater.apply` → `scene.setRoot` → repaint of the dirty area.
-- `JMDCEditorWorkflow`:
-  - `cursorUp`/`cursorDown` call `TextGeometry.move(…, goal)` and keep a
+- `CaretMoves` (`workflow.moves()`):
+  - `up`/`down` call `TextGeometry.move(…, goal)` and keep a
     `goal` field;
-  - new `cursorLineStart`/`cursorLineEnd` (`END_OF_LINE` exists, a Home
-    action is added);
+  - `toLineStart`/`toLineEnd` (`BEGINNING_OF_LINE` and `END_OF_LINE` exist);
   - labels go in `jseshLabels`.
 - `JMDCField` (single line): same scene, with a `LineFlowLayout` flow and no
   breaks.
@@ -530,8 +529,8 @@ differences and decisions:
 - **Editing**: clicks, cursor, selection and up/down work in the lines of a
   zone (`CursorLocator`, `PositionLocator`, `SelectionLocator`,
   `JMDCEditorWorkflow.verticalPosition`). Text ▸ Zone ▸ Wrap in Zone
-  (`JMDCEditorWorkflow.addZone`) wraps the selection in a zone; Unwrap Zone
-  (`JMDCEditorWorkflow.unwrapZone`) is the reverse, for the zone around the
+  (`JMDCEditorWorkflow.zones().add()`) wraps the selection in a zone; Unwrap Zone
+  (`JMDCEditorWorkflow.zones().unwrap()`) is the reverse, for the zone around the
   cursor.
 - **Root zone**: the document is the outermost zone; its settings are the
   `++JSesh_…` header. A page, when added, will be a size constraint on it

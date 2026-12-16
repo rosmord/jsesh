@@ -53,6 +53,6 @@ public class CopyAction extends AbstractSelectionAction {
 	 * @see java.awt.event.ActionListener#actionPerformed(java.awt.event.ActionEvent)
 	 */
 	public void actionPerformed(ActionEvent e) {
-		editor.copy();
+		editor.clipboard().copy();
 	}
 }

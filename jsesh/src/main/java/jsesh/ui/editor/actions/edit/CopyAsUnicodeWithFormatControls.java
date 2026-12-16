@@ -28,6 +28,6 @@ public class CopyAsUnicodeWithFormatControls extends EditorAction {
 
         @Override
 	public void actionPerformed(ActionEvent e) {
-		editor.copyAsUnicodeWithFormatControls();
+		editor.clipboard().copyAsUnicodeWithFormatControls();
 	}
 }

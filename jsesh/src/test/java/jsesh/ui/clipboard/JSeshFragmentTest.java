@@ -95,7 +95,7 @@ public class JSeshFragmentTest {
         target.remove("sign2");
         JMDCEditorWorkflow workflow = new JMDCEditorWorkflow(new HieroglyphicTextModel(), code -> null);
         workflow.setMDCCode("sign1");
-        workflow.cursorToEndOfLine();
+        workflow.moves().toLineEnd();
 
         EmbeddedSignImport plan = fragment.adaptTo(target);
         assertTrue(workflow.insertElements(fragment.items()));
@@ -131,7 +131,7 @@ public class JSeshFragmentTest {
         target.add(svgB, "mine");
         JMDCEditorWorkflow workflow = new JMDCEditorWorkflow(new HieroglyphicTextModel(), code -> null);
         workflow.setMDCCode("A1");
-        workflow.cursorToEndOfLine();
+        workflow.moves().toLineEnd();
         EmbeddedPictureImport plan = fragment.adaptPicturesTo(target);
         assertTrue(workflow.insertElements(fragment.items()));
         plan.commit();

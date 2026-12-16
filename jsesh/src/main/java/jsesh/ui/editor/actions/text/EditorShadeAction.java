@@ -43,7 +43,7 @@ import java.util.TreeMap;
 import javax.swing.Action;
 
 import jsesh.ui.editor.JMDCEditor;
-import jsesh.ui.editor.actionsUtils.EditorAction;
+import jsesh.ui.editor.actionsUtils.EditingAction;
 import jsesh.model.ShadingCode;
 import jsesh.render.draw.MDCIconFactory;
 
@@ -54,7 +54,7 @@ import jsesh.render.draw.MDCIconFactory;
  * 
  */
 @SuppressWarnings("serial")
-public class EditorShadeAction extends EditorAction {
+public class EditorShadeAction extends EditingAction {
 
     public static final String ID = "text.shade_";
     private int shade;
@@ -73,11 +73,9 @@ public class EditorShadeAction extends EditorAction {
         this.putValue(EditorShadeAction.MNEMONIC_KEY, mnemonicCodes[shade]);
     }
 
-    public void actionPerformed(ActionEvent e) {
-
-        if (editor.isEditable()) {
-            editor.getWorkflow().doShade(shade);
-        }
+    @Override
+    protected void edit(ActionEvent e) {
+        editor.getWorkflow().groups().shadeQuadrats(shade);
     }
 
     /**

@@ -5,7 +5,7 @@
  * This file is licensed under the CeCILL-C Free Software License, version 1.1.
  * Full text available at: https://cecill.info/licences/Licence_CeCILL-C_V1-en.html
  */
-package jsesh.ui.editor;
+package jsesh.ui.editor.workflow;
 
 import jsesh.model.Insert;
 
@@ -14,6 +14,6 @@ import jsesh.model.Insert;
 /// @param insert the insertion (a model element which is not part of the text).
 /// @param scale the scale of the inserted element, relative to its natural size.
 /// @param fits false if the inserted element overlaps the main one.
-/// @see JMDCEditorWorkflow#prepareChoiceOfInsertion(jsesh.render.layout.insert.InsertionRanker)
+/// @see InsertionEditing#prepareChoice(jsesh.render.layout.insert.InsertionRanker)
 public record InsertionChoice(Insert insert, double scale, boolean fits) {
 }

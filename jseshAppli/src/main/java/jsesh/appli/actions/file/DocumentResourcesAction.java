@@ -52,7 +52,7 @@ public class DocumentResourcesAction extends AbstractCoreViewAction {
             EmbeddedSignsPanel signsPanel = new EmbeddedSignsPanel(v.getEmbeddedSigns(), v.getHieroglyphicText(),
                     code -> {
                         dialog[0].close();
-                        v.getEditor().insert(code);
+                        v.getEditor().getWorkflow().addSign(code);
                         v.getEditor().requestFocusInWindow();
                     },
                     directory, icons);

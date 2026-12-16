@@ -36,11 +36,11 @@ package jsesh.ui.editor.actions.edit;
 import java.awt.event.ActionEvent;
 
 import jsesh.ui.editor.JMDCEditor;
-import jsesh.ui.editor.actionsUtils.EditorAction;
+import jsesh.ui.editor.actionsUtils.EditingAction;
 import jsesh.utils.swing.KeyUtils;
 
 @SuppressWarnings("serial")
-public class RedoAction extends EditorAction {
+public class RedoAction extends EditingAction {
 
 	public RedoAction(JMDCEditor editor) {
 		super(editor, "redo");
@@ -48,9 +48,9 @@ public class RedoAction extends EditorAction {
 
 	}
 	
-	public void actionPerformed(ActionEvent e) {
-		if (editor.isEditable())
-			editor.getWorkflow().redo();
+	@Override
+	protected void edit(ActionEvent e) {
+		editor.getWorkflow().redo();
 	}
 
 }

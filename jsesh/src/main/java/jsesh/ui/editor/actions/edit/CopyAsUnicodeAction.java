@@ -28,7 +28,7 @@ public class CopyAsUnicodeAction extends EditorAction {
 
 	
 	public void actionPerformed(ActionEvent e) {
-		editor.copyAsUnicode();		
+		editor.clipboard().copyAsUnicode();		
 	}
 
 }

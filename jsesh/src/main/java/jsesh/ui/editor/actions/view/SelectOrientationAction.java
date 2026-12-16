@@ -36,7 +36,7 @@ package jsesh.ui.editor.actions.view;
 import java.awt.event.ActionEvent;
 
 import jsesh.ui.editor.JMDCEditor;
-import jsesh.ui.editor.actionsUtils.EditorAction;
+import jsesh.ui.editor.actionsUtils.EditingAction;
 import jsesh.model.constants.TextOrientation;
 
 /**
@@ -44,7 +44,7 @@ import jsesh.model.constants.TextOrientation;
  *
  */
 @SuppressWarnings("serial")
-public class SelectOrientationAction extends EditorAction {
+public class SelectOrientationAction extends EditingAction {
 
 	TextOrientation orientation;
 	
@@ -56,12 +56,9 @@ public class SelectOrientationAction extends EditorAction {
 		this.orientation= horizontal;
 	}
 
-	/* (non-Javadoc)
-	 * @see java.awt.event.ActionListener#actionPerformed(java.awt.event.ActionEvent)
-	 */
-	public void actionPerformed(ActionEvent e) {
-		if (editor.isEditable())
-			editor.setTextOrientation(orientation);
+	@Override
+	protected void edit(ActionEvent e) {
+		editor.setTextOrientation(orientation);
 	}
 
 }

@@ -488,6 +488,15 @@ core leaves joined only by `jsesh.mdcreader`.
 | `resources/jsesh/glyphs/resources/basicGardinerCodes.txt` | `resources/jsesh/signcodes/basicGardinerCodes.txt` |
 | — | `jsesh.ui.palette` (new) |
 | `jsesh.parser.MDCParserModelGenerator`, `jsesh.parser.AstModelBuilder` | `jsesh.mdcreader` (new) |
+| most commands of `jsesh.ui.editor.JMDCEditorWorkflow` (2026-12) | `jsesh.ui.editor.workflow` (new): one object per domain, `EditingSession` |
+
+The diagrams draw `jsesh.ui.editor` as one node, sub-packages included.
+Inside it, `jsesh.ui.editor.workflow` (December 2026) imports no `jsesh.ui`
+package at all: it depends only on `document`, `model`, `render`, `io`,
+`parser` and `sharedvocabulary`, so it sits *below* the rest of the editor,
+which reaches it through `JMDCEditorWorkflow`. Keep it that way: a command
+which needs Swing belongs in `JMDCEditor` (or `EditorPopups`), not there.
+The edge counts of the `editor` node were not regenerated.
 
 **Layering violations fixed** (edges that no longer exist)
 

@@ -34,7 +34,7 @@ public class AddToGlossaryAction extends AbstractCoreViewAction {
 				.filter(v -> v.getEditor().hasSelection())
 				.ifPresent(v -> {
 					MdCModelWriter mdCModelWriter = new MdCModelWriter();
-					HieroglyphicText list = v.getEditor().getSelection();
+					HieroglyphicText list = v.getEditor().getWorkflow().getSelectionAsHieroglyphicText();
 					// A glossary entry is a model, not a quotation: it has no sign ids.
 					SignIdManager.strip(list.asList());
 					String mdc = mdCModelWriter.toMdC(list);

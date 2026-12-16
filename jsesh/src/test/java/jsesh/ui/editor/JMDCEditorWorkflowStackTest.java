@@ -29,27 +29,27 @@ class JMDCEditorWorkflowStackTest {
 
     private void text(String mdc) throws MDCSyntaxError {
         workflow.setMDCCode(mdc);
-        workflow.cursorToEndOfLine();
+        workflow.moves().toLineEnd();
     }
 
     @Test
     void stacksTheTwoItemsBeforeTheCursor() throws MDCSyntaxError {
         text("A1-D36-t");
-        assertTrue(workflow.groupAsStack());
+        assertTrue(workflow.groups().groupAsStack());
         assertEquals("A1-%stack(D36,t)", workflow.getMDCCode());
     }
 
     @Test
     void needsTwoItems() throws MDCSyntaxError {
         text("D36");
-        assertFalse(workflow.groupAsStack());
+        assertFalse(workflow.groups().groupAsStack());
         assertEquals("D36", workflow.getMDCCode());
     }
 
     @Test
     void canStackGroups() throws MDCSyntaxError {
         text("D36:n-t*w");
-        assertTrue(workflow.groupAsStack());
+        assertTrue(workflow.groups().groupAsStack());
         assertEquals("%stack(D36:n,t*w)", workflow.getMDCCode());
     }
 }

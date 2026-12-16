@@ -18,7 +18,7 @@ import jsesh.appli.actions.BundleHelper;
 import jsesh.appli.documentview.JSeshView;
 import jsesh.appli.utils.AbstractCoreViewAction;
 import jsesh.ui.editor.JMDCEditorWorkflow;
-import jsesh.ui.editor.JMDCEditorWorkflow.CartoucheFlagState;
+import jsesh.ui.editor.workflow.CartoucheFlagState;
 
 /// Lets the content of the cartouches of the selection (or of the cartouche around
 /// the cursor) slip into their loops, or not: `<-ra->[kern=no]` turns it off.
@@ -46,7 +46,7 @@ public class ToggleCartoucheKernAction extends AbstractCoreViewAction {
     /// cartouches concerned slips into the loops; disabled if there is no cartouche.
     public void refresh() {
         JMDCEditorWorkflow workflow = workflow();
-        CartoucheFlagState state = workflow == null ? CartoucheFlagState.NONE : workflow.getCartoucheKernAtCaret();
+        CartoucheFlagState state = workflow == null ? CartoucheFlagState.NONE : workflow.cartouches().getKernAtCaret();
         setEnabled(state != CartoucheFlagState.NONE);
         putValue(Action.SELECTED_KEY, state == CartoucheFlagState.ON);
     }
@@ -58,8 +58,8 @@ public class ToggleCartoucheKernAction extends AbstractCoreViewAction {
             return;
         }
         // Mixed selections are made to kern.
-        boolean kern = workflow.getCartoucheKernAtCaret() != CartoucheFlagState.ON;
-        workflow.setCartoucheKernAtCaret(kern);
+        boolean kern = workflow.cartouches().getKernAtCaret() != CartoucheFlagState.ON;
+        workflow.cartouches().setKernAtCaret(kern);
         refresh();
     }
 }

@@ -43,7 +43,7 @@ import java.util.TreeMap;
 import javax.swing.Action;
 
 import jsesh.ui.editor.JMDCEditor;
-import jsesh.ui.editor.actionsUtils.EditorAction;
+import jsesh.ui.editor.actionsUtils.EditingAction;
 import jsesh.model.ShadingCode;
 import jsesh.render.draw.MDCIconFactory;
 
@@ -54,7 +54,7 @@ import jsesh.render.draw.MDCIconFactory;
  * 
  */
 @SuppressWarnings("serial")
-public final class EditorSignShadeAction extends EditorAction {
+public final class EditorSignShadeAction extends EditingAction {
 	public static final String ID = "sign.shade_";
 
 	private final int shade;
@@ -81,10 +81,8 @@ public final class EditorSignShadeAction extends EditorAction {
 	}
 
         @Override
-	public void actionPerformed(ActionEvent e) {
-		if (editor.isEditable()) {
-			editor.getWorkflow().doShadeSign(shade);
-		}
+        protected void edit(ActionEvent e) {
+		editor.getWorkflow().signs().shade(shade);
 	}
 	
 	/**

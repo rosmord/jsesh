@@ -32,35 +32,35 @@ class JMDCEditorWorkflowGroupingTest {
 
     private void text(String mdc) throws MDCSyntaxError {
         workflow.setMDCCode(mdc);
-        workflow.cursorToEndOfLine();
+        workflow.moves().toLineEnd();
     }
 
     @Test
     void groupsTheTwoItemsBeforeTheCursorHorizontally() throws MDCSyntaxError {
         text("A1-D36-t");
-        assertTrue(workflow.groupHorizontally());
+        assertTrue(workflow.groups().groupHorizontally());
         assertEquals("A1-D36*t", workflow.getMDCCode());
     }
 
     @Test
     void groupsTheTwoItemsBeforeTheCursorVertically() throws MDCSyntaxError {
         text("A1-n-t");
-        assertTrue(workflow.groupVertically());
+        assertTrue(workflow.groups().groupVertically());
         assertEquals("A1-n:t", workflow.getMDCCode());
     }
 
     @Test
     void groupsExistingGroupsWithoutSelection() throws MDCSyntaxError {
         text("D36:n-t*w");
-        assertTrue(workflow.groupVertically());
+        assertTrue(workflow.groups().groupVertically());
         assertEquals("D36:n:t*w", workflow.getMDCCode());
     }
 
     @Test
     void needsTwoItemsWithoutSelection() throws MDCSyntaxError {
         text("D36");
-        assertFalse(workflow.groupHorizontally());
-        assertFalse(workflow.groupVertically());
+        assertFalse(workflow.groups().groupHorizontally());
+        assertFalse(workflow.groups().groupVertically());
         assertEquals("D36", workflow.getMDCCode());
     }
 
@@ -69,17 +69,17 @@ class JMDCEditorWorkflowGroupingTest {
         workflow.setMDCCode("%zone[layout=free](%zone(A1)-%zone(B1))");
         String before = workflow.getMDCCode();
         MDCPosition end = TextScope.of(0, 0).positionAt(2);
-        workflow.setCursor(end);
-        assertFalse(workflow.groupHorizontally());
-        assertFalse(workflow.groupVertically());
+        workflow.moves().setCursor(end);
+        assertFalse(workflow.groups().groupHorizontally());
+        assertFalse(workflow.groups().groupVertically());
         assertEquals(before, workflow.getMDCCode());
     }
 
     @Test
     void theSelectionWinsOverThePreviousItems() throws MDCSyntaxError {
         text("A1-n-t");
-        workflow.selectAll();
-        assertTrue(workflow.groupVertically());
+        workflow.moves().selectAll();
+        assertTrue(workflow.groups().groupVertically());
         assertEquals("A1:n:t", workflow.getMDCCode());
     }
 }

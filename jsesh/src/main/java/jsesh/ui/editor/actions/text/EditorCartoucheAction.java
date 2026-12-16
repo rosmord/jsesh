@@ -44,7 +44,7 @@ import javax.swing.KeyStroke;
 
 import jsesh.render.draw.MDCIconFactory;
 import jsesh.ui.editor.JMDCEditor;
-import jsesh.ui.editor.actionsUtils.EditorAction;
+import jsesh.ui.editor.actionsUtils.EditingAction;
 import jsesh.utils.swing.KeyUtils;
 
 /**
@@ -53,7 +53,7 @@ import jsesh.utils.swing.KeyUtils;
  * @author Serge Rosmorduc (serge.rosmorduc@qenherkhopeshef.org)
  */
 @SuppressWarnings("serial")
-public class EditorCartoucheAction extends EditorAction {
+public class EditorCartoucheAction extends EditingAction {
 
 	public static final String ID = "text.addCartouche_";
 	private int end;
@@ -79,9 +79,9 @@ public class EditorCartoucheAction extends EditorAction {
 	/**
 	 * {@inheritDoc}
 	 */
-	public void actionPerformed(ActionEvent e) {
-		if (editor.isEditable())
-			editor.getWorkflow().addCartouche(type, start, end);
+	@Override
+	protected void edit(ActionEvent e) {
+		editor.getWorkflow().cartouches().add(type, start, end);
 	}
 
 	/**

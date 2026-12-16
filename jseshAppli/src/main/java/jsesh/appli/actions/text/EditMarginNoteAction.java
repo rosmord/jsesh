@@ -40,7 +40,7 @@ public class EditMarginNoteAction extends AbstractCoreViewAction {
             return;
         }
         JMDCEditor editor = view.getEditor();
-        Optional<MarginNoteParameters> current = editor.getWorkflow().getMarginNoteParametersAtCaret();
+        Optional<MarginNoteParameters> current = editor.getWorkflow().zones().getMarginNoteParametersAtCaret();
         if (current.isEmpty()) {
             return;
         }
@@ -50,7 +50,7 @@ public class EditMarginNoteAction extends AbstractCoreViewAction {
         int choice = dialog.show();
         dialog.dispose();
         if (choice == JOptionPane.OK_OPTION) {
-            editor.getWorkflow().setMarginNoteParametersAtCaret(panel.getParameters());
+            editor.getWorkflow().zones().setMarginNoteParametersAtCaret(panel.getParameters());
         }
     }
 }

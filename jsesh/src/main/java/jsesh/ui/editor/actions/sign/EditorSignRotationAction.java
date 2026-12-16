@@ -45,7 +45,7 @@ import javax.swing.ImageIcon;
 
 import jsesh.render.draw.MDCIconFactory;
 import jsesh.ui.editor.JMDCEditor;
-import jsesh.ui.editor.actionsUtils.EditorAction;
+import jsesh.ui.editor.actionsUtils.EditingAction;
 
 /**
  * Action for rotating a sign.
@@ -53,7 +53,7 @@ import jsesh.ui.editor.actionsUtils.EditorAction;
  * @author Serge Rosmorduc (serge.rosmorduc@qenherkhopeshef.org)
  */
 @SuppressWarnings("serial")
-public class EditorSignRotationAction extends EditorAction {
+public class EditorSignRotationAction extends EditingAction {
 
 	public static final String ID = "sign.signRotate_";
 
@@ -68,9 +68,9 @@ public class EditorSignRotationAction extends EditorAction {
 	}
 
 	
-	public void actionPerformed(ActionEvent e) {
-		if (editor.isEditable())
-			editor.getWorkflow().setAngle(angle);
+	@Override
+	protected void edit(ActionEvent e) {
+		editor.getWorkflow().signs().setAngle(angle);
 	}
 
 	

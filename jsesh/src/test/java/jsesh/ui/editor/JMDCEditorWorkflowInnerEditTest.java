@@ -16,7 +16,7 @@ class JMDCEditorWorkflowInnerEditTest {
         HieroglyphicTextModel model = new HieroglyphicTextModel();
         model.setMDCCode(mdc);
         JMDCEditorWorkflow w = new JMDCEditorWorkflow(model, code -> null);
-        w.setCaretGranularity(CaretGranularity.INNER);
+        w.moves().setGranularity(CaretGranularity.INNER);
         return w;
     }
 
@@ -33,7 +33,7 @@ class JMDCEditorWorkflowInnerEditTest {
     @Test
     void typingInsertsInsideTheRow() throws Exception {
         JMDCEditorWorkflow w = workflow("A1*B1*D1");
-        w.setCursor(p(0, 0, 1));
+        w.moves().setCursor(p(0, 0, 1));
         type(w, "C1 ");
         assertEquals("A1*C1*B1*D1", w.getMDCCode());
         assertEquals(p(0, 0, 2), w.getCaret().getInsertExactPosition());
@@ -42,7 +42,7 @@ class JMDCEditorWorkflowInnerEditTest {
     @Test
     void successiveInsertionsStayInsideTheQuadrat() throws Exception {
         JMDCEditorWorkflow w = workflow("A1*B1*D1");
-        w.setCursor(p(0, 0, 1));
+        w.moves().setCursor(p(0, 0, 1));
         type(w, "C1 E1 ");
         assertEquals("A1*C1*E1*B1*D1", w.getMDCCode());
         assertEquals(p(0, 0, 3), w.getCaret().getInsertExactPosition());
@@ -51,10 +51,10 @@ class JMDCEditorWorkflowInnerEditTest {
     @Test
     void typingBetweenRowsAndInALigature() throws Exception {
         JMDCEditorWorkflow w = workflow("A1:B1-C1&D1");
-        w.setCursor(p(0, 1));
+        w.moves().setCursor(p(0, 1));
         type(w, "E1 ");
         assertEquals("A1:E1:B1-C1&D1", w.getMDCCode());
-        w.setCursor(p(1, 0, 0, 1));
+        w.moves().setCursor(p(1, 0, 0, 1));
         type(w, "F1 ");
         assertEquals("A1:E1:B1-C1&F1&D1", w.getMDCCode());
     }
@@ -62,7 +62,7 @@ class JMDCEditorWorkflowInnerEditTest {
     @Test
     void separatorsAreNotNeededAtAnInnerPosition() throws Exception {
         JMDCEditorWorkflow w = workflow("A1*B1");
-        w.setCursor(p(0, 0, 1));
+        w.moves().setCursor(p(0, 0, 1));
         type(w, "C1:");
         assertEquals("A1*C1*B1", w.getMDCCode());
     }
@@ -70,7 +70,7 @@ class JMDCEditorWorkflowInnerEditTest {
     @Test
     void undoRestoresTheText() throws Exception {
         JMDCEditorWorkflow w = workflow("A1*B1*D1");
-        w.setCursor(p(0, 0, 1));
+        w.moves().setCursor(p(0, 0, 1));
         type(w, "C1 ");
         w.undo();
         assertEquals("A1*B1*D1", w.getMDCCode());
@@ -81,7 +81,7 @@ class JMDCEditorWorkflowInnerEditTest {
     @Test
     void backspaceRemovesTheElementBeforeTheCursor() throws Exception {
         JMDCEditorWorkflow w = workflow("X1-A1*B1*C1-Y1");
-        w.setCursor(p(1, 0, 2));
+        w.moves().setCursor(p(1, 0, 2));
         type(w, "\b");
         assertEquals("X1-A1*C1-Y1", w.getMDCCode());
         assertEquals(p(1, 0, 1), w.getCaret().getInsertExactPosition());
@@ -90,7 +90,7 @@ class JMDCEditorWorkflowInnerEditTest {
     @Test
     void backspaceKeepsTheCursorInTheRowWhenOneSignIsLeft() throws Exception {
         JMDCEditorWorkflow w = workflow("X1-A1*B1-Y1");
-        w.setCursor(p(1, 0, 1));
+        w.moves().setCursor(p(1, 0, 1));
         type(w, "\b");
         assertEquals("X1-B1-Y1", w.getMDCCode());
         // The start of the row is a position of its own, distinct from the gap before the quadrat.
@@ -101,7 +101,7 @@ class JMDCEditorWorkflowInnerEditTest {
     @Test
     void typingAtTheEndOfARowAddsToTheRow() throws Exception {
         JMDCEditorWorkflow w = workflow("X1-A1*B1-Y1");
-        w.setCursor(p(1, 0, 2));
+        w.moves().setCursor(p(1, 0, 2));
         type(w, "C1 ");
         assertEquals("X1-A1*B1*C1-Y1", w.getMDCCode());
         assertEquals(p(1, 0, 3), w.getCaret().getInsertExactPosition());
@@ -112,7 +112,7 @@ class JMDCEditorWorkflowInnerEditTest {
     @Test
     void typingAtTheStartOfARowAddsToTheRow() throws Exception {
         JMDCEditorWorkflow w = workflow("X1-A1*B1-Y1");
-        w.setCursor(p(1, 0, 0));
+        w.moves().setCursor(p(1, 0, 0));
         type(w, "C1 ");
         assertEquals("X1-C1*A1*B1-Y1", w.getMDCCode());
         assertEquals(p(1, 0, 1), w.getCaret().getInsertExactPosition());
@@ -121,7 +121,7 @@ class JMDCEditorWorkflowInnerEditTest {
     @Test
     void typingAtTheBottomOfAQuadratAddsARow() throws Exception {
         JMDCEditorWorkflow w = workflow("X1-A1*B1-Y1");
-        w.setCursor(p(1, 1));
+        w.moves().setCursor(p(1, 1));
         type(w, "C1 ");
         assertEquals("X1-A1*B1:C1-Y1", w.getMDCCode());
         assertEquals(p(1, 2), w.getCaret().getInsertExactPosition());
@@ -130,7 +130,7 @@ class JMDCEditorWorkflowInnerEditTest {
     @Test
     void typingOutsideTheQuadratAddsAQuadrat() throws Exception {
         JMDCEditorWorkflow w = workflow("X1-A1*B1-Y1");
-        w.setCursor(p(2));
+        w.moves().setCursor(p(2));
         type(w, "C1 ");
         assertEquals("X1-A1*B1-C1-Y1", w.getMDCCode());
     }
@@ -138,11 +138,11 @@ class JMDCEditorWorkflowInnerEditTest {
     @Test
     void backspaceAndDeleteDoNothingBeyondTheEdges() throws Exception {
         JMDCEditorWorkflow w = workflow("X1-A1*B1-Y1");
-        w.setCursor(p(1, 0, 0));
+        w.moves().setCursor(p(1, 0, 0));
         type(w, "\b");
         assertEquals("X1-A1*B1-Y1", w.getMDCCode());
         assertEquals(p(1, 0, 0), w.getCaret().getInsertExactPosition());
-        w.setCursor(p(1, 0, 2));
+        w.moves().setCursor(p(1, 0, 2));
         w.doDelete();
         assertEquals("X1-A1*B1-Y1", w.getMDCCode());
         assertEquals(p(1, 0, 2), w.getCaret().getInsertExactPosition());
@@ -151,7 +151,7 @@ class JMDCEditorWorkflowInnerEditTest {
     @Test
     void backspaceKeepsTheCursorInsideWhenPossible() throws Exception {
         JMDCEditorWorkflow w = workflow("A1*B1*C1*D1");
-        w.setCursor(p(0, 0, 2));
+        w.moves().setCursor(p(0, 0, 2));
         type(w, "\b");
         assertEquals("A1*C1*D1", w.getMDCCode());
         assertEquals(p(0, 0, 1), w.getCaret().getInsertExactPosition());
@@ -160,7 +160,7 @@ class JMDCEditorWorkflowInnerEditTest {
     @Test
     void deleteRemovesTheElementAfterTheCursor() throws Exception {
         JMDCEditorWorkflow w = workflow("A1*B1*C1*D1");
-        w.setCursor(p(0, 0, 2));
+        w.moves().setCursor(p(0, 0, 2));
         w.doDelete();
         assertEquals("A1*B1*D1", w.getMDCCode());
         assertEquals(p(0, 0, 2), w.getCaret().getInsertExactPosition());
@@ -171,7 +171,7 @@ class JMDCEditorWorkflowInnerEditTest {
     @Test
     void deleteDoesNothingAtTopLevel() throws Exception {
         JMDCEditorWorkflow w = workflow("A1-B1");
-        w.setCursor(p(1));
+        w.moves().setCursor(p(1));
         w.doDelete();
         assertEquals("A1-B1", w.getMDCCode());
     }
@@ -179,7 +179,7 @@ class JMDCEditorWorkflowInnerEditTest {
     @Test
     void editingInACartouche() throws Exception {
         JMDCEditorWorkflow w = workflow("<-A1-B1->");
-        w.setCursor(p(0, 0, 0, 0, 1));
+        w.moves().setCursor(p(0, 0, 0, 0, 1));
         type(w, "C1 ");
         assertEquals("<-A1-C1-B1->", w.getMDCCode());
         type(w, "\b");

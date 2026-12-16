@@ -40,6 +40,7 @@ import java.awt.datatransfer.DataFlavor;
 import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
 import java.util.Map.Entry;
+import java.util.function.Consumer;
 
 import javax.swing.Action;
 import javax.swing.ActionMap;
@@ -81,7 +82,7 @@ import jsesh.ui.editor.actions.text.InsertElementIconAction;
 import jsesh.ui.editor.actions.view.SelectOrientationAction;
 import jsesh.ui.editor.actions.view.SelectTextDirectionAction;
 import jsesh.ui.editor.actionsUtils.DelegatingAction;
-import jsesh.ui.editor.actionsUtils.Enabler;
+import jsesh.ui.editor.actionsUtils.EditingAction;
 import jsesh.model.constants.SymbolCodes;
 import jsesh.model.constants.TextDirection;
 import jsesh.model.constants.TextOrientation;
@@ -142,14 +143,14 @@ class MDCEditorKeyManager {
                     return;
                 }
                 if (editor.getWorkflow().getMode() == InputMode.HIEROGLYPHS && e.getKeyChar() == '#') {
-                    editor.showShadingPopup();
+                    editor.popups().showShading();
                     return;
                 }
                 // Shift+Space: choose among the possible signs, instead of
                 // cycling through them with the plain space key.
                 if (editor.getWorkflow().getMode() == InputMode.HIEROGLYPHS && e.getKeyChar() == ' '
                         && e.isShiftDown()) {
-                    editor.showPossibilitiesPopup();
+                    editor.popups().showPossibilities();
                     return;
                 }
                 editor.getWorkflow().keyTyped(e.getKeyChar());
@@ -191,7 +192,6 @@ class MDCEditorKeyManager {
 
         private void addActions() {
             // For actions which modify their edited object...
-            Enabler editorEnabler = editor::isEditable;
 
             // MOVE
             addAction(ActionsID.GO_RIGHT, new GoRightAction(editor));
@@ -199,7 +199,7 @@ class MDCEditorKeyManager {
             addAction(ActionsID.GO_DOWN, new GoDownAction(editor));
             addAction(ActionsID.GO_UP, new GoUpAction(editor));
             addAction(ActionsID.TOGGLE_INNER_CURSOR, new ToggleInnerCursorAction(editor));
-            addDelegateAction(ActionsID.DELETE_FORWARD, editor, "doDelete", editorEnabler);
+            addEditingAction(ActionsID.DELETE_FORWARD, JMDCEditorWorkflow::doDelete);
             addAction(ActionsID.GO_WORD_LEFT, new MoveByWordAction(editor, true, false));
             addAction(ActionsID.GO_WORD_RIGHT, new MoveByWordAction(editor, false, false));
             addAction(ActionsID.EXPAND_SELECTION_WORD_LEFT, new MoveByWordAction(editor, true, true));
@@ -224,68 +224,57 @@ class MDCEditorKeyManager {
                     new CopyAsUnicodeWithFormatControls(editor));
 
             // DELEGATE ACTIONS...
-            addDelegateAction(ActionsID.BEGINNING_OF_LINE, editor,
-                    "cursorToBeginningOfLine", null);
-            addDelegateAction(ActionsID.END_OF_LINE, editor,
-                    "cursorToEndOfLine", null);
+            addDelegateAction(ActionsID.BEGINNING_OF_LINE, w -> w.moves().toLineStart());
+            addDelegateAction(ActionsID.END_OF_LINE, w -> w.moves().toLineEnd());
 
             // actions which modify the text content need to work on editable
             // objects.
-            addDelegateAction(ActionsID.NEW_LINE, editor, "insertNewLine",
-                    editorEnabler);
+            addEditingAction(ActionsID.NEW_LINE, w -> w.lines().insertLineBreak());
 
-            addDelegateAction(ActionsID.NEW_PAGE, editor, "insertPageBreak",
-                    editorEnabler);
+            addEditingAction(ActionsID.NEW_PAGE, w -> w.lines().insertPageBreak());
 
-            addDelegateAction(ActionsID.SELECT_ALL, editor, "selectAll", null);
+            addDelegateAction(ActionsID.SELECT_ALL, w -> w.moves().selectAll());
 
-            addDelegateAction(ActionsID.CLEAR_SELECTION, editor,
-                    "clearSelection", null);
+            addDelegateAction(ActionsID.CLEAR_SELECTION, w -> w.moves().clearSelection());
 
-            addDelegateAction(ActionsID.GROUP_HORIZONTAL, editor,
-                    "groupHorizontally", editorEnabler);
+            addEditingAction(ActionsID.GROUP_HORIZONTAL, w -> w.groups().groupHorizontally());
 
-            addDelegateAction(ActionsID.GROUP_VERTICAL, editor,
-                    "groupVertically", editorEnabler);
+            addEditingAction(ActionsID.GROUP_VERTICAL, w -> w.groups().groupVertically());
 
-            addDelegateAction(ActionsID.LIGATURE_ELEMENTS, editor,
-                    "ligatureElements", editorEnabler);
+            addEditingAction(ActionsID.LIGATURE_ELEMENTS, w -> w.groups().ligature());
 
-            addDelegateAction(ActionsID.LIGATURE_GLYPH_WITH_GROUP, editor,
-                    "ligatureHieroglyphWithGroup", editorEnabler);
+            addEditingAction(ActionsID.LIGATURE_GLYPH_WITH_GROUP, w -> w.groups().ligatureHieroglyphWithGroup());
 
-            addDelegateAction(ActionsID.LIGATURE_GROUP_WITH_GLYPH, editor,
-                    "ligatureGroupWithHieroglyph", editorEnabler);
+            addEditingAction(ActionsID.LIGATURE_GROUP_WITH_GLYPH, w -> w.groups().ligatureGroupWithHieroglyph());
 
-            addDelegateAction(ActionsID.EXPLODE_GROUP, editor,
-                    "explodeGroup", editorEnabler);
+            addEditingAction(ActionsID.EXPLODE_GROUP, w -> w.groups().explode());
 
             addAction(CenterGroupAction.ID, new CenterGroupAction(editor));
 
             addAction(ActionsID.CHOOSE_POSSIBILITY, new ChoosePossibilityAction(editor));
             addAction(ActionsID.GROUP_AS_INSERTION, new GroupAsInsertionAction(editor));
-            addDelegateAction(ActionsID.GROUP_AS_STACK, editor, "groupAsStack", editorEnabler);
-            addDelegateAction(ActionsID.INSERT_ZONE, editor, "addZone", editorEnabler);
-            addDelegateAction(ActionsID.UNWRAP_ZONE, editor, "unwrapZone", editorEnabler);
-            addDelegateAction(ActionsID.SELECT_CURRENT_ZONE, editor, "selectCurrentZone", editorEnabler);
-            addDelegateAction(ActionsID.MOVE_TO_PARENT_ZONE, editor, "moveToParentZone", editorEnabler);
-            addDelegateAction(ActionsID.INSERT_TAB, editor, "insertTab", editorEnabler);
-            addDelegateAction(ActionsID.TAB_TO_NEXT_STOP, editor, "moveTabToNextStop", editorEnabler);
-            addDelegateAction(ActionsID.TAB_TO_PREVIOUS_STOP, editor, "moveTabToPreviousStop", editorEnabler);
+            addEditingAction(ActionsID.GROUP_AS_STACK, w -> w.groups().groupAsStack());
+            addEditingAction(ActionsID.INSERT_ZONE, w -> w.zones().add());
+            addEditingAction(ActionsID.UNWRAP_ZONE, w -> w.zones().unwrap());
+            addEditingAction(ActionsID.SELECT_CURRENT_ZONE, w -> w.zones().selectCurrent());
+            addEditingAction(ActionsID.MOVE_TO_PARENT_ZONE, w -> w.zones().moveToParent());
+            addEditingAction(ActionsID.INSERT_TAB, w -> w.lines().insertTab());
+            addEditingAction(ActionsID.TAB_TO_NEXT_STOP, w -> w.lines().moveTabToNextStop());
+            addEditingAction(ActionsID.TAB_TO_PREVIOUS_STOP, w -> w.lines().moveTabToPreviousStop());
             addAction(ActionsID.TAB_ALIGN_START, new SetTabAlignmentAction(editor, LineAlignment.START));
             addAction(ActionsID.TAB_ALIGN_CENTER, new SetTabAlignmentAction(editor, LineAlignment.CENTER));
             addAction(ActionsID.TAB_ALIGN_END, new SetTabAlignmentAction(editor, LineAlignment.END));
             addAction(ActionsID.TAB_ALIGN_JUSTIFY, new SetTabAlignmentAction(editor, LineAlignment.JUSTIFY));
-            addDelegateAction(ActionsID.INSERT_SPACE, editor, "insertSpace", editorEnabler);
-            addDelegateAction(ActionsID.INSERT_HALF_SPACE, editor, "insertHalfSpace", editorEnabler);
+            addEditingAction(ActionsID.INSERT_SPACE, JMDCEditorWorkflow::insertSpace);
+            addEditingAction(ActionsID.INSERT_HALF_SPACE, JMDCEditorWorkflow::insertHalfSpace);
 
-            addInsertAction(ActionsID.INSERT_BLACK_POINT, editor, SymbolCodes.BLACKPOINT, editorEnabler);
-            addInsertAction(ActionsID.INSERT_RED_POINT, editor, SymbolCodes.REDPOINT, editorEnabler);
+            addInsertAction(ActionsID.INSERT_BLACK_POINT, SymbolCodes.BLACKPOINT);
+            addInsertAction(ActionsID.INSERT_RED_POINT, SymbolCodes.REDPOINT);
 
-            addDelegateAction(ActionsID.SHADE_ZONE, editor, "shadeZone", editorEnabler);
-            addDelegateAction(ActionsID.UNSHADE_ZONE, editor, "unshadeZone", editorEnabler);
-            addDelegateAction(ActionsID.RED_ZONE, editor, "paintZoneInRed", editorEnabler);
-            addDelegateAction(ActionsID.BLACK_ZONE, editor, "paintZoneInBlack", editorEnabler);
+            addEditingAction(ActionsID.SHADE_ZONE, w -> w.groups().setShaded(true));
+            addEditingAction(ActionsID.UNSHADE_ZONE, w -> w.groups().setShaded(false));
+            addEditingAction(ActionsID.RED_ZONE, w -> w.groups().setRed(true));
+            addEditingAction(ActionsID.BLACK_ZONE, w -> w.groups().setRed(false));
 
             addAction(ActionsID.EXPAND_SELECTION_LEFT,
                     new ExpandSelectionAction(editor, -1));
@@ -333,16 +322,16 @@ class MDCEditorKeyManager {
             }
 
             // Sign-oriented actions
-            addDelegateAction(ActionsID.REVERSE_SIGN, editor, "reverseSign", editorEnabler);
-            addDelegateAction(ActionsID.TOGGLE_SIGN_IS_RED, editor, "toggleRedSign", editorEnabler);
-            addDelegateAction(ActionsID.TOGGLE_SIGN_IS_WIDE, editor, "toggleWideSign", editorEnabler);
-            addDelegateAction(ActionsID.TOGGLE_DETERMINATIVE_SIGN, editor, "toggleDeterminativeSign", editorEnabler);
-            addDelegateAction(ActionsID.TOGGLE_IGNORED_SIGN, editor, "toggleIgnoredSign", editorEnabler);
-            addDelegateAction(ActionsID.TOGGLE_GRAMMAR, editor, "toggleGrammar", editorEnabler);
+            addEditingAction(ActionsID.REVERSE_SIGN, w -> w.signs().reverse());
+            addEditingAction(ActionsID.TOGGLE_SIGN_IS_RED, w -> w.signs().toggleRed());
+            addEditingAction(ActionsID.TOGGLE_SIGN_IS_WIDE, w -> w.signs().toggleWide());
+            addEditingAction(ActionsID.TOGGLE_DETERMINATIVE_SIGN, w -> w.signs().toggleDeterminative());
+            addEditingAction(ActionsID.TOGGLE_IGNORED_SIGN, w -> w.signs().toggleIgnored());
+            addEditingAction(ActionsID.TOGGLE_GRAMMAR, w -> w.signs().toggleGrammar());
 
-            addDelegateAction(ActionsID.SIGN_IS_SENTENCE_END, editor, "setSignIsAtSentenceEnd", editorEnabler);
-            addDelegateAction(ActionsID.SIGN_IS_WORD_END, editor, "setSignIsAtWordEnd", editorEnabler);
-            addDelegateAction(ActionsID.SIGN_IS_INSIDE_WORD, editor, "setSignIsInsideWord", editorEnabler);
+            addEditingAction(ActionsID.SIGN_IS_SENTENCE_END, w -> w.signs().setSentenceEnd());
+            addEditingAction(ActionsID.SIGN_IS_WORD_END, w -> w.signs().setWordEnd());
+            addEditingAction(ActionsID.SIGN_IS_INSIDE_WORD, w -> w.signs().setInsideWord());
 
             for (Entry<String, Action> e : EditorSignSizeAction.generateActionMap(editor).entrySet()) {
                 actionMap.put(e.getKey(), e.getValue());
@@ -383,29 +372,29 @@ class MDCEditorKeyManager {
          *                    property
          *                    files.
          * @param editor      the editor which will receive the action.
-         * @param methodName  the method of the action (called on the editor's
-         *                    workflow).
+         * @param command     what the action does with the editor's workflow.
          * @param appDefaults the application default for action properties
          *                    (shortcut, names, icons...)
          * @param enabler     an optional enabler (may be null).
          */
-        private void addDelegateAction(String ID, JMDCEditor editor,
-                String methodName, Enabler enabler) {
-            addAction(ID,
-                    new DelegatingAction(editor.getWorkflow(), methodName));
+        /// Adds an action which runs a command of the workflow, without
+        /// modifying the text (moves, selection...).
+        private void addDelegateAction(String ID, Consumer<JMDCEditorWorkflow> command) {
+            JMDCEditorWorkflow workflow = editor.getWorkflow();
+            addAction(ID, new DelegatingAction(() -> command.accept(workflow)));
         }
 
-        /**
-         * Add a action for inserting a given element.
-         *
-         * @param id
-         * @param editor
-         * @param symbolCode    see {@link SymbolCodes}
-         * @param editorEnabler
-         */
-        private void addInsertAction(String id,
-                JMDCEditor editor, int symbolCode,
-                Enabler editorEnabler) {
+        /// Adds an action which runs a command of the workflow which modifies
+        /// the text. It does nothing if the editor is not editable.
+        private void addEditingAction(String ID, Consumer<JMDCEditorWorkflow> command) {
+            addAction(ID, EditingAction.of(editor, command));
+        }
+
+        /// Adds an action which inserts a sign; it does nothing if the editor
+        /// is not editable.
+        ///
+        /// @param symbolCode see [SymbolCodes]
+        private void addInsertAction(String id, int symbolCode) {
             Action action = new InsertElementIconAction(editor, symbolCode);
             addAction(id, action);
         }

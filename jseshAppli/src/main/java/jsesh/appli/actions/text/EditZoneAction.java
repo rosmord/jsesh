@@ -40,18 +40,18 @@ public class EditZoneAction extends AbstractCoreViewAction {
             return;
         }
         JMDCEditor editor = view.getEditor();
-        Optional<ZoneParameters> current = editor.getWorkflow().getZoneParametersAtCaret();
+        Optional<ZoneParameters> current = editor.getWorkflow().zones().getParametersAtCaret();
         if (current.isEmpty()) {
             return;
         }
         ZoneParametersPanel panel = new ZoneParametersPanel(current.get(),
-                editor.getWorkflow().isZoneAtCaretInFreeZone());
+                editor.getWorkflow().zones().isCurrentZoneInFreeZone());
         JSimpleDialog dialog = new JSimpleDialog(editor, panel,
                 BundleHelper.getInstance().getLabel("zone.dialog.editTitle"));
         int choice = dialog.show();
         dialog.dispose();
         if (choice == JOptionPane.OK_OPTION) {
-            editor.getWorkflow().setZoneParametersAtCaret(panel.getParameters());
+            editor.getWorkflow().zones().setParametersAtCaret(panel.getParameters());
         }
     }
 }

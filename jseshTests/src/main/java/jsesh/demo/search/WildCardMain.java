@@ -88,7 +88,7 @@ public class WildCardMain {
         public void nextSearch() {
             if (answers != null && ! answers.isEmpty()) {
                 MDCPosition pos = answers.get(0);
-                editor.getWorkflow().setCursor(pos);
+                editor.getWorkflow().moves().setCursor(pos);
                 answers = answers.subList(1, answers.size());
             }
         }

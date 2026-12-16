@@ -83,7 +83,7 @@ class JMDCEditorWorkflowPossibilitiesTest {
     void selectionIsIgnoredOnceTheCursorHasMoved() {
         type("m ");
         workflow.prepareChoiceOfPossibility();
-        workflow.cursorPrevious();
+        workflow.moves().previous();
         workflow.selectPossibility(2);
         assertEquals("G17", workflow.getMDCCode());
     }

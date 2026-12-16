@@ -40,7 +40,7 @@ import java.util.TreeMap;
 import javax.swing.Action;
 
 import jsesh.ui.editor.JMDCEditor;
-import jsesh.ui.editor.actionsUtils.EditorAction;
+import jsesh.ui.editor.actionsUtils.EditingAction;
 
 /**
  * Action changing a sign size.
@@ -48,7 +48,7 @@ import jsesh.ui.editor.actionsUtils.EditorAction;
  * @author Serge Rosmorduc (serge.rosmorduc@qenherkhopeshef.org)
  */
 @SuppressWarnings("serial")
-public class EditorSignSizeAction extends EditorAction {
+public class EditorSignSizeAction extends EditingAction {
 
 	public static final String ID = "sign.signSize_";
 
@@ -61,9 +61,9 @@ public class EditorSignSizeAction extends EditorAction {
 	}
 
 	
-	public void actionPerformed(ActionEvent e) {
-		if (editor.isEditable())
-			editor.getWorkflow().resizeSign(percentage);
+	@Override
+	protected void edit(ActionEvent e) {
+		editor.getWorkflow().signs().resize(percentage);
 	}
 
 	

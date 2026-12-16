@@ -53,11 +53,11 @@ class JMDCEditorZoneTest {
         HieroglyphicText text = workflow(mdc).getHieroglyphicTextModel().getHieroglyphicText();
         for (int i = 0; i <= text.getNumberOfChildren(); i++) {
             JMDCEditorWorkflow w = workflow(mdc);
-            w.setCursor(pos(i));
-            w.cursorDown();
+            w.moves().setCursor(pos(i));
+            w.moves().down();
             assertEquals(text.getDownPosition(pos(i)), w.getCaret().getInsertPosition(), "down from " + i);
-            w.setCursor(pos(i));
-            w.cursorUp();
+            w.moves().setCursor(pos(i));
+            w.moves().up();
             assertEquals(text.getUpPosition(pos(i)), w.getCaret().getInsertPosition(), "up from " + i);
         }
     }
@@ -66,12 +66,12 @@ class JMDCEditorZoneTest {
     @Test
     void upAndDownFollowTheLinesOfAZone() throws Exception {
         JMDCEditorWorkflow w = workflow("A1-%zone(B1!B2!B3)-A2!C1");
-        w.setCursor(pos(1, 0, 3));
-        w.cursorDown();
+        w.moves().setCursor(pos(1, 0, 3));
+        w.moves().down();
         assertEquals(pos(1, 0, 4), w.getCaret().getInsertExactPosition());
-        w.cursorUp();
+        w.moves().up();
         assertEquals(pos(1, 0, 2), w.getCaret().getInsertExactPosition());
-        w.cursorUp();
+        w.moves().up();
         assertEquals(pos(1, 0, 0), w.getCaret().getInsertExactPosition());
     }
 
@@ -79,12 +79,12 @@ class JMDCEditorZoneTest {
     void upAndDownLeaveAZoneAtItsFirstAndLastLines() throws Exception {
         JMDCEditorWorkflow w = workflow("A1-%zone(B1!B2)-A2!C1");
         // Last line of the zone: down goes to the next line of the text.
-        w.setCursor(pos(1, 0, 3));
-        w.cursorDown();
+        w.moves().setCursor(pos(1, 0, 3));
+        w.moves().down();
         assertEquals(pos(4), w.getCaret().getInsertExactPosition());
         // First line of the zone, on the first line of the text.
-        w.setCursor(pos(1, 0, 1));
-        w.cursorUp();
+        w.moves().setCursor(pos(1, 0, 1));
+        w.moves().up();
         assertEquals(pos(0), w.getCaret().getInsertExactPosition());
     }
 
@@ -94,17 +94,17 @@ class JMDCEditorZoneTest {
         TextOrientation h = TextOrientation.HORIZONTAL;
         TextDirection lr = TextDirection.LEFT_TO_RIGHT;
         // Outside any zone: the fallbacks.
-        w.setCursor(pos(1));
-        assertEquals(h, w.getTextOrientationAtCaret(h));
-        assertEquals(lr, w.getTextDirectionAtCaret(lr));
+        w.moves().setCursor(pos(1));
+        assertEquals(h, w.zones().getTextOrientationAtCaret(h));
+        assertEquals(lr, w.zones().getTextDirectionAtCaret(lr));
         // In the column zone.
-        w.setCursor(pos(1, 0, 1));
-        assertEquals(TextOrientation.VERTICAL, w.getTextOrientationAtCaret(h));
-        assertEquals(lr, w.getTextDirectionAtCaret(lr));
+        w.moves().setCursor(pos(1, 0, 1));
+        assertEquals(TextOrientation.VERTICAL, w.zones().getTextOrientationAtCaret(h));
+        assertEquals(lr, w.zones().getTextDirectionAtCaret(lr));
         // In the nested zone: direction set there, orientation inherited from the outer zone.
-        w.setCursor(pos(1, 0, 1, 0, 1));
-        assertEquals(TextOrientation.VERTICAL, w.getTextOrientationAtCaret(h));
-        assertEquals(TextDirection.RIGHT_TO_LEFT, w.getTextDirectionAtCaret(lr));
+        w.moves().setCursor(pos(1, 0, 1, 0, 1));
+        assertEquals(TextOrientation.VERTICAL, w.zones().getTextOrientationAtCaret(h));
+        assertEquals(TextDirection.RIGHT_TO_LEFT, w.zones().getTextDirectionAtCaret(lr));
     }
 
     /// Arrows are logical: forward/backward in the text order, whatever the
@@ -113,35 +113,35 @@ class JMDCEditorZoneTest {
     @Test
     void forwardAndBackwardIgnoreTheDirectionOfZones() throws Exception {
         JMDCEditorWorkflow w = workflow("A1-%zone[dir=rl](B1-B2)-A2");
-        w.setCursor(pos(1));
-        w.cursorNext();
+        w.moves().setCursor(pos(1));
+        w.moves().next();
         assertEquals(pos(1, 0, 0), w.getCaret().getInsertExactPosition());
-        w.cursorNext();
+        w.moves().next();
         assertEquals(pos(1, 0, 1), w.getCaret().getInsertExactPosition());
-        w.cursorNext();
-        w.cursorNext();
+        w.moves().next();
+        w.moves().next();
         assertEquals(pos(2), w.getCaret().getInsertExactPosition());
-        w.cursorPrevious();
+        w.moves().previous();
         assertEquals(pos(1, 0, 2), w.getCaret().getInsertExactPosition());
     }
 
     @Test
     void forwardAndBackwardInAZoneWithTheSameDirection() throws Exception {
         JMDCEditorWorkflow w = workflow("A1-%zone(B1-B2)-A2");
-        w.setCursor(pos(1));
-        w.cursorNext();
+        w.moves().setCursor(pos(1));
+        w.moves().next();
         assertEquals(pos(1, 0, 0), w.getCaret().getInsertExactPosition());
-        w.setCursor(pos(1, 0, 2));
-        w.cursorNext();
+        w.moves().setCursor(pos(1, 0, 2));
+        w.moves().next();
         assertEquals(pos(2), w.getCaret().getInsertExactPosition());
     }
 
     @Test
     void theSelectionIsPutInAZone() throws Exception {
         JMDCEditorWorkflow w = workflow("A1-A2-A3");
-        w.setCursor(pos(1));
-        w.setMark(pos(3));
-        assertTrue(w.addZone());
+        w.moves().setCursor(pos(1));
+        w.moves().setMark(pos(3));
+        assertTrue(w.zones().add());
         assertEquals("A1-%zone(A2-A3)", code(w));
         assertEquals(pos(1, 0, 2), w.getCaret().getInsertExactPosition());
         w.undo();
@@ -151,8 +151,8 @@ class JMDCEditorZoneTest {
     @Test
     void anEmptyZoneIsInsertedWithoutSelection() throws Exception {
         JMDCEditorWorkflow w = workflow("A1-A2");
-        w.setCursor(pos(1));
-        assertTrue(w.addZone());
+        w.moves().setCursor(pos(1));
+        assertTrue(w.zones().add());
         assertEquals("A1-%zone()-A2", code(w));
         assertEquals(pos(1, 0, 0), w.getCaret().getInsertExactPosition());
     }
@@ -160,38 +160,38 @@ class JMDCEditorZoneTest {
     @Test
     void aZoneCanBeInsertedWithParameters() throws Exception {
         JMDCEditorWorkflow w = workflow("A1-A2");
-        w.setCursor(pos(1));
+        w.moves().setCursor(pos(1));
         ZoneParameters p = ZoneParameters.DEFAULT.withFrame(true).withWidth(1200);
-        assertTrue(w.addZone(p));
-        assertEquals(Optional.of(p), w.getZoneParametersAtCaret());
+        assertTrue(w.zones().add(p));
+        assertEquals(Optional.of(p), w.zones().getParametersAtCaret());
         assertEquals(pos(1, 0, 0), w.getCaret().getInsertExactPosition());
     }
 
     @Test
     void theParametersOfTheEnclosingZoneCanBeChanged() throws Exception {
         JMDCEditorWorkflow w = workflow("A1-%zone(A2-A3)-A4");
-        assertEquals(Optional.empty(), w.getZoneParametersAtCaret());
-        w.setCursor(pos(1, 0, 1));
+        assertEquals(Optional.empty(), w.zones().getParametersAtCaret());
+        w.moves().setCursor(pos(1, 0, 1));
         ZoneParameters p = ZoneParameters.DEFAULT.withFrame(true);
-        assertTrue(w.setZoneParametersAtCaret(p));
-        assertEquals(Optional.of(p), w.getZoneParametersAtCaret());
+        assertTrue(w.zones().setParametersAtCaret(p));
+        assertEquals(Optional.of(p), w.zones().getParametersAtCaret());
         assertEquals(pos(1, 0, 1), w.getCaret().getInsertExactPosition());
         assertEquals("A1-%zone[frame](A2-A3)-A4", code(w));
         w.undo();
-        w.setCursor(pos(1, 0, 1));
-        assertEquals(Optional.of(ZoneParameters.DEFAULT), w.getZoneParametersAtCaret());
+        w.moves().setCursor(pos(1, 0, 1));
+        assertEquals(Optional.of(ZoneParameters.DEFAULT), w.zones().getParametersAtCaret());
         assertEquals("A1-%zone(A2-A3)-A4", code(w));
     }
 
     @Test
     void unwrappingAZonePutsItsContentInItsParent() throws Exception {
         JMDCEditorWorkflow w = workflow("A1-%zone[frame](A2-A3!A4)-A5");
-        w.setCursor(pos(1, 0, 1));
-        assertTrue(w.unwrapZone());
+        w.moves().setCursor(pos(1, 0, 1));
+        assertTrue(w.zones().unwrap());
         assertEquals("A1-A2-A3-!A4-A5", code(w));
         // Still between A2 and A3.
         assertEquals(pos(2), w.getCaret().getInsertExactPosition());
-        assertEquals(Optional.empty(), w.getZoneParametersAtCaret());
+        assertEquals(Optional.empty(), w.zones().getParametersAtCaret());
         w.undo();
         assertEquals("A1-%zone[frame](A2-A3-!A4)-A5", code(w));
     }
@@ -199,10 +199,10 @@ class JMDCEditorZoneTest {
     @Test
     void wrappingThenUnwrappingGivesTheTextBack() throws Exception {
         JMDCEditorWorkflow w = workflow("A1-A2-A3");
-        w.setCursor(pos(1));
-        w.setMark(pos(3));
-        assertTrue(w.addZone());
-        assertTrue(w.unwrapZone());
+        w.moves().setCursor(pos(1));
+        w.moves().setMark(pos(3));
+        assertTrue(w.zones().add());
+        assertTrue(w.zones().unwrap());
         assertEquals("A1-A2-A3", code(w));
         assertEquals(pos(3), w.getCaret().getInsertExactPosition());
     }
@@ -210,8 +210,8 @@ class JMDCEditorZoneTest {
     @Test
     void onlyTheInnermostZoneIsUnwrapped() throws Exception {
         JMDCEditorWorkflow w = workflow("%zone(A1-%zone(A2-A3)-A4)");
-        w.setCursor(pos(0, 0, 1, 0, 2));
-        assertTrue(w.unwrapZone());
+        w.moves().setCursor(pos(0, 0, 1, 0, 2));
+        assertTrue(w.zones().unwrap());
         assertEquals("%zone(A1-A2-A3-A4)", code(w));
         assertEquals(pos(0, 0, 3), w.getCaret().getInsertExactPosition());
     }
@@ -219,8 +219,8 @@ class JMDCEditorZoneTest {
     @Test
     void anEmptyZoneIsUnwrappedToNothing() throws Exception {
         JMDCEditorWorkflow w = workflow("A1-%zone()-A2");
-        w.setCursor(pos(1, 0, 0));
-        assertTrue(w.unwrapZone());
+        w.moves().setCursor(pos(1, 0, 0));
+        assertTrue(w.zones().unwrap());
         assertEquals("A1-A2", code(w));
         assertEquals(pos(1), w.getCaret().getInsertExactPosition());
     }
@@ -229,8 +229,8 @@ class JMDCEditorZoneTest {
     void aZoneIsUnwrappedFromACartoucheInIt() throws Exception {
         JMDCEditorWorkflow w = workflow("A1-%zone(B1-<-C1-C2->)");
         // In the cartouche, the second item of the zone.
-        w.setCursor(pos(1, 0, 1, 0, 0, 0, 1));
-        assertTrue(w.unwrapZone());
+        w.moves().setCursor(pos(1, 0, 1, 0, 0, 0, 1));
+        assertTrue(w.zones().unwrap());
         assertEquals("A1-B1-<-C1-C2->", code(w));
         assertEquals(pos(2, 0, 0, 0, 1), w.getCaret().getInsertExactPosition());
     }
@@ -238,32 +238,32 @@ class JMDCEditorZoneTest {
     @Test
     void outsideAZoneThereIsNothingToUnwrap() throws Exception {
         JMDCEditorWorkflow w = workflow("A1-%zone(A2)");
-        w.setCursor(pos(1));
-        assertFalse(w.unwrapZone());
+        w.moves().setCursor(pos(1));
+        assertFalse(w.zones().unwrap());
         assertEquals("A1-%zone(A2)", code(w));
     }
 
     @Test
     void zonesCanBeNested() throws Exception {
         JMDCEditorWorkflow w = workflow("%zone(A1-A2)");
-        w.setCursor(pos(0, 0, 1));
-        w.setMark(pos(0, 0, 2));
-        assertTrue(w.addZone());
+        w.moves().setCursor(pos(0, 0, 1));
+        w.moves().setMark(pos(0, 0, 2));
+        assertTrue(w.zones().add());
         assertEquals("%zone(A1-%zone(A2))", code(w));
     }
 
     @Test
     void noZoneInACartouche() throws Exception {
         JMDCEditorWorkflow w = workflow("<-A1->");
-        w.setCursor(pos(0, 0, 0, 0, 0, 1));
-        assertFalse(w.addZone());
+        w.moves().setCursor(pos(0, 0, 0, 0, 0, 1));
+        assertFalse(w.zones().add());
         assertEquals("<-A1->", code(w));
     }
 
     @Test
     void typingInsideAZone() throws Exception {
         JMDCEditorWorkflow w = workflow("A1-%zone(B1)");
-        w.setCursor(pos(1, 0, 1));
+        w.moves().setCursor(pos(1, 0, 1));
         w.insertSpace();
         assertTrue(code(w).startsWith("A1-%zone(B1-"), code(w));
         assertTrue(code(w).endsWith(")"), code(w));
@@ -329,7 +329,7 @@ class JMDCEditorZoneTest {
     @Test
     void theViewFollowsEditsInsideAZone() {
         editor.setMDCText("A1-%zone(B1)");
-        editor.getWorkflow().setCursor(pos(1, 0, 1));
+        editor.getWorkflow().moves().setCursor(pos(1, 0, 1));
         editor.getWorkflow().insertSpace();
         jsesh.render.view.MDCView zone = editor.getView().getSubView(1);
         assertEquals(2, zone.getFirstSubView().getNumberOfSubviews());
@@ -347,8 +347,8 @@ class JMDCEditorZoneTest {
     @Test
     void selectCurrentZoneSelectsItsWholeContent() throws Exception {
         JMDCEditorWorkflow w = workflow("A1-%zone(B1-B2)-A2");
-        w.setCursor(pos(1, 0, 1));
-        assertTrue(w.selectCurrentZone());
+        w.moves().setCursor(pos(1, 0, 1));
+        assertTrue(w.zones().selectCurrent());
         assertEquals(pos(1, 0, 0), w.getCaret().getInsertExactPosition());
         assertEquals(pos(1, 0, 2), w.getCaret().getMark().getPosition());
     }
@@ -356,13 +356,13 @@ class JMDCEditorZoneTest {
     @Test
     void moveToParentZoneGoesJustBeforeTheZone() throws Exception {
         JMDCEditorWorkflow w = workflow("A1-%zone(B1-%zone(C1)-B2)-A2");
-        w.setCursor(pos(1, 0, 1, 0, 1));
-        assertTrue(w.moveToParentZone());
+        w.moves().setCursor(pos(1, 0, 1, 0, 1));
+        assertTrue(w.zones().moveToParent());
         assertEquals(pos(1, 0, 1), w.getCaret().getInsertExactPosition());
-        assertTrue(w.moveToParentZone());
+        assertTrue(w.zones().moveToParent());
         assertEquals(pos(1), w.getCaret().getInsertExactPosition());
-        assertFalse(w.moveToParentZone());
-        assertFalse(w.selectCurrentZone());
-        assertTrue(w.getCurrentZone().isEmpty());
+        assertFalse(w.zones().moveToParent());
+        assertFalse(w.zones().selectCurrent());
+        assertTrue(w.zones().getCurrent().isEmpty());
     }
 }

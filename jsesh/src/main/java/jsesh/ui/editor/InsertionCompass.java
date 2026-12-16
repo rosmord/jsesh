@@ -27,6 +27,8 @@ import javax.swing.SwingConstants;
 import javax.swing.UIManager;
 
 import jsesh.sharedvocabulary.InsertionDirection;
+import jsesh.ui.editor.workflow.InsertionChoice;
+import jsesh.ui.editor.workflow.InsertionEditing;
 
 /// Direct control of an insertion: a 3×3 grid of directions, and steppers for the
 /// enlargement of the main group's frame.
@@ -158,9 +160,9 @@ class InsertionCompass extends JPanel {
         dwLabel.setEnabled(usesDw);
         dhLabel.setEnabled(usesDh);
         dwMinus.setEnabled(usesDw && dw > 0);
-        dwPlus.setEnabled(usesDw && dw < JMDCEditorWorkflow.MAX_INSERTION_ENLARGEMENT);
+        dwPlus.setEnabled(usesDw && dw < InsertionEditing.MAX_ENLARGEMENT);
         dhMinus.setEnabled(usesDh && dh > 0);
-        dhPlus.setEnabled(usesDh && dh < JMDCEditorWorkflow.MAX_INSERTION_ENLARGEMENT);
+        dhPlus.setEnabled(usesDh && dh < InsertionEditing.MAX_ENLARGEMENT);
     }
 
     private void addStepperRow(int row, String symbol, JButton minus, JLabel value, JButton plus) {

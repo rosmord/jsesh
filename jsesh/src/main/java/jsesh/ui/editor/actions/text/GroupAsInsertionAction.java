@@ -10,21 +10,22 @@ package jsesh.ui.editor.actions.text;
 import java.awt.event.ActionEvent;
 
 import jsesh.ui.editor.JMDCEditor;
-import jsesh.ui.editor.actionsUtils.EditorAction;
+import jsesh.ui.editor.actionsUtils.EditingAction;
 
 /// Groups two items into an insertion (`%insert`), or, used again, lets the
 /// user choose another way of inserting from a list.
 ///
-/// @see JMDCEditor#groupAsInsertion()
+/// @see jsesh.ui.editor.EditorPopups#groupAsInsertion()
 @SuppressWarnings("serial")
-public class GroupAsInsertionAction extends EditorAction {
+public class GroupAsInsertionAction extends EditingAction {
 
 	public GroupAsInsertionAction(JMDCEditor editor) {
 		super(editor);
 	}
 
 	@Override
-	public void actionPerformed(ActionEvent e) {
-		editor.groupAsInsertion();
+	protected void edit(ActionEvent e) {
+		editor.popups().groupAsInsertion();
 	}
+
 }

@@ -36,7 +36,7 @@ package jsesh.ui.editor.actions.text;
 import java.awt.event.ActionEvent;
 
 import jsesh.ui.editor.JMDCEditor;
-import jsesh.ui.editor.actionsUtils.EditorAction;
+import jsesh.ui.editor.actionsUtils.EditingAction;
 import jsesh.model.constants.SymbolCodes;
 import jsesh.model.Hieroglyph;
 import jsesh.model.ModelElement;
@@ -49,7 +49,7 @@ import jsesh.model.ModelElement;
  * 
  */
 @SuppressWarnings("serial")
-public class InsertElementIconAction extends EditorAction {
+public class InsertElementIconAction extends EditingAction {
 
 	private ModelElement modelElement;
 
@@ -83,9 +83,9 @@ public class InsertElementIconAction extends EditorAction {
 		this(editor, new Hieroglyph(symbolCode));
 	}
 
-	public void actionPerformed(ActionEvent e) {
-		if (editor.isEditable())
-			editor.getWorkflow().insertElement(modelElement);
+	@Override
+	protected void edit(ActionEvent e) {
+		editor.getWorkflow().insertElement(modelElement);
 	}
 
 }

@@ -49,23 +49,23 @@ public final class VisualArrowKeyPolicy implements ArrowKeyPolicy {
                 if (horizontal) {
                     cursorHorizontally(workflow, right, editor.getTextDirection());
                 } else if (right == ltr) {
-                    workflow.cursorDown();
+                    workflow.moves().down();
                 } else {
-                    workflow.cursorUp();
+                    workflow.moves().up();
                 }
             }
             case UP -> {
                 if (horizontal) {
-                    workflow.cursorUp();
+                    workflow.moves().up();
                 } else {
-                    workflow.cursorPrevious();
+                    workflow.moves().previous();
                 }
             }
             case DOWN -> {
                 if (horizontal) {
-                    workflow.cursorDown();
+                    workflow.moves().down();
                 } else {
-                    workflow.cursorNext();
+                    workflow.moves().next();
                 }
             }
         }
@@ -104,7 +104,7 @@ public final class VisualArrowKeyPolicy implements ArrowKeyPolicy {
                 };
             }
         }
-        editor.getWorkflow().expandSelection(actualDir);
+        editor.getWorkflow().moves().expandSelection(actualDir);
     }
 
     @Override
@@ -116,8 +116,8 @@ public final class VisualArrowKeyPolicy implements ArrowKeyPolicy {
     /// Moves the cursor one stop to the left or to the right, in horizontal text.
     ///
     /// In text of a single direction, this is
-    /// [JMDCEditorWorkflow#cursorNext()] or
-    /// [JMDCEditorWorkflow#cursorPrevious()], depending on the direction of the
+    /// [jsesh.ui.editor.workflow.CaretMoves#next()] or
+    /// [jsesh.ui.editor.workflow.CaretMoves#previous()], depending on the direction of the
     /// text at the cursor. At the boundary of a zone whose direction differs from
     /// the one around it, the move follows what is seen on screen (see the class
     /// documentation).
@@ -126,21 +126,21 @@ public final class VisualArrowKeyPolicy implements ArrowKeyPolicy {
     /// @param toRight true to move right, false to move left.
     /// @param fallback the direction of the text outside any zone setting one.
     public static void cursorHorizontally(JMDCEditorWorkflow workflow, boolean toRight, TextDirection fallback) {
-        boolean forward = toRight == workflow.getTextDirectionAtCaret(fallback).isLeftToRight();
+        boolean forward = toRight == workflow.zones().getTextDirectionAtCaret(fallback).isLeftToRight();
         MDCPosition from = workflow.getCaret().getInsertExactPosition();
         HieroglyphicText text = workflow.getCaret().getModel();
         MDCPosition normal = new PositionNavigator(text).move(from, forward ? 1 : -1,
-                workflow.getCaretGranularity());
+                workflow.moves().getGranularity());
         Optional<MDCPosition> target = zoneBoundaryTarget(text, from, normal, toRight, forward, fallback);
         if (target.isEmpty()) {
             if (forward) {
-                workflow.cursorNext();
+                workflow.moves().next();
             } else {
-                workflow.cursorPrevious();
+                workflow.moves().previous();
             }
             return;
         }
-        workflow.setCursor(target.get());
+        workflow.moves().setCursor(target.get());
         workflow.getCaret().unsetMark();
     }
 

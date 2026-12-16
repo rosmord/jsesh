@@ -44,13 +44,13 @@ public class InsertZoneWithOptionsAction extends AbstractCoreViewAction {
         JMDCEditor editor = view.getEditor();
         // In a free zone, the new zone has a position.
         ZoneParametersPanel panel = new ZoneParametersPanel(ZoneParameters.DEFAULT,
-                editor.getWorkflow().isCaretInFreeZone());
+                editor.getWorkflow().zones().isCaretInFreeZone());
         JSimpleDialog dialog = new JSimpleDialog(editor, panel,
                 BundleHelper.getInstance().getLabel("zone.dialog.insertTitle"));
         int choice = dialog.show();
         dialog.dispose();
         if (choice == JOptionPane.OK_OPTION) {
-            editor.getWorkflow().addZone(panel.getParameters());
+            editor.getWorkflow().zones().add(panel.getParameters());
         }
     }
 }

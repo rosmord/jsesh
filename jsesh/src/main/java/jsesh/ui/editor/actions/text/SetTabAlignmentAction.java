@@ -11,10 +11,10 @@ import java.awt.event.ActionEvent;
 
 import jsesh.sharedvocabulary.LineAlignment;
 import jsesh.ui.editor.JMDCEditor;
-import jsesh.ui.editor.actionsUtils.EditorAction;
+import jsesh.ui.editor.actionsUtils.EditingAction;
 
 /// Sets the alignment of the cell before the tab near the cursor.
-public class SetTabAlignmentAction extends EditorAction {
+public class SetTabAlignmentAction extends EditingAction {
 
     private static final long serialVersionUID = 1L;
 
@@ -26,7 +26,7 @@ public class SetTabAlignmentAction extends EditorAction {
     }
 
     @Override
-    public void actionPerformed(ActionEvent e) {
-        editor.getWorkflow().setTabAlignment(alignment);
+    protected void edit(ActionEvent e) {
+        editor.getWorkflow().lines().setTabAlignment(alignment);
     }
 }

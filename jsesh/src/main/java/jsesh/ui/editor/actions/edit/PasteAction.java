@@ -37,7 +37,7 @@ import java.awt.event.ActionEvent;
 
 import jsesh.ui.editor.JMDCEditor;
 import jsesh.ui.editor.actions.AppDefaultFactory;
-import jsesh.ui.editor.actionsUtils.EditorAction;
+import jsesh.ui.editor.actionsUtils.EditingAction;
 
 import org.qenherkhopeshef.guiFramework.AppDefaults;
 import org.qenherkhopeshef.guiFramework.BundledActionFiller;
@@ -47,7 +47,7 @@ import org.qenherkhopeshef.guiFramework.BundledActionFiller;
  *  
  */
 @SuppressWarnings("serial")
-public class PasteAction extends EditorAction {
+public class PasteAction extends EditingAction {
 	
 	public static String ID= "jsesh.edit.paste";
 	
@@ -69,14 +69,9 @@ public class PasteAction extends EditorAction {
 	}
 
 	
-	/*
-	 * (non-Javadoc)
-	 * 
-	 * @see java.awt.event.ActionListener#actionPerformed(java.awt.event.ActionEvent)
-	 */
-	public void actionPerformed(ActionEvent e) {
-		if (this.editor.isEditable())
-			this.editor.paste();
+	@Override
+	protected void edit(ActionEvent e) {
+		this.editor.clipboard().paste();
 	}
 
 }

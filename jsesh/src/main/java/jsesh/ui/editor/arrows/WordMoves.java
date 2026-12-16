@@ -18,11 +18,11 @@ final class WordMoves {
 
     static void move(JMDCEditorWorkflow workflow, boolean forward, boolean extend) {
         if (extend) {
-            workflow.expandSelectionByWord(forward ? 1 : -1);
+            workflow.moves().expandSelectionByWord(forward ? 1 : -1);
         } else if (forward) {
-            workflow.cursorNextWord();
+            workflow.moves().nextWord();
         } else {
-            workflow.cursorPreviousWord();
+            workflow.moves().previousWord();
         }
     }
 }

@@ -39,27 +39,22 @@ package jsesh.ui.editor.actions.text;
 import java.awt.event.ActionEvent;
 
 import jsesh.ui.editor.JMDCEditor;
-import jsesh.ui.editor.actionsUtils.EditorAction;
+import jsesh.ui.editor.actionsUtils.EditingAction;
 
 /**
  * @author S. Rosmorduc
  *  
  */
 @SuppressWarnings("serial")
-public class NewPageAction extends EditorAction {
+public class NewPageAction extends EditingAction {
 
 	public NewPageAction(JMDCEditor editor) {
 		super(editor, "New Page");
 	}
 
-	/* (non-Javadoc)
-	 * @see java.awt.event.ActionListener#actionPerformed(java.awt.event.ActionEvent)
-	 */
-	public void actionPerformed(ActionEvent e) {
-		if (editor.isEditable())
-			editor.getWorkflow().insertPageBreak();
-	
+	@Override
+	protected void edit(ActionEvent e) {
+		editor.getWorkflow().lines().insertPageBreak();
 	}
-	
-	
+
 }

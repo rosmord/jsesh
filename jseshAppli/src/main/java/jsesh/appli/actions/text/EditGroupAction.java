@@ -42,7 +42,7 @@ public class EditGroupAction extends AbstractCoreViewAction {
 			JMDCEditor editor = jSeshView.getEditor();
 			JSeshRenderContext renderContext = editor.getRenderContext();
 			JSeshTechRenderContext techContext = JSeshTechRenderContext.buildForComponent(editor);
-			AbsoluteGroup g = editor.getWorkflow().buildAbsoluteGroup(renderContext, techContext);
+			AbsoluteGroup g = editor.getWorkflow().groups().buildAbsoluteGroup(renderContext, techContext);
 
 			if (g != null) {
 				GroupEditorDialog d = new GroupEditorDialog(renderContext);
@@ -50,7 +50,7 @@ public class EditGroupAction extends AbstractCoreViewAction {
 				int choice = JOptionPane.showConfirmDialog(editor, d, "Group editor", JOptionPane.OK_CANCEL_OPTION,
 						JOptionPane.PLAIN_MESSAGE);
 				if (choice == JOptionPane.OK_OPTION) {
-					editor.getWorkflow().replaceSelectionByAbsoluteGroup(g);
+					editor.getWorkflow().groups().replaceSelectionByAbsoluteGroup(g);
 				}
 			}
 		}

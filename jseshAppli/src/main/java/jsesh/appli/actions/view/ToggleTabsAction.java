@@ -38,8 +38,8 @@ public class ToggleTabsAction extends AbstractViewAction {
     public void actionPerformed(ActionEvent e) {
         JSeshView view = (JSeshView) getActiveView();
         if (view != null) {
-            boolean show = !view.getEditor().isShowTabs();
-            view.getEditor().setShowTabs(show);
+            boolean show = !view.getEditor().getDisplayOptions().isShowTabs();
+            view.getEditor().getDisplayOptions().setShowTabs(show);
             putValue(Action.SELECTED_KEY, show);
         }
     }

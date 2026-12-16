@@ -60,7 +60,7 @@ public class ViewUpdateBug {
             HieroglyphicText topItemList = new HieroglyphicText();
             topItemList.addTopItem(new Hieroglyph("A1").buildTopItem());
             editor.getWorkflow().getHieroglyphicTextModel().setHieroglyphicText(topItemList);
-            editor.getWorkflow().cursorToEndOfLine();
+            editor.getWorkflow().moves().toLineEnd();
             editor.getWorkflow().insertElement(new Hieroglyph("B1")); // g is some kind of element...
         } catch (Exception ex) {
             System.getLogger(ViewUpdateBug.class.getName()).log(Level.ERROR, "Unexpected error", ex);

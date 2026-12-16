@@ -58,9 +58,9 @@ class NestedSelectionRenderingTest {
     private static int highlightedWith(String mdc, MDCPosition cursor, MDCPosition mark) {
         JMDCEditor editor = new JMDCEditor();
         editor.setMDCText(mdc);
-        editor.getWorkflow().setCursor(cursor);
+        editor.getWorkflow().moves().setCursor(cursor);
         if (mark != null) {
-            editor.getWorkflow().setMark(mark);
+            editor.getWorkflow().moves().setMark(mark);
         }
         String name = (cursor + "_" + mark).replaceAll("[^0-9a-z]+", "_");
         return highlighted(render(editor, name));

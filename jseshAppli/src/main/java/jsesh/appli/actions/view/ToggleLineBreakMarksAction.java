@@ -38,8 +38,8 @@ public class ToggleLineBreakMarksAction extends AbstractViewAction {
     public void actionPerformed(ActionEvent e) {
         JSeshView view = (JSeshView) getActiveView();
         if (view != null) {
-            boolean show = !view.getEditor().isShowLineBreakMarks();
-            view.getEditor().setShowLineBreakMarks(show);
+            boolean show = !view.getEditor().getDisplayOptions().isShowLineBreakMarks();
+            view.getEditor().getDisplayOptions().setShowLineBreakMarks(show);
             putValue(Action.SELECTED_KEY, show);
         }
     }

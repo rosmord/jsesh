@@ -37,23 +37,23 @@ class LineBreakMarksTest {
 
     @Test
     void marksAreOffByDefault() {
-        assertFalse(editor.isShowLineBreakMarks());
+        assertFalse(editor.getDisplayOptions().isShowLineBreakMarks());
     }
 
     @Test
     void lineBreakMarkIsDrawnOnlyWhenShown() {
         int[] hidden = paint("A1-N5!D21");
-        editor.setShowLineBreakMarks(true);
+        editor.getDisplayOptions().setShowLineBreakMarks(true);
         int[] shown = paint("A1-N5!D21");
         assertNotEquals(Arrays.hashCode(hidden), Arrays.hashCode(shown));
-        editor.setShowLineBreakMarks(false);
+        editor.getDisplayOptions().setShowLineBreakMarks(false);
         assertArrayEquals(hidden, paint("A1-N5!D21"));
     }
 
     @Test
     void textWithoutLineBreakIsUnaffected() {
         int[] hidden = paint("A1-N5-D21");
-        editor.setShowLineBreakMarks(true);
+        editor.getDisplayOptions().setShowLineBreakMarks(true);
         assertArrayEquals(hidden, paint("A1-N5-D21"));
     }
 
@@ -61,14 +61,14 @@ class LineBreakMarksTest {
     void marksAreDrawnInRightToLeftAndVerticalText() {
         editor.setTextDirection(TextDirection.RIGHT_TO_LEFT);
         int[] hidden = paint("A1-N5!D21");
-        editor.setShowLineBreakMarks(true);
+        editor.getDisplayOptions().setShowLineBreakMarks(true);
         assertTrue(!Arrays.equals(hidden, paint("A1-N5!D21")));
 
-        editor.setShowLineBreakMarks(false);
+        editor.getDisplayOptions().setShowLineBreakMarks(false);
         editor.setTextDirection(TextDirection.LEFT_TO_RIGHT);
         editor.setTextOrientation(TextOrientation.VERTICAL);
         hidden = paint("A1-N5!D21");
-        editor.setShowLineBreakMarks(true);
+        editor.getDisplayOptions().setShowLineBreakMarks(true);
         assertTrue(!Arrays.equals(hidden, paint("A1-N5!D21")));
     }
 }

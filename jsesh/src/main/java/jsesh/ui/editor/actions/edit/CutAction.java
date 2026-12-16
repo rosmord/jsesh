@@ -57,7 +57,7 @@ public class CutAction extends AbstractSelectionAction {
 	 */
 	public void actionPerformed(ActionEvent e) {
 		if (editor.isEditable())
-			editor.cut();
+			editor.clipboard().cut();
 	}
 
 }

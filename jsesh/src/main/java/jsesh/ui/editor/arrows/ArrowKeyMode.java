@@ -46,7 +46,7 @@ public record ArrowKeyMode(TextDirection direction, TextOrientation orientation)
         }
 
         /// @return the code used by
-        /// [jsesh.ui.editor.JMDCEditorWorkflow#expandSelection(int)]: ±1 for one position, ±2
+        /// [jsesh.ui.editor.workflow.CaretMoves#expandSelection(int)]: ±1 for one position, ±2
         /// for one line.
         public int expandDirection() {
             return expandDirection;

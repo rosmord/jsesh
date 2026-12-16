@@ -58,8 +58,8 @@ class JMDCEditorContextMenuTest {
     @Test
     void rightClickOutsideTheSelectionMovesTheCursor() {
         withProvider("A1-G17-N35-D21");
-        editor.getWorkflow().setCursor(new MDCPosition(0));
-        editor.getWorkflow().setMark(new MDCPosition(1));
+        editor.getWorkflow().moves().setCursor(new MDCPosition(0));
+        editor.getWorkflow().moves().setMark(new MDCPosition(1));
         editor.showContextMenu(middleOf(3));
         assertEquals(1, calls);
         assertFalse(editor.hasSelection());
@@ -69,8 +69,8 @@ class JMDCEditorContextMenuTest {
     @Test
     void rightClickInsideTheSelectionKeepsIt() {
         withProvider("A1-G17-N35-D21");
-        editor.getWorkflow().setCursor(new MDCPosition(0));
-        editor.getWorkflow().setMark(new MDCPosition(4));
+        editor.getWorkflow().moves().setCursor(new MDCPosition(0));
+        editor.getWorkflow().moves().setMark(new MDCPosition(4));
         editor.showContextMenu(middleOf(1));
         assertEquals(1, calls);
         assertTrue(editor.hasSelection());
@@ -98,8 +98,8 @@ class JMDCEditorContextMenuTest {
     void rightClickInsideASelectionInAZoneKeepsIt() {
         withProvider("A1-%zone(B1-B2-B3)-A2");
         TextScope zone = TextScope.of(1, 0);
-        editor.getWorkflow().setCursor(zone.positionAt(0));
-        editor.getWorkflow().setMark(zone.positionAt(3));
+        editor.getWorkflow().moves().setCursor(zone.positionAt(0));
+        editor.getWorkflow().moves().setMark(zone.positionAt(3));
         assertTrue(editor.hasSelection());
         editor.showContextMenu(middleOfView(1, 0, 1));
         assertEquals(1, calls);
@@ -109,7 +109,7 @@ class JMDCEditorContextMenuTest {
     @Test
     void withAContextMenuTheRightButtonNoLongerExtendsTheSelection() {
         withProvider("A1-G17-N35-D21");
-        editor.getWorkflow().setCursor(new MDCPosition(0));
+        editor.getWorkflow().moves().setCursor(new MDCPosition(0));
         press(middleOf(3), MouseEvent.BUTTON3, InputEvent.BUTTON3_DOWN_MASK, true);
         assertEquals(1, calls);
         assertFalse(editor.hasSelection());
@@ -118,7 +118,7 @@ class JMDCEditorContextMenuTest {
     @Test
     void shiftClickStillExtendsTheSelection() {
         withProvider("A1-G17-N35-D21");
-        editor.getWorkflow().setCursor(new MDCPosition(0));
+        editor.getWorkflow().moves().setCursor(new MDCPosition(0));
         press(middleOf(3), MouseEvent.BUTTON1, InputEvent.BUTTON1_DOWN_MASK | InputEvent.SHIFT_DOWN_MASK, false);
         assertEquals(0, calls);
         assertTrue(editor.hasSelection());
@@ -127,7 +127,7 @@ class JMDCEditorContextMenuTest {
     @Test
     void withoutAContextMenuTheRightButtonExtendsTheSelection() {
         editor.setMDCText("A1-G17-N35-D21");
-        editor.getWorkflow().setCursor(new MDCPosition(0));
+        editor.getWorkflow().moves().setCursor(new MDCPosition(0));
         press(middleOf(3), MouseEvent.BUTTON3, InputEvent.BUTTON3_DOWN_MASK, true);
         assertTrue(editor.hasSelection());
     }
@@ -141,23 +141,23 @@ class JMDCEditorContextMenuTest {
     @Test
     void aSignBeforeTheCursor() throws Exception {
         JMDCEditorWorkflow w = workflow("A1-G17");
-        w.setCursor(new MDCPosition(2));
-        assertTrue(w.hasSignAtCaret());
-        w.setCursor(new MDCPosition(0));
-        assertFalse(w.hasSignAtCaret());
+        w.moves().setCursor(new MDCPosition(2));
+        assertTrue(w.signs().hasSignAtCaret());
+        w.moves().setCursor(new MDCPosition(0));
+        assertFalse(w.signs().hasSignAtCaret());
     }
 
     @Test
     void noSignInAnEmptyText() throws Exception {
         JMDCEditorWorkflow w = workflow("");
-        assertFalse(w.hasSignAtCaret());
+        assertFalse(w.signs().hasSignAtCaret());
     }
 
     @Test
     void aSignInTheSelection() throws Exception {
         JMDCEditorWorkflow w = workflow("A1-G17");
-        w.setCursor(new MDCPosition(0));
-        w.setMark(new MDCPosition(2));
-        assertTrue(w.hasSignAtCaret());
+        w.moves().setCursor(new MDCPosition(0));
+        w.moves().setMark(new MDCPosition(2));
+        assertTrue(w.signs().hasSignAtCaret());
     }
 }

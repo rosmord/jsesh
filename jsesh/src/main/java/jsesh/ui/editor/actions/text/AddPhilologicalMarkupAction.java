@@ -14,7 +14,7 @@ import java.util.TreeMap;
 import javax.swing.Action;
 
 import jsesh.ui.editor.JMDCEditor;
-import jsesh.ui.editor.actionsUtils.EditorAction;
+import jsesh.ui.editor.actionsUtils.EditingAction;
 import jsesh.model.constants.SymbolCodes;
 import jsesh.render.draw.MDCIconFactory;
 
@@ -22,7 +22,7 @@ import org.qenherkhopeshef.guiFramework.AppDefaults;
 import org.qenherkhopeshef.guiFramework.BundledActionFiller;
 
 @SuppressWarnings("serial")
-public class AddPhilologicalMarkupAction extends EditorAction {
+public class AddPhilologicalMarkupAction extends EditingAction {
 
 	private int code;
 
@@ -31,8 +31,9 @@ public class AddPhilologicalMarkupAction extends EditorAction {
 		this.code = code;
 	}
 
-	public void actionPerformed(ActionEvent arg0) {
-		editor.getWorkflow().addPhilologicalMarkup(code);
+	@Override
+	protected void edit(ActionEvent arg0) {
+		editor.getWorkflow().philology().add(code);
 	}
 
 	/**

@@ -38,7 +38,7 @@ is *not* when there is a trap. Entries are alphabetical inside each section.
 - [Editor and user interface](#editor-and-user-interface): document, text model, template,
   workflow, active view, enabled state, action id, labels, interface scale, nominal size, palette sign height,
   command finder, context menu, document resources, document settings, former menu path,
-  model (document settings)
+  model (document settings), editing session
 - [Project and build](#project-and-build): modules, JS port, fixtures, genuine singletons
 
 ---
@@ -151,8 +151,8 @@ right-to-left text is drawn mirrored, so a *start* line is on the right there.
   (`LineAccumulator.addColumnEnd`). Columns are never wrapped, so their alignment is **not**
   ignored when wrapping to the component width (their height doesn't depend on the window).
   The direction of the text doesn't change it (the mirroring is horizontal).
-- Editor: `JMDCEditorWorkflow.getLineAlignmentAtCaret()` (empty when the selected lines differ:
-  the *mixed* state) and `setLineAlignment(...)`, shown by the combo box of the editor's
+- Editor: `JMDCEditorWorkflow.lines().getAlignmentAtCaret()` (empty when the selected lines differ:
+  the *mixed* state) and `setAlignment(...)`, shown by the combo box of the editor's
   toolbar (`JSeshViewComponent`; its label and icons follow the orientation and direction of
   the text at the caret). A new line break copies the alignment of the line where it is
   inserted.
@@ -175,7 +175,7 @@ to distribute, stays at the start. The global
 ### Wrap in Zone / Unwrap Zone
 
 *Not* a line wrap. *Wrap in Zone* (Text > Zone) puts the selection inside a `%zone(...)`;
-*Unwrap Zone* (`ActionsID.UNWRAP_ZONE`, `JMDCEditorWorkflow.unwrapZone`) replaces the
+*Unwrap Zone* (`ActionsID.UNWRAP_ZONE`, `JMDCEditorWorkflow.zones().unwrap()`) replaces the
 innermost zone around the cursor with its content. See [zone](#zone).
 
 ### Known limitations of wrapping
@@ -362,7 +362,8 @@ PDF by `00_Documents/tools/extract_nederhof_status.py`.
 
 `Philology`: philological brackets. In current JSesh each mark (`[[`, `]]`...) is **a sign**;
 a `Philology` element exists only when reading `.hie` files (tksesh), where the marks are
-parentheses.
+parentheses. The editor's command, `workflow.philology().add(type)` (`PhilologyEditing`),
+follows the choice of the document (`HieroglyphicTextModel#isPhilologyIsSign()`).
 
 ### Quadrat (cadrat)
 
@@ -481,7 +482,7 @@ quadrat is built again at its natural size (`Layout.fillCartouche`), then made l
 `Layout.stretchCartouche`, which adds the extra length to the quadrat, its box and the
 cartouche, and spreads the content; the height in lines (the width in columns) and the scale
 of the signs don't change. Rules in [manuel-de-codage.md](manuel-de-codage.md) §10.4. Editor:
-Cartouches > *Fill the tab cell* (`JMDCEditorWorkflow.setCartoucheFillAtCaret`).
+Cartouches > *Fill the tab cell* (`JMDCEditorWorkflow.cartouches().setFillAtCaret`).
 
 ### Top item
 
@@ -507,6 +508,12 @@ columns), direction and optional size. It is placed in the line like a large qua
 may contain anything a text contains, including other zones. Its only child is a
 `ZoneContent` (a scope). The whole text plays the role of the outermost zone; its
 settings are the `DocumentPreferences`.
+
+Older code uses "zone" for the *selection*: the actions `ActionsID.SHADE_ZONE`,
+`UNSHADE_ZONE`, `RED_ZONE`, `BLACK_ZONE` (formerly the workflow's `shadeZone`,
+`paintZoneInRed`...) shade or colour the selected items, not a `%zone`. They are now
+`JMDCEditorWorkflow.groups().setShaded(boolean)` and `setRed(boolean)`. The editing
+commands for `%zone` are in `JMDCEditorWorkflow.zones()` (`ZoneEditing`).
 
 The options of a zone are of two sorts (`ZoneParameters`): the *layout settings*, shared
 with the document (see below), and the settings proper to a zone: `scale`, `width`,
@@ -547,7 +554,7 @@ its own `x`, `y` (`ZoneParameters.x/y`, `PictureParameters.x/y`; read only in a 
 (`AstModelBuilder.wrapForFreeZone`). `free` is **not** a [layout setting](#layout-settings):
 `layout=free` is read apart, and a free zone has no orientation of its own. In the editor, a
 picture is moved by dragging it, any item by Alt+drag (`FreeItemLocator`,
-`JMDCEditorWorkflow.moveFreeItem`). Rules in [manuel-de-codage.md](manuel-de-codage.md) §10.5.
+`JMDCEditorWorkflow.zones().moveFreeItem`). Rules in [manuel-de-codage.md](manuel-de-codage.md) §10.5.
 
 ### Layout settings
 
@@ -880,6 +887,11 @@ application, the [active view](#active-view) and the action itself are enabled. 
 save, print disable the view or the application while they work, and must enable them
 again whatever happens. Changes are logged by `EnabledStateTracer`.
 
+Not to be confused with an **editable** editor (`JMDCEditor#setEditable`): a read-only
+editor keeps its actions enabled, but those which modify the text (`EditingAction`)
+do nothing. The test is made each time the action runs, so an editor can switch between
+both states at any time.
+
 ### Former menu path
 
 Where a command was in the menus of JSesh 7, before the reorganisation of 2026
@@ -927,7 +939,17 @@ by the presenter itself, so every application embedding the palette gets it. The
 ### Workflow
 
 `JMDCEditorWorkflow`: the editing process of a text (sign insertion, possibilities, undo...)
-behind `JMDCEditor`. A large class, to be split.
+behind `JMDCEditor`. Its other commands are grouped by domain in objects of
+`jsesh.ui.editor.workflow`, obtained from it: `moves()`, `signs()`, `groups()`,
+`insertions()`, `lines()`, `zones()`, `cartouches()`, `pictures()`, `philology()`. They share an
+[editing session](#editing-session).
+
+### Editing session
+
+`EditingSession` (`jsesh.ui.editor.workflow`): what the workflow shares with its domain
+objects: the model, the caret, the current [scope](#scope-text-scope), and the ways of
+ending the typing in progress (`interruptTyping()`, `commitTyping()`...). Not a user
+session, and nothing to do with the document: one per workflow.
 
 ---
 

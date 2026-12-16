@@ -32,7 +32,7 @@ public class CopyAsAction extends EditorAction {
 
 	
 	public void actionPerformed(ActionEvent e) {
-		editor.copy(new DataFlavor[] {dataFlavor});		
+		editor.clipboard().copy(new DataFlavor[] {dataFlavor});		
 	}
 
 }

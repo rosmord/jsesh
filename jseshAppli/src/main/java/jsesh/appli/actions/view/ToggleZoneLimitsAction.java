@@ -38,8 +38,8 @@ public class ToggleZoneLimitsAction extends AbstractViewAction {
     public void actionPerformed(ActionEvent e) {
         JSeshView view = (JSeshView) getActiveView();
         if (view != null) {
-            boolean show = !view.getEditor().isShowZoneLimits();
-            view.getEditor().setShowZoneLimits(show);
+            boolean show = !view.getEditor().getDisplayOptions().isShowZoneLimits();
+            view.getEditor().getDisplayOptions().setShowZoneLimits(show);
             putValue(Action.SELECTED_KEY, show);
         }
     }

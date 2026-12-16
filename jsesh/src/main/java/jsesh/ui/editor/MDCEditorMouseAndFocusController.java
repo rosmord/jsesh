@@ -119,7 +119,7 @@ final class MDCEditorMouseAndFocusController extends MouseInputAdapter implement
 		}
 		if (e.getClickCount() == 3 && e.getButton() == MouseEvent.BUTTON1) {
 			this.editor.moveCursorToMouse(e.getPoint());
-			this.getWorkflow().selectCurrentLine();
+			this.getWorkflow().moves().selectCurrentLine();
 			editor.requestFocusInWindow();
 		}
 	}
@@ -138,7 +138,7 @@ final class MDCEditorMouseAndFocusController extends MouseInputAdapter implement
 			return;
 		}
 		if (!dragging) {
-			editor.getWorkflow().setMarkToCursor();
+			editor.getWorkflow().moves().setMarkToCursor();
 		}
 		Point p =  e.getPoint();
 		this.editor.moveCursorToMouse(p);
@@ -218,7 +218,7 @@ final class MDCEditorMouseAndFocusController extends MouseInputAdapter implement
 		int dy = (int) Math.round(delta.getY() / unit);
 		editor.setFreeMoveOutline(null);
 		if (dx != 0 || dy != 0) {
-			getWorkflow().moveFreeItem(freeItem.position(), dx, dy);
+			getWorkflow().zones().moveFreeItem(freeItem.position(), dx, dy);
 		}
 	}
 

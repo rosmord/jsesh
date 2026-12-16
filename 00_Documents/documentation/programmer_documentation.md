@@ -375,11 +375,11 @@ repository doesn't keep it alive. The exporters find the signs through the
 render context (`EmbeddedSignShapeRepository.find`) and write the ones used in
 the MdC they embed. Changes to the list are observable, but not undoable.
 
-**Copy and paste.** `JMDCEditor.copy()` puts on the clipboard a `ListOfTopItems`
+**Copy and paste.** They go through `editor.clipboard()` (`EditorClipboard`: `copy()`, `copy(DataFlavor[])`, `copyAsUnicode()`, `cut()`, `paste()`, and `setTransferableBroker(...)` to choose the formats copied). `copy()` puts on the clipboard a `ListOfTopItems`
 when the selection uses no embedded sign, and otherwise a `JSeshFragment`
 (`jsesh.ui.clipboard`: the items and the signs they use,
 `JSeshPasteFlavors.JSeshFragmentFlavor`), instead of the `ListOfTopItems`.
-`JMDCEditor.paste()` adds the signs to the document of the target editor, found
+`paste()` adds the signs to the document of the target editor, found
 through its render context. To do the same without an editor:
 
 ```java
@@ -467,10 +467,48 @@ control):
 
 | Class                   | Role                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
 | ----------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `JMDCEditorWorkflow`    | The editing **state machine** — `getMDCCode()`/`setMDCCode()`, caret, undo/redo, insertion. Get it with `editor.getWorkflow()`.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| `JMDCEditorWorkflow`    | The editing **state machine**: typing and the possibilities, `getMDCCode()`/`setMDCCode()`, undo/redo, insertion of elements, deletion. Get it with `editor.getWorkflow()`. The other commands are grouped by domain in objects it gives (see *Editing commands* below).                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
 | `HieroglyphicTextModel` | The observable/undoable model behind the editor (`editor.getHieroglyphicTextModel()`). Register listeners here to react to edits.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
 | `MDCEditorKeyManager`   | Keyboard handling. What the arrow keys do is decided by the editor's *arrow key policy*, `JMDCEditor.getArrowKeyPolicy()`/`setArrowKeyPolicy(...)` (package `jsesh.ui.editor.arrows`): `VisualArrowKeyPolicy` (arrows follow the screen, JSesh 9.0 behaviour) or `LogicalArrowKeyPolicy` (an `ArrowKeyMode`: direction x lines/columns, fixed or switchable from the toolbar). `ArrowKeyPreferences` holds the policy and direction new editors start with.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
-| `MDCCaret`              | Selection / cursor position, as `MDCPosition`s (`getInsertPosition()`, `getMinPosition()`/`getMaxPosition()`, `setMarkPosition(...)`). `editor.getInsertPosition()`/`setInsertPosition(MDCPosition)` are shortcuts for the cursor. These accessors always give *top-level* positions; `MDCCaret.getInsertExactPosition()` gives the exact (possibly nested) cursor position. The cursor enters cartouches and sub-quadrats: their content is an editing *scope* (`jsesh.model.TextScope`), where all editing commands work as at the top level of the text; `MDCCaret.getScope()` and `getLocalInsertPosition()`/`getLocalMinPosition()`/... give the scope and the positions in it, and `jsesh.document.EditingScope` edits it (undoably) through the model. With `editor.getWorkflow().setCaretGranularity(CaretGranularity.INNER)` the arrow keys also stop between the elements inside a quadrat; typing a sign, Backspace and Delete then work at such positions (see `jsesh.model.InnerEdit`). |
+| `MDCCaret`              | Selection / cursor position, as `MDCPosition`s (`getInsertPosition()`, `getMinPosition()`/`getMaxPosition()`, `setMarkPosition(...)`). `editor.getInsertPosition()`/`setInsertPosition(MDCPosition)` are shortcuts for the cursor. These accessors always give *top-level* positions; `MDCCaret.getInsertExactPosition()` gives the exact (possibly nested) cursor position. The cursor enters cartouches and sub-quadrats: their content is an editing *scope* (`jsesh.model.TextScope`), where all editing commands work as at the top level of the text; `MDCCaret.getScope()` and `getLocalInsertPosition()`/`getLocalMinPosition()`/... give the scope and the positions in it, and `jsesh.document.EditingScope` edits it (undoably) through the model. With `editor.getWorkflow().moves().setGranularity(CaretGranularity.INNER)` the arrow keys also stop between the elements inside a quadrat; typing a sign, Backspace and Delete then work at such positions (see `jsesh.model.InnerEdit`). |
+
+**Editing commands.** Apart from typing, the commands of the workflow are
+grouped by domain, in objects of the package `jsesh.ui.editor.workflow`, which
+the workflow gives:
+
+| Accessor         | Class              | For                                                                                         |
+| ---------------- | ------------------ | ------------------------------------------------------------------------------------------- |
+| `moves()`        | `CaretMoves`       | moving the cursor (`next()`, `up()`, `toLineEnd()`, `nextWord()`...), the selection (`selectAll()`, `expandSelection(int)`, `setMark(...)`), the granularity of the cursor |
+| `signs()`        | `SignEditing`      | the signs of the selection, or the last sign: `resize(int)`, `setAngle(int)`, `reverse()`, `shade(int)`, word endings, `toggleRed()`... |
+| `groups()`       | `GroupEditing`     | `groupHorizontally()`, `groupVertically()`, `groupAsStack()`, ligatures, `explode()`, `center()`, and the colour and shading of whole items (`setRed`, `setShaded`, `shadeQuadrats`) |
+| `insertions()`   | `InsertionEditing` | insertions (`%insert`): `group(InsertionRanker)`, and the choice among the ways of inserting  |
+| `lines()`        | `LineEditing`      | line and page breaks, line numbers, line alignment, tabs                                     |
+| `zones()`        | `ZoneEditing`      | zones and margin notes: `add()`, `getParametersAtCaret()`, `unwrap()`, `getCurrent()`...      |
+| `cartouches()`   | `CartoucheEditing` | `add(type, start, end)`, and the fill, kerning and hwt square of the cartouche at the cursor |
+| `pictures()`     | `PictureEditing`   | `insert(PictureParameters)`, and the parameters of the picture at the cursor                 |
+| `philology()`    | `PhilologyEditing` | `add(type)`: philological markup around the selection, as signs or as a structure, as the document says |
+
+```java
+JMDCEditorWorkflow w = editor.getWorkflow();
+w.moves().selectAll();
+w.signs().reverse();
+w.moves().toLineEnd();
+w.lines().insertLineBreak();
+```
+
+Those objects share the model, the caret, and the state of the typing, through
+`EditingSession`. A command ends the grouping being typed: the next sign
+starts a new quadrat. The line commands first turn the code being typed into
+a sign, as the space key would.
+
+The editor itself has three helpers of the same kind:
+`editor.getDisplayOptions()` (`EditorDisplayOptions`: show kerning marks, line
+break marks, zone limits, tabs, page limits; the editor repaints itself when
+they change), `editor.clipboard()` (`EditorClipboard`, see §8.3) and
+`editor.popups()` (`EditorPopups`: the shading menu, the list of the possible
+signs, and `groupAsInsertion()`, which opens the list of the ways of inserting).
+`setMDCText`/`getMDCText`/`clearText`, `hasSelection` and
+`get/setInsertPosition` stay on the editor as shortcuts.
 
 Text direction and orientation are set on the editor:
 `editor.setTextDirection(TextDirection.RIGHT_TO_LEFT)`,
@@ -486,8 +524,8 @@ Give the editor a `jsesh.ui.editor.ContextMenuProvider` with
 and the right-click (Ctrl-click on a Mac, Shift-F10, the context menu key) opens the
 menu instead. When the provider is called, the cursor is already where the user
 clicked, or the selection is kept if the click was inside it.
-`editor.getWorkflow().hasSignAtCaret()`, `getCurrentZone()` and
-`getPictureParametersAtCaret()` tell what the commands would act on. A right-click on a
+`editor.getWorkflow().signs().hasSignAtCaret()`, `zones().getCurrent()` and
+`pictures().getParametersAtCaret()` tell what the commands would act on. A right-click on a
 picture (`%picture`) selects it first.
 
 **Double-click on a picture.** `editor.setPictureActivationHandler(e -> ...)` is called

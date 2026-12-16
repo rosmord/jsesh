@@ -44,13 +44,13 @@ public final class PictureInsertion {
         JMDCEditor editor = view.getEditor();
         PictureParameters initial = new PictureParameters(code).withSize(DEFAULT_WIDTH, PictureParameters.UNSET);
         PictureParametersPanel panel = new PictureParametersPanel(initial, codes(view),
-                editor.getWorkflow().isCaretInFreeZone());
+                editor.getWorkflow().zones().isCaretInFreeZone());
         JSimpleDialog dialog = new JSimpleDialog(editor, panel,
                 BundleHelper.getInstance().getLabel("picture.dialog.insertTitle"));
         int choice = dialog.show();
         dialog.dispose();
         if (choice == JOptionPane.OK_OPTION) {
-            if (!editor.getWorkflow().insertPicture(panel.getParameters())) {
+            if (!editor.getWorkflow().pictures().insert(panel.getParameters())) {
                 // In a cartouche, for instance.
                 JOptionPane.showMessageDialog(editor,
                         BundleHelper.getInstance().getLabel("picture.insert.refused"));

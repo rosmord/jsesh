@@ -22,6 +22,7 @@ import jhd.applicationframework.app.Application;
 import jsesh.appli.actions.BundleHelper;
 import jsesh.appli.documentview.JSeshView;
 import jsesh.appli.utils.AbstractCoreViewAction;
+import jsesh.ui.editor.workflow.CartoucheEditing;
 import jsesh.ui.editor.JMDCEditorWorkflow;
 
 /// Sets the size of the small squares of the hwt enclosures of the selection (or of the
@@ -72,8 +73,8 @@ public class SetCartoucheHwtSquareAction extends AbstractCoreViewAction {
     /// action is selected when the current size is none of the presets).
     public void refresh() {
         JMDCEditorWorkflow workflow = workflow();
-        int current = workflow == null ? JMDCEditorWorkflow.HWT_SQUARE_NONE : workflow.getCartoucheHwtSquareAtCaret();
-        setEnabled(current != JMDCEditorWorkflow.HWT_SQUARE_NONE);
+        int current = workflow == null ? CartoucheEditing.HWT_SQUARE_NONE : workflow.cartouches().getHwtSquareAtCaret();
+        setEnabled(current != CartoucheEditing.HWT_SQUARE_NONE);
         boolean selected = percent < 0 ? current >= 0 && !PRESETS.contains(current) : current == percent;
         putValue(Action.SELECTED_KEY, selected);
     }
@@ -86,7 +87,7 @@ public class SetCartoucheHwtSquareAction extends AbstractCoreViewAction {
         }
         int size = percent;
         if (percent < 0) {
-            int current = Math.max(workflow.getCartoucheHwtSquareAtCaret(), 0);
+            int current = Math.max(workflow.cartouches().getHwtSquareAtCaret(), 0);
             String answer = JOptionPane.showInputDialog(getActiveView().getComponent(),
                     BundleHelper.getInstance().getLabel("text.cartoucheHwtSquare.prompt"),
                     current == 0 ? "" : Integer.toString(current));
@@ -105,7 +106,7 @@ public class SetCartoucheHwtSquareAction extends AbstractCoreViewAction {
                 return;
             }
         }
-        workflow.setCartoucheHwtSquareAtCaret(size);
+        workflow.cartouches().setHwtSquareAtCaret(size);
         refresh();
     }
 

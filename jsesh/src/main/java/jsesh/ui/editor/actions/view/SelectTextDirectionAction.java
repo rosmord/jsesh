@@ -36,7 +36,7 @@ package jsesh.ui.editor.actions.view;
 import java.awt.event.ActionEvent;
 
 import jsesh.ui.editor.JMDCEditor;
-import jsesh.ui.editor.actionsUtils.EditorAction;
+import jsesh.ui.editor.actionsUtils.EditingAction;
 import jsesh.model.constants.TextDirection;
 
 /**
@@ -44,7 +44,7 @@ import jsesh.model.constants.TextDirection;
  *
  */
 @SuppressWarnings("serial")
-public class SelectTextDirectionAction extends EditorAction {
+public class SelectTextDirectionAction extends EditingAction {
 	TextDirection direction;
 
 	/**
@@ -55,13 +55,9 @@ public class SelectTextDirectionAction extends EditorAction {
 		this.direction = direction;
 	}
 
-	/* (non-Javadoc)
-	 * @see java.awt.event.ActionListener#actionPerformed(java.awt.event.ActionEvent)
-	 */
-	public void actionPerformed(ActionEvent e) {
-		if (editor.isEditable())
-			editor.setTextDirection(direction);
+	@Override
+	protected void edit(ActionEvent e) {
+		editor.setTextDirection(direction);
 	}
-	
-	
+
 }

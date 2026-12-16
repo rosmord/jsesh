@@ -137,7 +137,7 @@ public class JSeshView extends AbstractView {
         setFocusable(false); // Focus should go to the editor, not to the view.
         setLayout(new BorderLayout());
         add(viewCore.getViewComponent(), BorderLayout.CENTER);
-        viewCore.getEditor().setMdcModelTransferableBroker(appBase.transferableBroker());
+        viewCore.getEditor().clipboard().setTransferableBroker(appBase.transferableBroker());
         viewCore.setOwner(viewModelListener);
         viewCore.setEmbeddedSignsObserver(this::updateViewData);
         initActions();
@@ -633,7 +633,7 @@ public class JSeshView extends AbstractView {
      * @see jhd.applicationframework.gui.EditableComponent#selectAll()
      */
     public void selectAll() {
-        getEditor().getWorkflow().selectAll();
+        getEditor().getWorkflow().moves().selectAll();
     }
 
    
@@ -646,7 +646,7 @@ public class JSeshView extends AbstractView {
      * @see jhd.applicationframework.gui.EditableComponent#clearSelection()
      */
     public void clearSelection() {
-        getEditor().getWorkflow().clearSelection();
+        getEditor().getWorkflow().moves().clearSelection();
     }
 
     /*

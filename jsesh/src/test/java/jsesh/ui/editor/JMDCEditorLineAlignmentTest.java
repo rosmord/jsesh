@@ -18,8 +18,8 @@ import jsesh.model.MDCPosition;
 import jsesh.sharedvocabulary.LineAlignment;
 
 /// Reading and changing the alignment of lines in the editor
-/// ([JMDCEditorWorkflow#getLineAlignmentAtCaret()],
-/// [JMDCEditorWorkflow#setLineAlignment(LineAlignment)]).
+/// ([jsesh.ui.editor.workflow.LineEditing#getAlignmentAtCaret()],
+/// [jsesh.ui.editor.workflow.LineEditing#setAlignment(LineAlignment)]).
 class JMDCEditorLineAlignmentTest {
 
     private static JMDCEditorWorkflow workflow(String mdc) throws Exception {
@@ -40,53 +40,53 @@ class JMDCEditorLineAlignmentTest {
     void theAlignmentOfALineIsTheOneOfItsBreak() throws Exception {
         // 0 A1 1 ! 2 B1 3 ! 4 C1 5
         JMDCEditorWorkflow w = workflow("A1-![align=center]B1-!C1");
-        w.setCursor(pos(0));
-        assertEquals(Optional.of(LineAlignment.CENTER), w.getLineAlignmentAtCaret());
-        w.setCursor(pos(1));
-        assertEquals(Optional.of(LineAlignment.CENTER), w.getLineAlignmentAtCaret());
-        w.setCursor(pos(3));
-        assertEquals(Optional.of(LineAlignment.START), w.getLineAlignmentAtCaret());
+        w.moves().setCursor(pos(0));
+        assertEquals(Optional.of(LineAlignment.CENTER), w.lines().getAlignmentAtCaret());
+        w.moves().setCursor(pos(1));
+        assertEquals(Optional.of(LineAlignment.CENTER), w.lines().getAlignmentAtCaret());
+        w.moves().setCursor(pos(3));
+        assertEquals(Optional.of(LineAlignment.START), w.lines().getAlignmentAtCaret());
     }
 
     @Test
     void theLastLineWithoutBreakTakesTheAlignmentOfThePreviousOne() throws Exception {
         JMDCEditorWorkflow w = workflow("A1-![align=end]B1");
-        w.setCursor(pos(3));
-        assertEquals(Optional.of(LineAlignment.END), w.getLineAlignmentAtCaret());
+        w.moves().setCursor(pos(3));
+        assertEquals(Optional.of(LineAlignment.END), w.lines().getAlignmentAtCaret());
         w = workflow("A1");
-        assertEquals(Optional.of(LineAlignment.START), w.getLineAlignmentAtCaret());
+        assertEquals(Optional.of(LineAlignment.START), w.lines().getAlignmentAtCaret());
     }
 
     @Test
     void differentAlignmentsInTheSelectionAreMixed() throws Exception {
         JMDCEditorWorkflow w = workflow("A1-![align=center]B1-!C1");
-        w.setCursor(pos(0));
-        w.setMark(pos(3));
-        assertEquals(Optional.empty(), w.getLineAlignmentAtCaret());
+        w.moves().setCursor(pos(0));
+        w.moves().setMark(pos(3));
+        assertEquals(Optional.empty(), w.lines().getAlignmentAtCaret());
         // A selection which ends at the very start of a line doesn't touch it.
-        w.setMark(pos(2));
-        assertEquals(Optional.of(LineAlignment.CENTER), w.getLineAlignmentAtCaret());
+        w.moves().setMark(pos(2));
+        assertEquals(Optional.of(LineAlignment.CENTER), w.lines().getAlignmentAtCaret());
     }
 
     @Test
     void settingTheAlignmentChangesTheBreakOfTheLine() throws Exception {
         JMDCEditorWorkflow w = workflow("A1-!B1-!C1-!");
-        w.setCursor(pos(2));
-        w.setLineAlignment(LineAlignment.CENTER);
+        w.moves().setCursor(pos(2));
+        w.lines().setAlignment(LineAlignment.CENTER);
         assertEquals("A1-!B1-![align=center]C1-!", code(w));
         assertEquals(pos(2), w.getCaret().getInsertPosition());
-        assertEquals(Optional.of(LineAlignment.CENTER), w.getLineAlignmentAtCaret());
+        assertEquals(Optional.of(LineAlignment.CENTER), w.lines().getAlignmentAtCaret());
     }
 
     @Test
     void settingTheAlignmentChangesAllTheSelectedLinesInOneStep() throws Exception {
         JMDCEditorWorkflow w = workflow("A1-!B1-!C1-!");
-        w.setCursor(pos(1));
-        w.setMark(pos(4));
-        w.setLineAlignment(LineAlignment.JUSTIFY);
+        w.moves().setCursor(pos(1));
+        w.moves().setMark(pos(4));
+        w.lines().setAlignment(LineAlignment.JUSTIFY);
         assertEquals("A1-![align=justify]B1-![align=justify]C1-!", code(w));
         // The selection stays.
-        assertEquals(Optional.of(LineAlignment.JUSTIFY), w.getLineAlignmentAtCaret());
+        assertEquals(Optional.of(LineAlignment.JUSTIFY), w.lines().getAlignmentAtCaret());
         w.undo();
         assertEquals("A1-!B1-!C1-!", code(w));
     }
@@ -94,8 +94,8 @@ class JMDCEditorLineAlignmentTest {
     @Test
     void theLastLineWithoutBreakGetsOne() throws Exception {
         JMDCEditorWorkflow w = workflow("A1-!B1");
-        w.setCursor(pos(3));
-        w.setLineAlignment(LineAlignment.END);
+        w.moves().setCursor(pos(3));
+        w.lines().setAlignment(LineAlignment.END);
         assertEquals("A1-!B1-![align=end]", code(w));
         assertEquals(pos(3), w.getCaret().getInsertPosition());
     }
@@ -103,17 +103,17 @@ class JMDCEditorLineAlignmentTest {
     @Test
     void theLastLineDoesNotGetABreakIfItInheritsTheAlignment() throws Exception {
         JMDCEditorWorkflow w = workflow("A1-!B1");
-        w.setCursor(pos(0));
-        w.setMark(pos(3));
-        w.setLineAlignment(LineAlignment.CENTER);
+        w.moves().setCursor(pos(0));
+        w.moves().setMark(pos(3));
+        w.lines().setAlignment(LineAlignment.CENTER);
         assertEquals("A1-![align=center]B1", code(w));
     }
 
     @Test
     void nothingHappensIfTheAlignmentIsAlreadyThere() throws Exception {
         JMDCEditorWorkflow w = workflow("A1-![align=center]B1");
-        w.setCursor(pos(0));
-        w.setLineAlignment(LineAlignment.CENTER);
+        w.moves().setCursor(pos(0));
+        w.lines().setAlignment(LineAlignment.CENTER);
         assertEquals("A1-![align=center]B1", code(w));
     }
 
@@ -121,28 +121,28 @@ class JMDCEditorLineAlignmentTest {
     void inAZoneTheLinesAreThoseOfTheZone() throws Exception {
         // Zone content: 0 B1 1 ! 2 B2 3
         JMDCEditorWorkflow w = workflow("A1-%zone(B1!B2)-A2");
-        w.setCursor(pos(1, 0, 0));
-        w.setLineAlignment(LineAlignment.END);
+        w.moves().setCursor(pos(1, 0, 0));
+        w.lines().setAlignment(LineAlignment.END);
         assertEquals("A1-%zone(B1-![align=end]B2)-A2", code(w));
-        assertEquals(Optional.of(LineAlignment.START), workflowAt(code(w), pos(2)).getLineAlignmentAtCaret());
+        assertEquals(Optional.of(LineAlignment.START), workflowAt(code(w), pos(2)).lines().getAlignmentAtCaret());
     }
 
     @Test
     void aNewLineKeepsTheAlignmentOfTheLineWhereItIsInserted() throws Exception {
         JMDCEditorWorkflow w = workflow("A1-A2-![align=center]B1");
-        w.setCursor(pos(1));
-        w.insertNewLine();
+        w.moves().setCursor(pos(1));
+        w.lines().insertLineBreak();
         assertEquals("A1-![align=center]A2-![align=center]B1", code(w));
         // At the end of the last line, which inherits its alignment.
         w = workflow("A1-![align=end]B1");
-        w.setCursor(pos(3));
-        w.insertNewLine();
+        w.moves().setCursor(pos(3));
+        w.lines().insertLineBreak();
         assertEquals("A1-![align=end]B1-![align=end]", code(w));
     }
 
     private static JMDCEditorWorkflow workflowAt(String mdc, MDCPosition position) throws Exception {
         JMDCEditorWorkflow w = workflow(mdc);
-        w.setCursor(position);
+        w.moves().setCursor(position);
         return w;
     }
 }

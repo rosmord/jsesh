@@ -42,7 +42,6 @@
 **/
 package jsesh.ui.editor;
 
-import org.qenherkhopeshef.swingUtils.PortableToolKit;
 import java.awt.BasicStroke;
 import java.awt.Color;
 import java.awt.Dimension;
@@ -52,15 +51,9 @@ import java.awt.Insets;
 import java.awt.Point;
 import java.awt.Rectangle;
 import java.awt.Shape;
-import java.awt.datatransfer.Clipboard;
-import java.awt.datatransfer.DataFlavor;
-import java.awt.datatransfer.StringSelection;
-import java.awt.datatransfer.Transferable;
-import java.awt.datatransfer.UnsupportedFlavorException;
 import java.awt.geom.Point2D;
 import java.awt.geom.Rectangle2D;
 import java.beans.PropertyChangeListener;
-import java.io.IOException;
 import java.util.List;
 import java.util.Optional;
 import java.util.function.Consumer;
@@ -68,14 +61,11 @@ import java.util.Objects;
 import java.lang.System.Logger;
 import java.lang.System.Logger.Level;
 
-import javax.swing.Icon;
 import java.awt.event.KeyEvent;
 import java.awt.event.InputEvent;
 import java.awt.event.ActionEvent;
 import javax.swing.KeyStroke;
 import javax.swing.AbstractAction;
-import javax.swing.UIManager;
-import javax.swing.Action;
 import javax.swing.JPanel;
 import javax.swing.JPopupMenu;
 import javax.swing.JViewport;
@@ -84,23 +74,17 @@ import javax.swing.SwingUtilities;
 
 import org.qenherkhopeshef.observable.ObservableEventListener;
 
-import jsesh.document.embeddedsigns.EmbeddedSignImport;
-import jsesh.document.pictures.EmbeddedPictureImport;
 import jsesh.document.pictures.EmbeddedPictureListChangedEvent;
 import jsesh.document.pictures.PictureRepository;
 import jsesh.document.pictures.PictureSource;
 import jsesh.document.embeddedsigns.EmbeddedSignList;
 import jsesh.document.embeddedsigns.EmbeddedSignShapeRepository;
-import jsesh.ui.clipboard.JSeshFragment;
-import jsesh.ui.clipboard.JSeshPasteFlavors;
-import jsesh.ui.clipboard.MDCModelTransferable;
 import jsesh.render.style.GeometrySpecification;
 import jsesh.render.style.JSeshStyle;
 import jsesh.render.style.PageSpecification;
 import jsesh.render.draw.FreeItemLocator;
 import jsesh.render.draw.FreeItemLocator.FreeItem;
 import jsesh.render.draw.PageDecorationDrawer;
-import jsesh.ui.editor.actions.text.EditorShadeAction;
 import jsesh.glyphs.fonts.HieroglyphShapeRepository;
 import jsesh.glyphs.fonts.HieroglyphShapeRepositoryChangedEvent;
 import jsesh.parser.MDCSyntaxError;
@@ -108,16 +92,9 @@ import jsesh.model.constants.TextDirection;
 import jsesh.model.constants.TextOrientation;
 import jsesh.ui.editor.arrows.ArrowKeyPolicy;
 import jsesh.ui.editor.arrows.ArrowKeyPreferences;
-import jsesh.model.ListOfTopItems;
 import jsesh.model.MDCPosition;
 import jsesh.model.TextScope;
-import jsesh.model.HieroglyphicText;
-import jsesh.glyphs.possibilities.Possibility;
-import jsesh.io.mdc.MdcTextHelper;
-import jsesh.render.layout.insert.InsertionRanker;
-import jsesh.sharedvocabulary.InsertionDirection;
 import jsesh.model.operations.ModelOperation;
-import jsesh.model.unicode.MdCToUnicodeConverter;
 import jsesh.render.context.JSeshRenderContext;
 import jsesh.render.context.JSeshTechRenderContext;
 import jsesh.render.draw.CursorShape;
@@ -126,7 +103,6 @@ import jsesh.render.draw.MDCIconFactory;
 import jsesh.render.draw.ViewDrawer;
 import jsesh.render.view.MDCView;
 import jsesh.render.view.ViewBuilder;
-import jsesh.ui.widgets.shadingMenuBuilder.ShadingMenuBuilder;
 import jsesh.utils.swing.GraphicsUtils;
 import jsesh.defaults.HieroglyphResources;
 import jsesh.defaults.HieroglyphResourcesBuilder;
@@ -164,14 +140,8 @@ public class JMDCEditor extends JPanel implements Scrollable {
     /// wrapped).
     private double currentWrapWidth = 0;
 
-    /// Display options for the editor only (printing and exports never show them).
-    private boolean showKerningMarks = false;
-    private boolean showLineBreakMarks = false;
-    private boolean showZoneLimits = false;
-
-    /// Are the dynamic tabs (`%tab`) shown? See [#setShowTabs(boolean)].
-    private boolean showTabs = false;
-    private boolean showPageLimits = true;
+    /// What the editor shows beside the text (marks, limits).
+    private final EditorDisplayOptions displayOptions = new EditorDisplayOptions();
 
     /**
      * The current view we maintain.
@@ -189,10 +159,11 @@ public class JMDCEditor extends JPanel implements Scrollable {
      */
     JMDCEditorWorkflow workflow;
 
-    /**
-     * The object responsible for building transferable for the clipboard.
-     */
-    MDCModelTransferableBroker mdcModelTransferableBroker = new SimpleMDCModelTransferableBroker();
+    /// Copy, cut and paste.
+    private final EditorClipboard clipboard = new EditorClipboard(this);
+
+    /// Popups at the cursor: shading, possibilities, ways of inserting.
+    private final EditorPopups popups = new EditorPopups(this);
 
     /**
      * States that the caret has changed since last redraw.
@@ -231,17 +202,6 @@ public class JMDCEditor extends JPanel implements Scrollable {
     // * Note: should probably be either merged or moved to local variables.
     // */
     // private HieroglyphDrawer hieroglyphsDrawer;
-
-    /**
-     * Do we want to draw page limits?
-     */
-    private boolean drawLimits = false;
-
-    /**
-     * Debugging of view placement.
-     * Will draw a red rectangle around each quadrat.
-     */
-    private boolean debug = false;
 
     // ------------- Event listeners -----------------
 
@@ -337,7 +297,8 @@ public class JMDCEditor extends JPanel implements Scrollable {
         mdcIconFactory = iconFactory;
         mdcModelEditionListener = new JMDCModelEditionListener();
         workflow.addMDCModelListener(mdcModelEditionListener);
-        setFocusable(true);        
+        setFocusable(true);
+        displayOptions.addPropertyChangeListener(evt -> repaint());
         viewUpdater = new MDCViewUpdater(this);
         mouseAndFocusController = new MDCEditorMouseAndFocusController();
         mouseAndFocusController.attachTo(this);
@@ -416,8 +377,8 @@ public class JMDCEditor extends JPanel implements Scrollable {
     private void selectItem(MDCPosition item) {
         int[] after = item.getPath();
         after[after.length - 1]++;
-        workflow.setCursor(item);
-        workflow.setMark(MDCPosition.of(after));
+        workflow.moves().setCursor(item);
+        workflow.moves().setMark(MDCPosition.of(after));
     }
 
     /// Is an item (or the item it is part of) one of the selected items?
@@ -510,14 +471,6 @@ public class JMDCEditor extends JPanel implements Scrollable {
         invalidateView();
     }
 
-    public void addCodeChangeListener(MDCModelEditionListener l) {
-        workflow.addMDCModelListener(l);
-    }
-
-    public void deleteCodeChangeListener(MDCModelEditionListener l) {
-        workflow.deleteCodeChangeListener(l);
-    }
-
     /**
      * Returns the style reference, which can be shared with other components.
      * 
@@ -570,15 +523,6 @@ public class JMDCEditor extends JPanel implements Scrollable {
      */
     public void setJSeshStyle(JSeshStyle style) {
         styleReference.setStyle(style);
-    }
-
-    /**
-     * Returns the code buffer associated with this editor.
-     *
-     * @return the code buffer associated with this editor.
-     */
-    public String getCodeBuffer() {
-        return workflow.getCurrentCode().toString();
     }
 
     /**
@@ -695,7 +639,7 @@ public class JMDCEditor extends JPanel implements Scrollable {
         clickPoint.y = (int) (clickPoint.y / getScale());
         MDCPosition pos = new TextGeometry(getView(), getJSeshStyle()).positionAt(clickPoint);
         if (pos != null) {
-            workflow.setCursor(pos);
+            workflow.moves().setCursor(pos);
         }
     }
 
@@ -711,7 +655,7 @@ public class JMDCEditor extends JPanel implements Scrollable {
         clickPoint.x = (int) (clickPoint.x / getScale());
         clickPoint.y = (int) (clickPoint.y / getScale());
         MDCPosition pos = new TextGeometry(getView(), getJSeshStyle()).positionAt(clickPoint);
-        workflow.setMark(pos);
+        workflow.moves().setMark(pos);
     }
 
     /**
@@ -738,7 +682,7 @@ public class JMDCEditor extends JPanel implements Scrollable {
         // one infinitie page).
         // Used for debugging purposes.
         GeometrySpecification pageLayout = getJSeshStyle().geometry();
-        if (showPageLimits && pageLayout.hasPage()) {
+        if (displayOptions.isShowPageLimits() && pageLayout.hasPage()) {
             // The page, and the area where the text is written.
             PageSpecification page = pageLayout.page();
             // Pages are stacked when the page has a height.
@@ -817,15 +761,6 @@ public class JMDCEditor extends JPanel implements Scrollable {
         return getHieroglyphicTextModel().getOriginalDocumentCoordinates(position);
     }
 
-    /**
-     * insert a line number at current insert position.
-     *
-     * @param line
-     */
-    public void insertLineNumber(String line) {
-        workflow.insertLineNumber(line);
-    }
-
     /*
      * Auxiliary class, used to redraw the window when the cursor is out of the
      * visible frame.
@@ -864,14 +799,6 @@ public class JMDCEditor extends JPanel implements Scrollable {
     }
 
     /**
-     * @param b
-     *
-     */
-    public void setDebug(boolean b) {
-        debug = b;
-    }
-
-    /**
      * Changes the scale of the drawing.
      * Doesn't touch the style, but pretends we have zoomed in or out.
      * 
@@ -893,7 +820,7 @@ public class JMDCEditor extends JPanel implements Scrollable {
     ///
     /// @param position the new insertion position.
     public void setInsertPosition(MDCPosition position) {
-        getWorkflow().setCursor(position);
+        getWorkflow().moves().setCursor(position);
     }
 
     /// @return the current insertion position.
@@ -982,13 +909,13 @@ public class JMDCEditor extends JPanel implements Scrollable {
     /// The text orientation where the caret stands (a zone may override the
     /// document's).
     public TextOrientation getTextOrientationAtCaret() {
-        return getWorkflow().getTextOrientationAtCaret(getTextOrientation());
+        return getWorkflow().zones().getTextOrientationAtCaret(getTextOrientation());
     }
 
     /// The text direction where the caret stands (a zone may override the
     /// document's).
     public TextDirection getTextDirectionAtCaret() {
-        return getWorkflow().getTextDirectionAtCaret(getTextDirection());
+        return getWorkflow().zones().getTextDirectionAtCaret(getTextDirection());
     }
 
     /// Name of the property fired when [#setArrowKeyPolicy(ArrowKeyPolicy)]
@@ -1014,10 +941,6 @@ public class JMDCEditor extends JPanel implements Scrollable {
         documentView = recomputeDocumentView();
         revalidate();
         repaint();
-    }
-
-    public char getCurrentSeparator() {
-        return getWorkflow().getCurrentSeparator();
     }
 
     private class JMDCModelEditionListener implements MDCModelEditionListener {
@@ -1068,143 +991,6 @@ public class JMDCEditor extends JPanel implements Scrollable {
         }
     }
 
-    /**
-     * Paste the content of the clipboard into this editor, at the insert
-     * position.
-     *
-     * <p>
-     * Currently supports cut and paste from other JSesh editors, and plain text
-     * from other editors. It might be interesting to propose some kind of
-     * switch to paste plain text as Manuel de Codage code later.
-     *
-     * <p>
-     * Text which uses signs embedded in its document ({@code sign1}...) comes
-     * with these signs ({@link JSeshFragment}). They are added to the signs of
-     * this editor's document (if its shape repository has them, see
-     * {@link EmbeddedSignShapeRepository#find}), and the codes of the pasted
-     * text are renumbered to match. A sign whose SVG is already in the
-     * document is not added twice.
-     *
-     * <p>
-     * Other project : we should also support html in a basic way.
-     */
-    public void paste() {
-        Clipboard clipboard = PortableToolKit.createToolkit().getSystemClipboard();
-
-        try {
-            Transferable t = clipboard.getContents(this);
-            if (t != null) {
-                if (t.isDataFlavorSupported(JSeshPasteFlavors.JSeshFragmentFlavor)) {
-                    pasteFragment((JSeshFragment) t.getTransferData(JSeshPasteFlavors.JSeshFragmentFlavor));
-                } else if (t.isDataFlavorSupported(JSeshPasteFlavors.ListOfTopItemsFlavor)) {
-                    ListOfTopItems l = (ListOfTopItems) t
-                            .getTransferData(JSeshPasteFlavors.ListOfTopItemsFlavor);
-                    workflow.insertElements(l);
-                } else if (t.isDataFlavorSupported(DataFlavor.stringFlavor)) {
-                    String string = (String) t
-                            .getTransferData(DataFlavor.stringFlavor);
-                    workflow.insertPlainText(string);
-                }
-            }
-        } catch (IllegalStateException exception) {
-            exception.printStackTrace();
-        } catch (UnsupportedFlavorException exception) {
-            exception.printStackTrace();
-        } catch (IOException exception) {
-            exception.printStackTrace();
-        }
-
-    }
-
-    /// Pastes text with its embedded signs and pictures. They are added only
-    /// if the text could be inserted. Without embedded signs (or pictures) in
-    /// this editor, the codes are pasted as they are.
-    private void pasteFragment(JSeshFragment fragment) {
-        Optional<EmbeddedSignImport> plan = EmbeddedSignShapeRepository
-                .find(getRenderContext().hieroglyphShapeRepository())
-                .map(fragment::adaptTo);
-        Optional<EmbeddedPictureImport> picturePlan = pictureSource.getPictureList()
-                .map(fragment::adaptPicturesTo);
-        if (workflow.insertElements(fragment.items())) {
-            plan.ifPresent(EmbeddedSignImport::commit);
-            picturePlan.ifPresent(EmbeddedPictureImport::commit);
-        }
-    }
-
-    /**
-     * Copy the selected area in this editor into the clipboard.
-     */
-    public void copy() {
-        HieroglyphicText top = getWorkflow().getSelectionAsHieroglyphicText();
-        MDCModelTransferable transferable = mdcModelTransferableBroker
-                .buildTransferable(top, getRenderContext());
-        PortableToolKit.createToolkit().getSystemClipboard()
-                .setContents(transferable, null);
-    }
-
-    public void copy(DataFlavor[] dataFlavors) {
-        HieroglyphicText top = getWorkflow().getSelectionAsHieroglyphicText();
-        MDCModelTransferable transferable = mdcModelTransferableBroker
-                .buildTransferable(top, getRenderContext(), dataFlavors);
-        PortableToolKit.createToolkit().getSystemClipboard()
-                .setContents(transferable, null);
-
-    }
-
-    /**
-     * Copy the selection as plain Unicode text on the clipboard.
-     */
-    public void copyAsUnicode() {
-        copyAsUnicodeImpl(false);
-    }
-
-    /**
-     * Copy the selection as plain Unicode text on the clipboard.
-     */
-    public void copyAsUnicodeWithFormatControls() {
-        copyAsUnicodeImpl(true);
-    }
-
-    private void copyAsUnicodeImpl(boolean useFormatChars) {
-        HieroglyphicText top = getWorkflow().getSelectionAsHieroglyphicText();
-        MdCToUnicodeConverter converter = new MdCToUnicodeConverter();
-        converter.setIncludeFormatControlChars(useFormatChars);
-        converter.setIncludeApproximations(mdcModelTransferableBroker.isUnicodeApproximationsWanted());
-        converter.setTextDirection(getTextDirection());
-        String toCopy = converter.convertToPlainUnicode(top);
-        PortableToolKit.createToolkit().getSystemClipboard()
-                .setContents(new StringSelection(toCopy), null);
-    }
-
-    /**
-     * Cut the selected area.
-     */
-    public void cut() {
-        copy();
-        getWorkflow().removeSelectedText();
-    }
-
-    /**
-     * Sets a broker will be used to manage copy/paste operations.
-     *
-     * <p>
-     * A default broker is provided. It uses default values, and is not suitable for
-     * customization.
-     * 
-     * <p>
-     * The JSesh application uses its own broker, which is initialized with the
-     * application preferences.
-     * 
-     * TODO : provide a factory method which will allow one to share preferences in
-     * a consistent way when one wants it.
-     * 
-     * @param mdcModelTransferableBroker The mdcModelTransferableBroker to set.
-     */
-    public void setMdcModelTransferableBroker(
-            MDCModelTransferableBroker mdcModelTransferableBroker) {
-        this.mdcModelTransferableBroker = mdcModelTransferableBroker;
-    }
-
     public void clearText() {
         getWorkflow().clear();
     }
@@ -1243,253 +1029,8 @@ public class JMDCEditor extends JPanel implements Scrollable {
         this.editable = editable;
     }
 
-    public void showShadingPopup() {
-        ShadingMenuBuilder menuBuilder = new ShadingMenuBuilder() {
-            protected Action buildAction(int shadingCode, String mdcLabel) {
-                return new EditorShadeAction(JMDCEditor.this, shadingCode,
-                        mdcLabel, mdcIconFactory);
-            }
-        };
-        JPopupMenu shadingPopup = menuBuilder.buildPopup();
-
-        // Create specific actions for this popup ?????
-        // (the labels for these one is too long).
-        // P.S. Only shade zone seems necessary. Unshade is not as useful.
-        shadingPopup.add(getActionMap().get(ActionsID.SHADE_ZONE));
-        shadingPopup.add(getActionMap().get(ActionsID.UNSHADE_ZONE));
-
-        Rectangle r = getCursorRectangle();
-
-        shadingPopup.show(this, (int) r.getCenterX(), (int) r.getCenterY());
-
-    }
-
-    /// Opens a list of the possible signs for the code just typed.
-    ///
-    /// This is an alternative to cycling through the possibilities with the space
-    /// key. If a code has been typed but not yet accepted, it is accepted first,
-    /// as the space key would do. Beeps if there is nothing to choose from.
-    public void showPossibilitiesPopup() {
-        if (!isEditable() || !isShowing()) {
-            return;
-        }
-        if (workflow.prepareChoiceOfPossibility()) {
-            new ChoicePopup<>(this, new ChoicePopup.Choices<Possibility>() {
-                @Override
-                public List<Possibility> items() {
-                    return workflow.getPossibilityChoices();
-                }
-
-                @Override
-                public int selectedIndex() {
-                    return workflow.getSelectedPossibilityIndex();
-                }
-
-                @Override
-                public void select(int index) {
-                    workflow.selectPossibility(index);
-                }
-
-                @Override
-                public String label(Possibility possibility) {
-                    return possibility.asMdC();
-                }
-
-                @Override
-                public Icon icon(Possibility possibility) {
-                    try {
-                        return mdcIconFactory.buildImage(possibility.asMdC());
-                    } catch (RuntimeException e) {
-                        // A glossary entry which can't be drawn is still listed by its code.
-                        return null;
-                    }
-                }
-            }).show(getCursorRectangle());
-        } else {
-            getToolkit().beep();
-        }
-    }
-
-    /// Groups two items into an insertion (`%insert`), or changes an existing insertion.
-    ///
-    /// - If the item before the cursor is an insertion (and nothing is selected),
-    ///   opens a list of the other ways of inserting, best first;
-    /// - otherwise, groups the two selected items, or the two items before the
-    ///   cursor, choosing the best way automatically. Using the command again then
-    ///   opens the list.
-    ///
-    /// Beeps if there is nothing to group.
-    ///
-    /// @see JMDCEditorWorkflow#groupAsInsertion(InsertionRanker)
-    public void groupAsInsertion() {
-        if (!isEditable()) {
-            return;
-        }
-        InsertionRanker ranker = new InsertionRanker(getRenderContext(), buildTechRenderContext());
-        if (workflow.hasInsertionBeforeCaret()) {
-            if (isShowing() && workflow.prepareChoiceOfInsertion(ranker)) {
-                showInsertionPopup();
-            } else {
-                getToolkit().beep();
-            }
-        } else if (!workflow.groupAsInsertion(ranker)) {
-            getToolkit().beep();
-        }
-    }
-
-    /// Groups two items into a stack (`%stack`): one drawn over the other.
-    ///
-    /// Beeps if there is nothing to group.
-    ///
-    /// @see JMDCEditorWorkflow#groupAsStack()
-    public void groupAsStack() {
-        if (!isEditable()) {
-            return;
-        }
-        if (!workflow.groupAsStack()) {
-            getToolkit().beep();
-        }
-    }
-
-    /// Opens the list of the ways of inserting, with the compass beside it.
-    ///
-    /// The choices must have been prepared in the workflow.
-    @SuppressWarnings("unchecked")
-    private void showInsertionPopup() {
-        InsertionChoices choices = new InsertionChoices();
-        Color background = UIManager.getColor("PopupMenu.background");
-        ChoicePopup<InsertionChoice>[] popup = new ChoicePopup[1];
-        InsertionCompass compass = new InsertionCompass(
-                background != null ? background : getBackground(), new InsertionCompass.Listener() {
-                    @Override
-                    public void directionChosen(InsertionDirection direction) {
-                        workflow.selectInsertionDirection(direction);
-                        popup[0].refresh();
-                        choices.updateCompass();
-                    }
-
-                    @Override
-                    public void enlargementChanged(int deltaDw, int deltaDh) {
-                        workflow.changeInsertionEnlargement(deltaDw, deltaDh);
-                        popup[0].refresh();
-                        choices.updateCompass();
-                    }
-                });
-        choices.compass = compass;
-        choices.updateCompass();
-        popup[0] = new ChoicePopup<>(this, choices, compass);
-        // The keypad layout: 7 8 9 / 4 5 6 / 1 2 3.
-        for (int digit = 1; digit <= 9; digit++) {
-            InsertionDirection direction = compass.directionAt(2 - (digit - 1) / 3, (digit - 1) % 3);
-            Runnable choose = () -> {
-                workflow.selectInsertionDirection(direction);
-                popup[0].refresh();
-                choices.updateCompass();
-            };
-            // On some keyboards (e.g. French), digits are typed with shift.
-            popup[0].addKey("typed " + digit, "direction" + digit, choose);
-            popup[0].addKey("shift typed " + digit, "shiftDirection" + digit, choose);
-            popup[0].addKey("NUMPAD" + digit, "numpadDirection" + digit, choose);
-        }
-        int step = InsertionCompass.STEP;
-        addEnlargementKey(popup[0], choices, "alt RIGHT", step, 0);
-        addEnlargementKey(popup[0], choices, "alt LEFT", -step, 0);
-        addEnlargementKey(popup[0], choices, "alt UP", 0, step);
-        addEnlargementKey(popup[0], choices, "alt DOWN", 0, -step);
-        popup[0].show(getCursorRectangle());
-    }
-
-    private void addEnlargementKey(ChoicePopup<InsertionChoice> popup, InsertionChoices choices, String key,
-            int deltaDw, int deltaDh) {
-        popup.addKey(key, "enlarge " + key, () -> {
-            InsertionChoice current = workflow.getSelectedInsertion();
-            // As the steppers: no change when the enlargement has no effect.
-            if (current == null || (deltaDw != 0 && !current.insert().getDirection().usesDw())
-                    || (deltaDh != 0 && !current.insert().getDirection().usesDh())) {
-                return;
-            }
-            workflow.changeInsertionEnlargement(deltaDw, deltaDh);
-            popup.refresh();
-            choices.updateCompass();
-        });
-    }
-
-    /// The ways of inserting a group, as shown in the popup list.
-    private class InsertionChoices implements ChoicePopup.Choices<InsertionChoice> {
-        /// The compass beside the list, kept in sync with the selection.
-        private InsertionCompass compass;
-
-        void updateCompass() {
-            InsertionChoice current = workflow.getSelectedInsertion();
-            if (compass != null && current != null) {
-                compass.update(current.insert().getDirection(), workflow::getInsertionChoice,
-                        workflow.getInsertionDw(), workflow.getInsertionDh());
-            }
-        }
-
-        @Override
-        public List<InsertionChoice> items() {
-            return workflow.getInsertionChoices();
-        }
-
-        @Override
-        public int selectedIndex() {
-            return workflow.getSelectedInsertionIndex();
-        }
-
-        @Override
-        public void select(int index) {
-            workflow.selectInsertion(index);
-            updateCompass();
-        }
-
-        @Override
-        public void cancel(int originalIndex) {
-            workflow.cancelChoiceOfInsertion();
-        }
-
-        @Override
-        public String label(InsertionChoice choice) {
-            return choice.insert().getDirection().getCode() + " " + Math.round(choice.scale() * 100) + "%";
-        }
-
-        @Override
-        public Icon icon(InsertionChoice choice) {
-            HieroglyphicText text = new HieroglyphicText();
-            text.addTopItem(choice.insert().deepCopy().buildTopItem());
-            try {
-                return mdcIconFactory.buildImage(MdcTextHelper.toMdc(text));
-            } catch (RuntimeException e) {
-                return null;
-            }
-        }
-
-        @Override
-        public boolean isDimmed(InsertionChoice choice) {
-            return !choice.fits();
-        }
-    }
-
-    /**
-     * Has the current document some unsaved changes ?
-     *
-     * @return
-     */
-    public boolean mustSave() {
-        return workflow.mustSave();
-    }
-
     public boolean hasSelection() {
         return workflow.getCaret().hasSelection();
-    }
-
-    /**
-     * Insert one sign with a given code.
-     *
-     * @param code
-     */
-    public void insert(String code) {
-        workflow.addSign(code);
     }
 
     /**
@@ -1508,10 +1049,6 @@ public class JMDCEditor extends JPanel implements Scrollable {
      */
     public boolean isSmallSignsCentered() {
         return getJSeshStyle().options().smallSignCentered();
-    }
-
-    public HieroglyphicText getSelection() {
-        return workflow.getSelectionAsHieroglyphicText();
     }
 
     /**
@@ -1694,92 +1231,35 @@ public class JMDCEditor extends JPanel implements Scrollable {
     protected ViewDrawer buildViewDrawer() {
         ViewDrawer drawer = new ViewDrawer();
         drawer.setClip(true);
-        drawer.setShowKerningMarks(showKerningMarks);
-        drawer.setShowLineBreakMarks(showLineBreakMarks);
-        drawer.setShowZoneLimits(showZoneLimits);
-        if (showZoneLimits) {
-            drawer.setHighlightedZone(workflow.getCurrentZone().orElse(null));
+        drawer.setShowKerningMarks(displayOptions.isShowKerningMarks());
+        drawer.setShowLineBreakMarks(displayOptions.isShowLineBreakMarks());
+        drawer.setShowZoneLimits(displayOptions.isShowZoneLimits());
+        if (displayOptions.isShowZoneLimits()) {
+            drawer.setHighlightedZone(workflow.zones().getCurrent().orElse(null));
         }
-        drawer.setShowTabs(showTabs);
+        drawer.setShowTabs(displayOptions.isShowTabs());
         return drawer;
     }
 
-    /// Show kerning operators as marks, as paragraph marks in a word processor.
-    /// Only this editor is concerned: printing and exports never show them.
-    ///
-    /// @param showKerningMarks true to show the marks.
-    public void setShowKerningMarks(boolean showKerningMarks) {
-        this.showKerningMarks = showKerningMarks;
-        repaint();
+    /// Copy, cut and paste, through the system clipboard.
+    public EditorClipboard clipboard() {
+        return clipboard;
     }
 
-    public boolean isShowKerningMarks() {
-        return showKerningMarks;
+    /// Popups at the cursor: shading, choice among the possibilities, choice
+    /// of the way of inserting a group.
+    public EditorPopups popups() {
+        return popups;
     }
 
-    /// Show explicit line breaks as marks, as paragraph marks in a word processor.
-    /// Lines which are only wrapped to the window width get no mark.
-    /// Only this editor is concerned: printing and exports never show them.
-    ///
-    /// @param showLineBreakMarks true to show the marks.
-    public void setShowLineBreakMarks(boolean showLineBreakMarks) {
-        this.showLineBreakMarks = showLineBreakMarks;
-        repaint();
+    /// @return the factory (and cache) for the icons of the actions and popups.
+    MDCIconFactory getIconFactory() {
+        return mdcIconFactory;
     }
 
-    public boolean isShowLineBreakMarks() {
-        return showLineBreakMarks;
+    /// What this editor shows beside the text: marks for kerning, line breaks
+    /// and tabs, limits of zones and pages. Changing them repaints the editor.
+    public EditorDisplayOptions getDisplayOptions() {
+        return displayOptions;
     }
-
-    /// Shows or hides the limits of zones (`%zone(...)`), which are otherwise
-    /// invisible. Only this editor is concerned: printing and exports never
-    /// show them.
-    ///
-    /// @param showZoneLimits true to show the limits.
-    public void setShowZoneLimits(boolean showZoneLimits) {
-        this.showZoneLimits = showZoneLimits;
-        repaint();
-    }
-
-    public boolean isShowZoneLimits() {
-        return showZoneLimits;
-    }
-
-    /// Shows or hides the dynamic tabs (`%tab`), which are otherwise
-    /// invisible: a blue mark at their tab stop, with the stop index. Only
-    /// this editor is concerned: printing and exports never show them.
-    ///
-    /// @param showTabs true to show the tabs.
-    public void setShowTabs(boolean showTabs) {
-        this.showTabs = showTabs;
-        repaint();
-    }
-
-    public boolean isShowTabs() {
-        return showTabs;
-    }
-
-    /// Shows or hides the limits of the pages (the edge of each page, and the
-    /// area inside the margins) when the document has a page. They are shown by
-    /// default. Only this editor is concerned: printing and exports never show
-    /// them.
-    ///
-    /// @param showPageLimits true to show the limits.
-    public void setShowPageLimits(boolean showPageLimits) {
-        this.showPageLimits = showPageLimits;
-        repaint();
-    }
-
-    public boolean isShowPageLimits() {
-        return showPageLimits;
-    }
-
-    /**
-     * Draw quadrat limits for debugging purposes.
-     * @param drawLimits true if we want to draw the quadrats limits, false otherwise.
-     */
-    public void setDrawLimits(boolean drawLimits) {
-        this.drawLimits = drawLimits;
-        repaint();
-    }   
 }

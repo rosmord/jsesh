@@ -33,7 +33,7 @@ public class JSeshClearSelectionAction extends AbstractViewAction {
 	public void actionPerformed(ActionEvent e) {
 		JSeshView v= (JSeshView) getActiveView();
 		if (v != null) {
-			v.getEditor().getWorkflow().clearSelection();
+			v.getEditor().getWorkflow().moves().clearSelection();
 		}
 	}
 

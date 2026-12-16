@@ -38,8 +38,8 @@ public class ToggleKerningMarksAction extends AbstractViewAction {
     public void actionPerformed(ActionEvent e) {
         JSeshView view = (JSeshView) getActiveView();
         if (view != null) {
-            boolean show = !view.getEditor().isShowKerningMarks();
-            view.getEditor().setShowKerningMarks(show);
+            boolean show = !view.getEditor().getDisplayOptions().isShowKerningMarks();
+            view.getEditor().getDisplayOptions().setShowKerningMarks(show);
             putValue(Action.SELECTED_KEY, show);
         }
     }

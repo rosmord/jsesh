@@ -42,7 +42,7 @@ public class ReplacePictureAction extends AbstractCoreViewAction {
     public void actionPerformed(ActionEvent event) {
         viewCore().ifPresent(v -> {
             JMDCEditor editor = v.getEditor();
-            Optional<PictureParameters> current = editor.getWorkflow().getPictureParametersAtCaret();
+            Optional<PictureParameters> current = editor.getWorkflow().pictures().getParametersAtCaret();
             if (current.isEmpty()) {
                 JOptionPane.showMessageDialog(editor, BundleHelper.getInstance().getLabel("picture.edit.none"));
                 return;

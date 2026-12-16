@@ -10,23 +10,24 @@ package jsesh.ui.editor.actions.text;
 import java.awt.event.ActionEvent;
 
 import jsesh.ui.editor.JMDCEditor;
-import jsesh.ui.editor.actionsUtils.EditorAction;
+import jsesh.ui.editor.actionsUtils.EditingAction;
 
 /// Opens a list of the possible signs for the code just typed.
 ///
 /// The space key cycles through the possibilities; this action lets the user
 /// pick one from a list instead. In the editor, Shift+Space does the same.
 ///
-/// @see JMDCEditor#showPossibilitiesPopup()
+/// @see jsesh.ui.editor.EditorPopups#showPossibilities()
 @SuppressWarnings("serial")
-public class ChoosePossibilityAction extends EditorAction {
+public class ChoosePossibilityAction extends EditingAction {
 
 	public ChoosePossibilityAction(JMDCEditor editor) {
 		super(editor);
 	}
 
 	@Override
-	public void actionPerformed(ActionEvent e) {
-		editor.showPossibilitiesPopup();
+	protected void edit(ActionEvent e) {
+		editor.popups().showPossibilities();
 	}
+
 }

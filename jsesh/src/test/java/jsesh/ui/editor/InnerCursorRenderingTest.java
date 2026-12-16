@@ -51,15 +51,15 @@ class InnerCursorRenderingTest {
     void innerCursorIsDrawnAndDiffersFromOtherPositions() throws Exception {
         JMDCEditor editor = new JMDCEditor();
         editor.setMDCText("A1-N5*N5*N5-D21:D21");
-        editor.getWorkflow().setCaretGranularity(CaretGranularity.INNER);
+        editor.getWorkflow().moves().setGranularity(CaretGranularity.INNER);
 
-        editor.getWorkflow().setCursor(new MDCPosition(1));
+        editor.getWorkflow().moves().setCursor(new MDCPosition(1));
         BufferedImage before = render(editor);
-        editor.getWorkflow().setCursor(MDCPosition.of(1, 0, 1));
+        editor.getWorkflow().moves().setCursor(MDCPosition.of(1, 0, 1));
         BufferedImage inRow = render(editor);
-        editor.getWorkflow().setCursor(MDCPosition.of(1, 0, 2));
+        editor.getWorkflow().moves().setCursor(MDCPosition.of(1, 0, 2));
         BufferedImage inRow2 = render(editor);
-        editor.getWorkflow().setCursor(MDCPosition.of(2, 1));
+        editor.getWorkflow().moves().setCursor(MDCPosition.of(2, 1));
         BufferedImage inColumn = render(editor);
 
         assertFalse(sameImage(before, inRow));
@@ -72,17 +72,17 @@ class InnerCursorRenderingTest {
     void edgeCursorsDifferFromTheOuterCursor() throws Exception {
         JMDCEditor editor = new JMDCEditor();
         editor.setMDCText("A1-N5*N5-D21");
-        editor.getWorkflow().setCaretGranularity(CaretGranularity.INNER);
+        editor.getWorkflow().moves().setGranularity(CaretGranularity.INNER);
 
-        editor.getWorkflow().setCursor(new MDCPosition(1));
+        editor.getWorkflow().moves().setCursor(new MDCPosition(1));
         BufferedImage outsideBefore = render(editor);
-        editor.getWorkflow().setCursor(MDCPosition.of(1, 0, 0));
+        editor.getWorkflow().moves().setCursor(MDCPosition.of(1, 0, 0));
         BufferedImage rowStart = render(editor);
-        editor.getWorkflow().setCursor(MDCPosition.of(1, 0, 2));
+        editor.getWorkflow().moves().setCursor(MDCPosition.of(1, 0, 2));
         BufferedImage rowEnd = render(editor);
-        editor.getWorkflow().setCursor(MDCPosition.of(1, 1));
+        editor.getWorkflow().moves().setCursor(MDCPosition.of(1, 1));
         BufferedImage bottom = render(editor);
-        editor.getWorkflow().setCursor(new MDCPosition(2));
+        editor.getWorkflow().moves().setCursor(new MDCPosition(2));
         BufferedImage outsideAfter = render(editor);
 
         assertFalse(sameImage(outsideBefore, rowStart));
@@ -96,17 +96,17 @@ class InnerCursorRenderingTest {
     void cursorIsDrawnInsideCartouchesAndLigatures() throws Exception {
         JMDCEditor editor = new JMDCEditor();
         editor.setMDCText("<-A1-N5->-t^^^A&&&n");
-        editor.getWorkflow().setCaretGranularity(CaretGranularity.INNER);
+        editor.getWorkflow().moves().setGranularity(CaretGranularity.INNER);
 
-        editor.getWorkflow().setCursor(new MDCPosition(1));
+        editor.getWorkflow().moves().setCursor(new MDCPosition(1));
         BufferedImage outside = render(editor);
-        editor.getWorkflow().setCursor(MDCPosition.of(0, 0, 0, 0, 0));
+        editor.getWorkflow().moves().setCursor(MDCPosition.of(0, 0, 0, 0, 0));
         BufferedImage cartoucheStart = render(editor);
-        editor.getWorkflow().setCursor(MDCPosition.of(0, 0, 0, 0, 1));
+        editor.getWorkflow().moves().setCursor(MDCPosition.of(0, 0, 0, 0, 1));
         BufferedImage cartoucheMiddle = render(editor);
-        editor.getWorkflow().setCursor(MDCPosition.of(0, 0, 0, 0, 2));
+        editor.getWorkflow().moves().setCursor(MDCPosition.of(0, 0, 0, 0, 2));
         BufferedImage cartoucheEnd = render(editor);
-        editor.getWorkflow().setCursor(MDCPosition.of(1, 0, 0, 1));
+        editor.getWorkflow().moves().setCursor(MDCPosition.of(1, 0, 0, 1));
         BufferedImage inComplexLigature = render(editor);
 
         assertFalse(sameImage(outside, cartoucheStart));
@@ -120,13 +120,13 @@ class InnerCursorRenderingTest {
     void cursorIsDrawnInsideAbsoluteGroups() throws Exception {
         JMDCEditor editor = new JMDCEditor();
         editor.setMDCText("n**x{{967,79,100}}**N5{{0,0,100}}-A1");
-        editor.getWorkflow().setCaretGranularity(CaretGranularity.INNER);
+        editor.getWorkflow().moves().setGranularity(CaretGranularity.INNER);
 
-        editor.getWorkflow().setCursor(new MDCPosition(0));
+        editor.getWorkflow().moves().setCursor(new MDCPosition(0));
         BufferedImage outside = render(editor);
-        editor.getWorkflow().setCursor(MDCPosition.of(0, 0, 0, 1));
+        editor.getWorkflow().moves().setCursor(MDCPosition.of(0, 0, 0, 1));
         BufferedImage first = render(editor);
-        editor.getWorkflow().setCursor(MDCPosition.of(0, 0, 0, 2));
+        editor.getWorkflow().moves().setCursor(MDCPosition.of(0, 0, 0, 2));
         BufferedImage second = render(editor);
 
         assertFalse(sameImage(outside, first));

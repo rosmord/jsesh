@@ -34,69 +34,32 @@ knowledge of the CeCILL license and that you accept its terms.
 package jsesh.ui.editor.actionsUtils;
 
 import java.awt.event.ActionEvent;
-import java.lang.reflect.InvocationTargetException;
-import java.lang.reflect.Method;
-import java.lang.System.Logger;
-import java.lang.System.Logger.Level;
+import java.util.Objects;
 
 import javax.swing.AbstractAction;
 
-/**
- * An action whose behaviour is delegated to a specific object's method.
- * TODO : add a guarding mecanism (like "isEditable") to prevent accidents.
- * @author rosmord
- */
+/// An action which runs a command, typically a method of the editor's
+/// workflow (`workflow::doDelete`).
+///
+/// All the action properties (name, etc.) must be set afterwards.
+///
+/// It runs even if the editor is not editable: for commands which modify the
+/// text, use [EditingAction#of].
+///
+/// It used to find the method by its name, through reflection: a renamed
+/// method then went unnoticed until the action was used.
 @SuppressWarnings("serial")
 public class DelegatingAction extends AbstractAction {
 
-    private Object delegate;
-    private Method delegatingMethod;
-    private Enabler enabler= null;
+    private final Runnable command;
 
-    /**
-     * Create the action for a specific object and method.
-     * All action properties (name, etc...) must be set
-     * at some point afterwards.
-     * @param delegate
-     * @param methodName : the name of the method. Its signature is
-     *  supposed to be void <em>methodName</em>()
-     */
-    public DelegatingAction(Object delegate, String methodName) {
-        try {
-            this.delegate = delegate;
-            delegatingMethod = delegate.getClass().getMethod(methodName);
-            if (delegate == null || delegatingMethod == null) {
-                this.setEnabled(false);
-            }
-        } catch (NoSuchMethodException ex) {
-            System.getLogger(DelegatingAction.class.getName()).log(Level.ERROR, "Unexpected error", ex);
-        } catch (SecurityException ex) {
-            System.getLogger(DelegatingAction.class.getName()).log(Level.ERROR, "Unexpected error", ex);
-        }
+    /// @param command what the action does.
+    public DelegatingAction(Runnable command) {
+        this.command = Objects.requireNonNull(command);
     }
-     
+
+    @Override
     public void actionPerformed(ActionEvent e) {
-        if (enabler != null && ! enabler.canDo())
-            return;
-        try {
-            if (delegate != null && delegatingMethod != null)
-                delegatingMethod.invoke(delegate);
-        } catch (IllegalAccessException ex) {
-            System.getLogger(DelegatingAction.class.getName()).log(Level.ERROR, "Unexpected error", ex);
-        } catch (IllegalArgumentException ex) {
-            System.getLogger(DelegatingAction.class.getName()).log(Level.ERROR, "Unexpected error", ex);
-        } catch (InvocationTargetException ex) {
-            System.getLogger(DelegatingAction.class.getName()).log(Level.ERROR, "Unexpected error", ex);
-        }
+        command.run();
     }
-
-    public void setEnabler(Enabler enabler) {
-        this.enabler = enabler;
-    }
-
-    public Enabler getEnabler() {
-        return enabler;
-    }
-
-    
 }

@@ -37,20 +37,20 @@ import java.awt.event.ActionEvent;
 import java.awt.event.KeyEvent;
 
 import jsesh.ui.editor.JMDCEditor;
-import jsesh.ui.editor.actionsUtils.EditorAction;
+import jsesh.ui.editor.actionsUtils.EditingAction;
 import jsesh.utils.swing.KeyUtils;
 
 @SuppressWarnings("serial")
-public class UndoAction extends EditorAction {
+public class UndoAction extends EditingAction {
 
 	public UndoAction(JMDCEditor editor) {
 		super(editor,"undo");
 		putValue(ACCELERATOR_KEY, KeyUtils.buildCommandShortCut(KeyEvent.VK_Z));
 	}
 	
-	public void actionPerformed(ActionEvent e) {
-		if (editor.isEditable())
-			editor.getWorkflow().undo();	
+	@Override
+	protected void edit(ActionEvent e) {
+		editor.getWorkflow().undo();
 	}
 
 }

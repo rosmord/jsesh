@@ -40,19 +40,19 @@ public class EditPictureAction extends AbstractCoreViewAction {
         viewCore().ifPresent(v -> {
             JMDCEditor editor = v.getEditor();
             JMDCEditorWorkflow workflow = editor.getWorkflow();
-            Optional<PictureParameters> current = workflow.getPictureParametersAtCaret();
+            Optional<PictureParameters> current = workflow.pictures().getParametersAtCaret();
             if (current.isEmpty()) {
                 JOptionPane.showMessageDialog(editor, BundleHelper.getInstance().getLabel("picture.edit.none"));
                 return;
             }
             PictureParametersPanel panel = new PictureParametersPanel(current.get(),
-                    PictureInsertion.codes(v), workflow.isPictureAtCaretInFreeZone());
+                    PictureInsertion.codes(v), workflow.pictures().isInFreeZone());
             JSimpleDialog dialog = new JSimpleDialog(editor, panel,
                     BundleHelper.getInstance().getLabel("picture.dialog.editTitle"));
             int choice = dialog.show();
             dialog.dispose();
             if (choice == JOptionPane.OK_OPTION) {
-                workflow.setPictureParametersAtCaret(panel.getParameters());
+                workflow.pictures().setParametersAtCaret(panel.getParameters());
             }
             editor.requestFocusInWindow();
         });
