@@ -649,11 +649,8 @@ public class JSeshView extends AbstractView {
         getEditor().getWorkflow().moves().clearSelection();
     }
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see jhd.applicationframework.gui.EditableComponent#isSelectionEmpty()
-     */
+    /// @return true if nothing is selected in the editor. (This used to return
+    /// the opposite; nothing called it, so nothing depended on the mistake.)
     public boolean isSelectionEmpty() {
         return ! getEditor().hasSelection();
     }

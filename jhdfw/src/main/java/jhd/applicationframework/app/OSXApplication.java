@@ -23,7 +23,6 @@ import java.beans.PropertyChangeEvent;
 import java.beans.PropertyChangeListener;
 import java.io.File;
 import java.net.URI;
-import java.util.Iterator;
 import java.util.LinkedList;
 import java.util.Stack;
 import java.util.prefs.Preferences;

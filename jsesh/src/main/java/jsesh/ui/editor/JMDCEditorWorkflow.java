@@ -95,11 +95,10 @@ import jsesh.io.mdc.MdcTextHelper;
 /**
  * An abstract representation of the editing process of a hieroglyphic text.
  * <p>
- * far too large a class.
- * <p>
- * We should separate parts of it, and move the actual manipulations in the
- * model. We would only keep what is relevant for us (e.g. possibility lists for
- * signs, undo, etc...)
+ * The manipulations themselves live in the classes of
+ * `jsesh.ui.editor.workflow` (reached through a private `EditingSession`);
+ * this class keeps the typing state (code, separator, possibilities), the mode
+ * and the undo access.
  * <p>
  * TODO : current version: sign insertion should be done in two steps.
  * <ol>
@@ -123,6 +122,8 @@ import jsesh.io.mdc.MdcTextHelper;
  */
 
 public class JMDCEditorWorkflow implements MDCCaretChangeListener {
+
+    private static final System.Logger LOGGER = System.getLogger(JMDCEditorWorkflow.class.getName());
 
   
     // NOTE : each method which has been reread for undo/redo capability will be
@@ -207,9 +208,11 @@ public class JMDCEditorWorkflow implements MDCCaretChangeListener {
     public JMDCEditorWorkflow(HieroglyphicTextModel data, PossibilityRepository possibilityRepository) {
         listeners = new ArrayList<>();
         possibilitiesHandler = new PossibilitiesHandler(possibilityRepository);
-        setHieroglyphicTextModel(data);
+        // The state must be ready before the text is set: setting the text
+        // puts the caret at the start, and the mode follows what is there.
         currentCode = new StringBuffer();
         mode = InputMode.HIEROGLYPHS;
+        setHieroglyphicTextModel(data);
     }
 
     /**
@@ -385,21 +388,22 @@ public class JMDCEditorWorkflow implements MDCCaretChangeListener {
         clearSeparator();
     }
 
-    public void clearCode() {
+    /// Empties the code being typed (and tells the listeners). Doesn't touch
+    /// the possibilities or the separator.
+    private void clearCode() {
         currentCode.setLength(0);
         notifyCodeChangeListeners();
     }
 
-    public void clearMark() {
+    /// Removes the selection, and resets the separator.
+    private void clearMark() {
         caret.unsetMark();
         clearSeparator();
     }
 
-    /**
-     * Resets the current separator so that next sign appears on a cadrat of his
-     * own.
-     */
-    public void clearSeparator() {
+    /// Resets the current separator, so that the next sign goes in a quadrat
+    /// of its own.
+    private void clearSeparator() {
         currentSeparator = ' ';
         notifySeparatorChangeListeners();
     }
@@ -880,12 +884,12 @@ public class JMDCEditorWorkflow implements MDCCaretChangeListener {
         possibilitiesHandler.clear();
         char scriptCode = mode.getScript().orElse(ScriptCode.LATIN).getMdcCode();
         List<TopItem> items = new ArrayList<>();
-        String[] lines = text.split("\r\n|\n|\r", -1);
-        for (int i = 0; i < lines.length; i++) {
+        String[] textLines = text.split("\r\n|\n|\r", -1);
+        for (int i = 0; i < textLines.length; i++) {
             if (i > 0) {
                 items.add(new LineBreak());
             }
-            items.addAll(AlphabeticCharacter.fromMdcText(scriptCode, lines[i]));
+            items.addAll(AlphabeticCharacter.fromMdcText(scriptCode, textLines[i]));
         }
         if (!items.isEmpty()) {
             scope().insertElementsAt(caret.getLocalInsertPosition(), items);
@@ -914,24 +918,6 @@ public class JMDCEditorWorkflow implements MDCCaretChangeListener {
     /// positions ([MDCCaret#getLocalInsertPosition()]...).
     private EditingScope scope() {
         return new EditingScope(hieroglyphicTextModel, caret.getScope());
-    }
-
-    /**
-     * Returns a <em>copy</em> of the list of selected elements, or null if none
-     * is selected.
-     *
-     * @return a copy of the list of TopItems, empty if there is no selection.
-     */
-    private List<TopItem> getSelection() {
-        // possibilitiesHandler.clear(); WHY WAS THAT ??
-        List<TopItem> result = null;
-        if (caret.hasMark()) {
-            result = scope().getTopItemsBetween(caret.getLocalMinPosition(),
-                    caret.getLocalMaxPosition());
-        } else {
-            result = Collections.emptyList();
-        }
-        return result;
     }
 
     /**
@@ -1031,7 +1017,7 @@ public class JMDCEditorWorkflow implements MDCCaretChangeListener {
         try {
             return MdcTextHelper.parse(mdc).asList();
         } catch (MDCSyntaxError e) {
-            e.printStackTrace();
+            LOGGER.log(System.Logger.Level.WARNING, "Invalid MdC in a possibility: " + mdc, e);
             return Collections.singletonList(buildItemForSignCode("erroringlossary"));
         }
     }

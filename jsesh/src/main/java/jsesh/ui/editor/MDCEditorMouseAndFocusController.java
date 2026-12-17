@@ -177,7 +177,7 @@ final class MDCEditorMouseAndFocusController extends MouseInputAdapter implement
 		if (action == 1) {
 			Point p =  e.getPoint();
 			this.editor.moveCursorToMouse(p);
-			getWorkflow().clearMark();
+			getWorkflow().moves().clearSelection();
 			editor.requestFocusInWindow();
 			// A picture of a free zone (or, with Alt, any of its items) may be moved.
 			freeItem = editor.freeItemAt(p).filter(item -> item.picture() || e.isAltDown()).orElse(null);

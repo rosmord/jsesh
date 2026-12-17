@@ -26,7 +26,9 @@ import jsesh.model.TopItem;
 /// The text model and the caret can change (when a new text is edited): ask
 /// for them each time, don't keep them.
 ///
-/// Implemented by the workflow (`jsesh.ui.editor.JMDCEditorWorkflow`).
+/// Implemented by a private inner class of the workflow
+/// (`jsesh.ui.editor.JMDCEditorWorkflow`), so that the `*Editing` classes can
+/// also be tested against a small fake session.
 public interface EditingSession {
 
     /// @return the text being edited.

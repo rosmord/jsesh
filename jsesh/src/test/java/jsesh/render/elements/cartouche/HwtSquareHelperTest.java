@@ -30,7 +30,7 @@ import jsesh.sharedvocabulary.CartouchePart;
 import jsesh.sharedvocabulary.CartoucheType;
 
 /// The squares of the layout are where the drawer draws them, in all the configurations.
-public class HwtSquaresTest {
+public class HwtSquareHelperTest {
 
     private static final JSeshStyle STYLE = JSeshStyle.DEFAULT;
     private static final double SIZE = STYLE.geometry().hwtSquareSize();

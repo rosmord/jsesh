@@ -365,18 +365,6 @@ class MDCEditorKeyManager {
             return inputMap;
         }
 
-        /**
-         * Add an action linked to a method of JMDCEditor.
-         *
-         * @param ID          the ID used to identify the action in both map and
-         *                    property
-         *                    files.
-         * @param editor      the editor which will receive the action.
-         * @param command     what the action does with the editor's workflow.
-         * @param appDefaults the application default for action properties
-         *                    (shortcut, names, icons...)
-         * @param enabler     an optional enabler (may be null).
-         */
         /// Adds an action which runs a command of the workflow, without
         /// modifying the text (moves, selection...).
         private void addDelegateAction(String ID, Consumer<JMDCEditorWorkflow> command) {

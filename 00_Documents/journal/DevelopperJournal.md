@@ -97,6 +97,10 @@ This file, which contains the fonts, is currently a jar file, containing the svg
   - Noticed on the way: without a selection, *Delete* does nothing at quadrat level (`doDelete` only removes the selection, or an element inside a quadrat). Not changed.
   - New test `JMDCEditorReadOnlyTest` (8 actions of each kind: they change an editable text, and leave a read-only one unchanged; moves still work; switching back to editable).
   - Full Gradle build and JS tests pass; not tried in the running app.
+- **`possibilities()`: not done.** The five methods of the choice among possibilities look like a domain, but they are part of typing: replacing a possibility undoes the last insertion and calls `addCodeAndThenGroup()` again, with the code, the separator, the mode and `innerRetryPosition`. A `PossibilityEditing` would need all that from `EditingSession`, which would then expose the internals of typing. The real step, if any, is the old TODO: a state-oriented representation of typing (code, separator, mode, possibilities), to be planned on its own.
+- **`clearCode`, `clearMark`, `clearSeparator` are now private.** Low-level primitives, each resetting a part of the typing state (`clearMark` also resets the separator, which its name doesn't say); public, they let callers leave that state inconsistent. Only `clearMark` had outside callers: the click and the right-click, just after `moveCursorToMouse` (which calls `moves().setCursor`). They now use `moves().clearSelection()`; same result, as `setCursor` has already cleared the possibilities. The domain objects keep `EditingSession.clearMark()`.
+  - `isReadWrite`/`setReadWrite` (never read) are gone too. The workflow has 55 public methods.
+  - Full Gradle build and JS tests pass; not tried in the running app.
 
 ## 2026-12-15
 

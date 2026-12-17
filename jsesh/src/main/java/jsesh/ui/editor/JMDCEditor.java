@@ -414,7 +414,7 @@ public class JMDCEditor extends JPanel implements Scrollable {
                 }
             } else if (!isInSelection(p)) {
                 moveCursorToMouse(p);
-                workflow.clearMark();
+                workflow.moves().clearSelection();
             }
         }
         requestFocusInWindow();
