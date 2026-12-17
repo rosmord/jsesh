@@ -969,26 +969,6 @@ public class JMDCEditor extends JPanel implements Scrollable {
             caretChanged = true;
             repaint();
         }
-
-        @Override
-        public void codeChanged(StringBuffer code) {
-            // NO-OP.
-        }
-
-        @Override
-        public void separatorChanged() {
-            // NO-OP
-        }
-
-        @Override
-        public void focusGained(StringBuffer code) {
-            // NO-OP.
-        }
-
-        @Override
-        public void focusLost() {
-            // NO-OP.
-        }
     }
 
     public void clearText() {

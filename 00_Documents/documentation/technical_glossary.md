@@ -38,7 +38,7 @@ is *not* when there is a trap. Entries are alphabetical inside each section.
 - [Editor and user interface](#editor-and-user-interface): document, text model, template,
   workflow, active view, enabled state, action id, labels, interface scale, nominal size, palette sign height,
   command finder, context menu, document resources, document settings, former menu path,
-  model (document settings), editing session
+  model (document settings), editing session, typing in progress
 - [Project and build](#project-and-build): modules, JS port, fixtures, genuine singletons
 
 ---
@@ -950,6 +950,16 @@ behind `JMDCEditor`. Its other commands are grouped by domain in objects of
 objects: the model, the caret, the current [scope](#scope-text-scope), and the ways of
 ending the typing in progress (`interruptTyping()`, `commitTyping()`...). Not a user
 session, and nothing to do with the document: one per workflow.
+
+### Typing in progress
+
+The state of the keyboard entry of hieroglyphs in a workflow, not yet in the text: the
+*code being typed* (e.g. `A1`, shown in the code field), the *separator* which will
+join the next sign to the previous one (`:`, `*`...; a space if none), and the *input
+mode* (hieroglyphs, latin, transliteration...). It works much like an input method for
+Chinese or Japanese. Changes are reported to a `TypingListener` (`addTypingListener()`),
+not to the `MDCModelEditionListener`, which only reports changes of the text and the
+caret. `getCurrentCode()` returns a copy: the code can only be changed by the workflow.
 
 ---
 

@@ -32,6 +32,10 @@ This file, which contains the fonts, is currently a jar file, containing the svg
 
 ## Daily log
 
+## 2026-12-17
+
+- **Editor listeners: text and typing separated.** `MDCModelEditionListener` now only reports the text (`textEdited`, `textChanged`) and the caret. The typing in progress (code, separator, input mode, focus) goes to a new `TypingListener` (`addTypingListener()`/`removeTypingListener()`), with default no-op methods; `codeChanged` takes a `String` and `separatorChanged` the separator. `deleteCodeChangeListener` (which removed a model listener) is renamed `removeMDCModelListener`. `getCurrentCode()` returns a `String`, no longer the workflow's own `StringBuffer`. Two silent changes of the code are now reported: `clear()` and the `,` shortcut for `Ff1` (the code field didn't follow). This prepares the extraction of the typing into its own object: its events can leave with it.
+
 ## 2026-12-16
 
 - **Splitting `JMDCEditor`, step 2: display options.** New `EditorDisplayOptions` (`jsesh.ui.editor`), obtained with `JMDCEditor#getDisplayOptions()`: `showKerningMarks`, `showLineBreakMarks`, `showZoneLimits`, `showTabs`, `showPageLimits`, each with a property change event (`SHOW_..._PROPERTY`); the editor listens to it and repaints. `editor.setShowTabs(true)` becomes `editor.getDisplayOptions().setShowTabs(true)`; the five `Toggle...Action` of `jseshAppli` were updated. 10 methods less in `JMDCEditor`.

@@ -73,6 +73,7 @@ import jsesh.ui.editor.ActionsID;
 import jsesh.ui.editor.InputMode;
 import jsesh.ui.editor.JMDCEditor;
 import jsesh.ui.editor.MDCModelEditionAdapter;
+import jsesh.ui.editor.TypingListener;
 import jsesh.glyphs.signdata.HieroglyphFamily;
 import jsesh.glyphs.signpicture.HieroglyphIconBuilder;
 import jsesh.ui.export.generic.ExportData;
@@ -203,7 +204,7 @@ public final class JSeshViewCore {
         CodeModel codeModel = new CodeModel();
         MDCLineManager mdcLineManager = new MDCLineManager();
 
-        getEditor().getWorkflow().addMDCModelListener(codeModel);
+        getEditor().getWorkflow().addTypingListener(codeModel);
         codeModel.inputModeChanged(getEditor().getWorkflow().getMode());
         getEditor().getWorkflow().addMDCModelListener(mdcLineManager);
         viewComponent.getMdcField().addActionListener(mdcLineManager);
@@ -476,14 +477,16 @@ public final class JSeshViewCore {
      *
      * @author S. Rosmorduc
      */
-    private class CodeModel extends MDCModelEditionAdapter {
+    private class CodeModel implements TypingListener {
 
-        public void separatorChanged() {
-            viewComponent.getSeparatorField().setText("" + getEditor().getWorkflow().getCurrentSeparator());
+        @Override
+        public void separatorChanged(char separator) {
+            viewComponent.getSeparatorField().setText(String.valueOf(separator));
         }
 
-        public void codeChanged(StringBuffer code) {
-            viewComponent.getCodeField().setText(getEditor().getWorkflow().getCurrentCode().toString());
+        @Override
+        public void codeChanged(String code) {
+            viewComponent.getCodeField().setText(code);
         }
 
         @Override

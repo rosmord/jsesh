@@ -38,7 +38,7 @@ import jsesh.appli.commands.FindCommandDialog;
 import jsesh.ui.editor.ActionsID;
 import jsesh.ui.editor.InputMode;
 import jsesh.ui.editor.JMDCEditor;
-import jsesh.ui.editor.MDCModelEditionAdapter;
+import jsesh.ui.editor.TypingListener;
 
 /// The commands of the document toolbar (`ui-design.md`, §5): input mode,
 /// grouping, line numbers, zoom and the hieroglyphic palette.
@@ -172,7 +172,7 @@ public final class DocumentToolBar {
             group.add(b);
             buttons.put((InputMode) m[0], b);
         }
-        editor.getWorkflow().addMDCModelListener(new MDCModelEditionAdapter() {
+        editor.getWorkflow().addTypingListener(new TypingListener() {
             @Override
             public void inputModeChanged(InputMode mode) {
                 select(buttons, group, mode);

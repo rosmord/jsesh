@@ -166,10 +166,11 @@ public class JMDCEditorWorkflow implements MDCCaretChangeListener {
      */
     private ObservableEventListener<TextEvent> textChangeListener = e -> textChanged(e);
 
-    /**
-     * External list of listeners.
-     */
-     private final List<MDCModelEditionListener> listeners;
+    /// Listeners to the text and the caret.
+    private final List<MDCModelEditionListener> listeners;
+
+    /// Listeners to the typing in progress.
+    private final List<TypingListener> typingListeners = new ArrayList<>();
 
     /// What the editing commands of each domain share with this workflow.
     private final EditingSession session = new Session();
@@ -215,12 +216,33 @@ public class JMDCEditorWorkflow implements MDCCaretChangeListener {
         setHieroglyphicTextModel(data);
     }
 
-    /**
-     * @param l
-     */
-
+    /// Adds a listener to the text and the caret.
+    ///
+    /// @param l the listener.
     public void addMDCModelListener(MDCModelEditionListener l) {
         listeners.add(l);
+    }
+
+    /// Removes a listener added with [#addMDCModelListener(MDCModelEditionListener)].
+    ///
+    /// @param l the listener.
+    public void removeMDCModelListener(MDCModelEditionListener l) {
+        listeners.remove(l);
+    }
+
+    /// Adds a listener to the typing in progress (code, separator, input
+    /// mode, focus).
+    ///
+    /// @param l the listener.
+    public void addTypingListener(TypingListener l) {
+        typingListeners.add(l);
+    }
+
+    /// Removes a listener added with [#addTypingListener(TypingListener)].
+    ///
+    /// @param l the listener.
+    public void removeTypingListener(TypingListener l) {
+        typingListeners.remove(l);
     }
 
     /**
@@ -271,7 +293,7 @@ public class JMDCEditorWorkflow implements MDCCaretChangeListener {
     // Step b) replace the old text fragment (possibly empty) with the new one.
     public void acceptSeparator(char sep) {
         if (currentCode.length() != 0) {
-            possibilitiesHandler.init(getCurrentCode().toString(), currentSeparator);
+            possibilitiesHandler.init(getCurrentCode(), currentSeparator);
             addCodeAndThenGroup();
         } else {
             groupTwoPreviousBySeparator();
@@ -382,9 +404,7 @@ public class JMDCEditorWorkflow implements MDCCaretChangeListener {
     public void clear() {
         possibilitiesHandler.clear();
         hieroglyphicTextModel.clear();
-        clearSeparator();
-
-        currentCode.setLength(0);
+        clearCode();
         clearSeparator();
     }
 
@@ -416,10 +436,6 @@ public class JMDCEditorWorkflow implements MDCCaretChangeListener {
         scope().removeElements(caret.getLocalMinPosition(),
                 caret.getLocalMaxPosition());
         clearSeparator();
-    }
-
-    public void deleteCodeChangeListener(MDCModelEditionListener l) {
-        listeners.remove(l);
     }
 
     public void deleteCursorChangeListener(MDCCaretChangeListener l) {
@@ -514,39 +530,31 @@ public class JMDCEditorWorkflow implements MDCCaretChangeListener {
         clearSeparator();
     }
 
-    /**
-     *
-     */
-
+    /// Tells the typing listeners that the editor has gained the focus.
     public void focusGained() {
-        for (int i = 0; i < listeners.size(); i++) {
-            MDCModelEditionListener listener = listeners.get(i);
-            listener.focusGained(currentCode);
+        String code = getCurrentCode();
+        for (TypingListener listener : new ArrayList<>(typingListeners)) {
+            listener.focusGained(code);
         }
     }
 
-    /**
-     *
-     */
-
+    /// Tells the typing listeners that the editor has lost the focus.
     public void focusLost() {
-        for (int i = 0; i < listeners.size(); i++) {
-            MDCModelEditionListener listener = listeners.get(i);
+        for (TypingListener listener : new ArrayList<>(typingListeners)) {
             listener.focusLost();
         }
-
     }
 
     public MDCCaret getCaret() {
         return caret;
     }
 
-    /**
-     * @return the current glyph code being entered.
-     */
-
-    public StringBuffer getCurrentCode() {
-        return currentCode;
+    /// Returns the code being typed (a copy: it can't be changed from
+    /// outside).
+    ///
+    /// @return the current glyph code being entered, possibly empty.
+    public String getCurrentCode() {
+        return currentCode.toString();
     }
 
     /**
@@ -599,7 +607,7 @@ public class JMDCEditorWorkflow implements MDCCaretChangeListener {
     private void changeMode(InputMode newMode) {
         if (mode != newMode) {
             mode = newMode;
-            for (MDCModelEditionListener listener : new ArrayList<>(listeners)) {
+            for (TypingListener listener : new ArrayList<>(typingListeners)) {
                 listener.inputModeChanged(newMode);
             }
         }
@@ -728,6 +736,7 @@ public class JMDCEditorWorkflow implements MDCCaretChangeListener {
                 // Shortcut for Ff1. There should be a more general system, but
                 // right now, I want my Ff1 sign !
                 currentCode.replace(0, currentCode.length(), "Ff1");
+                notifyCodeChangeListeners();
             } else if (isSeparatorChar(key)) {
                 acceptSeparator(key);
             } else if (isCodeChar(key)) {
@@ -976,17 +985,15 @@ public class JMDCEditorWorkflow implements MDCCaretChangeListener {
     }
 
     private void notifyCodeChangeListeners() {
-        for (int i = 0; i < listeners.size(); i++) {
-            MDCModelEditionListener listener = listeners.get(i);
-            listener.codeChanged(currentCode);
+        String code = getCurrentCode();
+        for (TypingListener listener : new ArrayList<>(typingListeners)) {
+            listener.codeChanged(code);
         }
-
     }
 
     private void notifySeparatorChangeListeners() {
-        for (int i = 0; i < listeners.size(); i++) {
-            MDCModelEditionListener listener = listeners.get(i);
-            listener.separatorChanged();
+        for (TypingListener listener : new ArrayList<>(typingListeners)) {
+            listener.separatorChanged(currentSeparator);
         }
     }
 

@@ -39,49 +39,20 @@ package jsesh.ui.editor;
 import jsesh.document.caret.MDCCaret;
 import jsesh.model.operations.ModelOperation;
 
-/**
- * @author S. Rosmorduc
- *
- */
+/// Empty implementation of [MDCModelEditionListener].
+///
+/// @author S. Rosmorduc
 public class MDCModelEditionAdapter implements MDCModelEditionListener {
 
-	/* (non-Javadoc)
-	 * @see jsesh.ui.editor.MDCModelEditionListener#textEdited(jsesh.model.operations.ModelOperation)
-	 */
+	@Override
 	public void textEdited(ModelOperation op) {
 	}
 
-	/* (non-Javadoc)
-	 * @see jsesh.ui.editor.MDCModelEditionListener#textChanged()
-	 */
+	@Override
 	public void textChanged() {
 	}
 
-	/* (non-Javadoc)
-	 * @see jsesh.ui.editor.MDCModelEditionListener#codeChanged(java.lang.StringBuffer)
-	 */
-	public void codeChanged(StringBuffer code) {
-	}
-
-	/* (non-Javadoc)
-	 * @see jsesh.ui.editor.MDCModelEditionListener#focusGained(java.lang.StringBuffer)
-	 */
-	public void focusGained(StringBuffer code) {
-	}
-
-	/* (non-Javadoc)
-	 * @see jsesh.ui.editor.MDCModelEditionListener#focusLost()
-	 */
-	public void focusLost() {
-	}
-
-	/* (non-Javadoc)
-	 * @see jsesh.render.draw.MDCCaretChangeListener#caretChanged(jsesh.render.draw.MDCCaret)
-	 */
+	@Override
 	public void caretChanged(MDCCaret caret) {
 	}
-	
-	public void separatorChanged() {
-	}
-
 }
