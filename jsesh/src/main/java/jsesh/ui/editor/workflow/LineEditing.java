@@ -78,7 +78,6 @@ public final class LineEditing {
     ///
     /// @param line the text of the line number.
     public void insertLineNumber(String line) {
-        session.interruptTyping();
         session.scope().insertElementAt(session.getCaret().getLocalInsertPosition(), new Superscript(line));
     }
 
@@ -111,7 +110,6 @@ public final class LineEditing {
     ///
     /// @param alignment the new alignment.
     public void setAlignment(LineAlignment alignment) {
-        session.interruptTyping();
         MDCCaret caret = session.getCaret();
         HieroglyphicText text = caret.getModel();
         TextScope linesScope = linesScope();
@@ -155,7 +153,6 @@ public final class LineEditing {
         if (mark != null) {
             caret.setMarkPosition(mark);
         }
-        session.interruptTyping();
     }
 
     // ---- dynamic tabs ----
@@ -226,7 +223,6 @@ public final class LineEditing {
     /// @return false if nothing was changed.
     private boolean changeTabLine(
             BiFunction<List<? extends TopItem>, Integer, Optional<List<TopItem>>> change) {
-        session.interruptTyping();
         MDCCaret caret = session.getCaret();
         TextScope linesScope = linesScope();
         ItemSequence sequence = linesScope.resolve(caret.getModel());
@@ -249,7 +245,6 @@ public final class LineEditing {
         if (mark != null) {
             caret.setMarkPosition(mark);
         }
-        session.interruptTyping();
         return true;
     }
 
@@ -299,12 +294,10 @@ public final class LineEditing {
     /// @param mdc the new content of the line.
     /// @return false if the MdC is not correct (nothing is changed then).
     public boolean setCurrentLineFromMdc(String mdc) {
-        session.interruptTyping();
         try {
             List<MDCPosition> limits = getLineLimits();
             session.getModel().replaceWithMDCText(limits.get(0), limits.get(1), mdc);
             session.getCaret().setInsertPosition(limits.get(0));
-            session.interruptTyping();
             return true;
         } catch (MDCSyntaxError e) {
             return false;

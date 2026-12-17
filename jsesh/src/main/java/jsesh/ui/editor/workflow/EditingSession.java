@@ -15,20 +15,32 @@ import jsesh.document.caret.MDCCaret;
 import jsesh.model.TopItem;
 
 /// What the editing commands of a domain (insertions, zones, cartouches...)
-/// share with the editor's workflow: the text, the caret, and a way of ending
-/// the sign being typed.
+/// share with the editor's workflow: the text and the caret.
 ///
-/// The commands don't know about the state of typing itself (the code being
-/// typed, the separator, the list of possible signs): they only tell the
-/// workflow that a command is starting, with [#interruptTyping()] or
-/// [#commitTyping()], and that the selection must go, with [#clearMark()].
+/// ## The typing in progress
+///
+/// The commands don't know about the state of typing (the code being typed,
+/// the separator, the list of possible signs), and normally they don't have
+/// to do anything about it: the workflow watches the text and the caret, and
+/// any change made by a command ends the typing in progress (the
+/// possibilities are forgotten, and the next sign won't be grouped with the
+/// previous one). A command which changes nothing leaves it alone.
+///
+/// Only the exceptions are declared:
+///
+/// - [#commitTyping()]: *before* the command, put the sign being typed in the
+///   text (a line break goes after it);
+/// - [#keepingSeparator(Runnable)]: the changes made keep the separator (a
+///   change of the last sign, between `A1:` and `B1`).
+///
+/// And after a *move* of the cursor, [#followCaret()] adapts the input mode
+/// to the text around it.
 ///
 /// The text model and the caret can change (when a new text is edited): ask
 /// for them each time, don't keep them.
 ///
 /// Implemented by a private inner class of the workflow
-/// (`jsesh.ui.editor.JMDCEditorWorkflow`), so that the `*Editing` classes can
-/// also be tested against a small fake session.
+/// (`jsesh.ui.editor.JMDCEditorWorkflow`).
 public interface EditingSession {
 
     /// @return the text being edited.
@@ -54,25 +66,20 @@ public interface EditingSession {
         return scope().getTopItemsBetween(caret.getLocalMinPosition(), caret.getLocalMaxPosition());
     }
 
-    /// Ends the sign being typed: the list of possible signs is forgotten, and
-    /// the next sign won't be grouped with the previous one.
-    void interruptTyping();
-
-    /// Forgets the list of possible signs for the last sign typed (the next
-    /// "possibility" key won't replace it), but keeps the separator typed
-    /// (`:`, `*`...), unlike [#interruptTyping()]. Used when the last sign
-    /// itself is changed (rotated, resized...).
-    void forgetPossibilities();
-
     /// Ends the sign being typed by putting it in the text, as a space would
     /// (the code typed so far becomes a sign, grouped with the previous one if
     /// a separator was typed). Commands which insert an item after what is
-    /// being typed (a line break, a tab) use this, not [#interruptTyping()].
+    /// being typed (a line break, a tab) call this first.
     void commitTyping();
 
-    /// Removes the selection (the mark), and ends the grouping with the
-    /// previous sign.
-    void clearMark();
+    /// Runs a command whose changes of the text keep the separator typed
+    /// (`:`, `*`...): the possibilities of the last sign are forgotten, but
+    /// the next sign is still grouped with it. Used when the last sign itself
+    /// is changed (rotated, resized...): `A1:`, *reverse*, `B1` gives
+    /// `A1:B1`.
+    ///
+    /// @param command the command.
+    void keepingSeparator(Runnable command);
 
     /// After a move of the cursor, adapts the input mode to the text around it
     /// (typing after a word continues the word, after hieroglyphs types

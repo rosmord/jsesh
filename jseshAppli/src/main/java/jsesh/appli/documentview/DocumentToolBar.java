@@ -162,23 +162,23 @@ public final class DocumentToolBar {
             }
             b.setFocusable(false);
             b.addActionListener(e -> {
-                if (next != null && editor.getWorkflow().getMode() == InputMode.LINE_NUMBER) {
+                if (next != null && editor.getWorkflow().typing().getMode() == InputMode.LINE_NUMBER) {
                     next.actionPerformed(new ActionEvent(editor, ActionEvent.ACTION_PERFORMED, InsertNextLineNumberAction.ID));
                 } else {
                     action.actionPerformed(new ActionEvent(editor, ActionEvent.ACTION_PERFORMED, (String) m[1]));
                 }
-                select(buttons, group, editor.getWorkflow().getMode());
+                select(buttons, group, editor.getWorkflow().typing().getMode());
             });
             group.add(b);
             buttons.put((InputMode) m[0], b);
         }
-        editor.getWorkflow().addTypingListener(new TypingListener() {
+        editor.getWorkflow().typing().addTypingListener(new TypingListener() {
             @Override
             public void inputModeChanged(InputMode mode) {
                 select(buttons, group, mode);
             }
         });
-        select(buttons, group, editor.getWorkflow().getMode());
+        select(buttons, group, editor.getWorkflow().typing().getMode());
         return buttons;
     }
 

@@ -36,6 +36,7 @@ knowledge of the CeCILL license and that you accept its terms.
 */
 package jsesh.ui.editor;
 
+import java.awt.Toolkit;
 import java.awt.datatransfer.DataFlavor;
 import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
@@ -111,6 +112,18 @@ class MDCEditorKeyManager {
         jmdcEditor.addKeyListener(new MDCEditorKeyAdapter());
     }
 
+    /// Is Caps-Lock on? False if the platform can't tell.
+    ///
+    /// In transliteration, Caps-Lock gives capitals, while Shift chooses the
+    /// letter (see [Typing#keyTyped(char, boolean, boolean)]).
+    private static boolean capsLockOn() {
+        try {
+            return Toolkit.getDefaultToolkit().getLockingKeyState(KeyEvent.VK_CAPS_LOCK);
+        } catch (UnsupportedOperationException e) {
+            return false;
+        }
+    }
+
     private static class MDCEditorKeyAdapter extends KeyAdapter {
 
         /*
@@ -142,18 +155,18 @@ class MDCEditorKeyManager {
                 if (!editor.isEditable()) {
                     return;
                 }
-                if (editor.getWorkflow().getMode() == InputMode.HIEROGLYPHS && e.getKeyChar() == '#') {
+                if (editor.getWorkflow().typing().getMode() == InputMode.HIEROGLYPHS && e.getKeyChar() == '#') {
                     editor.popups().showShading();
                     return;
                 }
                 // Shift+Space: choose among the possible signs, instead of
                 // cycling through them with the plain space key.
-                if (editor.getWorkflow().getMode() == InputMode.HIEROGLYPHS && e.getKeyChar() == ' '
+                if (editor.getWorkflow().typing().getMode() == InputMode.HIEROGLYPHS && e.getKeyChar() == ' '
                         && e.isShiftDown()) {
                     editor.popups().showPossibilities();
                     return;
                 }
-                editor.getWorkflow().keyTyped(e.getKeyChar());
+                editor.getWorkflow().typing().keyTyped(e.getKeyChar(), e.isShiftDown(), capsLockOn());
             }
         }
     }
@@ -199,7 +212,7 @@ class MDCEditorKeyManager {
             addAction(ActionsID.GO_DOWN, new GoDownAction(editor));
             addAction(ActionsID.GO_UP, new GoUpAction(editor));
             addAction(ActionsID.TOGGLE_INNER_CURSOR, new ToggleInnerCursorAction(editor));
-            addEditingAction(ActionsID.DELETE_FORWARD, JMDCEditorWorkflow::doDelete);
+            addEditingAction(ActionsID.DELETE_FORWARD, w -> w.typing().doDelete());
             addAction(ActionsID.GO_WORD_LEFT, new MoveByWordAction(editor, true, false));
             addAction(ActionsID.GO_WORD_RIGHT, new MoveByWordAction(editor, false, false));
             addAction(ActionsID.EXPAND_SELECTION_WORD_LEFT, new MoveByWordAction(editor, true, true));

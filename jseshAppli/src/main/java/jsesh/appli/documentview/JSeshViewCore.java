@@ -204,8 +204,8 @@ public final class JSeshViewCore {
         CodeModel codeModel = new CodeModel();
         MDCLineManager mdcLineManager = new MDCLineManager();
 
-        getEditor().getWorkflow().addTypingListener(codeModel);
-        codeModel.inputModeChanged(getEditor().getWorkflow().getMode());
+        getEditor().getWorkflow().typing().addTypingListener(codeModel);
+        codeModel.inputModeChanged(getEditor().getWorkflow().typing().getMode());
         getEditor().getWorkflow().addMDCModelListener(mdcLineManager);
         viewComponent.getMdcField().addActionListener(mdcLineManager);
         viewComponent.getMdcField().getDocument().addDocumentListener(mdcLineManager);
@@ -596,7 +596,7 @@ public final class JSeshViewCore {
          * Insert the sign in the document.
          */
         public void codeSelected(String code) {
-            getEditor().getWorkflow().addSign(code);
+            getEditor().getWorkflow().typing().addSign(code);
 
         }
 
@@ -754,7 +754,7 @@ public final class JSeshViewCore {
      */
     public void insertCode(String code) {
         LOGGER.log(Level.TRACE, () -> "insertCode(" + code + ")");
-        getEditor().getWorkflow().addSign(code);
+        getEditor().getWorkflow().typing().addSign(code);
     }
 
     /**

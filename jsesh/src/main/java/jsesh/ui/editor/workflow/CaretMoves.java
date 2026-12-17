@@ -78,9 +78,7 @@ public final class CaretMoves {
     /// @param position a position in the whole text; nothing is done if null.
     public void setCursor(MDCPosition position) {
         if (position != null) {
-            session.forgetPossibilities();
             session.getCaret().setInsertPosition(position);
-            session.interruptTyping();
             session.followCaret();
         }
     }
@@ -88,14 +86,12 @@ public final class CaretMoves {
     /// Moves the cursor to the next stop (quadrat, or position in a quadrat,
     /// according to the granularity).
     public void next() {
-        session.forgetPossibilities();
         session.getCaret().moveInsert(1, granularity);
         endMove();
     }
 
     /// Moves the cursor to the previous stop.
     public void previous() {
-        session.forgetPossibilities();
         session.getCaret().moveInsert(-1, granularity);
         endMove();
     }
@@ -116,7 +112,6 @@ public final class CaretMoves {
 
     /// Moves the cursor to the beginning of the current line.
     public void toLineStart() {
-        session.forgetPossibilities();
         EditingScope scope = session.scope();
         MDCCaret caret = session.getCaret();
         caret.setInsertPosition(scope.toTextPosition(scope.getLineFirstPosition(caret.getLocalInsertPosition())));
@@ -125,7 +120,6 @@ public final class CaretMoves {
 
     /// Moves the cursor to the end of the current line.
     public void toLineEnd() {
-        session.forgetPossibilities();
         EditingScope scope = session.scope();
         MDCCaret caret = session.getCaret();
         caret.setInsertPosition(scope.toTextPosition(scope.getLineLastPosition(caret.getLocalInsertPosition())));
@@ -135,7 +129,6 @@ public final class CaretMoves {
     /// Moves the cursor to the end of the current (or next) word of
     /// alphabetic text; outside of text, moves to the next position.
     public void nextWord() {
-        session.forgetPossibilities();
         moveToWordBoundary(1);
         endMove();
     }
@@ -143,7 +136,6 @@ public final class CaretMoves {
     /// Moves the cursor to the start of the current (or previous) word of
     /// alphabetic text; outside of text, moves to the previous position.
     public void previousWord() {
-        session.forgetPossibilities();
         moveToWordBoundary(-1);
         endMove();
     }
@@ -152,7 +144,6 @@ public final class CaretMoves {
     /// input mode follows the text.
     private void endMove() {
         session.getCaret().unsetMark();
-        session.interruptTyping();
         session.followCaret();
     }
 
@@ -188,16 +179,13 @@ public final class CaretMoves {
 
     /// Selects the whole text.
     public void selectAll() {
-        session.forgetPossibilities();
         MDCCaret caret = session.getCaret();
         caret.setInsertPosition(session.getModel().buildFirstPosition());
         caret.setMarkPosition(session.getModel().getLastPosition());
-        session.interruptTyping();
     }
 
     /// Selects the line around the cursor, in the current scope.
     public void selectCurrentLine() {
-        session.forgetPossibilities();
         EditingScope scope = session.scope();
         MDCCaret caret = session.getCaret();
         List<MDCPosition> limits = scope.getLineLimitsAround(caret.getLocalInsertPosition());
@@ -207,7 +195,6 @@ public final class CaretMoves {
 
     /// Selects the page around the cursor, in the current scope.
     public void selectCurrentPage() {
-        session.forgetPossibilities();
         EditingScope scope = session.scope();
         MDCCaret caret = session.getCaret();
         List<MDCPosition> limits = scope.getPageLimitsAround(caret.getLocalInsertPosition());
@@ -220,7 +207,6 @@ public final class CaretMoves {
     /// which selects the page of the current scope). Used by the exports,
     /// which can only export top items.
     public void selectCurrentTextPage() {
-        session.forgetPossibilities();
         MDCCaret caret = session.getCaret();
         List<MDCPosition> limits = session.getModel()
                 .getPageLimitsAround(caret.getInsert().getTopLevelPosition());
@@ -231,7 +217,6 @@ public final class CaretMoves {
     /// Removes the selection; the cursor stays where it is.
     public void clearSelection() {
         session.getCaret().unsetMark();
-        session.interruptTyping();
     }
 
     /// Puts the mark (the other end of the selection) at a position.
@@ -239,19 +224,15 @@ public final class CaretMoves {
     /// @param position a position in the whole text; nothing is done if null.
     public void setMark(MDCPosition position) {
         if (position != null) {
-            session.forgetPossibilities();
             MDCCaret caret = session.getCaret();
             caret.setMark(new MDCMark(caret.getModel(), position));
-            session.interruptTyping();
         }
     }
 
     /// Puts the mark at the cursor (an empty selection, to be expanded).
     public void setMarkToCursor() {
-        session.forgetPossibilities();
         MDCCaret caret = session.getCaret();
         caret.setMarkPosition(caret.getInsertExactPosition());
-        session.interruptTyping();
     }
 
     // ---- computing positions ----

@@ -80,21 +80,21 @@ class JMDCEditorSignEditingTest {
     void changingTheLastSignKeepsTheSeparator() throws Exception {
         JMDCEditorWorkflow w = workflow("");
         for (char c : "A1:".toCharArray()) {
-            w.keyTyped(c);
+            w.typing().keyTyped(c);
         }
-        assertEquals(':', w.getCurrentSeparator());
+        assertEquals(':', w.typing().getCurrentSeparator());
         w.signs().reverse();
-        assertEquals(':', w.getCurrentSeparator());
+        assertEquals(':', w.typing().getCurrentSeparator());
     }
 
     @Test
     void changingTheSelectionEndsTheGrouping() throws Exception {
         JMDCEditorWorkflow w = workflow("");
         for (char c : "A1:".toCharArray()) {
-            w.keyTyped(c);
+            w.typing().keyTyped(c);
         }
         w.moves().selectAll();
         w.signs().reverse();
-        assertEquals(' ', w.getCurrentSeparator());
+        assertEquals(' ', w.typing().getCurrentSeparator());
     }
 }

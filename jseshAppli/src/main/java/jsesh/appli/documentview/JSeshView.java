@@ -615,7 +615,7 @@ public class JSeshView extends AbstractView {
      * @see jhd.applicationframework.gui.EditableComponent#delete()
      */
     public void delete() {
-        getEditor().getWorkflow().doBackspace();
+        getEditor().getWorkflow().typing().doBackspace();
     }
 
     /*

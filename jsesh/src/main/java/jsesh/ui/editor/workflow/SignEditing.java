@@ -143,14 +143,12 @@ public final class SignEditing {
     /// Changes either the last sign, or all the signs of the selection.
     ///
     /// Without a selection, the separator typed (`:`, `*`...) is kept: see
-    /// [EditingSession#forgetPossibilities()].
+    /// [EditingSession#keepingSeparator(Runnable)].
     private void apply(Consumer<Hieroglyph> change) {
         MDCCaret caret = session.getCaret();
-        session.forgetPossibilities();
         if (!caret.hasSelection()) {
-            changeLastSign(change);
+            session.keepingSeparator(() -> changeLastSign(change));
         } else {
-            session.interruptTyping();
             EditingScope scope = session.scope();
             MDCPosition min = caret.getLocalMinPosition();
             MDCPosition max = caret.getLocalMaxPosition();

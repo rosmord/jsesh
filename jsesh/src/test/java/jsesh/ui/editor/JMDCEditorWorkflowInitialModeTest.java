@@ -17,16 +17,16 @@ class JMDCEditorWorkflowInitialModeTest {
 
     @Test
     void textStartingWithLatinStartsInLatinMode() throws Exception {
-        assertEquals(InputMode.LATIN, workflow("+lab cd+s-A1").getMode());
+        assertEquals(InputMode.LATIN, workflow("+lab cd+s-A1").typing().getMode());
     }
 
     @Test
     void textStartingWithHieroglyphsStartsInHieroglyphMode() throws Exception {
-        assertEquals(InputMode.HIEROGLYPHS, workflow("A1-B1").getMode());
+        assertEquals(InputMode.HIEROGLYPHS, workflow("A1-B1").typing().getMode());
     }
 
     @Test
     void emptyTextStartsInHieroglyphMode() throws Exception {
-        assertEquals(InputMode.HIEROGLYPHS, workflow("").getMode());
+        assertEquals(InputMode.HIEROGLYPHS, workflow("").typing().getMode());
     }
 }

@@ -50,7 +50,7 @@ public class SetModeAction extends EditorAction {
 	}
 
 	public void actionPerformed(ActionEvent e) {
-		editor.getWorkflow().setMode(mode);
+		editor.getWorkflow().typing().setMode(mode);
 	}
 	
 }

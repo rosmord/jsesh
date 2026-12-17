@@ -36,7 +36,7 @@ public class AddEmbeddedSignAction extends AbstractCoreViewAction {
         viewCore().ifPresent(v -> EmbeddedSignOperations
                 .addFromSvgFile(v.getViewComponent(), v.getEmbeddedSigns(), getCurrentDirectory())
                 .ifPresent(sign -> {
-                    v.getEditor().getWorkflow().addSign(sign.code());
+                    v.getEditor().getWorkflow().typing().addSign(sign.code());
                     v.getEditor().requestFocusInWindow();
                 }));
     }

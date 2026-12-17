@@ -53,7 +53,6 @@ public final class PhilologyEditing {
     ///         put in a structure.
     public boolean add(int type) {
         boolean result;
-        session.forgetPossibilities();
         if (session.getModel().isPhilologyIsSign()) {
             EditingScope scope = session.scope();
             MDCCaret caret = session.getCaret();
@@ -66,7 +65,6 @@ public final class PhilologyEditing {
         } else {
             result = GroupingHelper.wrapSelection(session, list -> new Philology(type, list).buildTopItem());
         }
-        session.interruptTyping();
         return result;
     }
 }

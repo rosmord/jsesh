@@ -13,7 +13,7 @@ package jsesh.ui.editor;
 ///
 /// All methods do nothing by default.
 ///
-/// @see JMDCEditorWorkflow#addTypingListener(TypingListener)
+/// @see Typing#addTypingListener(TypingListener)
 public interface TypingListener {
 
     /// Called when the code being typed changes.

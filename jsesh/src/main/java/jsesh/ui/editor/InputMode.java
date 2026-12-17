@@ -17,7 +17,9 @@ public enum InputMode {
     BOLD(ScriptCode.BOLD),
     TRANSLITERATION(ScriptCode.TRANSLITERATION),
     /// Uppercase transliteration, for the next character only (the mode then
-    /// returns to [#TRANSLITERATION]).
+    /// returns to [#TRANSLITERATION]). Chosen from the menu; from the
+    /// keyboard, capitals come from Caps-Lock (see
+    /// [Typing#keyTyped(char, boolean, boolean)]).
     UPPERCASE_TRANSLITERATION(ScriptCode.TRANSLITERATION),
     /// Line and page numbers (superscript text).
     LINE_NUMBER(null);

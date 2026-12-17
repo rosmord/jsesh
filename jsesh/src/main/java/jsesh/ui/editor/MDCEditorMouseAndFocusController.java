@@ -237,11 +237,11 @@ final class MDCEditorMouseAndFocusController extends MouseInputAdapter implement
 	}
 
 	public void focusGained(FocusEvent e) {
-		getWorkflow().focusGained();
+		getWorkflow().typing().focusGained();
 	}
 
 	public void focusLost(FocusEvent e) {
-		getWorkflow().focusLost();
+		getWorkflow().typing().focusLost();
 	}
 
 	private JMDCEditorWorkflow getWorkflow() {

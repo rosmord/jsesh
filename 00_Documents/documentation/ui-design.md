@@ -102,6 +102,9 @@ elsewhere.
 - Input Mode ▸: Hieroglyphs (Mod-E), Latin (Mod-D), Italic (Mod-I), Bold (Mod-B),
   Transliteration (Mod-T), Uppercase Transliteration (Mod-Shift-T), Line Numbers. These
   are typing modes, so they go with insertion. They are also in the toolbar.
+  In transliteration, Shift and Caps-Lock are separate, as in the JSesh transliteration
+  keyboards: Shift chooses the letter (`x` ḫ, `X` ẖ), Caps-Lock makes a capital (Ḫ, H̱).
+  `^` has no effect; Uppercase Transliteration gives one capital, from the menu.
 - Choose Sign from List… (Mod-U)
 - ─ Space (Mod-P), Half Space (Mod-Shift-P), New Page (Shift-Enter)
 - Points ▸ (Red Point, Black Point)

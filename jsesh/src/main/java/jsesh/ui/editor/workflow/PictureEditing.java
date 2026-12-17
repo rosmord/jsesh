@@ -47,7 +47,6 @@ public final class PictureEditing {
     /// @param parameters the picture (its `ref`), its position and size.
     /// @return true if the picture was inserted.
     public boolean insert(PictureParameters parameters) {
-        session.interruptTyping();
         Picture picture = new Picture(parameters);
         EditingScope scope = session.scope();
         if (!scope.accepts(List.of(picture))) {
@@ -56,9 +55,8 @@ public final class PictureEditing {
         MDCCaret caret = session.getCaret();
         MDCPosition minPos = caret.getLocalMinPosition();
         MDCPosition maxPos = caret.getLocalMaxPosition();
-        session.clearMark();
+        session.getCaret().unsetMark();
         scope.replaceElement(minPos, maxPos, picture);
-        session.interruptTyping();
         return true;
     }
 
@@ -98,7 +96,6 @@ public final class PictureEditing {
         if (mark != null) {
             caret.setMarkPosition(mark);
         }
-        session.interruptTyping();
         return true;
     }
 

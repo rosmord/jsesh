@@ -48,7 +48,7 @@ class ZoneViewUpdateTest {
             String mdc = "A1-A2!" + zone + "(" + BODY + ")-B1";
             result.add(edit(zone + " insertion", mdc, w -> {
                 w.moves().setCursor(pos(3, 0, 2));
-                w.addSign("D21");
+                w.typing().addSign("D21");
             }));
             result.add(edit(zone + " line break", mdc, w -> {
                 w.moves().setCursor(pos(3, 0, 2));
@@ -56,7 +56,7 @@ class ZoneViewUpdateTest {
             }));
             result.add(edit(zone + " deletion", mdc, w -> {
                 w.moves().setCursor(pos(3, 0, 2));
-                w.doBackspace();
+                w.typing().doBackspace();
             }));
             result.add(edit(zone + " grouping", mdc, w -> {
                 w.moves().setCursor(pos(3, 0, 0));
@@ -70,22 +70,22 @@ class ZoneViewUpdateTest {
             }));
             result.add(edit(zone + " undo", mdc, w -> {
                 w.moves().setCursor(pos(3, 0, 2));
-                w.addSign("D21");
+                w.typing().addSign("D21");
                 w.undo();
             }));
         }
         String nested = "A1!%zone[layout=columns](B1-%zone[dir=rl](" + BODY + ")-B2)-C1";
         result.add(edit("nested insertion", nested, w -> {
             w.moves().setCursor(pos(2, 0, 1, 0, 3));
-            w.addSign("D21");
+            w.typing().addSign("D21");
         }));
         result.add(edit("nested deletion", nested, w -> {
             w.moves().setCursor(pos(2, 0, 1, 0, 3));
-            w.doBackspace();
+            w.typing().doBackspace();
         }));
         result.add(edit("nested fill", "A1!%zone(B1-%zone[fill=yes](" + BODY + ")-B2)-C1", w -> {
             w.moves().setCursor(pos(2, 0, 1, 0, 3));
-            w.addSign("D21");
+            w.typing().addSign("D21");
         }));
         result.add(edit("insertion of a zone", "A1!%zone(B1-B2)-C1", w -> {
             w.moves().setCursor(pos(2, 0, 1));
@@ -93,13 +93,13 @@ class ZoneViewUpdateTest {
         }));
         result.add(edit("tabs", "A1!%zone[tabgap=50](B1-%tab-B2-B3!C1-C2-%tab-C3)-C1", w -> {
             w.moves().setCursor(pos(2, 0, 0));
-            w.addSign("D21");
+            w.typing().addSign("D21");
         }));
         String free = "A1!%zone[layout=free](%picture[ref=pic1,width=500]-%zone[x=100,y=200](" + BODY
                 + ")-%zone[x=900,y=0,dir=rl](B1-B2))-C1";
         result.add(edit("free zone, insertion in a child zone", free, w -> {
             w.moves().setCursor(pos(2, 0, 1, 0, 3));
-            w.addSign("D21");
+            w.typing().addSign("D21");
         }));
         result.add(edit("free zone, line break in a child zone", free, w -> {
             w.moves().setCursor(pos(2, 0, 1, 0, 3));
@@ -107,11 +107,11 @@ class ZoneViewUpdateTest {
         }));
         result.add(edit("free zone, deletion of the picture", free, w -> {
             w.moves().setCursor(pos(2, 0, 1));
-            w.doBackspace();
+            w.typing().doBackspace();
         }));
         result.add(edit("free zone, typing outside the child zones is refused", free, w -> {
             w.moves().setCursor(pos(2, 0, 1));
-            w.addSign("D21");
+            w.typing().addSign("D21");
         }));
         result.add(edit("free zone, insertion of a zone", free, w -> {
             w.moves().setCursor(pos(2, 0, 3));
@@ -120,11 +120,11 @@ class ZoneViewUpdateTest {
         result.add(edit("nested free zone", "A1!%zone[layout=free](%zone[layout=free,x=50,y=50](%zone[x=10,y=10]("
                 + BODY + ")))-C1", w -> {
                     w.moves().setCursor(pos(2, 0, 0, 0, 0, 0, 2));
-                    w.addSign("D21");
+                    w.typing().addSign("D21");
                 }));
         result.add(edit("first sign of an empty zone", "A1!%zone()-C1", w -> {
             w.moves().setCursor(pos(2, 0, 0));
-            w.addSign("D21");
+            w.typing().addSign("D21");
         }));
         return result.build();
     }

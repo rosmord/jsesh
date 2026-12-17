@@ -57,7 +57,6 @@ public final class CartoucheEditing {
         boolean result = GroupingHelper.wrapSelection(session,
                 list -> new Cartouche(CartoucheType.forCode((char) type),
                         CartouchePart.forDigit(start), CartouchePart.forDigit(end), list).buildTopItem());
-        session.interruptTyping();
         return result;
     }
 
@@ -214,7 +213,6 @@ public final class CartoucheEditing {
             caret.setMarkPosition(mark);
         }
         caret.setInsertPosition(insert);
-        session.interruptTyping();
         return true;
     }
 }

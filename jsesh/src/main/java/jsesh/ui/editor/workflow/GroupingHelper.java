@@ -81,7 +81,7 @@ public final class GroupingHelper {
         EditingScope scope = session.scope();
         MDCPosition insertPos = caret.getLocalInsertPosition();
         MDCPosition markPos = caret.getLocalMarkPosition();
-        session.clearMark();
+        session.getCaret().unsetMark();
         scope.replaceElement(insertPos, markPos, item);
         return true;
     }

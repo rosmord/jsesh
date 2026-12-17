@@ -210,14 +210,14 @@ class JMdCSearchEmbeddableForm extends JPanel implements JMdCSearchEmbeddableFor
     
 
     public void addSet() {        
-    	getSearchField().getWorkflow().addSign(WildCardConstants.QUERY_SET_BEGIN);
-    	getSearchField().getWorkflow().addSign(WildCardConstants.QUERY_SET_END);
+    	getSearchField().getWorkflow().typing().addSign(WildCardConstants.QUERY_SET_BEGIN);
+    	getSearchField().getWorkflow().typing().addSign(WildCardConstants.QUERY_SET_END);
     	getSearchField().getWorkflow().moves().previous();
     	getSearchField().requestFocusInWindow();
     }
 
     public void addSkip() {
-    	getSearchField().getWorkflow().addSign(WildCardConstants.QUERY_SKIP);
+    	getSearchField().getWorkflow().typing().addSign(WildCardConstants.QUERY_SKIP);
     	getSearchField().requestFocusInWindow();
     }
     

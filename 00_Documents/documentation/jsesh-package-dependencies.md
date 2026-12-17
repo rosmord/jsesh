@@ -489,6 +489,7 @@ core leaves joined only by `jsesh.mdcreader`.
 | — | `jsesh.ui.palette` (new) |
 | `jsesh.parser.MDCParserModelGenerator`, `jsesh.parser.AstModelBuilder` | `jsesh.mdcreader` (new) |
 | most commands of `jsesh.ui.editor.JMDCEditorWorkflow` (2026-12) | `jsesh.ui.editor.workflow` (new): one object per domain, `EditingSession` |
+| typing state of `jsesh.ui.editor.JMDCEditorWorkflow` (2026-12) | `jsesh.ui.editor.Typing` (new; stays in `jsesh.ui.editor`, so that `jsesh.ui.editor.workflow` still imports no `jsesh.ui`) |
 
 The diagrams draw `jsesh.ui.editor` as one node, sub-packages included.
 Inside it, `jsesh.ui.editor.workflow` (December 2026) imports no `jsesh.ui`

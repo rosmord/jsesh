@@ -94,10 +94,9 @@ public final class ZoneEditing {
         if (!scope.accepts(List.of(zone))) {
             return false;
         }
-        session.clearMark();
+        session.getCaret().unsetMark();
         scope.replaceElement(minPos, maxPos, zone);
         placeCaretAtEndOfBlock(scope.toTextPosition(minPos), content.size());
-        session.interruptTyping();
         return true;
     }
 
@@ -119,10 +118,9 @@ public final class ZoneEditing {
         if (!scope.accepts(List.of(marginNote))) {
             return false;
         }
-        session.clearMark();
+        session.getCaret().unsetMark();
         scope.replaceElement(minPos, maxPos, marginNote);
         placeCaretAtEndOfBlock(scope.toTextPosition(minPos), content.size());
-        session.interruptTyping();
         return true;
     }
 
@@ -182,7 +180,7 @@ public final class ZoneEditing {
         }
         Zone newZone = new Zone(parameters, new ZoneContent(items));
         EditingScope scope = new EditingScope(session.getModel(), zoneScope);
-        session.clearMark();
+        session.getCaret().unsetMark();
         scope.replaceElement(new MDCPosition(zoneIndex), new MDCPosition(zoneIndex + 1), newZone);
         if (wrapped) {
             // The structure changed: the cursor goes to the end of the zone.
@@ -193,7 +191,6 @@ public final class ZoneEditing {
             // The structure is unchanged: the cursor is still valid.
             caret.setInsertPosition(cursor);
         }
-        session.interruptTyping();
         return true;
     }
 
@@ -229,7 +226,7 @@ public final class ZoneEditing {
         if (!scope.accepts(items)) {
             return false;
         }
-        session.clearMark();
+        session.getCaret().unsetMark();
         scope.replaceElement(new MDCPosition(zoneIndex), new MDCPosition(zoneIndex + 1), items);
         // [... zoneIndex, 0, k, rest] becomes [... zoneIndex + k, rest].
         int[] path = new int[cursorPath.length - 2];
@@ -238,7 +235,6 @@ public final class ZoneEditing {
         System.arraycopy(cursorPath, contentPath.length + 1, path, zoneScope.depth() + 1,
                 cursorPath.length - contentPath.length - 1);
         caret.setInsertPosition(MDCPosition.of(path));
-        session.interruptTyping();
         return true;
     }
 
@@ -254,7 +250,6 @@ public final class ZoneEditing {
         int size = contentScope.resolve(caret.getModel()).getNumberOfChildren();
         caret.setInsertPosition(contentScope.positionAt(0));
         caret.setMarkPosition(contentScope.positionAt(size));
-        session.interruptTyping();
         return true;
     }
 
@@ -271,9 +266,8 @@ public final class ZoneEditing {
         int[] contentPath = innermostZoneContentScope().getPath();
         int zoneIndex = contentPath[contentPath.length - 2];
         TextScope zoneScope = TextScope.of(Arrays.copyOf(contentPath, contentPath.length - 2));
-        session.clearMark();
+        session.getCaret().unsetMark();
         session.getCaret().setInsertPosition(zoneScope.positionAt(zoneIndex));
-        session.interruptTyping();
         session.followCaret();
         return true;
     }
@@ -340,11 +334,10 @@ public final class ZoneEditing {
         MarginNote newNote = new MarginNote(parameters,
                 new ZoneContent(oldContent.getItemsBetween(0, oldContent.getNumberOfChildren())));
         EditingScope scope = new EditingScope(session.getModel(), noteScope);
-        session.clearMark();
+        session.getCaret().unsetMark();
         scope.replaceElement(new MDCPosition(noteIndex), new MDCPosition(noteIndex + 1), newNote);
         // The structure is unchanged: the cursor is still valid.
         caret.setInsertPosition(cursor);
-        session.interruptTyping();
         return true;
     }
 
@@ -410,7 +403,6 @@ public final class ZoneEditing {
         if (mark != null) {
             caret.setMarkPosition(mark);
         }
-        session.interruptTyping();
         return true;
     }
 

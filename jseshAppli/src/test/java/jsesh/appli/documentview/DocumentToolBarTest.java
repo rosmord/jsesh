@@ -54,12 +54,12 @@ class DocumentToolBarTest {
         JToggleButton first = (JToggleButton) editing.getComponent(0);
         // The line numbers come right after the transliteration.
         JToggleButton lineNumbers = (JToggleButton) editing.getComponent(5);
-        assertEquals(InputMode.HIEROGLYPHS, editor.getWorkflow().getMode());
+        assertEquals(InputMode.HIEROGLYPHS, editor.getWorkflow().typing().getMode());
         assertTrue(first.isSelected());
-        editor.getWorkflow().setMode(InputMode.LATIN);
+        editor.getWorkflow().typing().setMode(InputMode.LATIN);
         assertFalse(first.isSelected());
         assertTrue(((JToggleButton) editing.getComponent(1)).isSelected());
-        editor.getWorkflow().setMode(InputMode.LINE_NUMBER);
+        editor.getWorkflow().typing().setMode(InputMode.LINE_NUMBER);
         assertTrue(lineNumbers.isSelected());
         assertFalse(((JToggleButton) editing.getComponent(1)).isSelected());
     }

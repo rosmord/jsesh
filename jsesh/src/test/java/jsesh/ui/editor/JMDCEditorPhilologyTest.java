@@ -85,11 +85,11 @@ class JMDCEditorPhilologyTest {
         for (boolean asSigns : new boolean[] { true, false }) {
             JMDCEditorWorkflow w = workflow("", asSigns);
             for (char c : "A1:".toCharArray()) {
-                w.keyTyped(c);
+                w.typing().keyTyped(c);
             }
-            assertEquals(':', w.getCurrentSeparator());
+            assertEquals(':', w.typing().getCurrentSeparator());
             w.philology().add(SymbolCodes.EDITORADDITION);
-            assertEquals(' ', w.getCurrentSeparator());
+            assertEquals(' ', w.typing().getCurrentSeparator());
         }
     }
 }

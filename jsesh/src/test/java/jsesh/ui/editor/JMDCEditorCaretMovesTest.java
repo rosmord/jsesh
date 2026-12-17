@@ -34,7 +34,7 @@ class JMDCEditorCaretMovesTest {
 
     private static void type(JMDCEditorWorkflow w, String keys) {
         for (char c : keys.toCharArray()) {
-            w.keyTyped(c);
+            w.typing().keyTyped(c);
         }
     }
 
@@ -46,9 +46,9 @@ class JMDCEditorCaretMovesTest {
     void aMoveEndsTheGrouping() throws Exception {
         JMDCEditorWorkflow w = workflow("");
         type(w, "A1:");
-        assertEquals(':', w.getCurrentSeparator());
+        assertEquals(':', w.typing().getCurrentSeparator());
         w.moves().previous();
-        assertEquals(' ', w.getCurrentSeparator());
+        assertEquals(' ', w.typing().getCurrentSeparator());
     }
 
     @Test

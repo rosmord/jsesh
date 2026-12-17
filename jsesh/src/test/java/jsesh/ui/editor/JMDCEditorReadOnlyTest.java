@@ -36,7 +36,7 @@ class JMDCEditorReadOnlyTest {
         JMDCEditor editor = new JMDCEditor();
         editor.setMDCText("A1-B1");
         editor.setInsertPosition(new MDCPosition(2));
-        editor.getWorkflow().addSign("C1");
+        editor.getWorkflow().typing().addSign("C1");
         assertEquals(TEXT, editor.getMDCText());
         editor.setInsertPosition(new MDCPosition(1));
         editor.getWorkflow().moves().setMark(new MDCPosition(3));

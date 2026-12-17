@@ -73,21 +73,21 @@ public final class EditorPopups {
             return;
         }
         JMDCEditorWorkflow workflow = editor.getWorkflow();
-        if (workflow.prepareChoiceOfPossibility()) {
+        if (workflow.typing().prepareChoiceOfPossibility()) {
             new ChoicePopup<>(editor, new ChoicePopup.Choices<Possibility>() {
                 @Override
                 public List<Possibility> items() {
-                    return workflow.getPossibilityChoices();
+                    return workflow.typing().getPossibilityChoices();
                 }
 
                 @Override
                 public int selectedIndex() {
-                    return workflow.getSelectedPossibilityIndex();
+                    return workflow.typing().getSelectedPossibilityIndex();
                 }
 
                 @Override
                 public void select(int index) {
-                    workflow.selectPossibility(index);
+                    workflow.typing().selectPossibility(index);
                 }
 
                 @Override

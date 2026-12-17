@@ -37,7 +37,7 @@ class JMDCEditorLinesTypingTest {
 
     private static void type(JMDCEditorWorkflow w, String keys) {
         for (char c : keys.toCharArray()) {
-            w.keyTyped(c);
+            w.typing().keyTyped(c);
         }
     }
 
@@ -51,7 +51,7 @@ class JMDCEditorLinesTypingTest {
         type(w, "B1");
         w.lines().insertLineBreak();
         assertEquals("A1-B1-!", code(w));
-        assertEquals(0, w.getCurrentCode().length());
+        assertEquals(0, w.typing().getCurrentCode().length());
     }
 
     @Test

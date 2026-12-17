@@ -26,7 +26,7 @@ class JMDCEditorWorkflowInnerEditTest {
 
     private static void type(JMDCEditorWorkflow w, String keys) {
         for (char c : keys.toCharArray()) {
-            w.keyTyped(c);
+            w.typing().keyTyped(c);
         }
     }
 
@@ -143,7 +143,7 @@ class JMDCEditorWorkflowInnerEditTest {
         assertEquals("X1-A1*B1-Y1", w.getMDCCode());
         assertEquals(p(1, 0, 0), w.getCaret().getInsertExactPosition());
         w.moves().setCursor(p(1, 0, 2));
-        w.doDelete();
+        w.typing().doDelete();
         assertEquals("X1-A1*B1-Y1", w.getMDCCode());
         assertEquals(p(1, 0, 2), w.getCaret().getInsertExactPosition());
     }
@@ -161,7 +161,7 @@ class JMDCEditorWorkflowInnerEditTest {
     void deleteRemovesTheElementAfterTheCursor() throws Exception {
         JMDCEditorWorkflow w = workflow("A1*B1*C1*D1");
         w.moves().setCursor(p(0, 0, 2));
-        w.doDelete();
+        w.typing().doDelete();
         assertEquals("A1*B1*D1", w.getMDCCode());
         assertEquals(p(0, 0, 2), w.getCaret().getInsertExactPosition());
         w.undo();
@@ -172,7 +172,7 @@ class JMDCEditorWorkflowInnerEditTest {
     void deleteDoesNothingAtTopLevel() throws Exception {
         JMDCEditorWorkflow w = workflow("A1-B1");
         w.moves().setCursor(p(1));
-        w.doDelete();
+        w.typing().doDelete();
         assertEquals("A1-B1", w.getMDCCode());
     }
 

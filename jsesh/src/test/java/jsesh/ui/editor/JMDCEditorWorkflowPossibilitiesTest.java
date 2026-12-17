@@ -34,41 +34,41 @@ class JMDCEditorWorkflowPossibilitiesTest {
 
     private void type(String keys) {
         for (char c : keys.toCharArray()) {
-            workflow.keyTyped(c);
+            workflow.typing().keyTyped(c);
         }
     }
 
     @Test
     void choicesAreAvailableAfterTheCodeIsAccepted() {
         type("m ");
-        assertTrue(workflow.prepareChoiceOfPossibility());
+        assertTrue(workflow.typing().prepareChoiceOfPossibility());
         assertEquals(List.of("G17", "U1", "Aa15"),
-                workflow.getPossibilityChoices().stream().map(Possibility::asMdC).toList());
-        assertEquals(0, workflow.getSelectedPossibilityIndex());
+                workflow.typing().getPossibilityChoices().stream().map(Possibility::asMdC).toList());
+        assertEquals(0, workflow.typing().getSelectedPossibilityIndex());
     }
 
     @Test
     void preparingAcceptsTheCodeBeingTyped() {
         type("m");
-        assertTrue(workflow.prepareChoiceOfPossibility());
+        assertTrue(workflow.typing().prepareChoiceOfPossibility());
         assertEquals("G17", workflow.getMDCCode());
     }
 
     @Test
     void selectingReplacesTheSignWithoutAddingOne() {
         type("m ");
-        workflow.prepareChoiceOfPossibility();
-        workflow.selectPossibility(2);
+        workflow.typing().prepareChoiceOfPossibility();
+        workflow.typing().selectPossibility(2);
         assertEquals("Aa15", workflow.getMDCCode());
-        assertEquals(2, workflow.getSelectedPossibilityIndex());
-        workflow.selectPossibility(0);
+        assertEquals(2, workflow.typing().getSelectedPossibilityIndex());
+        workflow.typing().selectPossibility(0);
         assertEquals("G17", workflow.getMDCCode());
     }
 
     @Test
     void selectionAndSpaceCyclingCanBeMixed() {
         type("m ");
-        workflow.selectPossibility(1);
+        workflow.typing().selectPossibility(1);
         type(" ");
         assertEquals("Aa15", workflow.getMDCCode());
     }
@@ -76,23 +76,23 @@ class JMDCEditorWorkflowPossibilitiesTest {
     @Test
     void nothingToChooseFromWithASinglePossibility() {
         type("a ");
-        assertFalse(workflow.prepareChoiceOfPossibility());
+        assertFalse(workflow.typing().prepareChoiceOfPossibility());
     }
 
     @Test
     void selectionIsIgnoredOnceTheCursorHasMoved() {
         type("m ");
-        workflow.prepareChoiceOfPossibility();
+        workflow.typing().prepareChoiceOfPossibility();
         workflow.moves().previous();
-        workflow.selectPossibility(2);
+        workflow.typing().selectPossibility(2);
         assertEquals("G17", workflow.getMDCCode());
     }
 
     @Test
     void outOfRangeSelectionIsIgnored() {
         type("m ");
-        workflow.selectPossibility(7);
-        workflow.selectPossibility(-1);
+        workflow.typing().selectPossibility(7);
+        workflow.typing().selectPossibility(-1);
         assertEquals("G17", workflow.getMDCCode());
     }
 
@@ -107,11 +107,11 @@ class JMDCEditorWorkflowPossibilitiesTest {
     @Test
     void theLastChoiceMadeInThePopupIsRemembered() {
         type("m ");
-        workflow.prepareChoiceOfPossibility();
-        workflow.selectPossibility(2);
+        workflow.typing().prepareChoiceOfPossibility();
+        workflow.typing().selectPossibility(2);
         type("m ");
         assertEquals("Aa15Aa15", workflow.getMDCCode().replaceAll("[\\s-]", ""));
-        assertEquals(2, workflow.getSelectedPossibilityIndex());
+        assertEquals(2, workflow.typing().getSelectedPossibilityIndex());
     }
 
     @Test
@@ -119,13 +119,13 @@ class JMDCEditorWorkflowPossibilitiesTest {
         PossibilitiesList[] current = { PossibilitiesList.ofSigns("m", List.of("G17", "U1")) };
         JMDCEditorWorkflow w = new JMDCEditorWorkflow(new HieroglyphicTextModel(), code -> current[0]);
         for (char c : "m  ".toCharArray()) {
-            w.keyTyped(c);
+            w.typing().keyTyped(c);
         }
         assertEquals("U1", w.getMDCCode());
         // A new sign with the same value, e.g. an embedded sign.
         current[0] = PossibilitiesList.ofSigns("m", List.of("G17", "U1", "sign1"));
         for (char c : "m ".toCharArray()) {
-            w.keyTyped(c);
+            w.typing().keyTyped(c);
         }
         assertEquals("U1G17", w.getMDCCode().replaceAll("[\\s-]", ""));
     }
@@ -135,8 +135,8 @@ class JMDCEditorWorkflowPossibilitiesTest {
         JMDCEditorWorkflow other = new JMDCEditorWorkflow(new HieroglyphicTextModel(), repository);
         type("m  ");
         assertEquals("U1", workflow.getMDCCode());
-        other.keyTyped('m');
-        other.keyTyped(' ');
+        other.typing().keyTyped('m');
+        other.typing().keyTyped(' ');
         assertEquals("G17", other.getMDCCode());
     }
 }

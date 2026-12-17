@@ -34,7 +34,7 @@ class JMDCEditorWorkflowScopeTest {
 
     private static void type(JMDCEditorWorkflow w, String keys) {
         for (char c : keys.toCharArray()) {
-            w.keyTyped(c);
+            w.typing().keyTyped(c);
         }
     }
 

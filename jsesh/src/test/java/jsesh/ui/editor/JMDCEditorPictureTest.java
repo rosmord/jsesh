@@ -147,7 +147,7 @@ class JMDCEditorPictureTest {
     void typingDirectlyInAFreeZoneDoesNothing() throws Exception {
         JMDCEditorWorkflow w = workflow("%zone[layout=free](%zone(A1))");
         w.moves().setCursor(pos(0, 0, 1));
-        w.addSign("B1");
+        w.typing().addSign("B1");
         assertEquals("%zone[layout=free](%zone(A1))", code(w).replaceAll("-$", ""));
     }
 }

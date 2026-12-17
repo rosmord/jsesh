@@ -82,7 +82,6 @@ public final class GroupEditing {
     ///
     /// @param grouper builds the new quadrat, or returns null if it can't.
     private boolean groupAsCadrat(Function<List<TopItem>, Cadrat> grouper) {
-        session.interruptTyping();
         MDCPosition[] range = GroupingHelper.selectionOrTwoPreviousItems(session.getCaret());
         if (range == null) {
             return false;
@@ -99,7 +98,7 @@ public final class GroupEditing {
         if (!session.scope().replaceElement(range[0], range[1], c)) {
             return false;
         }
-        session.clearMark();
+        session.getCaret().unsetMark();
         return true;
     }
 
@@ -111,7 +110,6 @@ public final class GroupEditing {
     ///
     /// @return true if a stack was built.
     public boolean groupAsStack() {
-        session.interruptTyping();
         EditingScope scope = session.scope();
         MDCPosition[] range = GroupingHelper.selectionOrTwoPreviousItems(session.getCaret());
         if (range == null) {
@@ -128,7 +126,7 @@ public final class GroupEditing {
             return false;
         }
         boolean result = scope.replaceElement(p1, p2, new Stack(first, second).buildTopItem());
-        session.clearMark();
+        session.getCaret().unsetMark();
         return result;
     }
 
@@ -137,7 +135,6 @@ public final class GroupEditing {
     public void explode() {
         GroupExploder groupExploder = new GroupExploder();
         modifyItems(groupExploder::explode);
-        session.interruptTyping();
     }
 
     /// Centres vertically the selection (or the item before the cursor), by
@@ -145,7 +142,6 @@ public final class GroupEditing {
     public void center() {
         VerticallyCenteredGrouper grouper = new VerticallyCenteredGrouper();
         modifyItems(item -> List.of(grouper.centerText(item)));
-        session.interruptTyping();
     }
 
     // ---- ligatures ----
@@ -162,8 +158,7 @@ public final class GroupEditing {
         MDCPosition minPos = caret.getLocalMinPosition();
         MDCPosition maxPos = caret.getLocalMaxPosition();
         session.scope().replaceElement(minPos, maxPos, GroupingHelper.buildLigature(elts));
-        session.clearMark();
-        session.interruptTyping();
+        session.getCaret().unsetMark();
         return true;
     }
 
@@ -252,11 +247,10 @@ public final class GroupEditing {
                 if (!error && (group1 != null || group2 != null)) {
                     ComplexLigature ligature = new ComplexLigature(group1, h, group2);
                     scope.replaceElement(minPos, maxPos, ligature.buildTopItem());
-                    session.clearMark();
+                    session.getCaret().unsetMark();
                 }
             }
         }
-        session.interruptTyping();
     }
 
     // ---- absolute groups (the group editor) ----
@@ -290,7 +284,6 @@ public final class GroupEditing {
     ///
     /// @param g the group.
     public void replaceSelectionByAbsoluteGroup(AbsoluteGroup g) {
-        session.interruptTyping();
         MDCCaret caret = session.getCaret();
         if (caret.hasSelection() && !g.containsOnlyOneSign()) {
             g.compact();
@@ -306,13 +299,13 @@ public final class GroupEditing {
     ///
     /// @param shade the shaded quarters, as a sum of [ShadingCode] values.
     public void shadeQuadrats(int shade) {
-        session.forgetPossibilities();
-        modifyItems(t -> {
+        // As for the changes of signs, the separator typed is kept.
+        session.keepingSeparator(() -> modifyItems(t -> {
             if (t instanceof Cadrat c) {
                 c.setShading(shade);
             }
             return List.of(t);
-        });
+        }));
     }
 
     /// Shades the whole items of the selection (or the item before the
@@ -324,7 +317,6 @@ public final class GroupEditing {
     ///
     /// @param shaded true to shade, false to remove the shading.
     public void setShaded(boolean shaded) {
-        session.interruptTyping();
         modifyItems(t -> {
             forEachItemInZones(t, item -> item.setShaded(shaded));
             return List.of(t);
@@ -339,7 +331,6 @@ public final class GroupEditing {
     ///
     /// @param red true for red, false for black.
     public void setRed(boolean red) {
-        session.forgetPossibilities();
         modifyItems(t -> {
             forEachItemInZones(t, item -> {
                 if (item instanceof Cadrat c) {
@@ -348,7 +339,6 @@ public final class GroupEditing {
             });
             return List.of(t);
         });
-        session.interruptTyping();
     }
 
     // ---- common code ----

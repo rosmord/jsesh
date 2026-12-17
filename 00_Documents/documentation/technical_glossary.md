@@ -938,28 +938,39 @@ by the presenter itself, so every application embedding the palette gets it. The
 
 ### Workflow
 
-`JMDCEditorWorkflow`: the editing process of a text (sign insertion, possibilities, undo...)
-behind `JMDCEditor`. Its other commands are grouped by domain in objects of
-`jsesh.ui.editor.workflow`, obtained from it: `moves()`, `signs()`, `groups()`,
+`JMDCEditorWorkflow`: the editing process of a text behind `JMDCEditor`, without Swing. Since
+December 2026 it is a facade: text model, caret, listeners, undo. The work is done by objects
+obtained from it: `typing()` (see [typing in progress](#typing-in-progress)), and the editing
+commands grouped by domain in `jsesh.ui.editor.workflow`: `moves()`, `signs()`, `groups()`,
 `insertions()`, `lines()`, `zones()`, `cartouches()`, `pictures()`, `philology()`. They share an
 [editing session](#editing-session).
 
 ### Editing session
 
-`EditingSession` (`jsesh.ui.editor.workflow`): what the workflow shares with its domain
-objects: the model, the caret, the current [scope](#scope-text-scope), and the ways of
-ending the typing in progress (`interruptTyping()`, `commitTyping()`...). Not a user
-session, and nothing to do with the document: one per workflow.
+`EditingSession` (`jsesh.ui.editor.workflow`): what the workflow shares with `Typing` and its
+domain objects: the model, the caret, the current [scope](#scope-text-scope), and the two
+declared exceptions to the end of the typing (`commitTyping()`, `keepingSeparator(...)`), plus
+`followCaret()` after a move. Not a user session, and nothing to do with the document: one per
+workflow.
 
 ### Typing in progress
 
 The state of the keyboard entry of hieroglyphs in a workflow, not yet in the text: the
 *code being typed* (e.g. `A1`, shown in the code field), the *separator* which will
-join the next sign to the previous one (`:`, `*`...; a space if none), and the *input
-mode* (hieroglyphs, latin, transliteration...). It works much like an input method for
-Chinese or Japanese. Changes are reported to a `TypingListener` (`addTypingListener()`),
-not to the `MDCModelEditionListener`, which only reports changes of the text and the
-caret. `getCurrentCode()` returns a copy: the code can only be changed by the workflow.
+join the next sign to the previous one (`:`, `*`...; a space if none), the *possibilities*
+for the sign just entered (space or the popup replaces it), and the *input mode*
+(hieroglyphs, latin, transliteration...). It works much like an input method for Chinese
+or Japanese. Held by `jsesh.ui.editor.Typing` (`workflow.typing()`). Changes are reported to a
+`TypingListener` (`typing().addTypingListener()`), not to the `MDCModelEditionListener`, which
+only reports changes of the text and the caret. `getCurrentCode()` returns a copy.
+
+**End of the typing.** The commands don't end the typing themselves. Any change of the text
+or of the caret which `Typing` didn't make (a command, an undo, a click, a sign from the
+palette) *ends the typing in progress*: the possibilities are forgotten and the separator
+becomes a space; the code being typed is kept. Exceptions are declared through the
+[editing session](#editing-session): `commitTyping()` (the code becomes a sign first, before
+a line break or a tab) and `keepingSeparator(...)` (a change of the last sign keeps the
+grouping: `A1:`, *reverse*, `B1` gives `A1:B1`).
 
 ---
 

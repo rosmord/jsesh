@@ -78,7 +78,6 @@ public final class InsertionEditing {
     /// @param ranker computes the possible insertions.
     /// @return true if an insertion was built.
     public boolean group(InsertionRanker ranker) {
-        session.interruptTyping();
         EditingScope scope = session.scope();
         MDCPosition[] range = GroupingHelper.selectionOrTwoPreviousItems(session.getCaret());
         if (range == null) {
@@ -96,7 +95,7 @@ public final class InsertionEditing {
         }
         List<InsertionChoice> ranked = buildChoices(ranker, first, second, true, 0, 0);
         boolean result = scope.replaceElement(p1, p2, ranked.get(0).insert().buildTopItem());
-        session.clearMark();
+        session.getCaret().unsetMark();
         return result;
     }
 
@@ -118,7 +117,6 @@ public final class InsertionEditing {
     /// @param ranker computes the possible insertions.
     /// @return true if there is an insertion before the cursor.
     public boolean prepareChoice(InsertionRanker ranker) {
-        session.interruptTyping();
         choices = Collections.emptyList();
         selectedIndex = -1;
         Insert current = getInsertionBeforeCaret();
