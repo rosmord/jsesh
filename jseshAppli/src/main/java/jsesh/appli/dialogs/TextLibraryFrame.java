@@ -191,7 +191,7 @@ public class TextLibraryFrame extends JFrame {
         searchField.selectAll();
     }
 
-    /// Keeps the texts whose title or path contain the search text.
+    /// Keeps the texts whose title or file name contain the search text.
     ///
     /// The matching texts are put in a new model, which replaces the old one
     /// in a single change. Emptying and refilling the list's model would send
@@ -216,7 +216,7 @@ public class TextLibraryFrame extends JFrame {
             DefaultListModel<JSeshTextLibrary.Entry> matches = new DefaultListModel<>();
             for (JSeshTextLibrary.Entry entry : allEntries) {
                 if (query.isEmpty() || SearchText.normalize(entry.title()).contains(query)
-                        || SearchText.normalize(entry.path()).contains(query)) {
+                        || SearchText.normalize(fileName(entry)).contains(query)) {
                     matches.addElement(entry);
                 }
             }
@@ -233,6 +233,13 @@ public class TextLibraryFrame extends JFrame {
         } finally {
             filterDepth--;
         }
+    }
+
+    /// The file name of a text, without its folders: they are the same for all the
+    /// texts (`jsesh-texts/`), so searching them would match every text.
+    private static String fileName(JSeshTextLibrary.Entry entry) {
+        String path = entry.path();
+        return path.substring(path.lastIndexOf('/') + 1);
     }
 
     private void moveSelection(int delta) {

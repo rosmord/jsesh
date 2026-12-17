@@ -6,6 +6,11 @@ plugins {
     id("jsesh.java-conventions")
 }
 
+dependencies {
+    // Transliteration (MdC → Unicode) in the titles of the texts.
+    implementation(project(":jsesh"))
+}
+
 val generatedResourcesDir = layout.buildDirectory.dir("generated/resources")
 
 val zipTexts = tasks.register<Zip>("zipTexts") {

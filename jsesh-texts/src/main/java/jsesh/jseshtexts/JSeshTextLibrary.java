@@ -23,6 +23,10 @@ import java.util.Map;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipInputStream;
 
+import jsesh.model.tools.YODChoice;
+import jsesh.model.transliteration.TransliterationEncoding;
+import jsesh.model.transliteration.TransliterationUtilities;
+
 /// Read access to the texts of the JSesh library, directly from the bundled zip file,
 /// without exporting them first.
 ///
@@ -38,10 +42,14 @@ public final class JSeshTextLibrary {
     /// How many lines are inspected when looking for a title.
     private static final int MAX_LINES_FOR_TITLE = 60;
 
+    /// Transliteration in titles: Unicode, with the default choices of JSesh.
+    private static final TransliterationEncoding TITLE_ENCODING =
+            new TransliterationEncoding(true, YODChoice.UA7BD, true);
+
     /// A text of the library.
     ///
     /// @param path  path of the text inside the library (with `/` as separator), e.g. `jsesh-texts/Sinuhe.gly`.
-    /// @param title the human-readable title: the first line of alphabetic text, or the file name.
+    /// @param title the human-readable title: the alphabetic text of the first line which has some, or the file name.
     public record Entry(String path, String title) {
     }
 
@@ -95,10 +103,16 @@ public final class JSeshTextLibrary {
 
     /// Compute the title of a text.
     ///
-    /// The title is the first non-empty segment of alphabetic text (`+b`, `+i`, `+l`, ...
-    /// up to the next `+s` switch back to signs), in the first lines of the file.
-    /// Header lines (`++...`) are skipped. If there is no such segment, the title is the
-    /// file name without its extension.
+    /// The title is the alphabetic text at the start of the first line which has some:
+    /// from the first text segment (`+b`, `+i`, `+l`, `+t`...) of the line, the consecutive
+    /// text segments are joined, up to the first element which is not alphabetic text
+    /// (hieroglyphs, line break...). Segments separated by a switch back to signs (`+s-`)
+    /// are joined with a space, and transliteration (`+t`) is converted to Unicode.
+    /// Header lines (`++...`) are skipped. If no line has any non-blank alphabetic text,
+    /// the title is the file name without its extension.
+    ///
+    /// For instance, `+bAutobiographie de +tWni+s-!` gives `Autobiographie de Wnj`
+    /// (with the Unicode yod).
     ///
     /// @param path        path or file name of the text.
     /// @param fileContent content of the text file (already decoded).
@@ -110,7 +124,7 @@ public final class JSeshTextLibrary {
             if (line.startsWith("++") || line.startsWith("+O")) {
                 continue;
             }
-            String title = firstAlphabeticSegment(line);
+            String title = leadingAlphabeticText(line);
             if (title != null) {
                 return title;
             }
@@ -118,28 +132,67 @@ public final class JSeshTextLibrary {
         return fileNameWithoutExtension(path);
     }
 
-    /// @return the first non-blank alphabetic segment of a line, or null.
-    private static String firstAlphabeticSegment(String line) {
-        int pos = 0;
-        while (pos < line.length()) {
-            int start = line.indexOf('+', pos);
-            if (start == -1 || start + 1 >= line.length()) {
-                return null;
+    /// @return the alphabetic text which starts at the first text segment of a line
+    /// (see [#extractTitle(String, String)]), or null if it is blank.
+    private static String leadingAlphabeticText(String line) {
+        int pos = firstTextSwitch(line);
+        if (pos == -1) {
+            return null;
+        }
+        StringBuilder result = new StringBuilder();
+        while (pos != -1) {
+            char code = line.charAt(pos + 1);
+            int end = nextSwitch(line, pos + 2);
+            String segment = line.substring(pos + 2, end).replace("\\+", "+");
+            if (code == 't') {
+                segment = TransliterationUtilities.getActualTransliterationString(segment, TITLE_ENCODING);
             }
-            char code = line.charAt(start + 1);
-            if (code == 'b' || code == 'i' || code == 'l' || code == 'o' || code == 'u') {
-                int end = line.indexOf("+s", start + 2);
-                String segment = end == -1 ? line.substring(start + 2) : line.substring(start + 2, end);
-                segment = segment.replace("\\+", "+").strip();
-                if (!segment.isEmpty()) {
-                    return segment;
+            result.append(segment);
+            pos = -1;
+            if (end + 1 < line.length()) {
+                if (isTextCode(line.charAt(end + 1))) {
+                    // Direct switch to another font: the segments are glued.
+                    pos = end;
+                } else if (line.charAt(end + 1) == 's') {
+                    // Back to signs: go on only if the next item is text again.
+                    int next = end + 2;
+                    while (next < line.length() && (line.charAt(next) == '-' || line.charAt(next) == ' ')) {
+                        next++;
+                    }
+                    if (next + 1 < line.length() && line.charAt(next) == '+' && isTextCode(line.charAt(next + 1))) {
+                        result.append(' ');
+                        pos = next;
+                    }
                 }
-                pos = end == -1 ? line.length() : end + 2;
-            } else {
-                pos = start + 2;
             }
         }
-        return null;
+        String title = result.toString().strip().replaceAll("\\s+", " ");
+        return title.isEmpty() ? null : title;
+    }
+
+    /// @return the position of the first `+x` switch to alphabetic text in the line, or -1.
+    private static int firstTextSwitch(String line) {
+        int pos = nextSwitch(line, 0);
+        while (pos < line.length()) {
+            if (pos + 1 < line.length() && isTextCode(line.charAt(pos + 1))) {
+                return pos;
+            }
+            pos = nextSwitch(line, pos + 1);
+        }
+        return -1;
+    }
+
+    /// @return the position of the next unescaped `+` from `from` on, or the length of the line.
+    private static int nextSwitch(String line, int from) {
+        int pos = line.indexOf('+', from);
+        while (pos > 0 && line.charAt(pos - 1) == '\\') {
+            pos = line.indexOf('+', pos + 1);
+        }
+        return pos == -1 ? line.length() : pos;
+    }
+
+    private static boolean isTextCode(char code) {
+        return code == 'b' || code == 'i' || code == 'l' || code == 'o' || code == 'u' || code == 't';
     }
 
     private static String fileNameWithoutExtension(String path) {
