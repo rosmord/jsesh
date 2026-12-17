@@ -34,8 +34,8 @@ import jsesh.parser.MDCSyntaxError;
 import jsesh.ui.editor.workflow.EditingSession;
 import jsesh.ui.editor.workflow.GroupingHelper;
 
-/// The typing in progress of a workflow: the keyboard entry of signs and
-/// letters, before they are in the text.
+/// The typing in progress in JMDCEditor's workflow.
+/// Represents the keyboard entry of signs and letters, before they end up in the document itself.
 ///
 /// It holds the *code being typed* (e.g. `A1`), the *separator* which will
 /// join the next sign to the previous one (`:`, `*`, `&`; a space if none), the
@@ -47,18 +47,18 @@ import jsesh.ui.editor.workflow.GroupingHelper;
 /// ## When the typing ends
 ///
 /// The editing commands don't end the typing themselves. The workflow tells
-/// this object about every change of the text and of the caret; a change it
-/// didn't make itself ends the typing in progress: the possibilities are
-/// forgotten, and the next sign won't be grouped with the previous one (the
-/// separator becomes a space). The code being typed is kept.
+/// this object about every change of the text and of the caret; 
+/// **a change it didn't make itself ends the typing in progress:**
+/// possibilities are forgotten, and the next sign won't be grouped with the previous one
+/// (separator becomes a space). The code being typed is kept.
 ///
 /// This object tells its own changes from the others by counting them
 /// while it makes them (`asTyping`): it relies on the caret and the text
 /// model notifying their listeners *synchronously*.
 ///
-/// Two exceptions are declared by the commands, through [EditingSession]:
-/// [EditingSession#commitTyping()] (put the code being typed in the text
-/// first) and [EditingSession#keepingSeparator(Runnable)].
+/// When another behaviour is needed, the editing commands can use two methods of [EditingSession]:
+/// [EditingSession#commitTyping()] commits the ongoing typing before doing anything else
+///  and [EditingSession#keepingSeparator(Runnable)] execute some code while keeping the current separator.
 ///
 /// Changes are reported to the [TypingListener]s.
 public class Typing {

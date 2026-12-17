@@ -41,6 +41,12 @@
 /// going back to the first after the last. This needs the sign database
 /// (`sign-info.json`, loaded from the same place as the glyphs).
 ///
+/// The `typingMode` property (`HIEROGLYPHS`, `LATIN`, `ITALIC`, `BOLD`,
+/// `TRANSLITERATION`, `UPPERCASE_TRANSLITERATION`, `LINE_NUMBER`) tells what
+/// the keys produce; it follows the text when the cursor moves. There is no
+/// keyboard shortcut for it (the browsers keep Ctrl/Cmd-T...): put your own
+/// buttons or keys.
+///
 /// Commands (`insertSign`, `group`, `undo`...) are those of `EditorSession`,
 /// which is available as the `session` property: use it to build your own
 /// toolbar.
@@ -50,6 +56,7 @@ import { resolveGlyphsUrl } from "@jsesh/elements";
 import { loadSignDatabase } from "@jsesh/glyphs";
 import { EDITOR_VIEW_CSS, EditorView } from "./view.js";
 import { EditorSession, type EditorOptions, type EditorState } from "./session.js";
+import type { InputMode } from "./typing.js";
 
 const STYLE = `
 :host { display: block; }
@@ -158,6 +165,15 @@ export class JSeshEditorElement extends HTMLElement {
     this.toggleAttribute("wrap-lines", wrap);
   }
 
+  /// What the keys produce: sign codes, letters of a script, line numbers.
+  get typingMode(): InputMode {
+    return this.session.typing.mode;
+  }
+
+  set typingMode(mode: InputMode) {
+    this.session.typing.setMode(mode);
+  }
+
   /// Changes to the style, on top of the page's style and the attributes.
   get jseshStyle(): StyleChanges | undefined {
     return this._style;
@@ -180,6 +196,11 @@ export class JSeshEditorElement extends HTMLElement {
 
   insertMdc(mdc: string): void {
     this.session.insertMdc(mdc);
+  }
+
+  /// Inserts a line break at the cursor, after the sign being typed.
+  insertLineBreak(): void {
+    this.session.insertLineBreak();
   }
 
   group(separator: string): void {
@@ -267,7 +288,7 @@ export class JSeshEditorElement extends HTMLElement {
       .then(() => loadSignDatabase(resolveGlyphsUrl(this.getAttribute("glyphs-url") ?? undefined)))
       .then(
         (database) => {
-          this.session.possibilities = (code) => database.getPossibilityListFor(code);
+          this.session.typing.possibilities = (code) => database.getPossibilityListFor(code);
         },
         // The sign database is optional: without it, a code stands for itself only.
         () => undefined,

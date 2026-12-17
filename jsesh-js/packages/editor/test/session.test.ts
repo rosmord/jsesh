@@ -5,6 +5,7 @@
 
 import { describe, expect, it } from "vitest";
 import { caretArea, positionAt, type Area } from "../src/geometry.js";
+import { parseMdc, toMdc } from "@jsesh/core";
 import { EditorSession } from "../src/session.js";
 
 /// Types a string as the editor would receive it.
@@ -16,7 +17,7 @@ describe("EditorSession possibility lists", () => {
   const lists: Record<string, string[]> = { i: ["i", "A1", "M17"], t: ["t", "X1"] };
   const session = () => {
     const s = new EditorSession();
-    s.possibilities = (code) => lists[code] ?? [code];
+    s.typing.possibilities = (code) => lists[code] ?? [code];
     return s;
   };
 
@@ -120,7 +121,7 @@ describe("EditorSession typing", () => {
   it("reports an unreadable code without changing the text", () => {
     const s = new EditorSession();
     type(s, "nfr ");
-    s.typeCharacter("(");
+    s.typing.typeCharacter("(");
     s.handleKey({ key: " " });
     expect(s.state.error).toMatch(/Can't read/);
     expect(s.state.mdc).toBe("nfr");
@@ -131,6 +132,144 @@ describe("EditorSession typing", () => {
     type(s, "p:");
     s.insertSign("t");
     expect(s.state.mdc).toBe("p:t");
+  });
+});
+
+describe("EditorSession end of typing", () => {
+  const lists: Record<string, string[]> = { i: ["i", "A1", "M17"] };
+  const session = () => {
+    const s = new EditorSession();
+    s.typing.possibilities = (code) => lists[code] ?? [code];
+    return s;
+  };
+
+  it("does not cycle after an undo", () => {
+    const s = session();
+    type(s, "n-i ");
+    s.undo();
+    expect(s.state.mdc).toBe("n");
+    type(s, " ");
+    expect(s.state.mdc).toBe("n");
+  });
+
+  it("ends the grouping when the cursor moves", () => {
+    const s = session();
+    type(s, "p:");
+    expect(s.state.separator).toBe(":");
+    s.handleKey({ key: "ArrowLeft" });
+    s.handleKey({ key: "ArrowRight" });
+    expect(s.state.separator).toBe(" ");
+    type(s, "t ");
+    expect(s.state.mdc).toBe("p-t");
+  });
+
+  it("keeps the code being typed when the cursor moves, as JSesh", () => {
+    const s = session();
+    type(s, "p-t");
+    s.handleKey({ key: "ArrowLeft" });
+    expect(s.state.code).toBe("t");
+    expect(s.state.mdc).toBe("p");
+  });
+
+  it("ends the grouping after a command", () => {
+    const s = session();
+    type(s, "p-n:");
+    s.toggleRed();
+    expect(s.state.separator).toBe(" ");
+    type(s, "t-");
+    s.undo();
+    s.group(":");
+    expect(s.state.separator).toBe(" ");
+  });
+
+  it("puts the code being typed in the text before a line break or a tab", () => {
+    const s = session();
+    type(s, "p:t!");
+    expect(s.state.mdc.trim()).toBe("p:t-!");
+    type(s, "n");
+    s.insertTab();
+    expect(s.state.mdc).toContain("n-%tab");
+    expect(s.state.code).toBe("");
+  });
+
+  it("does not end the typing for a change of options", () => {
+    const s = session();
+    type(s, "p:");
+    s.setOptions({ textDirection: "RIGHT_TO_LEFT" });
+    expect(s.state.separator).toBe(":");
+  });
+});
+
+describe("EditorSession input modes", () => {
+  const mdc = (text: string) => toMdc(parseMdc(text));
+  const capsLock = (key: string, shiftKey = false) => ({ key, shiftKey, getModifierState: (m: string) => m === "CapsLock" });
+
+  it("types latin text, with Enter as a line break and '!' as a letter", () => {
+    const s = new EditorSession();
+    s.typing.setMode("LATIN");
+    type(s, "ab c!");
+    s.handleKey({ key: "Enter" });
+    type(s, "d");
+    expect(s.state.mdc).toBe(mdc("+lab c!+s-!+ld+s"));
+    expect(s.state.mode).toBe("LATIN");
+  });
+
+  it("types transliteration: Shift chooses the letter, Caps-Lock makes a capital", () => {
+    const s = new EditorSession();
+    s.typing.setMode("TRANSLITERATION");
+    type(s, "xX");
+    s.handleKey(capsLock("X")); // macOS and Windows give 'X' for Caps-Lock alone
+    s.handleKey(capsLock("X", true)); // macOS
+    s.handleKey(capsLock("x", true)); // Windows
+    expect(s.state.mdc).toBe(mdc("+txX^x^X^X+s"));
+  });
+
+  it("ignores '^' in transliteration; the uppercase mode gives one capital", () => {
+    const s = new EditorSession();
+    s.typing.setMode("TRANSLITERATION");
+    type(s, "^x");
+    s.typing.setMode("UPPERCASE_TRANSLITERATION");
+    type(s, "xx");
+    expect(s.state.mdc).toBe(mdc("+tx^xx+s"));
+    expect(s.state.mode).toBe("TRANSLITERATION");
+  });
+
+  it("types and erases line numbers letter by letter", () => {
+    const s = new EditorSession();
+    s.typing.setMode("LINE_NUMBER");
+    type(s, "vo, 3");
+    expect(s.state.length).toBe(1);
+    expect(s.state.mdc).toBe(mdc("|vo, 3"));
+    s.handleKey({ key: "Backspace" });
+    expect(s.state.mdc).toBe(mdc("|vo, "));
+  });
+
+  it("follows the text when the cursor moves, not when the selection grows", () => {
+    const s = new EditorSession();
+    s.setMdc("A1-+lab+s-B1");
+    expect(s.state.mode).toBe("HIEROGLYPHS");
+    s.moveCaret(2);
+    expect(s.state.mode).toBe("LATIN");
+    s.moveCaret(4, true);
+    expect(s.state.mode).toBe("LATIN");
+    s.moveCaret(1);
+    expect(s.state.mode).toBe("HIEROGLYPHS");
+  });
+
+  it("ends the grouping when the mode changes", () => {
+    const s = new EditorSession();
+    type(s, "p:");
+    s.typing.setMode("LATIN");
+    expect(s.state.separator).toBe(" ");
+  });
+
+  it("leaves Alt with a letter to the browser, but types what AltGr and Option compose", () => {
+    const s = new EditorSession();
+    s.typing.setMode("LATIN");
+    expect(s.handleKey({ key: "d", altKey: true })).toBe(false);
+    expect(s.handleKey({ key: "€", altKey: true, ctrlKey: true })).toBe(true);
+    expect(s.handleKey({ key: "¬", altKey: true })).toBe(true);
+    expect(s.state.mdc).toBe(mdc("+l€¬+s"));
   });
 });
 
