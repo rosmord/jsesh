@@ -15,7 +15,7 @@
 // The commands of the editor (`insertSign`, `undo`...) and its `state` are exposed, for toolbars of your own
 // (or see `JSeshEditorToolbar`).
 import type { StyleChanges } from "@jsesh/core";
-import type { EditorSession, EditorState, JSeshEditorElement } from "@jsesh/editor";
+import type { EditorSession, EditorState, InputMode, JSeshEditorElement } from "@jsesh/editor";
 import "@jsesh/editor";
 import { onMounted, shallowRef, useTemplateRef } from "vue";
 
@@ -64,10 +64,16 @@ defineExpose({
   insertSign: (code: string) => element.value?.insertSign(code),
   /// Insert MdC text at the cursor (replacing the selection).
   insertMdc: (text: string) => element.value?.insertMdc(text),
+  /// Insert a line break at the cursor, after the sign being typed.
+  insertLineBreak: () => element.value?.insertLineBreak(),
   /// Group the selection (or the two quadrats before the cursor) with `:`, `*` or `&`.
   group: (separator: ":" | "*" | "&") => element.value?.group(separator),
   cartouche: () => element.value?.cartouche(),
   toggleRed: () => element.value?.toggleRed(),
+  /// Change what the keys produce (hieroglyphs, latin, transliteration...); `state.mode` is the current one.
+  setInputMode: (mode: InputMode) => {
+    if (element.value !== null) element.value.typingMode = mode;
+  },
   undo: () => element.value?.undo(),
   redo: () => element.value?.redo(),
   /// The text as a JSesh document (the content of a `.gly` file).

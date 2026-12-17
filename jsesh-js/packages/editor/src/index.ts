@@ -22,8 +22,8 @@ export {
   type EditorOptions,
   type EditorState,
   type KeyInput,
-  type PossibilityProvider,
 } from "./session.js";
+export { INPUT_MODES, Typing, type InputMode, type PossibilityProvider, type TypingHost } from "./typing.js";
 export {
   LogicalArrowKeyPolicy,
   VisualArrowKeyPolicy,

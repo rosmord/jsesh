@@ -266,18 +266,19 @@ Between the string and the model there is a third representation, the literal **
 
 ### `EditorSession`: the editing state machine
 
-`EditorSession` has no DOM. It holds the text (a `HieroglyphicText`), the cursor, the selection, the code being typed, and the undo and redo stacks. It follows the behaviour of JSesh's editor, at the level of quadrats: the cursor stands between top items.
+`EditorSession` has no DOM. It holds the text (a `HieroglyphicText`), the cursor, the selection, and the undo and redo stacks; the typing in progress (code being typed, separator, possibilities) is its `typing` object. It follows the behaviour of JSesh's editor, at the level of quadrats: the cursor stands between top items.
 
 Its commands are those of the element (`insertSign`, `insertMdc`, `group`, `cartouche`, `toggleRed`, `undo`, `redo`, `document`), plus:
 
 | Member | Role |
 |---|---|
 | `handleKey(event)` | Give it a `KeyboardEvent`, or anything with `key`, `ctrlKey`, `metaKey`, `shiftKey`, `altKey`: it returns `true` if the key was used. Everything which types is here, including the shortcuts. |
-| `typeCharacter(c)`, `acceptSeparator(s)`, `backspace()`, `delete()`, `escape()`, `selectAll()` | The pieces `handleKey` is made of, for your own keys or buttons. |
+| `typing.typeCharacter(c)`, `typing.acceptSeparator(s)`, `typing.nextPossibility()`, `typing.backspace()`, `typing.delete()`, `typing.escape()`, `insertLineBreak()`, `selectAll()` | The pieces `handleKey` is made of, for your own keys or buttons. |
 | `moveCaret(position, extend)`, `moveKey(key, extend)` | Move the cursor (and extend the selection). |
 | `setOptions({ textDirection, textOrientation })` | The direction in which the text flows (the cursor needs to know). |
 | `setMdc(mdc)`, `setText(model)` | Replace the whole text (undoable unless `{ undoable: false }`). `setMdc` returns `false` if the MdC can't be read. |
-| `possibilities` | A function from the typed code to the list of MdC texts it may stand for, the preferred first. By default, the code itself. |
+| `typing.setMode(mode)`, `typing.mode`, `typing.typeLetter(letter, shift, capsLock)` | The input mode (`InputMode`: hieroglyphs, latin, transliteration, line numbers...), and the typing of letters. `INPUT_MODES` lists the modes. |
+| `typing.possibilities` | A function from the typed code to the list of MdC texts it may stand for, the preferred first. By default, the code itself. |
 | `subscribe(listener)`, `state` | Observing (see below). |
 
 You can use a session in Node, for tests.
@@ -288,8 +289,10 @@ You can use a session in Node, for tests.
 import { loadSignDatabase } from "@jsesh/glyphs";
 
 const database = await loadSignDatabase("/jsesh-glyphs/");
-session.possibilities = (code) => database.getPossibilityListFor(code);
+session.typing.possibilities = (code) => database.getPossibilityListFor(code);
 ```
+
+**End of the typing.** As in JSesh, the commands don't end the typing themselves: any change of the text, the cursor or the selection which the typing didn't make (a move, a click, an undo, a command) ends it. The next sign is no longer grouped with the previous one, and a space no longer changes the last sign. The code being typed is kept. Only a line break (`!`, `insertLineBreak()`) and `insertTab()` first put it in the text.
 
 **Observing.** `session.subscribe(listener)` calls the listener after each change and returns a function which stops it; the listener receives `{ layout }`, which is `false` when only the cursor, the selection or the typed code changed (so there is no need to lay out again). `session.state` is a snapshot, **the same object until the next change**, which is exactly what the "external store" interfaces of frameworks expect:
 
@@ -297,7 +300,7 @@ session.possibilities = (code) => database.getPossibilityListFor(code);
 const stop = session.subscribe(() => console.log(session.state.mdc, session.state.caret));
 ```
 
-`state` holds `mdc`, `code` (being typed), `separator`, `caret`, `length`, `selection`, `selectionStart`, `selectionEnd`, `error`, `canUndo` and `canRedo`.
+`state` holds `mdc`, `code` (being typed), `separator`, `mode`, `caret`, `length`, `selection`, `selectionStart`, `selectionEnd`, `error`, `canUndo` and `canRedo`.
 
 ### `EditorView`: showing a session
 

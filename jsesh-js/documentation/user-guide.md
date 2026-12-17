@@ -347,7 +347,7 @@ A complete page, in its minimal form:
 
       // Insert a line break (-!) at the caret, then give the focus back to the editor.
       document.getElementById("linebreak").addEventListener("click", () => {
-        editor.insertMdc("!");
+        editor.insertLineBreak();
         editor.focus();
       });
     </script>
@@ -368,8 +368,30 @@ The editor types like JSesh does: you type a **code**, then a **separator** whic
 | <kbd>!</kbd> | New line. |
 | <kbd>Backspace</kbd>, <kbd>Delete</kbd> | Erase. |
 | <kbd>Esc</kbd> | Forget the code being typed. |
+| moving the cursor, a click, an undo, a command | The next sign is no longer grouped with the previous one, and a space no longer changes the last sign. The code being typed is kept (as in JSesh), and goes into the text with the next separator. |
 | <kbd>→</kbd>, <kbd>←</kbd>, <kbd>Home</kbd>, <kbd>End</kbd> | Move the cursor; with <kbd>Shift</kbd> (or shift-click), select. The arrows are *logical*: <kbd>→</kbd> moves forward in the text and <kbd>←</kbd> backward, whatever the direction or orientation of the text. Set `session.arrowPolicy = new LogicalArrowKeyPolicy("rtl")` to swap them, `new LogicalArrowKeyPolicy("ltr", "vertical")` to use <kbd>↓</kbd>/<kbd>↑</kbd> inside a column instead, or `new VisualArrowKeyPolicy()` for arrows which follow the screen (→ moves to the right, as in JSesh 9.0). Changing line or column with the arrows is not supported yet, and the Vue toolbar has no selector for these two settings yet. |
 | <kbd>Ctrl</kbd>/<kbd>⌘</kbd>+<kbd>Z</kbd> | Undo; with <kbd>Shift</kbd>, redo. <kbd>Ctrl</kbd>/<kbd>⌘</kbd>+<kbd>A</kbd>: select all. |
+
+#### Input modes
+
+As in JSesh, the editor can also type text: latin, italic, bold, transliteration, and line numbers (`|vo, 3`). The `typingMode` property (or `session.typing.setMode(...)`) chooses what the keys produce; `state.mode` tells the current one. When the cursor moves, the mode follows the text: after a word, typing continues the word; after hieroglyphs, it types hieroglyphs.
+
+In the text modes, every key types a letter, except <kbd>Backspace</kbd>, <kbd>Delete</kbd> and <kbd>Esc</kbd>; <kbd>Enter</kbd> starts a new line. Line numbers are typed and erased letter by letter.
+
+In transliteration, the letters follow the Manuel de Codage (`A` ꜣ, `a` ꜥ, `H` ḥ, `x` ḫ, `X` ẖ, `S` š, `T` ṯ, `D` ḏ, `q` ḳ...), and, as with the JSesh transliteration keyboards, **Shift and Caps-Lock are separate**: Shift chooses the letter (`x` ḫ, `X` ẖ), Caps-Lock makes it a capital (Ḫ, and H̱ with Shift). `^` does nothing; the `UPPERCASE_TRANSLITERATION` mode types one capital, then goes back to transliteration.
+
+There are no keyboard shortcuts for the modes: the browsers keep most of those JSesh uses (<kbd>Ctrl</kbd>/<kbd>⌘</kbd>+<kbd>T</kbd> opens a tab, and can't be taken). Use buttons (the Vue toolbar has a selector), or keys of your own:
+
+```js
+editor.addEventListener("keydown", (e) => {
+  if (e.altKey && e.code === "KeyL") {
+    editor.typingMode = editor.typingMode === "LATIN" ? "HIEROGLYPHS" : "LATIN";
+    // Before the editor sees it (Option-L types "¬" on a Mac).
+    e.preventDefault();
+    e.stopPropagation();
+  }
+}, { capture: true });
+```
 
 #### `<jsesh-editor>` reference
 
@@ -380,7 +402,9 @@ The editor types like JSesh does: you type a **code**, then a **separator** whic
 | Member | Role |
 |---|---|
 | `mdc` | The text. Read it to get the MdC; set it to replace the text (setting what is already there does nothing, so it can be bound to a model: see [Vue and React](#vue-and-react)). |
-| `state` | `{ mdc, code, separator, caret, length, selection, selectionStart, selectionEnd, error, canUndo, canRedo }`: what to show around the editor. |
+| `state` | `{ mdc, code, separator, mode, caret, length, selection, selectionStart, selectionEnd, error, canUndo, canRedo }`: what to show around the editor. |
+| `typingMode` | What the keys produce (see [Input modes](#input-modes)): `"HIEROGLYPHS"`, `"LATIN"`, `"ITALIC"`, `"BOLD"`, `"TRANSLITERATION"`, `"UPPERCASE_TRANSLITERATION"`, `"LINE_NUMBER"`. |
+| `insertLineBreak()` | Insert a line break at the cursor, after the sign being typed. |
 | `insertSign(code)` | Insert a sign at the cursor, as if typed. |
 | `insertMdc(mdc)` | Insert MdC text at the cursor (replacing the selection). |
 | `group(separator)`, `cartouche()`, `toggleRed()` | Operate on the selection (or on what is before the cursor). |

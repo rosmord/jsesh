@@ -4,8 +4,13 @@
  */
 
 /// The editing state machine: no DOM, no drawing. It follows the behaviour of
-/// JSesh's editor (`JMDCEditorWorkflow`) for typing, but works at the level of
-/// quadrats only: the cursor stands between top items.
+/// JSesh's editor (`JMDCEditorWorkflow`), but works at the level of quadrats
+/// only: the cursor stands between top items.
+///
+/// The typing in progress (code being typed, separator, possibilities) is
+/// the session's `typing` (see `typing.ts`). Every change of the text, the
+/// cursor or the selection is passed to it: a change it didn't make ends the
+/// typing in progress, so the commands don't have to.
 ///
 /// A view (see `EditorView`, or your own) shows the session's text and
 /// forwards keys and mouse positions to it. Groups (stacks, ligatures,
@@ -28,6 +33,7 @@ import {
 } from "@jsesh/core";
 import { LogicalArrowKeyPolicy, type ArrowKeyPolicy } from "./arrows.js";
 import { editTabLine, moveTabChange, type TabLineChange } from "./tabs.js";
+import { Typing, type InputMode, type TypingHost } from "./typing.js";
 
 /// What the session needs to know about a key press. A DOM `KeyboardEvent` fits.
 export interface KeyInput {
@@ -36,6 +42,8 @@ export interface KeyInput {
   metaKey?: boolean;
   shiftKey?: boolean;
   altKey?: boolean;
+  /// The state of a modifier (`"CapsLock"`): in transliteration, Caps-Lock gives capitals.
+  getModifierState?(key: string): boolean;
 }
 
 /// A snapshot of the session, for what is shown around the editor.
@@ -46,6 +54,8 @@ export interface EditorState {
   readonly code: string;
   /// The separator typed after the previous sign (`" "` for none).
   readonly separator: string;
+  /// What the keys produce: sign codes, letters, line numbers (`typing.setMode`).
+  readonly mode: InputMode;
   /// The cursor: the number of top items before it.
   readonly caret: number;
   /// The number of top items.
@@ -67,21 +77,6 @@ export interface EditorChange {
   readonly layout: boolean;
 }
 
-/// Proposes the texts (in MdC) that can be inserted for a code typed by the
-/// user, the preferred one first: see `EditorSession.possibilities`.
-export type PossibilityProvider = (code: string) => readonly string[];
-
-/// What is needed to replace the last inserted text with the next possibility.
-interface Retry {
-  readonly candidates: readonly string[];
-  readonly index: number;
-  /// The separator which grouped the sign with the previous quadrat.
-  readonly separator: string;
-  /// The range of top items the insertion replaced.
-  readonly start: number;
-  readonly end: number;
-}
-
 /// Style options which concern the editing (`textDirection`, `textOrientation`...).
 export type EditorOptions = NonNullable<StyleChanges["options"]>;
 
@@ -96,8 +91,6 @@ export class EditorSession {
   private _text = new HieroglyphicText();
   private _caret = 0;
   private _mark: number | null = null;
-  private _code = "";
-  private _separator = " ";
   private _error: string | undefined;
   private _options: EditorOptions = {};
   /// How the arrow keys move the cursor (see `arrows.ts`). Never changed automatically.
@@ -106,13 +99,10 @@ export class EditorSession {
   private readonly redoStack: Snapshot[] = [];
   private readonly listeners = new Set<(change: EditorChange) => void>();
   private cachedState: EditorState | undefined;
-  private retry: Retry | undefined;
 
-  /// Tells which signs a code may stand for (`PossibilityProvider`). By
-  /// default, only the code itself. With `SignDatabase.getPossibilityListFor`,
-  /// typing `i`, then a space, inserts the first sign with the value `i`; a
-  /// second space replaces it with the next one, and so on, as in JSesh.
-  possibilities: PossibilityProvider = (code) => [code];
+  /// The typing in progress: the code being typed, the separator, the
+  /// possibilities for the last sign (`typing.possibilities`).
+  readonly typing: Typing = new Typing(this.createTypingHost());
 
   // ---- Observing
 
@@ -129,8 +119,9 @@ export class EditorSession {
       const [start, end] = this.selectionRange();
       this.cachedState = {
         mdc: toMdc(this._text),
-        code: this._code,
-        separator: this._separator,
+        code: this.typing.code,
+        separator: this.typing.separator,
+        mode: this.typing.mode,
         caret: this._caret,
         length: this._text.topItems.length,
         selection: end - start,
@@ -164,7 +155,7 @@ export class EditorSession {
   /// Changes the style options (`textDirection`, `textOrientation`...).
   setOptions(options: EditorOptions): void {
     this._options = { ...this._options, ...options };
-    this.changed();
+    this.changed({ keepTyping: true });
   }
 
   /// Replaces the whole text. Returns false if `mdc` can't be read.
@@ -185,7 +176,8 @@ export class EditorSession {
     this._text = text;
     this._caret = text.topItems.length;
     this._mark = null;
-    this.clearCode();
+    this.typing.reset();
+    this.typing.followCaret();
     this.changed();
   }
 
@@ -196,28 +188,31 @@ export class EditorSession {
 
   // ---- Commands
 
-  /// Inserts a sign, as if its code had been typed and followed by a space.
+  /// Inserts a sign, as if its code had been typed and followed by a space:
+  /// it is grouped with the separator just typed (unlike JSesh, where a sign
+  /// from the palette stands alone).
   insertSign(code: string): void {
-    if (this._code !== "") this.acceptSeparator(this._separator);
-    this._code = code;
-    this.accept(" ", { propose: false, cycle: false });
+    this.typing.insertSign(code);
   }
 
   /// Inserts MdC text at the cursor (replacing the selection).
   insertMdc(mdc: string): void {
-    if (this._code !== "") this.acceptSeparator(" ");
     const items = this.read(mdc);
     if (items === undefined) return;
     this.saveForUndo();
     this.replaceSelection(items);
-    this.clearCode();
     this.changed();
+  }
+
+  /// Inserts a line break (`!`) at the cursor, after the sign being typed.
+  insertLineBreak(): void {
+    this.typing.commit();
+    this.insertMdc("!");
   }
 
   /// Groups the selection with `separator` (`:`, `*` or `&`); without a
   /// selection, the two quadrats before the cursor.
   group(separator: string): void {
-    if (this._code !== "") this.acceptSeparator(" ");
     const [start, end] = this._mark === null ? [Math.max(0, this._caret - 2), this._caret] : this.selectionRange();
     const group = this.buildGroup(this._text.topItems.slice(start, end), separator);
     if (group === undefined) return;
@@ -228,7 +223,6 @@ export class EditorSession {
 
   /// Puts the selection (or the quadrat before the cursor) in a cartouche.
   cartouche(): void {
-    if (this._code !== "") this.acceptSeparator(" ");
     const [start, end] = this.selectionOrPrevious();
     if (start === end) return;
     const items = this.read("<-" + this._text.topItems.slice(start, end).map(itemMdc).join("-") + "->");
@@ -257,10 +251,9 @@ export class EditorSession {
 
   /// Inserts a dynamic tab (`%tab`) at the cursor (replacing the selection).
   insertTab(): void {
-    if (this._code !== "") this.acceptSeparator(" ");
+    this.typing.commit();
     this.saveForUndo();
     this.replaceSelection([new Tab()]);
-    this.clearCode();
     this.changed();
   }
 
@@ -294,7 +287,6 @@ export class EditorSession {
   /// Applies a change to the line of the tab near the cursor. The change is undone in one step,
   /// and the cursor and the selection stay. Returns false if nothing was changed.
   private changeTabLine(change: TabLineChange): boolean {
-    if (this._code !== "") this.acceptSeparator(" ");
     const edit = editTabLine(this._text.topItems, this._caret, this._mark, change);
     if (edit === undefined) return false;
     const line = this._text.topItems.slice(edit.start, edit.end);
@@ -305,7 +297,6 @@ export class EditorSession {
       this._text.removeItems(edit.start + i, edit.start + i + 1);
       this._text.insertItemsAt(edit.start + i, [item]);
     });
-    this._separator = " ";
     this.changed();
     return true;
   }
@@ -327,7 +318,6 @@ export class EditorSession {
   /// such note, or if it already has these settings. Values out of range get their default, as in
   /// JSesh (a scale of 0 or less, a negative `sep`).
   setMarginNoteParameters(parameters: MarginNoteParameters): boolean {
-    if (this._code !== "") this.acceptSeparator(" ");
     const index = this.marginNoteNearCaret();
     if (index < 0) return false;
     const old = this._text.topItems[index] as MarginNote;
@@ -349,7 +339,6 @@ export class EditorSession {
     note.marginNoteParameters = normalised;
     this._text.removeItems(index, index + 1);
     this._text.insertItemsAt(index, [note]);
-    this._separator = " ";
     this.changed();
     return true;
   }
@@ -377,121 +366,15 @@ export class EditorSession {
 
   /// Notifies the listeners again (to show the state in an MdC field, for instance).
   refresh(): void {
-    this.changed({ layout: false, keepRetry: true });
-  }
-
-  // ---- Typing, as in JSesh
-
-  /// A separator completes the code being typed: the sign is inserted, and
-  /// grouped with the previous quadrat according to the *previous*
-  /// separator. Without a code, the previous separator groups the two
-  /// quadrats before the cursor. Then `separator` becomes the current one.
-  acceptSeparator(separator: string): void {
-    this.accept(separator, { propose: true, cycle: separator === " " });
-  }
-
-  /// `acceptSeparator`. With `propose`, the sign is the first possibility for the code (otherwise, the code itself);
-  /// with `cycle`, it can then be replaced by the next ones.
-  private accept(separator: string, { propose, cycle }: { propose: boolean; cycle: boolean }): void {
-    let retry: Retry | undefined;
-    if (this._code !== "") {
-      const candidates = propose ? this.possibilities(this._code) : [this._code];
-      const items = this.read(candidates[0] ?? this._code);
-      if (items === undefined) return;
-      this.saveForUndo();
-      const [start, end] = this.selectionRange();
-      this.insertAndGroup(start, end, items, this._separator);
-      if (cycle && candidates.length > 1) {
-        retry = { candidates, index: 0, separator: this._separator, start, end };
-      }
-      this._code = "";
-    } else if (this._separator !== " ") {
-      this.saveForUndo();
-      this.groupBeforeCaret(this._separator);
-    }
-    this._separator = separator;
-    this.changed();
-    this.retry = retry;
-  }
-
-  /// Replaces the sign inserted by the last separator with the next
-  /// possibility for the code which was typed (`i` can be A1, A26, M2...), and
-  /// goes back to the first one after the last. Returns false if there is
-  /// nothing to change: the last action wasn't the insertion of a sign.
-  nextPossibility(): boolean {
-    const retry = this.retry;
-    const previous = this.undoStack.at(-1);
-    if (retry === undefined || previous === undefined) return false;
-    const index = (retry.index + 1) % retry.candidates.length;
-    const items = this.read(retry.candidates[index]);
-    if (items === undefined) return true;
-    // Go back to the text before the insertion: it is still on top of the undo stack.
-    this._text = previous.text.deepCopy();
-    this.insertAndGroup(retry.start, retry.end, items, retry.separator);
-    this.changed();
-    this.retry = { ...retry, index, end: retry.start + items.length };
-    return true;
-  }
-
-  /// Types one character of a sign code.
-  typeCharacter(character: string): void {
-    this._code += character;
-    this._error = undefined;
-    this.changed({ layout: false });
-  }
-
-  /// Forgets the code being typed, and the selection.
-  escape(): void {
-    this.clearCode();
-    this._mark = null;
-    this.changed({ layout: false });
-  }
-
-  /// Erases, according to the context: the last letter of the code, the
-  /// separator, the selection, or the quadrat before the cursor.
-  backspace(): void {
-    if (this._code !== "") {
-      this._code = this._code.slice(0, -1);
-      this.changed({ layout: false });
-      return;
-    }
-    if (this._separator !== " ") {
-      this._separator = " ";
-      this.changed({ layout: false });
-      return;
-    }
-    if (this._mark !== null) {
-      this.saveForUndo();
-      this.replaceSelection([]);
-    } else if (this._caret > 0) {
-      this.saveForUndo();
-      this.replaceRange(this._caret - 1, this._caret, []);
-    } else {
-      return;
-    }
-    this.changed();
-  }
-
-  /// Erases the selection, or the quadrat after the cursor.
-  delete(): void {
-    if (this._code !== "" || this._separator !== " ") return;
-    if (this._mark !== null) {
-      this.saveForUndo();
-      this.replaceSelection([]);
-    } else if (this._caret < this._text.topItems.length) {
-      this.saveForUndo();
-      this._text.removeItems(this._caret, this._caret + 1);
-    } else {
-      return;
-    }
-    this.changed();
+    this.changed({ layout: false, keepTyping: true });
   }
 
   /// Handles a key press, as the editor would. Returns true if the key was used (the caller should then
   /// prevent the browser's default action).
   handleKey(e: KeyInput): boolean {
     const key = e.key;
-    if (e.ctrlKey || e.metaKey) {
+    // Ctrl+Alt is AltGr on Windows: it types characters.
+    if (e.metaKey || (e.ctrlKey && !e.altKey)) {
       const lower = key.toLowerCase();
       if (lower === "z") {
         if (e.shiftKey) this.redo();
@@ -502,38 +385,13 @@ export class EditorSession {
       return true;
     }
     if (this.moveKey(key, e.shiftKey === true)) return true;
-    switch (key) {
-      case "Backspace":
-        this.backspace();
-        return true;
-      case "Delete":
-        this.delete();
-        return true;
-      case "Escape":
-        this.escape();
-        return true;
-      case " ":
-        if (!(this._code === "" && this._separator === " " && this.nextPossibility())) this.acceptSeparator(" ");
-        return true;
-      case "-":
-      case "Enter":
-        // As a space, but a following space won't change the sign.
-        this.accept(" ", { propose: true, cycle: false });
-        return true;
-      case ":":
-      case "*":
-      case "&":
-        this.acceptSeparator(key);
-        return true;
-      case "!":
-        this.insertMdc("!");
-        return true;
-    }
-    if (key.length === 1 && !e.altKey) {
-      this.typeCharacter(key);
+    // In hieroglyphs, '!' is a line break (and Enter ends the quadrat); in
+    // the other modes, '!' is a letter, and Enter is a line break.
+    if ((key === "!" && this.typing.mode === "HIEROGLYPHS") || (key === "Enter" && this.typing.mode !== "HIEROGLYPHS")) {
+      this.insertLineBreak();
       return true;
     }
-    return false;
+    return this.typing.handleKey(e);
   }
 
   // ---- Moving
@@ -553,12 +411,11 @@ export class EditorSession {
 
   /// Moves the cursor between top items; with `extend`, the selection grows.
   moveCaret(position: number, extend = false): void {
-    if (this._code !== "") this.acceptSeparator(" ");
-    this._separator = " ";
     if (extend && this._mark === null) this._mark = this._caret;
     if (!extend) this._mark = null;
     this._caret = Math.max(0, Math.min(position, this._text.topItems.length));
     if (this._mark === this._caret) this._mark = null;
+    if (!extend) this.typing.followCaret();
     this.changed({ layout: false });
   }
 
@@ -578,7 +435,7 @@ export class EditorSession {
       return items;
     } catch (error) {
       this._error = `Can't read “${mdc}”: ${error instanceof Error ? error.message : String(error)}`;
-      this.changed({ layout: false });
+      this.changed({ layout: false, keepTyping: true });
       return undefined;
     }
   }
@@ -594,19 +451,6 @@ export class EditorSession {
     const group = this.read(parts.join(separator));
     if (group !== undefined && items[0].isRed) for (const g of group) g.state.isRed = true;
     return group;
-  }
-
-  /// Replaces the range with `items`, grouped with the previous quadrat according to `separator`.
-  private insertAndGroup(start: number, end: number, items: readonly TopItem[], separator: string): void {
-    this.replaceRange(start, end, items);
-    if (separator !== " " && items.length === 1) this.groupBeforeCaret(separator);
-  }
-
-  private groupBeforeCaret(separator: string): void {
-    const start = this._caret - 2;
-    if (start < 0) return;
-    const group = this.buildGroup(this._text.topItems.slice(start, this._caret), separator);
-    if (group !== undefined) this.replaceRange(start, this._caret, group);
   }
 
   private replaceRange(start: number, end: number, items: readonly TopItem[]): void {
@@ -630,11 +474,6 @@ export class EditorSession {
     return this._mark === null ? [Math.max(0, this._caret - 1), this._caret] : this.selectionRange();
   }
 
-  private clearCode(): void {
-    this._code = "";
-    this._separator = " ";
-  }
-
   private saveForUndo(): void {
     this.undoStack.push(this.snapshot());
     if (this.undoStack.length > MAX_UNDO) this.undoStack.shift();
@@ -652,15 +491,41 @@ export class EditorSession {
     this._text = previous.text;
     this._caret = previous.caret;
     this._mark = null;
-    this.clearCode();
     this.changed();
   }
 
-  /// Tells the listeners. Any change but a `keepRetry` one ends the possibility of cycling through the signs.
-  private changed({ layout = true, keepRetry = false } = {}): void {
+  /// Tells the typing, then the listeners. With `keepTyping`, the change
+  /// touches neither the text nor the cursor (options, an error...): it
+  /// doesn't end the typing in progress.
+  private changed({ layout = true, keepTyping = false } = {}): void {
     this.cachedState = undefined;
-    if (!keepRetry) this.retry = undefined;
+    if (!keepTyping) this.typing.externalChange();
     for (const listener of [...this.listeners]) listener({ layout });
+  }
+
+  /// The view of this session given to `typing`.
+  private createTypingHost(): TypingHost {
+    return {
+      caret: () => this._caret,
+      length: () => this._text.topItems.length,
+      selectionRange: () => this.selectionRange(),
+      itemsBetween: (start, end) => this._text.topItems.slice(start, end),
+      replaceRange: (start, end, items) => this.replaceRange(start, end, items),
+      read: (mdc) => this.read(mdc),
+      buildGroup: (items, separator) => this.buildGroup(items, separator),
+      saveForUndo: () => this.saveForUndo(),
+      textBeforeLastChange: () => this.undoStack.at(-1)?.text,
+      restoreText: (text) => {
+        this._text = text;
+      },
+      clearSelection: () => {
+        this._mark = null;
+      },
+      clearError: () => {
+        this._error = undefined;
+      },
+      notify: (layout) => this.changed({ layout }),
+    };
   }
 }
 

@@ -138,6 +138,15 @@
       <button id="cartouche" title="Put the selection in a cartouche">Cartouche</button>
       <button id="red" title="Write the selection, or the quadrat before the cursor, in red">Red</button>
       <button id="linebreak" title="New line (!)">New line</button>
+      <select id="mode" title="Input mode: what the keys produce" aria-label="Input mode">
+        <option value="HIEROGLYPHS">Hieroglyphs</option>
+        <option value="LATIN">Latin</option>
+        <option value="ITALIC">Italic</option>
+        <option value="BOLD">Bold</option>
+        <option value="TRANSLITERATION">Transliteration</option>
+        <option value="UPPERCASE_TRANSLITERATION">Uppercase transliteration</option>
+        <option value="LINE_NUMBER">Line numbers</option>
+      </select>
       <span class="spacer"></span>
       <button id="undo" title="Undo (Ctrl-Z)">Undo</button>
       <button id="redo" title="Redo (Ctrl-Shift-Z)">Redo</button>
@@ -225,6 +234,7 @@
         const state = e.detail;
         $("code").textContent = state.code;
         $("separator").textContent = state.separator.trim();
+        $("mode").value = state.mode;
         $("position").textContent =
           `Quadrat ${state.caret} of ${state.length}` + (state.selection > 0 ? `, ${state.selection} selected` : "");
         $("error").textContent = state.error ?? "";
@@ -242,7 +252,7 @@
         ligature: () => editor.group("&"),
         cartouche: () => editor.cartouche(),
         red: () => editor.toggleRed(),
-        linebreak: () => editor.insertMdc("!"),
+        linebreak: () => editor.insertLineBreak(),
         undo: () => editor.undo(),
         redo: () => editor.redo(),
         clear: () => (editor.mdc = ""),
@@ -254,6 +264,10 @@
         });
       }
 
+      $("mode").addEventListener("change", (e) => {
+        editor.typingMode = e.target.value;
+        editor.focus();
+      });
       $("height").addEventListener("input", (e) => (editor.cadratHeight = Number(e.target.value)));
       $("direction").addEventListener("change", (e) => editor.setAttribute("direction", e.target.value));
       $("orientation").addEventListener("change", (e) => editor.setAttribute("orientation", e.target.value));

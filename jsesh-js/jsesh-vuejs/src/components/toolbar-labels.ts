@@ -3,6 +3,8 @@
  * SPDX-License-Identifier: CECILL-C
  */
 
+import type { InputMode } from "@jsesh/editor";
+
 /// The texts of `JSeshEditorToolbar`'s buttons.
 export interface ToolbarLabels {
   undo: string;
@@ -12,6 +14,10 @@ export interface ToolbarLabels {
   ligature: string;
   cartouche: string;
   red: string;
+  /// The names of the input modes, in the mode selector.
+  modes: Record<InputMode, string>;
+  /// The tooltip of the mode selector.
+  mode: string;
 }
 
 export const DEFAULT_TOOLBAR_LABELS: ToolbarLabels = {
@@ -22,4 +28,14 @@ export const DEFAULT_TOOLBAR_LABELS: ToolbarLabels = {
   ligature: "Ligature",
   cartouche: "Cartouche",
   red: "Red",
+  mode: "Input mode",
+  modes: {
+    HIEROGLYPHS: "Hieroglyphs",
+    LATIN: "Latin",
+    ITALIC: "Italic",
+    BOLD: "Bold",
+    TRANSLITERATION: "Transliteration",
+    UPPERCASE_TRANSLITERATION: "Uppercase transliteration",
+    LINE_NUMBER: "Line numbers",
+  },
 };
