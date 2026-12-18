@@ -16885,12 +16885,24 @@ s-W-H-t:F51\R150-xpr-r:Y1-m-H-Hn:n-mw-N36:N23-+t ^+s-+i"the egg has come in exis
     <hasTransliteration sign="E1" transliteration="iH" type="phonogram" use="keyboard"/>
     <hasTransliteration sign="E1" transliteration="kA" type="phonogram" use="keyboard"/>
     <hasTag sign="E1" tag="bovid"/>
-    <signDescription lang="en" sign="E1">+lIdeog in +s-+tkA, +s-+ibull+s-+l, and Det. for various cattle.+s-!
-+lThe shape of the horn in Gardiner font is slightly lyra shaped, hence the present choice in JSesh.+s-!
-+lGardiner states:+s-!
+    <signDescription lang="en" sign="E1">+lIdeog. in +s-+tkA, +s-+ibull, +s-+lor +s-+tiH, +s-+iox, +s-+land determinative for +s-+icattle.+s-!
++lAccording to Gardiner:+s-!
 +iThis sign is apt to vary in form according to the sex and species demanded in the particular case.+s-!
++lThe sign in Gardiner has slightly lyra-shaped horns, which corresponds to the majority of uses.+s-!
++lSee also de Spens p. 358 for examples.+s-!
++lMeeks, p. 67, § 180 states that late version use the lyra-horned signs for cows, and short horns for bulls.+s-!
++lBut older version use lyra-shaped signs for cows and bulls alike. +s-!
++lThere is also a sign with straight horns used for +s-+ibull, +s-+lwhich is different from the charging bull E2 +s-E2-+l.+s-!
++lConsidering Gardiner as reference, the right E1 would be the one with lyra shaped horns, but a variant with straight horns would be interesting.+s-!
++lHowever, this would be problematic for encoding, as lots of E1 signs have been encoding in texts without taking this problem into account.+s-!
+!
++lNote that the +s-+iManuel de Codage +s-+lalready has a similar sign, E92, +s-E92-+l, +s-!
++lbut E92 is specifically a cow, whereas E1 is not gender marked.+s-!
+!
 +bBibliography+s-!
 +lG+s-+iEG+s-+l p. 458+s-!
++lSpens, Renaud de. 2022. Glyphologie égyptienne. pp. 140-141+s-!
++lMeeks, Dimitri. 2004. Les Architraves Du Temple d’Esna: Paléographie.+s-!
 </signDescription>
   </sign>
   <sign sign="E1A">
@@ -17889,6 +17901,7 @@ E31-+l and +s-E31B-!
   <sign sign="E141">
     <hasTag sign="E141" tag="canid"/>
     <hasTransliteration sign="E141" transliteration="sTA" type="phonogram" use="palette"/>
+    <variantOf baseSign="V2" isSimilar="y" linguistic="other" sign="E141"/>
   </sign>
   <sign sign="E141A">
     <hasTag sign="E141A" tag="canid"/>
@@ -19518,6 +19531,8 @@ E31-+l and +s-E31B-!
     <hasTag sign="F67" tag="canid"/>
     <hasTag sign="F67" tag="head"/>
     <hasTransliteration sign="F67" transliteration="sTA" type="phonogram" use="palette"/>
+    <variantOf baseSign="V2" isSimilar="y" linguistic="partial" sign="F67"/>
+    <variantOf baseSign="Ff6" isSimilar="y" linguistic="full" sign="F67"/>
   </sign>
   <sign sign="F67A">
     <hasTag sign="F67A" tag="canid"/>
@@ -20628,27 +20643,27 @@ E31-+l and +s-E31B-!
   </sign>
   <sign alwaysDisplay="y" sign="G17">
     <hasTransliteration sign="G17" transliteration="m" type="phonogram" use="keyboard"/>
-    <hasTag sign="G17" tag="olw"/>
+    <hasTag sign="G17" tag="owl"/>
   </sign>
   <sign sign="G17A">
-    <hasTag sign="G17A" tag="olw"/>
+    <hasTag sign="G17A" tag="owl"/>
     <variantOf baseSign="G17" isSimilar="y" linguistic="unspecified" sign="G17A"/>
     <hasTag sign="G17A" tag="hieratic sign"/>
   </sign>
   <sign sign="G17B">
-    <hasTag sign="G17B" tag="olw"/>
+    <hasTag sign="G17B" tag="owl"/>
     <variantOf baseSign="G17" isSimilar="y" linguistic="unspecified" sign="G17B"/>
     <hasTag sign="G17B" tag="hieratic sign"/>
   </sign>
   <sign sign="G17C">
-    <hasTag sign="G17C" tag="olw"/>
+    <hasTag sign="G17C" tag="owl"/>
     <hasTag sign="G17C" tag="human-headed"/>
     <contains partCode="D2" sign="G17C"/>
     <variantOf baseSign="G17" isSimilar="y" linguistic="unspecified" sign="G17C"/>
     <contains partCode="G17" sign="G17C"/>
   </sign>
   <sign sign="G17D">
-    <hasTag sign="G17D" tag="olw"/>
+    <hasTag sign="G17D" tag="owl"/>
     <hasTag sign="G17D" tag="human-headed"/>
     <contains partCode="D2" sign="G17D"/>
     <variantOf baseSign="G17" isSimilar="y" linguistic="unspecified" sign="G17D"/>
@@ -20658,7 +20673,7 @@ E31-+l and +s-E31B-!
   </sign>
   <sign alwaysDisplay="y" sign="G18">
     <hasTransliteration sign="G18" transliteration="mm" type="phonogram" use="keyboard"/>
-    <hasTag sign="G18" tag="olw"/>
+    <hasTag sign="G18" tag="owl"/>
     <hasTag sign="G18" tag="group"/>
     <contains partCode="m" sign="G18"/>
     <variantOf baseSign="G17" isSimilar="y" linguistic="unspecified" sign="G18"/>
@@ -20666,7 +20681,7 @@ E31-+l and +s-E31B-!
   <sign alwaysDisplay="y" sign="G19">
     <hasTransliteration sign="G19" transliteration="m" type="phonogram" use="keyboard"/>
     <hasTransliteration sign="G19" transliteration="mi" type="phonogram" use="keyboard"/>
-    <hasTag sign="G19" tag="olw"/>
+    <hasTag sign="G19" tag="owl"/>
     <contains partCode="D37" sign="G19"/>
     <contains partCode="G17" sign="G19"/>
     <variantOf baseSign="G17" isSimilar="y" linguistic="unspecified" sign="G19"/>
@@ -20674,13 +20689,13 @@ E31-+l and +s-E31B-!
   <sign alwaysDisplay="y" sign="G20">
     <hasTransliteration sign="G20" transliteration="m" type="phonogram" use="keyboard"/>
     <hasTransliteration sign="G20" transliteration="mi" type="phonogram" use="keyboard"/>
-    <hasTag sign="G20" tag="olw"/>
+    <hasTag sign="G20" tag="owl"/>
     <contains partCode="D36" sign="G20"/>
     <contains partCode="G17" sign="G20"/>
     <variantOf baseSign="G17" isSimilar="y" linguistic="unspecified" sign="G20"/>
   </sign>
   <sign sign="G20A">
-    <hasTag sign="G20A" tag="olw"/>
+    <hasTag sign="G20A" tag="owl"/>
     <contains partCode="D36" sign="G20A"/>
     <contains partCode="G17A" sign="G20A"/>
     <variantOf baseSign="G20" isSimilar="y" linguistic="unspecified" sign="G20A"/>
@@ -20692,7 +20707,7 @@ E31-+l and +s-E31B-!
     <hasTransliteration sign="G20B" transliteration="m" type="phonogram" use="palette"/>
     <hasTransliteration sign="G20B" transliteration="m-a" type="phonogram" use="palette"/>
     <variantOf baseSign="G20" isSimilar="y" linguistic="unspecified" sign="G20B"/>
-    <hasTag sign="G20B" tag="olw"/>
+    <hasTag sign="G20B" tag="owl"/>
     <hasTag sign="G20B" tag="hieratic sign"/>
   </sign>
   <sign alwaysDisplay="y" sign="G21">
@@ -21424,7 +21439,7 @@ E31-+l and +s-E31B-!
     <contains partCode="G17" sign="G86"/>
     <variantOf baseSign="G17" isSimilar="y" linguistic="unspecified" sign="G86"/>
     <hasTransliteration sign="G86" transliteration="amm" type="phonogram" use="palette"/>
-    <hasTag sign="G86" tag="olw"/>
+    <hasTag sign="G86" tag="owl"/>
     <hasTag sign="G86" tag="group"/>
   </sign>
   <sign sign="G87">
@@ -21432,13 +21447,13 @@ E31-+l and +s-E31B-!
     <contains partCode="G17" sign="G87"/>
     <contains partCode="D40" sign="G87"/>
     <variantOf baseSign="G17" isSimilar="y" linguistic="unspecified" sign="G87"/>
-    <hasTag sign="G87" tag="olw"/>
+    <hasTag sign="G87" tag="owl"/>
   </sign>
   <sign sign="G87A">
     <variantOf baseSign="G87" isSimilar="y" linguistic="unspecified" sign="G87A"/>
     <contains partCode="G17" sign="G87A"/>
     <contains partCode="D40" sign="G87A"/>
-    <hasTag sign="G87A" tag="olw"/>
+    <hasTag sign="G87A" tag="owl"/>
     <hasTag sign="G87A" tag="hieratic sign"/>
     <contains partCode="G17A" sign="G87A"/>
   </sign>
@@ -21446,72 +21461,72 @@ E31-+l and +s-E31B-!
     <contains partCode="G17" sign="G88"/>
     <contains partCode="I9" sign="G88"/>
     <variantOf baseSign="G17" isSimilar="y" linguistic="unspecified" sign="G88"/>
-    <hasTag sign="G88" tag="olw"/>
+    <hasTag sign="G88" tag="owl"/>
   </sign>
   <sign sign="G89">
     <variantOf baseSign="G17" isSimilar="y" linguistic="unspecified" sign="G89"/>
     <contains partCode="G17" sign="G89"/>
     <contains partCode="D52" sign="G89"/>
-    <hasTag sign="G89" tag="olw"/>
+    <hasTag sign="G89" tag="owl"/>
   </sign>
   <sign sign="G90">
     <contains partCode="G17" sign="G90"/>
     <contains partCode="D21" sign="G90"/>
     <variantOf baseSign="G17" isSimilar="y" linguistic="unspecified" sign="G90"/>
     <hasTransliteration sign="G90" transliteration="mr" type="phonogram" use="palette"/>
-    <hasTag sign="G90" tag="olw"/>
+    <hasTag sign="G90" tag="owl"/>
   </sign>
   <sign sign="G90A">
     <hasTransliteration sign="G90A" transliteration="mr" type="phonogram" use="palette"/>
     <variantOf baseSign="G90" isSimilar="y" linguistic="unspecified" sign="G90A"/>
     <contains partCode="D21" sign="G90A"/>
     <contains partCode="G17A" sign="G90A"/>
-    <hasTag sign="G90A" tag="olw"/>
+    <hasTag sign="G90A" tag="owl"/>
     <hasTag sign="G90A" tag="hieratic sign"/>
   </sign>
   <sign sign="G91">
     <variantOf baseSign="G17" isSimilar="y" linguistic="unspecified" sign="G91"/>
     <contains partCode="G17" sign="G91"/>
     <contains partCode="Aa15" sign="G91"/>
-    <hasTag sign="G91" tag="olw"/>
+    <hasTag sign="G91" tag="owl"/>
   </sign>
   <sign sign="G92">
     <contains partCode="G17" sign="G92"/>
     <variantOf baseSign="G17" isSimilar="y" linguistic="unspecified" sign="G92"/>
     <contains partCode="U1" sign="G92"/>
-    <hasTag sign="G92" tag="olw"/>
+    <hasTag sign="G92" tag="owl"/>
   </sign>
   <sign sign="G93">
     <hasTransliteration sign="G93" transliteration="m-HAt" type="phonogram" use="palette"/>
     <contains partCode="G17" sign="G93"/>
     <contains partCode="F4" sign="G93"/>
     <variantOf baseSign="G17" isSimilar="y" linguistic="unspecified" sign="G93"/>
-    <hasTag sign="G93" tag="olw"/>
+    <hasTag sign="G93" tag="owl"/>
   </sign>
   <sign sign="G94">
     <contains partCode="G17" sign="G94"/>
     <contains partCode="V31" sign="G94"/>
     <variantOf baseSign="G17" isSimilar="y" linguistic="unspecified" sign="G94"/>
-    <hasTag sign="G94" tag="olw"/>
+    <hasTag sign="G94" tag="owl"/>
   </sign>
   <sign sign="G95">
     <contains partCode="G17" sign="G95"/>
     <contains partCode="D46" sign="G95"/>
     <variantOf baseSign="G17" isSimilar="y" linguistic="unspecified" sign="G95"/>
-    <hasTag sign="G95" tag="olw"/>
+    <hasTag sign="G95" tag="owl"/>
   </sign>
   <sign sign="G96">
     <contains partCode="G17" sign="G96"/>
     <contains partCode="T30A" sign="G96"/>
     <variantOf baseSign="G17" isSimilar="y" linguistic="unspecified" sign="G96"/>
-    <hasTag sign="G96" tag="olw"/>
+    <hasTag sign="G96" tag="owl"/>
     <hasTransliteration sign="G96" transliteration="mds" type="phonogram" use="palette"/>
   </sign>
   <sign sign="G96A">
     <contains partCode="T30A" sign="G96A"/>
     <contains partCode="G17A" sign="G96A"/>
     <variantOf baseSign="G96" isSimilar="y" linguistic="full" sign="G96A"/>
-    <hasTag sign="G96A" tag="olw"/>
+    <hasTag sign="G96A" tag="owl"/>
     <hasTag sign="G96A" tag="hieratic sign"/>
     <contains partCode="G17B" sign="G96A"/>
     <hasTransliteration sign="G96A" transliteration="Hsq" type="phonogram" use="palette"/>
@@ -21520,7 +21535,7 @@ E31-+l and +s-E31B-!
     <contains partCode="T30A" sign="G96B"/>
     <contains partCode="G17D" sign="G96B"/>
     <variantOf baseSign="G96" isSimilar="y" linguistic="full" sign="G96B"/>
-    <hasTag sign="G96B" tag="olw"/>
+    <hasTag sign="G96B" tag="owl"/>
     <hasTag sign="G96B" tag="human-headed"/>
   </sign>
   <sign sign="G96C">
@@ -21541,7 +21556,7 @@ E31-+l and +s-E31B-!
 +lKurth, +s-+iEinführung +s-+lI, p. 251 (59)+s-!
 !
 </signDescription>
-    <hasTag sign="G96C" tag="olw"/>
+    <hasTag sign="G96C" tag="owl"/>
     <variantOf baseSign="G96" isSimilar="y" linguistic="unspecified" sign="G96C"/>
   </sign>
   <sign sign="G96D">
@@ -21563,20 +21578,20 @@ E31-+l and +s-E31B-!
 !
 !
 </signDescription>
-    <hasTag sign="G96D" tag="olw"/>
+    <hasTag sign="G96D" tag="owl"/>
   </sign>
   <sign sign="G97">
     <contains partCode="G17" sign="G97"/>
     <variantOf baseSign="G96" isSimilar="y" linguistic="unspecified" sign="G97"/>
     <contains partCode="T30" sign="G97"/>
-    <hasTag sign="G97" tag="olw"/>
+    <hasTag sign="G97" tag="owl"/>
     <hasTransliteration sign="G97" transliteration="Hsq" type="abbreviation" use="palette"/>
   </sign>
   <sign sign="G98">
     <variantOf baseSign="G17" isSimilar="y" linguistic="unspecified" sign="G98"/>
     <contains partCode="G17" sign="G98"/>
     <contains partCode="D38" sign="G98"/>
-    <hasTag sign="G98" tag="olw"/>
+    <hasTag sign="G98" tag="owl"/>
   </sign>
   <sign sign="G99">
     <variantOf baseSign="G5" isSimilar="y" linguistic="unspecified" sign="G99"/>
@@ -23136,7 +23151,7 @@ E31-+l and +s-E31B-!
     <hasTag sign="G267" tag="with standard"/>
   </sign>
   <sign sign="G268">
-    <hasTag sign="G268" tag="olw"/>
+    <hasTag sign="G268" tag="owl"/>
     <contains partCode="G17" sign="G268"/>
     <contains partCode="N1" sign="G268"/>
   </sign>
@@ -23204,7 +23219,7 @@ E31-+l and +s-E31B-!
     <hasTag sign="G280A" tag="standing on something"/>
   </sign>
   <sign sign="G281">
-    <hasTag sign="G281" tag="olw"/>
+    <hasTag sign="G281" tag="owl"/>
     <hasTag sign="G281" tag="group"/>
     <contains partCode="G17" sign="G281"/>
   </sign>
@@ -23347,7 +23362,7 @@ E31-+l and +s-E31B-!
     <hasTag sign="G312" tag="child"/>
   </sign>
   <sign sign="G313">
-    <hasTag sign="G313" tag="olw"/>
+    <hasTag sign="G313" tag="owl"/>
   </sign>
   <sign sign="G314">
     <hasTag sign="G314" tag="group"/>
@@ -23675,7 +23690,7 @@ w-b-n-G1001-n:k-m-G1001-n-b-n-O191A-m-&lt;H-G1001-&gt;-m-iwn-nw:niwt-!
   </sign>
   <sign sign="H38">
     <hasTag sign="H38" tag="head"/>
-    <hasTag sign="H38" tag="olw"/>
+    <hasTag sign="H38" tag="owl"/>
   </sign>
   <sign sign="H39">
     <hasTag sign="H39" tag="head"/>
@@ -37333,7 +37348,7 @@ U22-m-D17</signDescription>
   <sign sign="U60">
     <hasTag sign="U60" tag="group"/>
     <hasTag sign="U60" tag="sledge"/>
-    <hasTag sign="U60" tag="olw"/>
+    <hasTag sign="U60" tag="owl"/>
   </sign>
   <sign sign="U61">
     <hasTag sign="U61" tag="sledge"/>
@@ -37795,8 +37810,22 @@ U22-m-D17</signDescription>
   </sign>
   <sign sign="V2A">
     <hasTag sign="V2A" tag="rope"/>
-    <variantOf baseSign="V2" isSimilar="y" linguistic="unspecified" sign="V2A"/>
+    <variantOf baseSign="V2" isSimilar="y" linguistic="full" sign="V2A"/>
     <contains partCode="V1" sign="V2A"/>
+    <signDescription lang="en" sign="V2A">+lVariant of +s-V2-+l or +s-Ff6-+l, +s-+tsTA+s-!
++lFound, for example in Sethy I's tomb.+s-!
++bBibliography+s-!
++lHornung E. +s-+iet al. +s-+l1979.+s-+i Das Buch von den Pforten des Jenseits,+s-+l p. 108+s-!
+!
+!
+</signDescription>
+    <signDescription lang="en" sign="V2A">+lVariant of +s-V2-+l or +s-Ff6-+l, +s-+tsTA+s-!
++lFound, for example in Sethy I's tomb.+s-!
++bBibliography+s-!
++lHornung E. +s-+iet al. +s-+l1979.+s-+i Das Buch von den Pforten des Jenseits,+s-+l p. 108+s-!
+!
+!
+</signDescription>
   </sign>
   <sign sign="V2B">
     <hasTag sign="V2B" tag="rope"/>
@@ -41364,7 +41393,7 @@ Y2-+l is the old shape, used until the end of the+s-!
   <sign sign="Ff6">
     <hasTag sign="Ff6" tag="canine-headed"/>
     <hasTransliteration sign="Ff6" transliteration="sTA" type="ideogram" use="keyboard"/>
-    <variantOf baseSign="V2" isSimilar="y" linguistic="full" sign="Ff6"/>
+    <variantOf baseSign="V2" isSimilar="y" linguistic="partial" sign="Ff6"/>
     <signDescription lang="en" sign="Ff6">+lIdeog. in +s-Ff6:D54-+tsTA, +s-+idrag.+s-!
 +lFrom hieratic shape of +s-V2-+l. +s-!
 +lMedînet Habu, dyn. XX.+s-!
@@ -42039,9 +42068,9 @@ Z1-+land the unit digits, the later being much larger. If carelessly rendering t
   <tagCategory tag="offering table"/>
   <tagLabel label="offering table" lang="en" tag="offering table"/>
   <tagLabel label="table d'offrandes" lang="fr" tag="offering table"/>
-  <tagCategory tag="olw"/>
-  <tagLabel label="olw" lang="en" tag="olw"/>
-  <tagLabel label="hibou" lang="fr" tag="olw"/>
+  <tagCategory tag="owl"/>
+  <tagLabel label="owl" lang="en" tag="owl"/>
+  <tagLabel label="hibou" lang="fr" tag="owl"/>
   <tagCategory tag="osiris"/>
   <tagLabel label="osiris" lang="en" tag="osiris"/>
   <tagCategory tag="osiris relic"/>
