@@ -617,11 +617,13 @@ These forms are not legacy, but they do nothing yet.
 A JSesh file has the `.gly` extension and is encoded in UTF-8. It starts with a header of comment lines, followed by the MdC text:
 
 ```
-++JSesh_Info 1.0 +s
+++JSesh_Info 2.0 +s
 ++JSesh_page_direction RIGHT_TO_LEFT +s
 ++JSesh_small_sign_centered false +s
 A1-B1-!
 ```
+
+The first line, `JSesh_Info`, gives the version of the file format: `2.0` since JSesh 9, `1.0` before. A file with a later version is read as well as possible, and the JSesh application warns the user that saving it may lose information. JSesh 8 doesn't check the version.
 
 Each header line is `++`, a property name starting with `JSesh_`, a value, and ` +s`. Property names are in `jsesh.model.constants.JSeshInfoConstants`. They hold the document preferences: page direction and orientation, maximum quadrat size, line and column skip, and so on.
 
