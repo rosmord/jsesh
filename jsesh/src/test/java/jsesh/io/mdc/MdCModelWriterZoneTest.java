@@ -77,6 +77,17 @@ public class MdCModelWriterZoneTest {
     }
 
     @Test
+    public void theShiftIsSignedAndRoundTrips() throws MDCSyntaxError {
+        for (int shift : new int[] { -30, -1, 40 }) {
+            String mdc = "%zone[shift=" + shift + "](A1)";
+            assertEquals(shift, zoneAt(mdc).getParameters().shift());
+            assertEquals(shift, zoneAt(write(parse(mdc))).getParameters().shift());
+        }
+        assertEquals(0, zoneAt("%zone(A1)").getParameters().shift());
+        assertFalse(write(parse("%zone[shift=0](A1)")).contains("shift"));
+    }
+
+    @Test
     public void fillIsReadAsYesOrNo() throws MDCSyntaxError {
         assertTrue(zoneAt("%zone[fill=yes](A1)").getParameters().fill());
         assertTrue(zoneAt("%zone[fill](A1)").getParameters().fill());

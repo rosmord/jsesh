@@ -97,6 +97,8 @@ public class ZoneParametersPanel extends JPanel {
     private final JCheckBox free = new JCheckBox();
     private final OptionalLength x = new OptionalLength(0, 0, 10);
     private final OptionalLength y = new OptionalLength(0, 0, 10);
+    /// The shift is signed, and 0 means none: no check box is needed.
+    private final JSpinner shift = new JSpinner(new SpinnerNumberModel(0, -100000, 100000, 10));
     /// Is the zone in a free zone (so that its position is shown)?
     private final boolean inFreeZone;
 
@@ -134,6 +136,8 @@ public class ZoneParametersPanel extends JPanel {
         if (inFreeZone) {
             addRow(zoneSection, "zone.x", x.panel());
             addRow(zoneSection, "zone.y", y.panel());
+        } else {
+            addRow(zoneSection, "zone.shift", shift);
         }
 
         JPanel layoutSection = FormLayoutHelper.section(labels.getLabel("zone.section.layout"));
@@ -203,6 +207,7 @@ public class ZoneParametersPanel extends JPanel {
         orientation.setEnabled(!p.free());
         x.set(p.x());
         y.set(p.y());
+        shift.setValue(p.shift());
     }
 
     /// @return the settings chosen by the user.
@@ -219,6 +224,7 @@ public class ZoneParametersPanel extends JPanel {
             settings = settings.withFlag(e.getKey(), (Boolean) e.getValue().getSelectedItem());
         }
         return new ZoneParameters(settings, scale.get(), width.get(), height.get(), tabGap.get(),
-                separator.get(), frame.isSelected(), fill.isSelected(), free.isSelected(), x.get(), y.get());
+                separator.get(), frame.isSelected(), fill.isSelected(), free.isSelected(), x.get(), y.get(),
+                (Integer) shift.getValue());
     }
 }

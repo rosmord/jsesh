@@ -1412,7 +1412,8 @@ public class Layout {
 
 		/// A zone is its content, of natural or fixed size, plus the frame's
 		/// padding. It is aligned so that its content starts where the
-		/// quadrats of the line (or column) start.
+		/// quadrats of the line (or column) start, then moved across the line
+		/// by its `shift` (see [ZoneParameters#shift()]).
 		///
 		/// The content is laid out at full size, in the zone's own quadrats; a
 		/// zone with a `scale` then scales its view (signs, gaps, lines and all).
@@ -1459,11 +1460,13 @@ public class Layout {
 			} else if (forced == null) {
 				currentView.setNaturalLength(horizontalParent ? currentView.getWidth() : currentView.getHeight());
 			}
+			// In a free zone, the zone is placed by its x and y only.
+			double shift = ZoneContent.isInFreeZone(zone) ? 0 : p.shift() * unit;
 			if (currentTextOrientation.isHorizontal()) {
 				currentView.setDeltaBaseX(0);
-				currentView.setDeltaBaseY(-padding);
+				currentView.setDeltaBaseY(shift - padding);
 			} else {
-				currentView.setDeltaBaseX(-padding);
+				currentView.setDeltaBaseX(shift - padding);
 				currentView.setDeltaBaseY(0);
 			}
 		}

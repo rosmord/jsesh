@@ -199,7 +199,7 @@ public final class MdcLexicon {
                 .rule(MdcTokenType.CLOSE_BRACE, character(']'), Lexicon.INITIAL_STATE)
                 .rule(MdcTokenType.COMMA, character(','))
                 .rule(MdcTokenType.EQUAL, character('='))
-                .rule(MdcTokenType.PROPERTY_INTEGER, INTEGER)
+                .rule(MdcTokenType.PROPERTY_INTEGER, sequence(optional(character('-')), INTEGER))
                 .rule(MdcTokenType.PROPERTY_IDENTIFIER, sequence(union(UPPER, LOWER, character('_')),
                         repeat(union(UPPER, LOWER, DIGIT, character('_')))))
                 .rule(MdcTokenType.UNKNOWN, anyCharacter())

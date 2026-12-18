@@ -521,6 +521,13 @@ with the document (see below), and the settings proper to a zone: `scale`, `widt
 document. With `scale=N`, the content is laid out at full size and its view is scaled by
 N % (signs, gaps, lines and all); the lengths of the zone are then in its own quadrats.
 
+### Zone shift
+
+`%zone[shift=N]` (`ZoneParameters.shift`): the signed displacement of a zone across the line
+of its parent, from its normal place (downwards in lines, towards the next column in
+columns), in percent of the parent's quadrat. The line grows to contain the zone. Unlike
+`x`/`y`, which are positions in a [free zone](#free-zone), it is relative, and ignored there.
+
 ### Fill zone
 
 A zone with `%zone[fill=yes]` (`ZoneParameters.fill`, `fills(parentHorizontal)`): it
