@@ -1773,6 +1773,10 @@ export interface ZoneParameters {
   readonly x: number;
   /// The position of the zone in its parent free zone, from the top edge.
   readonly y: number;
+  /// The signed displacement of the zone across the line of its parent: downwards in lines,
+  /// towards the next column in columns; 0 for none. In the quadrats of the parent. Ignored in
+  /// a free zone.
+  readonly shift: number;
 }
 
 /// Builds zone parameters, normalising the lengths: a scale, a size or a
@@ -1792,6 +1796,7 @@ export function zoneParameters(p: Partial<ZoneParameters> = {}): ZoneParameters 
     free: p.free ?? false,
     x: nonNegative(p.x),
     y: nonNegative(p.y),
+    shift: p.shift ?? 0,
   };
 }
 
@@ -1827,6 +1832,8 @@ export function zoneMdcOptions(p: ZoneParameters, inFreeZone: boolean): string {
   for (const [name, value] of lengths) if (value !== ZONE_UNSET) options.push(name + "=" + value);
   if (p.frame) options.push("frame");
   if (p.fill) options.push("fill=yes");
+  // Signed: -1 is a value like any other.
+  if (p.shift !== 0) options.push("shift=" + p.shift);
   if (inFreeZone) {
     if (p.x !== ZONE_UNSET) options.push("x=" + p.x);
     if (p.y !== ZONE_UNSET) options.push("y=" + p.y);

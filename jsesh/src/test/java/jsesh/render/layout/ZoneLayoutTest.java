@@ -327,12 +327,19 @@ public class ZoneLayoutTest {
                 MDCView shifted = layout("A1-%zone[shift=" + shift + "](A1)-!-A1", style);
                 assertEquals(plain.getSubView(1).getPosition().x - plain.getSubView(0).getPosition().x + dx,
                         shifted.getSubView(1).getPosition().x - shifted.getSubView(0).getPosition().x, EPSILON);
-                // The columns are not overlapped. (With a negative shift, ColumnLayout
-                // currently leaves more room than needed after the column, as it does
-                // for anything which sticks out of a column, e.g. a framed zone.)
-                assertTrue(shifted.getWidth() >= plain.getWidth() + Math.abs(dx) - EPSILON);
+                assertEquals(plain.getWidth() + Math.abs(dx), shifted.getWidth(), EPSILON);
             }
         }
+    }
+
+    @Test
+    public void whatSticksOutOfAColumnDoesNotPushTheNextOneTwice() throws MDCSyntaxError {
+        JSeshStyle style = STYLE.copy().options(o -> o.textOrientation(TextOrientation.VERTICAL)).build();
+        // The frame sticks out on the left of the column.
+        MDCView view = layout("%zone[frame](A1)-!-A1", style);
+        MDCView zone = view.getSubView(0);
+        double secondColumn = view.getSubView(2).getPosition().x;
+        assertEquals(zone.getPosition().x + zone.getWidth() + STYLE.geometry().columnSkip(), secondColumn, EPSILON);
     }
 
     @Test

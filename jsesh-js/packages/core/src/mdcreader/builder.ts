@@ -361,7 +361,7 @@ function marginNoteParametersOf(options: AstOptionList): MarginNoteParameters {
 
 /// Reads the shared layout settings (`layout`, `dir`, `linegap`, `fitsigns`...,
 /// see `layout-settings.ts`) and the settings proper to zones: `scale`, `width`,
-/// `height`, `tabgap`, `separator`, `frame` and `fill` (`yes`/`no`). Unknown options and
+/// `height`, `tabgap`, `separator`, `frame`, `fill` (`yes`/`no`) and `shift`. Unknown options and
 /// values are ignored.
 /// The items of a free zone: zones and pictures are kept as they are, and each
 /// run of other items is wrapped in a zone at (0, 0) (port of
@@ -416,6 +416,7 @@ function zoneParametersOf(options: AstOptionList): ZoneParameters {
     free,
     x: length("x"),
     y: length("y"),
+    shift: optionInt(options, "shift", 0),
   });
 }
 
