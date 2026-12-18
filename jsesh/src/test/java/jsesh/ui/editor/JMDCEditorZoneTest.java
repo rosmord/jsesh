@@ -28,6 +28,7 @@ import jsesh.model.TextScope;
 import jsesh.model.ZoneParameters;
 import jsesh.model.constants.TextDirection;
 import jsesh.model.constants.TextOrientation;
+import jsesh.ui.editor.workflow.ZoneParametersPreview;
 
 /// Editing in `%zone(...)`: vertical moves, the "insert zone" command, typing,
 /// and the cursor and click geometry.
@@ -165,6 +166,42 @@ class JMDCEditorZoneTest {
         assertTrue(w.zones().add(p));
         assertEquals(Optional.of(p), w.zones().getParametersAtCaret());
         assertEquals(pos(1, 0, 0), w.getCaret().getInsertExactPosition());
+    }
+
+    @Test
+    void keptPreviewsMakeOneUndoStep() throws Exception {
+        JMDCEditorWorkflow w = workflow("A1-%zone(A2-A3)-A4");
+        // Forget the loading of the text, which can be undone.
+        w.getHieroglyphicTextModel().setClean();
+        assertTrue(w.zones().previewParametersAtCaret().isEmpty());
+        w.moves().setCursor(pos(1, 0, 1));
+        ZoneParametersPreview preview = w.zones().previewParametersAtCaret().orElseThrow();
+        preview.apply(ZoneParameters.FREE);
+        preview.apply(ZoneParameters.DEFAULT.withFrame(true));
+        // Nothing is left of the zones made for the free layout.
+        assertEquals("A1-%zone[frame](A2-A3)-A4", code(w));
+        assertEquals(pos(1, 0, 1), w.getCaret().getInsertExactPosition());
+        w.undo();
+        assertEquals("A1-%zone(A2-A3)-A4", code(w));
+        assertFalse(w.canUndo());
+    }
+
+    @Test
+    void cancelledPreviewsLeaveNoTrace() throws Exception {
+        JMDCEditorWorkflow w = workflow("A1-%zone(A2-A3)-A4");
+        // Forget the loading of the text, which can be undone.
+        w.getHieroglyphicTextModel().setClean();
+        w.moves().setCursor(pos(1, 0, 1));
+        w.getCaret().setMarkPosition(pos(1, 0, 2));
+        ZoneParametersPreview preview = w.zones().previewParametersAtCaret().orElseThrow();
+        preview.apply(ZoneParameters.FREE);
+        preview.cancel();
+        assertEquals("A1-%zone(A2-A3)-A4", code(w));
+        assertEquals(pos(1, 0, 1), w.getCaret().getInsertExactPosition());
+        assertEquals(pos(1, 0, 2), w.getCaret().getMark().getPosition());
+        assertFalse(w.canUndo());
+        assertFalse(w.canRedo());
+        assertFalse(w.mustSave());
     }
 
     @Test

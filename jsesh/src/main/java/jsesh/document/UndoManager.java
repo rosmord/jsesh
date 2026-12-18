@@ -91,6 +91,11 @@ class UndoManager {
 		command.undoCommand();
 	}
 	
+	/// Undoes the last command and forgets it: it can't be redone.
+	public void cancelLastCommand() {
+		commands.pop().undoCommand();
+	}
+
 	public void redo() {
 		MDCCommand command= undoneCommands.pop();
 		commands.push(command);

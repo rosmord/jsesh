@@ -194,6 +194,16 @@ public final class ZoneEditing {
         return true;
     }
 
+    /// Starts trying settings on the innermost zone around the cursor, as for
+    /// the "Apply" button of a dialog. The text must not be edited by other
+    /// means while the preview is in use.
+    ///
+    /// @return the preview, or empty if the cursor is not in a zone.
+    public Optional<ZoneParametersPreview> previewParametersAtCaret() {
+        return enclosingZones().isEmpty() ? Optional.empty()
+                : Optional.of(new ZoneParametersPreview(this, session));
+    }
+
     /// Is the innermost zone around the cursor placed in a free zone (where it
     /// has a position, `x` and `y`)?
     ///

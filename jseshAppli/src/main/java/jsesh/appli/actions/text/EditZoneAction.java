@@ -21,8 +21,10 @@ import jsesh.appli.utils.AbstractCoreViewAction;
 import jsesh.appli.utils.JSimpleDialog;
 import jsesh.model.ZoneParameters;
 import jsesh.ui.editor.JMDCEditor;
+import jsesh.ui.editor.workflow.ZoneParametersPreview;
 
-/// Edits the settings of the zone around the cursor, if any.
+/// Edits the settings of the zone around the cursor, if any. The "Apply" button
+/// shows the effect of the settings without closing the dialog.
 @SuppressWarnings("serial")
 public class EditZoneAction extends AbstractCoreViewAction {
 
@@ -48,10 +50,14 @@ public class EditZoneAction extends AbstractCoreViewAction {
                 editor.getWorkflow().zones().isCurrentZoneInFreeZone());
         JSimpleDialog dialog = new JSimpleDialog(editor, panel,
                 BundleHelper.getInstance().getLabel("zone.dialog.editTitle"));
+        ZoneParametersPreview preview = editor.getWorkflow().zones().previewParametersAtCaret().orElseThrow();
+        dialog.setApplyAction(() -> preview.apply(panel.getParameters()));
         int choice = dialog.show();
         dialog.dispose();
         if (choice == JOptionPane.OK_OPTION) {
-            editor.getWorkflow().zones().setParametersAtCaret(panel.getParameters());
+            preview.apply(panel.getParameters());
+        } else {
+            preview.cancel();
         }
     }
 }
