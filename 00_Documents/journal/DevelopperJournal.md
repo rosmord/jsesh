@@ -10,15 +10,7 @@ This journal should only be edited and modified in the Development branch.
 
 ## Next pending steps
 
-- [ ] add true justification for lines
-- [ ] add tabs
-
-- [ ] add --win-menu --win-menu-group "JSesh..." to windows installer
-- [ ] add file associations for linux and Windows
 - [ ] use i18n for texts in the JSesh Palette
-- [x] add actual zones (almost done)
-- [x] add page dimensions and wrap in the document (model, header, editor frame, JS: done; dialog and PDF defaults: pending, see todo20260726-0057)
-- [ ] add a "view" menu to control the display of technical information (e.g. tabs)
 
 ## Important decisions
 
@@ -35,6 +27,7 @@ This file, which contains the fonts, is currently a jar file, containing the svg
 ## 2026-12-20
 
 - The Mac application did not run correctly, because the commit 0d44959a (2026/12/7) (« added an EventDispatchWatchdog to understand possible problems in the UI ») had introduced a dependency on the module `java.lang.management`. It now has been added to the embedded JRE.
+- updated the search function so that it can point precisely to the text location, even in zones.
 
 ## 2026-12-17
 

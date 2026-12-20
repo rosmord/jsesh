@@ -7,12 +7,11 @@ package jsesh.search.plainText;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.stream.Collectors;
 import jsesh.document.MdCSearchQuery;
 import jsesh.document.embeddedsigns.EmbeddedSignList;
 import jsesh.model.AlphabeticCharacter;
-import jsesh.model.EmbeddedModelElement;
 import jsesh.model.MDCPosition;
+import jsesh.search.backingSupport.ItemSequenceHelper;
 import jsesh.model.MdcComment;
 import jsesh.model.ModelElementDeepAdapter;
 import jsesh.model.Superscript;
@@ -37,36 +36,29 @@ public class PlainTextSearchQuery implements MdCSearchQuery {
         List<MDCPosition> result = new ArrayList<>();
 
         for (TextAndPosition t : searchableText) {
-            List<Integer> list = t.match(searchText);
-            result.addAll(
-                    list.stream()
-                            .map(i -> new MDCPosition(i))
-                            .collect(Collectors.toList()));
+            result.addAll(t.match(searchText));
         }
         return result;
     }
 
+    /// The runs of consecutive text items. Zones and margin notes are entered,
+    /// and a run may continue across their limits.
     private List<TextAndPosition> buildSearchableText(HieroglyphicText items) {
         ArrayList<TextAndPosition> result = new ArrayList<>();
-        TextAndPosition.Builder currentBuilder = null;
-        for (int pos = 0; pos < items.getNumberOfChildren(); pos++) {
-            EmbeddedModelElement item = items.getChildAt(pos);
+        TextAndPosition.Builder currentBuilder = TextAndPosition.builder();
+        ItemSequenceHelper.forEachItem(items, (item, position) -> {
             SearchableTextBuilder visitor = new SearchableTextBuilder();
             item.accept(visitor);
             if (visitor.hasText()) {
-                if (currentBuilder == null) {
-                    currentBuilder = TextAndPosition.builder(pos);
-                }
-                currentBuilder.add(visitor.getText());
-            } else {
-                if (currentBuilder != null) {
-                    result.add(currentBuilder.build());
-                    currentBuilder = null;
-                }
+                currentBuilder.add(visitor.getText(), position);
+            } else if (!currentBuilder.isEmpty()) {
+                result.add(currentBuilder.build());
+                currentBuilder.clear();
             }
-        }
-        if (currentBuilder != null)
+        });
+        if (!currentBuilder.isEmpty()) {
             result.add(currentBuilder.build());
+        }
         return result;
     }
     

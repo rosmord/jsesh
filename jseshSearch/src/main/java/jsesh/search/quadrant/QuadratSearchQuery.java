@@ -41,12 +41,18 @@ import java.util.Map;
 import jsesh.document.MdCSearchQuery;
 import jsesh.document.embeddedsigns.EmbeddedSignList;
 import jsesh.model.HieroglyphicText;
+import jsesh.model.ItemSequence;
 import jsesh.model.MDCPosition;
+import jsesh.model.TextBlock;
+import jsesh.model.TextScope;
 import jsesh.model.TopItem;
 import jsesh.model.tools.MDCNormalizer;
 import jsesh.model.tools.SignCodeRenamer;
 
 /// Search for the exact appearance of a given quadrat.
+///
+/// Zones and margin notes are searched too: each one is a sequence of its own,
+/// so a match can't cross its limits.
 ///
 /// Embedded signs are also found under their Gardiner equivalent: if `sign1`
 /// is a variant of `A5`, `A5:Z1` finds `sign1:Z1`. A text item matches if it
@@ -75,21 +81,37 @@ public class QuadratSearchQuery implements MdCSearchQuery {
     @Override
     public List<MDCPosition> doSearch(HieroglyphicText items, EmbeddedSignList embeddedSigns) {
         HieroglyphicText withEquivalents = replaceEmbeddedSigns(items, embeddedSigns.getGardinerEquivalents());
-        ArrayList<MDCPosition> result = new ArrayList<>();
+        List<MDCPosition> result = new ArrayList<>();
+        searchSequence(items, withEquivalents, TextScope.ROOT, result);
+        return result;
+    }
+
+    /// Searches one sequence of items, and the zones and margin notes it holds.
+    ///
+    /// @param items           the sequence.
+    /// @param withEquivalents the same sequence, embedded signs replaced.
+    /// @param scope           the scope of the sequence in the text.
+    /// @param result          where the positions of the matches are added.
+    private void searchSequence(ItemSequence items, ItemSequence withEquivalents, TextScope scope,
+            List<MDCPosition> result) {
         for (int pos = 0; pos < items.getNumberOfChildren(); pos++) {
             // Brute force search.
             int i;
             for (i = 0; i < search.getNumberOfChildren() && i + pos < items.getNumberOfChildren(); i++) {
                 TopItem searched = search.getTopItemAt(i);
-                if (!searched.equalsIgnoreId(items.getTopItemAt(pos + i))
-                        && !searched.equalsIgnoreId(withEquivalents.getTopItemAt(pos + i))) {
+                if (!searched.equalsIgnoreId(items.getItemAt(pos + i))
+                        && !searched.equalsIgnoreId(withEquivalents.getItemAt(pos + i))) {
                     break;
                 }
             }
             if (i == search.getNumberOfChildren())
-                result.add(new MDCPosition(pos));
+                result.add(scope.positionAt(pos));
+            if (items.getItemAt(pos) instanceof TextBlock block) {
+                // The content is the only child of the block.
+                searchSequence(block.getContent(), ((TextBlock) withEquivalents.getItemAt(pos)).getContent(),
+                        TextScope.of(scope.positionAt(pos).child(0).getPath()), result);
+            }
         }
-        return result;
     }
 
     /// A copy of `items` where embedded signs are replaced by their Gardiner

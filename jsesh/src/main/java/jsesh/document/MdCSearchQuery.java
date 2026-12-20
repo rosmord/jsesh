@@ -52,7 +52,9 @@ public interface MdCSearchQuery {
     ///                      which declares a Gardiner equivalent ("variant of")
     ///                      is also found under that code: if `sign1` is a
     ///                      variant of `A5`, searching `i-A5` finds `i-sign1`.
-    /// @return the positions of the matches.
+    /// @return the positions of the matches, in document order. A position is
+    ///         nested (see [MDCPosition#isTop()]) for a match in a zone or a
+    ///         margin note.
     List<MDCPosition> doSearch(HieroglyphicText items, EmbeddedSignList embeddedSigns);
 
     /// Searches a text which has no embedded signs.

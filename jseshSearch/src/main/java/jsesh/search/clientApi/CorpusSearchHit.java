@@ -25,9 +25,22 @@ public class CorpusSearchHit {
         return position;
     }
 
+    /// The position, in a form meant for the user: the index of the item in the
+    /// text, followed, for a match in a zone or a margin note, by its index in
+    /// it (`3.2`).
+    public String getPositionLabel() {
+        int[] path = position.getPath();
+        StringBuilder label = new StringBuilder().append(path[0]);
+        // Odd indexes select the content of a block: they are always 0.
+        for (int i = 2; i < path.length; i += 2) {
+            label.append('.').append(path[i]);
+        }
+        return label.toString();
+    }
+
     @Override
     public String toString() {
-        return String.format("%d : %s", position.getIndex(), file);
+        return String.format("%s : %s", getPositionLabel(), file);
     }
     
     

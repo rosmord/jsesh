@@ -8,6 +8,8 @@ package jsesh.search.plainText;
 import java.util.ArrayList;
 import java.util.List;
 
+import jsesh.model.MDCPosition;
+
 /**
  * A given text span and the corresponding position(s).
  * <p> Important note : in JSesh, the granularity of text is a bit annoying.
@@ -20,9 +22,9 @@ import java.util.List;
  */
 class TextAndPosition {
     /**
-     * Position of the first chunk in the document.
+     * Position of each chunk in the document.
      */
-    private final int startPos;
+    private final List<MDCPosition> positions;
     
     /**
      * Limits of chunks within the string.
@@ -31,66 +33,73 @@ class TextAndPosition {
     private final List<Integer> limits;
     private final String content;
     
-    private TextAndPosition(int startPos, String content, List<Integer> limits){
+    private TextAndPosition(List<MDCPosition> positions, String content, List<Integer> limits){
         this.limits = limits;
         // For now, search is case-insensitive....
         this.content = content.toLowerCase();
-        this.startPos = startPos;
+        this.positions = positions;
     }
     
     /**
      * Returns all Mdc positions inside this text where a particular string is found.
      * 
      * @param toMatch a string to search. If empty, the resulting list will also be empty.
-     * @return a list of <em>positions</em> (indexes in the MdC document).
+     * @return a list of <em>positions</em> in the MdC document.
      */
-    public List<Integer> match(String toMatch) { 
+    public List<MDCPosition> match(String toMatch) { 
         // For now, we do case-insensitive search...
         toMatch = toMatch.toLowerCase();
-        ArrayList<Integer> result= new ArrayList<>();
+        ArrayList<MDCPosition> result= new ArrayList<>();
         if (toMatch.length() == 0)
             return result;
         int found = 0;        
         while ((found = content.indexOf(toMatch, found)) != -1 ) {
-            int actualPos = convertIndexToPos(found);
+            MDCPosition actualPos = convertIndexToPos(found);
             result.add(actualPos);
             found++;
         }
         return result;
     }
     
-    public static Builder builder(int startPos) {
-        return new Builder(startPos);
+    public static Builder builder() {
+        return new Builder();
     }
 
-    private int convertIndexToPos(int found) {
+    private MDCPosition convertIndexToPos(int found) {
         for (int i = 0; i < limits.size(); i++) {            
             if (found < limits.get(i))
-                return i + startPos;
+                return positions.get(i);
         }
         throw new RuntimeException("not found ???");
     }
     
     public static class Builder {
-        final int startPos;
-        final StringBuilder stringBuilder;
-        final List<Integer> limits;
+        private final StringBuilder stringBuilder = new StringBuilder();
+        private final List<Integer> limits = new ArrayList<>();
+        private final List<MDCPosition> positions = new ArrayList<>();
 
-        
-        private Builder(int startPos) {
-            this.stringBuilder = new StringBuilder();
-            this.startPos = startPos;
-            this.limits = new ArrayList<>();
+        private Builder() {
         }
         
-        public Builder add(String chunk) {
+        public Builder add(String chunk, MDCPosition position) {
             stringBuilder.append(chunk);
-            limits.add(stringBuilder.length()); // Start position of the chunk
+            limits.add(stringBuilder.length()); // End of the chunk
+            positions.add(position);
             return this;
         }
         
+        public boolean isEmpty() {
+            return positions.isEmpty();
+        }
+
+        public void clear() {
+            stringBuilder.setLength(0);
+            limits.clear();
+            positions.clear();
+        }
+
         public TextAndPosition build() {
-            return new TextAndPosition(startPos, stringBuilder.toString(), limits);
+            return new TextAndPosition(List.copyOf(positions), stringBuilder.toString(), List.copyOf(limits));
         }        
     
     }

@@ -40,12 +40,18 @@ public class OccurrenceStringBuilder extends ModelElementDeepAdapter {
 		this.gardinerEquivalents = embeddedSigns.getGardinerEquivalents();
 	}
 
+	/// The signs of a text, in document order, including those in zones and
+	/// margin notes. The position of a sign is the one before the item which
+	/// contains it, in the innermost zone or margin note.
+	///
+	/// @param list the text.
+	/// @return the occurrences.
 	public List<HieroglyphOccurrence> analyzeQuadrat(HieroglyphicText list) {
 		this.codes = new ArrayList<>();
-		for (int i = 0; i < list.getNumberOfChildren(); i++) {
-			this.position = new MDCPosition(i);
-			list.getChildAt(i).accept(this);
-		}
+		ItemSequenceHelper.forEachItem(list, (item, itemPosition) -> {
+			this.position = itemPosition;
+			item.accept(this);
+		});
 		return this.codes;
 	}
 

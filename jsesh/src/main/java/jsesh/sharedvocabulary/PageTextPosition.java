@@ -1,6 +1,11 @@
-package jsesh.render.style;
+package jsesh.sharedvocabulary;
 
-/// Where a text (page number, title) is written in the margins of a page.
+/// Position of text in page headers and footers.
+/// 
+/// When a JSesh document uses actual pagination for output,
+/// a lightweight system allows to display a title and page
+/// number in the page header and footer. This class describes
+/// the position of page number and title in those headers.
 public enum PageTextPosition {
 	/// The text is not written.
 	NONE,

@@ -22,6 +22,13 @@ import jsesh.model.constants.SymbolCodes;
 /// quoting a part of a text from outside: a part of a text is then a set of
 /// ids.
 ///
+/// Ids start at 1: 0 is never given. When ids are used to denote *positions*,
+/// the convention is that position `n` is just after the sign, picture or zone
+/// whose id is `n`, and position 0 (`\sid0`) is the start of the text. Ids do
+/// not follow text order, so such positions can't be compared with each other.
+/// Note that [#getId(Hieroglyph)] also returns 0 for an item without id:
+/// that value must not be read as "start of the text".
+///
 /// The manager works according to a [Policy]. It is called by
 /// [HieroglyphicTextModel] *before* the commands are built (the commands keep
 /// the live objects, so ids must not change when a command is done again).

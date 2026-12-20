@@ -433,6 +433,13 @@ picture is *not* its id: it names the SVG stored in the header, which may be pla
 times, while each occurrence has its own `sid`. Moving or resizing a picture (a replacement)
 keeps its id; a pasted copy gets a new one. Quadrats, cartouches and lines have no id.
 
+Ids start at 1: 0 is never given. When ids are used to denote positions, the convention is
+that position `n` is just after the object whose id is `n`, and position 0 (`\sid0`) is the
+start of the text. Such a position is not an `MDCPosition` (a path of integers in the tree,
+see *Mark, position, range*): ids do not follow text order, so two of them can't be compared.
+`SignIdManager.getId` also returns 0 for an item without id, which must not be read as
+"start of the text".
+
 ### Superscript
 
 `Superscript` (`|a-`): a text above the line, used for line numbers. A `TopItem`, allowed
@@ -956,9 +963,9 @@ commands grouped by domain in `jsesh.ui.editor.workflow`: `moves()`, `signs()`, 
 
 `EditingSession` (`jsesh.ui.editor.workflow`): what the workflow shares with `Typing` and its
 domain objects: the model, the caret, the current [scope](#scope-text-scope), and the two
-declared exceptions to the end of the typing (`commitTyping()`, `keepingSeparator(...)`), plus
-`followCaret()` after a move. Not a user session, and nothing to do with the document: one per
-workflow.
+methods for the commands which need something else than the automatic end of the typing
+(`commitTyping()`, `keepingSeparator(...)`), plus `followCaret()` after a move. Not a user
+session, and nothing to do with the document: one per workflow.
 
 ### Typing in progress
 
@@ -974,10 +981,10 @@ only reports changes of the text and the caret. `getCurrentCode()` returns a cop
 **End of the typing.** The commands don't end the typing themselves. Any change of the text
 or of the caret which `Typing` didn't make (a command, an undo, a click, a sign from the
 palette) *ends the typing in progress*: the possibilities are forgotten and the separator
-becomes a space; the code being typed is kept. Exceptions are declared through the
-[editing session](#editing-session): `commitTyping()` (the code becomes a sign first, before
-a line break or a tab) and `keepingSeparator(...)` (a change of the last sign keeps the
-grouping: `A1:`, *reverse*, `B1` gives `A1:B1`).
+becomes a space; the code being typed is kept. A command which needs a different
+behaviour asks for it through the [editing session](#editing-session): `commitTyping()` (the
+code becomes a sign first, before a line break or a tab) and `keepingSeparator(...)` (a change
+of the last sign keeps the grouping: `A1:`, *reverse*, `B1` gives `A1:B1`).
 
 ---
 

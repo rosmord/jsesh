@@ -18,7 +18,7 @@ import javax.swing.JPanel;
 import javax.swing.JRadioButton;
 
 import jsesh.appli.utils.PanelBuilder;
-import jsesh.render.style.PageTextPosition;
+import jsesh.sharedvocabulary.PageTextPosition;
 import jsesh.render.style.StandardPageSize;
 import jsesh.resources.JSeshMessages;
 import jsesh.ui.widgets.units.LengthUnit;

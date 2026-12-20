@@ -26,7 +26,7 @@ import jsesh.model.TopItem;
 /// possibilities are forgotten, and the next sign won't be grouped with the
 /// previous one). A command which changes nothing leaves it alone.
 ///
-/// Only the exceptions are declared:
+/// Two methods are there for the commands which need a different behaviour:
 ///
 /// - [#commitTyping()]: *before* the command, put the sign being typed in the
 ///   text (a line break goes after it);

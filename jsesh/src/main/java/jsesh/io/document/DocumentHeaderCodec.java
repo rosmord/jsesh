@@ -17,7 +17,7 @@ import jsesh.model.TextLayoutSettings;
 import jsesh.model.constants.JSeshInfoConstants;
 import jsesh.model.constants.TextDirection;
 import jsesh.model.constants.TextOrientation;
-import jsesh.render.style.PageTextPosition;
+import jsesh.sharedvocabulary.PageTextPosition;
 
 /// Reads and writes [DocumentPreferences] as the properties of a document header.
 /// They wil appear as comments at the start of the document (`++JSesh_name value +s`).

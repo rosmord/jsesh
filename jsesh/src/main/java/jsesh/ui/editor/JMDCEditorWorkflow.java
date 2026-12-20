@@ -39,7 +39,8 @@
  * Basically: we always clear the states, except in some particular
  * transitions") was dealt with in December 2026: the typing state lives in
  * Typing, which ends the typing by itself on any change of the text or of the
- * caret it didn't make; the commands only declare the exceptions.
+ * caret it didn't make; a command only has to say so when it needs a
+ * different behaviour (see EditingSession).
  */
 package jsesh.ui.editor;
 

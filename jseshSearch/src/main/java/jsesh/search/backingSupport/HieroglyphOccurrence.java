@@ -55,6 +55,6 @@ public class HieroglyphOccurrence {
 	@Override
 	public String toString() {
 		String equivalent = gardinerEquivalent == null ? "" : "=" + gardinerEquivalent;
-		return "(" + code + equivalent + ", " + position.getIndex() + ')';
+		return "(" + code + equivalent + ", " + position + ")";
 	}
 }

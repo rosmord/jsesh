@@ -15,7 +15,7 @@ import jsesh.render.style.GeometrySpecification;
 import jsesh.render.style.JSeshStyle;
 import jsesh.render.style.PageDecoration;
 import jsesh.render.style.PageSpecification;
-import jsesh.render.style.PageTextPosition;
+import jsesh.sharedvocabulary.PageTextPosition;
 import jsesh.render.style.StandardPageSize;
 import jsesh.resources.JSeshMessages;
 import jsesh.ui.widgets.units.LengthUnit;

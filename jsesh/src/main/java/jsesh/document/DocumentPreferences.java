@@ -4,7 +4,7 @@ import jsesh.model.LayoutSetting;
 import jsesh.model.TextLayoutSettings;
 import jsesh.model.constants.TextDirection;
 import jsesh.model.constants.TextOrientation;
-import jsesh.render.style.PageTextPosition;
+import jsesh.sharedvocabulary.PageTextPosition;
 
 /// The layout preferences of a document, as saved in its header.
 ///

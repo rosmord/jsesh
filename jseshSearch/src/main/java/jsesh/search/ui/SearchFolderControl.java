@@ -207,7 +207,7 @@ class SearchFolderControl {
                     case 0:
                         return pathToString(hit.getFile());
                     case 1:
-                        return hit.getPosition().getIndex();
+                        return hit.getPositionLabel();
                     default:
                         return null;
                 }

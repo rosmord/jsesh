@@ -1,5 +1,7 @@
 package jsesh.render.style;
 
+import jsesh.sharedvocabulary.PageTextPosition;
+
 /// The texts written in the margins of each page: the page number, and a title.
 ///
 /// They are only written when the document is cut into pages (see

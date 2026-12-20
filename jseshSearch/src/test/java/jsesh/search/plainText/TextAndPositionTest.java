@@ -18,6 +18,8 @@ import java.util.List;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import jsesh.model.MDCPosition;
+
 
 /**
  *
@@ -27,78 +29,89 @@ public class TextAndPositionTest {
 
     TextAndPosition textAndPosition;
 
+    /// Chunks placed at positions 10, 11...
+    private static TextAndPosition build(String... chunks) {
+        TextAndPosition.Builder builder = TextAndPosition.builder();
+        for (int i = 0; i < chunks.length; i++) {
+            builder.add(chunks[i], new MDCPosition(10 + i));
+        }
+        return builder.build();
+    }
+
+    private static List<MDCPosition> positions(Integer... indexes) {
+        return Arrays.stream(indexes).map(MDCPosition::new).toList();
+    }
+
     @BeforeEach    
     public void prepare() {
-        textAndPosition = TextAndPosition.builder(10).
-                add("abcde").add("fg").add("hi").build();
+        textAndPosition = build("abcde", "fg", "hi");
     }
 
     @Test
     public void testMatchFirst() {
-        List<Integer> res = textAndPosition.match("bc");
-        assertEquals(Arrays.asList(10), res);
+        List<MDCPosition> res = textAndPosition.match("bc");
+        assertEquals(positions(10), res);
     }
 
     @Test
     public void testMatchSecondA() {
-        List<Integer> res = textAndPosition.match("f");
-        assertEquals(Arrays.asList(11), res);
+        List<MDCPosition> res = textAndPosition.match("f");
+        assertEquals(positions(11), res);
     }
 
     @Test
     public void testMatchSecondB() {
-        List<Integer> res = textAndPosition.match("fg");
-        assertEquals(Arrays.asList(11), res);
+        List<MDCPosition> res = textAndPosition.match("fg");
+        assertEquals(positions(11), res);
     }
 
     @Test
     public void testMatchSecondC() {
-        List<Integer> res = textAndPosition.match("g");
-        assertEquals(Arrays.asList(11), res);
+        List<MDCPosition> res = textAndPosition.match("g");
+        assertEquals(positions(11), res);
     }
 
     @Test
     public void testMatchLastA() {
-        List<Integer> res = textAndPosition.match("hi");
-        assertEquals(Arrays.asList(12), res);
+        List<MDCPosition> res = textAndPosition.match("hi");
+        assertEquals(positions(12), res);
     }
 
     @Test
     public void testMatchLastB() {
-        List<Integer> res = textAndPosition.match("h");
-        assertEquals(Arrays.asList(12), res);
+        List<MDCPosition> res = textAndPosition.match("h");
+        assertEquals(positions(12), res);
     }
 
     @Test
     public void testMatchLastC() {
-        List<Integer> res = textAndPosition.match("i");
-        assertEquals(Arrays.asList(12), res);
+        List<MDCPosition> res = textAndPosition.match("i");
+        assertEquals(positions(12), res);
     }
 
     @Test
     public void testMatchOverlap() {
-        List<Integer> res = textAndPosition.match("ghi");
-        assertEquals(Arrays.asList(11), res);
+        List<MDCPosition> res = textAndPosition.match("ghi");
+        assertEquals(positions(11), res);
     }
 
     @Test
     public void testMatchOverlapA() {
-        List<Integer> res = textAndPosition.match("efghi");
-        assertEquals(Arrays.asList(10), res);
+        List<MDCPosition> res = textAndPosition.match("efghi");
+        assertEquals(positions(10), res);
     }
 
     @Test
     public void testMatchOverlapAll() {
-        List<Integer> res = textAndPosition.match("abcdefghi");
-        assertEquals(Arrays.asList(10), res);
+        List<MDCPosition> res = textAndPosition.match("abcdefghi");
+        assertEquals(positions(10), res);
     }
 
     @Test
     public void testMatchMultiple() {
-        TextAndPosition textAndPosition = TextAndPosition.builder(10)
-                .add("un un").add("pour ").add("un autre").build();
+        TextAndPosition textAndPosition = build("un un", "pour ", "un autre");
 
-        assertEquals(Arrays.asList(10,10, 12), textAndPosition.match("un"));
+        assertEquals(positions(10,10, 12), textAndPosition.match("un"));
     }
 
    

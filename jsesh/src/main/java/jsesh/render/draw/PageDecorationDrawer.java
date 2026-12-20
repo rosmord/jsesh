@@ -8,7 +8,7 @@ import java.awt.geom.Rectangle2D;
 import jsesh.render.style.JSeshStyle;
 import jsesh.render.style.PageDecoration;
 import jsesh.render.style.PageSpecification;
-import jsesh.render.style.PageTextPosition;
+import jsesh.sharedvocabulary.PageTextPosition;
 
 /// Writes the page number and the title in the margins of a page.
 ///
