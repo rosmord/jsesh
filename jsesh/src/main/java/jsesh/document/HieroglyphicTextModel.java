@@ -52,6 +52,10 @@ import jsesh.document.events.TextEvent;
 import jsesh.document.events.TextOperationEvent;
 import jsesh.mdcreader.MDCParserModelGenerator;
 import jsesh.parser.MDCSyntaxError;
+import jsesh.signcodes.ManuelDeCodage;
+import jsesh.model.constants.SymbolCodes;
+import jsesh.model.ModelElementDeepAdapter;
+import jsesh.model.Hieroglyph;
 import jsesh.model.constants.Dialect;
 import jsesh.model.MDCPosition;
 import jsesh.model.ItemSequence;
@@ -137,6 +141,48 @@ public class HieroglyphicTextModel implements ObservableEventPublisher<TextEvent
 	public void removeSignIds() {
 		signIds.setPolicy(SignIdManager.Policy.STRIP);
 		replaceWholeTextByCopy();
+	}
+
+	/// Replaces all the occurrences of a sign, at any depth (cartouches, zones,
+	/// ligatures...). Only the code changes: each occurrence keeps its size,
+	/// rotation, colour, sign id, etc.
+	///
+	/// Codes are compared in their canonical form, so that searching for `G43`
+	/// also finds the signs written `w`. The whole replacement is undone in one
+	/// step.
+	///
+	/// @param oldCode the code of the sign to replace.
+	/// @param newCode the code of the replacement.
+	/// @return the number of signs replaced.
+	public int replaceSign(String oldCode, String newCode) {
+		ManuelDeCodage mdc = ManuelDeCodage.getInstance();
+		List<TopItem> items = getTopItemsBetween(buildFirstPosition(), getLastPosition()); // copies
+		int[] count = new int[1];
+		ModelElementDeepAdapter replacer = new ModelElementDeepAdapter() {
+			@Override
+			public void visitHieroglyph(Hieroglyph h) {
+				if (h.getType() == SymbolCodes.MDCCODE && mdc.equalsCanonical(h.getCode(), oldCode)) {
+					h.setCode(newCode);
+					count[0]++;
+				}
+			}
+		};
+		int start = -1;
+		int end = 0;
+		for (int i = 0; i < items.size(); i++) {
+			int before = count[0];
+			items.get(i).accept(replacer);
+			if (count[0] != before) {
+				if (start == -1) {
+					start = i;
+				}
+				end = i + 1;
+			}
+		}
+		if (start != -1) {
+			replaceElement(buildPosition(start), buildPosition(end), new ArrayList<>(items.subList(start, end)));
+		}
+		return count[0];
 	}
 
 	private void replaceWholeTextByCopy() {

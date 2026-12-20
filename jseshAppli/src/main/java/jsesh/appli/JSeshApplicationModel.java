@@ -82,6 +82,7 @@ import jsesh.appli.actions.edit.JSeshClearSelectionAction;
 import jsesh.appli.actions.edit.JSeshSelectAllAction;
 import jsesh.appli.actions.edit.NumberSignsAction;
 import jsesh.appli.actions.edit.RemoveSignIdsAction;
+import jsesh.appli.actions.edit.ReplaceSignAction;
 import jsesh.appli.actions.edit.SelectCopyPasteConfigurationAction;
 import jsesh.appli.actions.file.DocumentResourcesAction;
 import jsesh.appli.actions.file.DocumentSettingsAction;
@@ -379,6 +380,7 @@ public class JSeshApplicationModel extends DefaultApplicationModel<JSeshView> im
             map.put(ZoomAction.ACTUAL_SIZE_ID, ZoomAction.actualSize(a, v));
 
             map.put(AddToGlossaryAction.ID, new AddToGlossaryAction(a, jseshView, jseshApplicationCore.getMdcIconFactory()));
+            map.put(ReplaceSignAction.ID, new ReplaceSignAction(a, jseshView));
             map.put(NumberSignsAction.ID, new NumberSignsAction(a, jseshView));
             map.put(RemoveSignIdsAction.ID, new RemoveSignIdsAction(a, jseshView));
             map.put(InsertShortTextAction.ID, new InsertShortTextAction(a, v));

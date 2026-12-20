@@ -62,6 +62,7 @@ import jsesh.appli.actions.edit.FindCommandAction;
 import jsesh.appli.actions.edit.FindInFolderAction;
 import jsesh.appli.actions.edit.InsertNextLineNumberAction;
 import jsesh.appli.actions.edit.InsertShortTextAction;
+import jsesh.appli.actions.edit.ReplaceSignAction;
 import jsesh.appli.actions.edit.SelectCopyPasteConfigurationAction;
 import jsesh.appli.actions.file.DocumentResourcesAction;
 import jsesh.appli.actions.file.DocumentSettingsAction;
@@ -424,6 +425,10 @@ public class JSeshMenuBuilder extends DefaultMenuBuilder<JSeshView> {
         public void addFindItems(JMenu m, Application<JSeshView> app, JSeshView v) {
                 super.addFindItems(m, app, v);
                 m.add(app.getActionMap(null).get(FindInFolderAction.ID));
+                Action replaceSign = app.getActionMap(v).get(ReplaceSignAction.ID);
+                if (replaceSign != null) {
+                    m.add(replaceSign);
+                }
                 Action findCommand = app.getActionMap(v).get(FindCommandAction.ID);
                 if (findCommand != null) {
                         m.addSeparator();

@@ -75,7 +75,7 @@ elsewhere.
 - ─ Text Library ▸ (Browse…, Export…)
 - Exit (Windows/Linux)
 
-### Edit (13 entries)
+### Edit (14 entries)
 
 - Undo (Mod-Z), Redo
 - ─ Cut, Copy, Copy as ▸, Paste, Delete
@@ -83,7 +83,7 @@ elsewhere.
     size, (o) Large size, (o) WYSIWYG. The copy-size radios come from the middle of
     today's Edit menu.
 - ─ Select All (Mod-A), Deselect All
-- ─ Find… (Mod-F), Find Next (Mod-Shift-F), Find in Folder…
+- ─ Find… (Mod-F), Find Next (Mod-Shift-F), Find in Folder…, Replace Sign…
 - ─ Find Command… (new, §5)
 - Preferences… (Windows/Linux)
 

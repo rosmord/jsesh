@@ -32,6 +32,10 @@ This file, which contains the fonts, is currently a jar file, containing the svg
 
 ## Daily log
 
+## 2026-12-20
+
+- The Mac application did not run correctly, because the commit 0d44959a (2026/12/7) (« added an EventDispatchWatchdog to understand possible problems in the UI ») had introduced a dependency on the module `java.lang.management`. It now has been added to the embedded JRE.
+
 ## 2026-12-17
 
 - **Input modes in the web editor** (`jsesh-js/packages/editor`). `Typing` gets `InputMode` (same values as JSesh), `mode`, `setMode`, `typeLetter(letter, shift, capsLock)` and `followCaret()`; `state.mode`. Text modes: every character is a letter (Alt + ASCII letter/digit left to the browser; AltGr = Ctrl+Alt now types), Enter is a line break, `!` a letter; line numbers typed and erased letter by letter (also in JSesh). Transliteration: Caps-Lock capitals, Shift chooses the letter, `^` ignored, as in Java (`KeyInput.getModifierState`). The mode follows the text after a move (not when the selection grows) and after `setText`. **No keyboard shortcuts** (browsers keep Ctrl/Cmd-T...): `<jsesh-editor>.typingMode` (not `inputMode`, a standard `HTMLElement` property), `insertLineBreak()` forwarded; Vue: `setInputMode`, `insertLineBreak`, a mode selector in `JSeshEditorToolbar` (labels `mode`, `modes`); example page: a selector. Docs: user guide (Input modes, with a recipe for one's own keys), customisation, maintainer guide. Not tried in a browser.

@@ -206,7 +206,9 @@ tasks.named("jpackageImage") {
 
 runtime {
     options.set(listOf("--strip-debug", "--no-header-files", "--no-man-pages"))
-    modules.set(listOf("java.desktop", "java.logging"))
+    // java.management: used by the EventDispatchWatchdog.
+    // To check this list: jdeps --print-module-deps on the jars of installDist.
+    modules.set(listOf("java.desktop", "java.logging", "java.management"))
 
 
 
