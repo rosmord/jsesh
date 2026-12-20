@@ -495,8 +495,15 @@ A zone holds anything a text holds, including line breaks and other zones. Zones
 | `fitsigns` | `yes` or `no` | enlarge a low broad sign alone on a line of a quadrat (as a lone `n` in a column) to the quadrat width |
 | `frame` | no value | draws a frame around the zone |
 | `fill` | `yes` or `no` | the zone stretches to fill the free space of its line in its parent (see below) |
+| `shift` | signed length | moves the zone across the line of its parent (see below); 0 by default |
 
 Lengths are integers, in percent of the height of a quadrat: `width=1200` is twelve quadrats wide. An unset option is inherited from the enclosing zone, or from the document preferences for an outermost zone. There are three exceptions: without `width` or `height` the zone takes its natural size, and without `separator` there is no rule. Unknown options are ignored and are not saved.
+
+**`shift=N`.** A zone normally starts at the top of its line. `shift` moves it downwards (`N` positive) or upwards (`N` negative); in a parent in columns, it moves it towards the next column, or away from it. The line grows to contain the shifted zone, so nothing overlaps the neighbouring lines: with a negative shift, the zone becomes the top of the line, and the rest of the line looks lower. Unlike the other lengths of a zone, `shift` is measured in the quadrats of the parent (`scale` doesn't apply to it). It is ignored in a [free zone](#105-free-zones-and-pictures), where `y` places the zone.
+
+```
+A1-%zone[shift=-50](A1:A1)-A1
+```
 
 **`fill=yes`.** The zone stretches along the lines of its parent: its width if the parent (zone or text) is in lines, its height if it is in columns. It takes the free space of its line: alone on its line, the whole length; after or before other items, what they leave; several `fill` zones on one line share the free space equally. The length of the line is the one of the parent if it has one (the page, the width of the editor when it wraps lines, a zone with a `width`, or a `height` for columns), else the length of the longest line (or column) of the parent, as for the [alignment of lines](#101-lines-and-pages).
 
@@ -617,11 +624,13 @@ These forms are not legacy, but they do nothing yet.
 A JSesh file has the `.gly` extension and is encoded in UTF-8. It starts with a header of comment lines, followed by the MdC text:
 
 ```
-++JSesh_Info 1.0 +s
+++JSesh_Info 2.0 +s
 ++JSesh_page_direction RIGHT_TO_LEFT +s
 ++JSesh_small_sign_centered false +s
 A1-B1-!
 ```
+
+The first line, `JSesh_Info`, gives the version of the file format: `2.0` since JSesh 9, `1.0` before. A file with a later version is read as well as possible, and the JSesh application warns the user that saving it may lose information. JSesh 8 doesn't check the version.
 
 Each header line is `++`, a property name starting with `JSesh_`, a value, and ` +s`. Property names are in `jsesh.model.constants.JSeshInfoConstants`. They hold the document preferences: page direction and orientation, maximum quadrat size, line and column skip, and so on.
 

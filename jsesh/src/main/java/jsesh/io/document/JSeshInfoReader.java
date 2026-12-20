@@ -29,6 +29,7 @@ public class JSeshInfoReader {
 			String property = tab[0].substring(2);
 			propertyMap.put(property, valueOf(line, tab));
 		}
+		document.setFormatVersion(propertyMap.get(JSeshInfoConstants.JSESH_INFO));
 		document.setDocumentPreferences(DocumentHeaderCodec.fromHeader(propertyMap));
 		document.setEmbeddedSigns(EmbeddedSignsHeaderCodec.fromHeader(propertyMap));
 		document.setPictures(PicturesHeaderCodec.fromHeader(propertyMap));

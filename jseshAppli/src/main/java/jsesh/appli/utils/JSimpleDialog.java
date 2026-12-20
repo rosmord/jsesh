@@ -68,11 +68,14 @@ public class JSimpleDialog {
     private final JButton okButton;
     private final JButton cancelButton;
     private final JDialog dialog;
+    private final Component parent;
+    private final JScrollPane scrollPane;
     private final JButton applyButton;
     private final JPanel buttonPanel = new JPanel(new MigLayout("insets 0", "", ""));
     private Runnable applyAction = null;
 
     public JSimpleDialog(Component parent, Component form, String title) {
+        this.parent = parent;
         dialog = JDialogHelper.createDialog(parent, title, true);
         okButton = new JButton(JSeshMessages.getString("generic.ok.text"));
         cancelButton = new JButton(JSeshMessages.getString("generic.cancel.text"));
@@ -98,7 +101,7 @@ public class JSimpleDialog {
 
         Container content = dialog.getContentPane();
         content.setLayout(new MigLayout("", "[grow, fill]", "[grow, fill][]"));
-        JScrollPane scrollPane = new JScrollPane(form);
+        scrollPane = new JScrollPane(form);
         scrollPane.setBorder(null);
         scrollPane.getVerticalScrollBar().setUnitIncrement(16);
         scrollPane.getHorizontalScrollBar().setUnitIncrement(16);
@@ -126,6 +129,7 @@ public class JSimpleDialog {
         buttonPanel.add(applyButton, "tag apply, growx 0");
         buttonPanel.revalidate();
         dialog.pack();
+        fitToScreen(parent, scrollPane);
         OrientationUtils.fixComponentOrientation(dialog);
     }
 

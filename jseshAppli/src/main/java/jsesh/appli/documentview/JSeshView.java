@@ -83,6 +83,7 @@ import jsesh.parser.MDCSyntaxError;
 import jsesh.model.constants.TextDirection;
 import jsesh.model.constants.TextOrientation;
 import jsesh.document.MDCDocument;
+import jsesh.io.document.DocumentHeaderCodec;
 import jsesh.io.document.MDCDocumentReader;
 import jsesh.io.document.MDCDocumentWriter;
 import jsesh.model.MDCPosition;
@@ -422,6 +423,7 @@ public class JSeshView extends AbstractView {
                     // properties...
                     // We might decide to use "real" property at some point.
                     firePropertyChange(DOCUMENT_INFO_PROPERTY, false, true);
+                    warnIfNewerFormat(document);
                 });
             }
         } catch (MDCSyntaxError e) {
@@ -434,6 +436,19 @@ public class JSeshView extends AbstractView {
             throw new UserMessage(e);
         }
 
+    }
+
+    /**
+     * Warns the user when a file was written in a later version of the format:
+     * saving it may lose information. Must be called in the EDT.
+     */
+    private void warnIfNewerFormat(MDCDocument document) {
+        if (DocumentHeaderCodec.isNewerVersion(document.getFormatVersion())) {
+            JOptionPane.showMessageDialog(this,
+                    JSeshMessages.format("newerFormat.message", document.getFormatVersion()),
+                    JSeshMessages.getString("newerFormat.title"),
+                    JOptionPane.WARNING_MESSAGE);
+        }
     }
 
     private void displayErrorInEdt(final String title, final String message) {

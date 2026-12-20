@@ -52,6 +52,7 @@ import {
   Picture,
   pictureSize,
   zoneFills,
+  isInFreeZone,
   zoneScaleFactor,
   type ZoneParameters,
 } from "../model/model.js";
@@ -1179,11 +1180,13 @@ class LayoutAux extends ModelElementAdapter {
     v.height = height + 2 * padding;
     if (!zoneFills(p, horizontalParent)) v.naturalLength = NaN;
     else if (forced === undefined) v.naturalLength = horizontalParent ? v.width : v.height;
+    // In a free zone, the zone is placed by its x and y only.
+    const shift = isInFreeZone(zone) ? 0 : p.shift * unit;
     if (this.l.orientation === "HORIZONTAL") {
       v.deltaBaseX = 0;
-      v.deltaBaseY = -padding;
+      v.deltaBaseY = shift - padding;
     } else {
-      v.deltaBaseX = -padding;
+      v.deltaBaseX = shift - padding;
       v.deltaBaseY = 0;
     }
   }
@@ -3152,21 +3155,21 @@ class ColumnLayout extends ModelElementAdapter implements TopItemLayout {
   private flushZone(alignment: LineAlignment): void {
     const overhang = this.marginNote.arrange(this.zone.minX, this.zone.minX + this.zone.width);
     this.zoneStart.x = this.marginNote.lineStart(this.zoneStart.x, overhang.before, 0);
-    // The zone's top left is normally 0,0, unless it's higher than expected.
-    this.zoneStart.y += -this.zone.minY;
-    this.zoneStart.x += -this.zone.minX;
-    this.zone.translateBy(this.zoneStart);
+    // zoneStart is the upper left corner of the column's box. The origin of its views differs
+    // from it when something sticks out of the column (a frame, a shifted zone...).
+    const origin = { x: this.zoneStart.x - this.zone.minX, y: this.zoneStart.y - this.zone.minY };
+    this.zone.translateBy(origin);
     this.columnExtents.push([this.zoneStart.x - overhang.before, this.zoneStart.x + this.zone.width + overhang.after]);
     this.marginNote.commit(
-      this.zoneStart.x + this.zone.minX,
+      this.zoneStart.x,
       this.zone.width,
       overhang.after,
-      this.zoneStart.x,
-      this.zoneStart.y,
+      origin.x,
+      origin.y,
     );
     this.placedColumns.push({
       column: this.zone,
-      top: this.zoneStart.y + this.style.geometry.topMargin,
+      top: origin.y + this.style.geometry.topMargin,
       left: this.zoneStart.x,
       width: this.zone.width,
     });

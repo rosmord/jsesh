@@ -57,6 +57,30 @@ public final class DocumentHeaderCodec {
     /// The version written in `JSesh_Info`.
     public static final String HEADER_VERSION = "2.0";
 
+    /// Is a file written in a later version of the format than
+    /// [#HEADER_VERSION]? Such a file may hold things this code does not know,
+    /// which would be lost on saving.
+    ///
+    /// Versions are compared number by number (`2.10` is later than `2.9`).
+    ///
+    /// @param version the value of `JSesh_Info`, or null if the file has none.
+    /// @return true for a later version; false for an older or unreadable one.
+    public static boolean isNewerVersion(String version) {
+        if (version == null || !version.matches("\\d{1,9}(\\.\\d{1,9})*")) {
+            return false;
+        }
+        String[] read = version.split("\\.");
+        String[] current = HEADER_VERSION.split("\\.");
+        for (int i = 0; i < Math.max(read.length, current.length); i++) {
+            int a = i < read.length ? Integer.parseInt(read[i]) : 0;
+            int b = i < current.length ? Integer.parseInt(current[i]) : 0;
+            if (a != b) {
+                return a > b;
+            }
+        }
+        return false;
+    }
+
     private static final String PREFIX = JSeshInfoConstants.JSESH_INFO_PREFIX;
     private static final String UNIT = PREFIX + "unit";
     private static final String SMALL_BODY_LIMIT = PREFIX + "smallbodylimit";

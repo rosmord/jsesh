@@ -337,31 +337,19 @@ public class ColumnLayout extends TopItemLayout {
 	///
 	/// @param alignment the alignment of the column.
 	private void flushZone(LineAlignment alignment) {
-		// Compute the start point relative position for this line
-		// RIght-to-left is :
-		// zoneStart.setValues(0, RelativePosition.WEST,
-		// -zone.getMinY(), RelativePosition.PREVIOUS);
-		// zoneStart.setValues(0, RelativePosition.WEST,
-		// zone.getHeight(), RelativePosition.PREVIOUS);
-
 		MarginNotePlacer.Overhang overhang = marginNote.arrange(zone.getMinX(), zone.getMinX() + zone.getWidth());
 		zoneStart.x = marginNote.lineStart(zoneStart.x, overhang.before(), 0);
 
-		// Normally, the zone upper left point is (0,0). It can change if the
-		// zone
-		// is highter than expected. Correct this position :
-		zoneStart.y += -zone.getMinY();
-
-		// Should it change for right-to-left orientation ?
-		zoneStart.x += -zone.getMinX();
-
-		// update the zone
-		zone.translateBy(zoneStart);
+		// zoneStart is the upper left corner of the column's box. The origin
+		// of its views differs from it when something sticks out of the column
+		// (a frame, a shifted zone...), on the left or above.
+		Point2D.Double origin = new Point2D.Double(zoneStart.x - zone.getMinX(), zoneStart.y - zone.getMinY());
+		zone.translateBy(origin);
 
 		columnExtents.add(new double[] { zoneStart.x - overhang.before(),
 				zoneStart.x + zone.getWidth() + overhang.after() });
-		marginNote.commit(zoneStart.x + zone.getMinX(), zone.getWidth(), overhang.after(), zoneStart.x, zoneStart.y);
-		placedColumns.add(new PlacedColumn(zone, zoneStart.y + jseshStyle.geometry().topMargin(),
+		marginNote.commit(zoneStart.x, zone.getWidth(), overhang.after(), origin.x, origin.y);
+		placedColumns.add(new PlacedColumn(zone, origin.y + jseshStyle.geometry().topMargin(),
 				zoneStart.x, zone.getWidth()));
 		alignments.add(alignment);
 

@@ -486,6 +486,14 @@ public class HieroglyphicTextModel implements ObservableEventPublisher<TextEvent
 
 	}
 
+	/// Undoes the last change and forgets it, so that it can't be redone.
+	/// Meant for temporary changes, such as a preview.
+	public void cancelLastChange() {
+		if (undoManager.canUndo()) {
+			undoManager.cancelLastCommand();
+		}
+	}
+
 	public void undo() {
 		if (undoManager.canUndo()) {
 			undoManager.undoCommand();

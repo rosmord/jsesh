@@ -300,4 +300,77 @@ public class ZoneLayoutTest {
         double small = firstSignWidth(layout("%zone[signheight=50](A1)").getSubView(0));
         assertEquals(normal / 2, small, 0.01);
     }
+
+    @Test
+    public void aZoneIsShiftedAcrossItsLineWhichGrows() throws MDCSyntaxError {
+        for (int shift : new int[] { -50, 50 }) {
+            double dy = shift * QUADRAT / 100;
+            MDCView plain = layout("A1-%zone(A1)-!-A1");
+            MDCView shifted = layout("A1-%zone[shift=" + shift + "](A1)-!-A1");
+            // The zone moves relatively to its neighbour.
+            assertEquals(relativeY(plain) + dy, relativeY(shifted), EPSILON);
+            // The line grows, on the side of the shift: nothing overlaps.
+            assertEquals(plain.getHeight() + Math.abs(dy), shifted.getHeight(), EPSILON);
+            assertTrue(shifted.getSubView(1).getPosition().y >= plain.getSubView(1).getPosition().y - EPSILON);
+        }
+    }
+
+    @Test
+    public void inColumnsAZoneIsShiftedSideways() throws MDCSyntaxError {
+        for (TextDirection direction : TextDirection.values()) {
+            JSeshStyle style = STYLE.copy()
+                    .options(o -> o.textOrientation(TextOrientation.VERTICAL).textDirection(direction))
+                    .build();
+            for (int shift : new int[] { -50, 50 }) {
+                double dx = shift * QUADRAT / 100;
+                MDCView plain = layout("A1-%zone(A1)-!-A1", style);
+                MDCView shifted = layout("A1-%zone[shift=" + shift + "](A1)-!-A1", style);
+                assertEquals(plain.getSubView(1).getPosition().x - plain.getSubView(0).getPosition().x + dx,
+                        shifted.getSubView(1).getPosition().x - shifted.getSubView(0).getPosition().x, EPSILON);
+                assertEquals(plain.getWidth() + Math.abs(dx), shifted.getWidth(), EPSILON);
+            }
+        }
+    }
+
+    @Test
+    public void whatSticksOutOfAColumnDoesNotPushTheNextOneTwice() throws MDCSyntaxError {
+        JSeshStyle style = STYLE.copy().options(o -> o.textOrientation(TextOrientation.VERTICAL)).build();
+        // The frame sticks out on the left of the column.
+        MDCView view = layout("%zone[frame](A1)-!-A1", style);
+        MDCView zone = view.getSubView(0);
+        double secondColumn = view.getSubView(2).getPosition().x;
+        assertEquals(zone.getPosition().x + zone.getWidth() + STYLE.geometry().columnSkip(), secondColumn, EPSILON);
+    }
+
+    @Test
+    public void aShiftedFillZoneKeepsItsShift() throws MDCSyntaxError {
+        String below = "-!-A1-A1-A1-A1";
+        MDCView plain = layout("A1-%zone[fill=yes](A1)" + below);
+        MDCView shifted = layout("A1-%zone[fill=yes,shift=50](A1)" + below);
+        assertEquals(relativeY(plain) + QUADRAT / 2, relativeY(shifted), EPSILON);
+        assertEquals(plain.getSubView(1).getWidth(), shifted.getSubView(1).getWidth(), EPSILON);
+    }
+
+    @Test
+    public void tabsAndJustificationKeepTheShift() throws MDCSyntaxError {
+        for (String[] line : new String[][] { { "A1-%tab-", "-!-A1-A1-%tab-A1" }, { "A1-", "-![align=justify]-A1-A1-A1-A1" } }) {
+            MDCView plain = layout(line[0] + "%zone(A1)" + line[1]);
+            MDCView shifted = layout(line[0] + "%zone[shift=50](A1)" + line[1]);
+            int zone = line[0].contains("%tab") ? 2 : 1;
+            assertEquals(plain.getSubView(zone).getPosition().y + QUADRAT / 2,
+                    shifted.getSubView(zone).getPosition().y, EPSILON);
+            assertEquals(plain.getSubView(zone).getPosition().x, shifted.getSubView(zone).getPosition().x, EPSILON);
+        }
+    }
+
+    @Test
+    public void theShiftIsIgnoredInAFreeZone() throws MDCSyntaxError {
+        MDCView free = layout("%zone[layout=free](%zone[x=10,y=20,shift=50](A1))").getSubView(0);
+        assertEquals(20 * QUADRAT / 100, content(free).getSubView(0).getPosition().y, EPSILON);
+    }
+
+    /// The vertical position of the second item, relative to the first one.
+    private static double relativeY(MDCView view) {
+        return view.getSubView(1).getPosition().y - view.getSubView(0).getPosition().y;
+    }
 }

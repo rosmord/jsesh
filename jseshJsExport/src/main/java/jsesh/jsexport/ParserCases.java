@@ -86,6 +86,12 @@ final class ParserCases {
         "A1-%zone[layout=columns,separator=4](A1-A2-!-B1-!-C1)-C1",
         "%zone[frame](%zone[dir=rl](A1-B1)-!-G17)",
         "%zone[frame]()",
+        "A1-%zone[shift=-50](A1:A1)-A1-!-A1-A1",
+        "A1-%zone[shift=50,frame,scale=50](A1)-A1-!-A1",
+        "%zone[width=1000](A1-%zone[fill=yes,shift=-30](A1)-![align=justify]-A1-A1-A1)",
+        "%zone[layout=columns](A1-%zone[shift=-50](A1)-!-A1-!-%zone[shift=50](A1)-!-A1)",
+        "%zone[layout=columns,dir=rl,separator=4](%zone[frame](A1)-!-A1-%zone[shift=-50](A1)-!-A1)",
+        "%zone[layout=free](%zone[x=10,y=20,shift=-50](A1))",
         "%zone[layout=lines,dir=rl,separator=4](A1-!-B1)",
         // Soft wrapping: lines are cut at the wrap width in the "wrapped" layout variants;
         // zones with a width wrap in all variants.

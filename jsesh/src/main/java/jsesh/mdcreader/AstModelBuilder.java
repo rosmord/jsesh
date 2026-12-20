@@ -507,7 +507,7 @@ class AstModelBuilder implements AstVisitor {
     /// Reads the shared layout settings (`layout`, `dir`, `linegap`,
     /// `fitsigns`..., see [LayoutSetting]) and the settings proper to zones:
     /// `scale`, `width`, `height`, `tabgap`, `separator`, `frame`, `fill`
-    /// (`yes`/`no`), and the position in a free zone, `x` and `y`. The value
+    /// (`yes`/`no`), `shift`, and the position in a free zone, `x` and `y`. The value
     /// `free` of `layout` makes a free zone (which has no orientation of its
     /// own). Unknown options and values are ignored.
     private static ZoneParameters zoneParameters(AstOptionList options) {
@@ -545,7 +545,8 @@ class AstModelBuilder implements AstVisitor {
                 fill,
                 free,
                 options.getInt("x", ZoneParameters.UNSET),
-                options.getInt("y", ZoneParameters.UNSET));
+                options.getInt("y", ZoneParameters.UNSET),
+                options.getInt("shift", 0));
     }
 
     @Override

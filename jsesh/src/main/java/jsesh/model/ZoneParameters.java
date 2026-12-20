@@ -64,9 +64,15 @@ import jsesh.model.constants.TextOrientation;
 ///        elsewhere.
 /// @param y the position of the zone in its parent free zone: distance from
 ///        the top edge, or [#UNSET] for 0. Ignored elsewhere.
+/// @param shift the displacement of the zone across the line of its parent,
+///        from its normal place: downwards in a parent in lines, towards the
+///        next column in a parent in columns; negative values go the other
+///        way. 0 for none. The line grows to contain the shifted zone. Like
+///        `x` and `y`, it is in the quadrats of the parent (`scale` doesn't
+///        apply). Ignored in a free zone.
 public record ZoneParameters(TextLayoutSettings settings, int scale,
         int width, int height, int tabGap, int separator, boolean frame, boolean fill,
-        boolean free, int x, int y)
+        boolean free, int x, int y, int shift)
         implements Serializable {
 
     /// The value of an unset length.
@@ -74,7 +80,7 @@ public record ZoneParameters(TextLayoutSettings settings, int scale,
 
     /// Everything inherited, natural size, no frame.
     public static final ZoneParameters DEFAULT = new ZoneParameters(TextLayoutSettings.INHERIT_ALL,
-            UNSET, UNSET, UNSET, UNSET, UNSET, false, false, false, UNSET, UNSET);
+            UNSET, UNSET, UNSET, UNSET, UNSET, false, false, false, UNSET, UNSET, 0);
 
     /// An empty free zone (`%zone[layout=free]`), of natural size.
     public static final ZoneParameters FREE = DEFAULT.withFree(true);
@@ -90,12 +96,13 @@ public record ZoneParameters(TextLayoutSettings settings, int scale,
             .thenComparing(ZoneParameters::fill)
             .thenComparing(ZoneParameters::free)
             .thenComparingInt(ZoneParameters::x)
-            .thenComparingInt(ZoneParameters::y);
+            .thenComparingInt(ZoneParameters::y)
+            .thenComparingInt(ZoneParameters::shift);
 
     /// A zone which is not free, and has no position.
     public ZoneParameters(TextLayoutSettings settings, int scale,
             int width, int height, int tabGap, int separator, boolean frame, boolean fill) {
-        this(settings, scale, width, height, tabGap, separator, frame, fill, false, UNSET, UNSET);
+        this(settings, scale, width, height, tabGap, separator, frame, fill, false, UNSET, UNSET, 0);
     }
 
     /// Normalises the lengths: a scale, a size or a separator of 0 or less, or
@@ -127,7 +134,7 @@ public record ZoneParameters(TextLayoutSettings settings, int scale,
     }
 
     public ZoneParameters withSettings(TextLayoutSettings settings) {
-        return new ZoneParameters(settings, scale, width, height, tabGap, separator, frame, fill, free, x, y);
+        return new ZoneParameters(settings, scale, width, height, tabGap, separator, frame, fill, free, x, y, shift);
     }
 
     /// @param setting a shared layout setting.
@@ -146,42 +153,48 @@ public record ZoneParameters(TextLayoutSettings settings, int scale,
     }
 
     public ZoneParameters withScale(int scale) {
-        return new ZoneParameters(settings, scale, width, height, tabGap, separator, frame, fill, free, x, y);
+        return new ZoneParameters(settings, scale, width, height, tabGap, separator, frame, fill, free, x, y, shift);
     }
 
     public ZoneParameters withWidth(int width) {
-        return new ZoneParameters(settings, scale, width, height, tabGap, separator, frame, fill, free, x, y);
+        return new ZoneParameters(settings, scale, width, height, tabGap, separator, frame, fill, free, x, y, shift);
     }
 
     public ZoneParameters withHeight(int height) {
-        return new ZoneParameters(settings, scale, width, height, tabGap, separator, frame, fill, free, x, y);
+        return new ZoneParameters(settings, scale, width, height, tabGap, separator, frame, fill, free, x, y, shift);
     }
 
     public ZoneParameters withTabGap(int tabGap) {
-        return new ZoneParameters(settings, scale, width, height, tabGap, separator, frame, fill, free, x, y);
+        return new ZoneParameters(settings, scale, width, height, tabGap, separator, frame, fill, free, x, y, shift);
     }
 
     public ZoneParameters withSeparator(int separator) {
-        return new ZoneParameters(settings, scale, width, height, tabGap, separator, frame, fill, free, x, y);
+        return new ZoneParameters(settings, scale, width, height, tabGap, separator, frame, fill, free, x, y, shift);
     }
 
     public ZoneParameters withFrame(boolean frame) {
-        return new ZoneParameters(settings, scale, width, height, tabGap, separator, frame, fill, free, x, y);
+        return new ZoneParameters(settings, scale, width, height, tabGap, separator, frame, fill, free, x, y, shift);
     }
 
     public ZoneParameters withFill(boolean fill) {
-        return new ZoneParameters(settings, scale, width, height, tabGap, separator, frame, fill, free, x, y);
+        return new ZoneParameters(settings, scale, width, height, tabGap, separator, frame, fill, free, x, y, shift);
     }
 
     public ZoneParameters withFree(boolean free) {
-        return new ZoneParameters(settings, scale, width, height, tabGap, separator, frame, fill, free, x, y);
+        return new ZoneParameters(settings, scale, width, height, tabGap, separator, frame, fill, free, x, y, shift);
     }
 
     /// @param x the new x position (see [#x()]).
     /// @param y the new y position (see [#y()]).
     /// @return a copy at this position in a free zone.
     public ZoneParameters withPosition(int x, int y) {
-        return new ZoneParameters(settings, scale, width, height, tabGap, separator, frame, fill, free, x, y);
+        return new ZoneParameters(settings, scale, width, height, tabGap, separator, frame, fill, free, x, y, shift);
+    }
+
+    /// @param shift the new shift (see [#shift()]).
+    /// @return a copy with this shift.
+    public ZoneParameters withShift(int shift) {
+        return new ZoneParameters(settings, scale, width, height, tabGap, separator, frame, fill, free, x, y, shift);
     }
 
     /// @return the x position, 0 if unset.
@@ -239,6 +252,10 @@ public record ZoneParameters(TextLayoutSettings settings, int scale,
         }
         if (fill()) {
             options.add("fill=yes");
+        }
+        // Signed: -1 is a value like any other.
+        if (shift() != 0) {
+            options.add("shift=" + shift());
         }
         if (inFreeZone) {
             addLengthOption(options, "x", x());

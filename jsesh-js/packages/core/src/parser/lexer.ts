@@ -294,7 +294,7 @@ const PROPERTIES_RULES: Rule[] = [
   { type: TokenType.CLOSE_BRACE, match: lit("]"), next: LexState.INITIAL },
   { type: TokenType.COMMA, match: lit(",") },
   { type: TokenType.EQUAL, match: lit("=") },
-  { type: TokenType.PROPERTY_INTEGER, match: re("[0-9]+") },
+  { type: TokenType.PROPERTY_INTEGER, match: re("-?[0-9]+") },
   { type: TokenType.PROPERTY_IDENTIFIER, match: re("[A-Za-z_][A-Za-z0-9_]*") },
   { type: TokenType.UNKNOWN, match: anyCharacter },
 ];

@@ -27,6 +27,7 @@ public class MDCDocument {
 	private HieroglyphicTextModel hieroglyphicTextModel = new HieroglyphicTextModel();
 	private EmbeddedSignList embeddedSigns = new EmbeddedSignList();
 	private EmbeddedPictureList pictures = new EmbeddedPictureList();
+	private String formatVersion = null;
 
 	public MDCDocument() {
 		hieroglyphicTextModel.setPhilologyIsSign(true);
@@ -115,6 +116,18 @@ public class MDCDocument {
 			throw new NullPointerException(
 					"DocumentPreferences must not be null");
 		this.documentPreferences = newDocumentPreferences;
+	}
+
+	/// The version of the file format this document was read from (the value
+	/// of `JSesh_Info`), or null if it was not read from a file with a header.
+	/// It does not change the version written on saving.
+	public String getFormatVersion() {
+		return formatVersion;
+	}
+
+	/// Records the version of the file format this document was read from.
+	public void setFormatVersion(String formatVersion) {
+		this.formatVersion = formatVersion;
 	}
 
 	/// The signs drawn by the user and stored in this document (`sign1`...).

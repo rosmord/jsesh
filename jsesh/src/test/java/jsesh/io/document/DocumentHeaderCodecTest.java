@@ -17,6 +17,7 @@ import java.util.Map;
 import org.junit.jupiter.api.Test;
 
 import jsesh.document.DocumentPreferences;
+import jsesh.document.MDCDocument;
 import jsesh.model.LayoutSetting;
 import jsesh.model.constants.TextDirection;
 import jsesh.model.constants.TextOrientation;
@@ -232,5 +233,25 @@ public class DocumentHeaderCodecTest {
                 JSeshStyle.DEFAULT).geometry();
         assertEquals(9.0, g.smallSkip(), 1e-9);
         assertEquals(0.9, g.cartoucheMargin(), 1e-9);
+    }
+
+    @Test
+    public void onlyLaterVersionsAreNewer() {
+        assertTrue(DocumentHeaderCodec.isNewerVersion("2.1"));
+        assertTrue(DocumentHeaderCodec.isNewerVersion("3"));
+        assertTrue(DocumentHeaderCodec.isNewerVersion("2.0.1"));
+        assertFalse(DocumentHeaderCodec.isNewerVersion("2.0"));
+        assertFalse(DocumentHeaderCodec.isNewerVersion("2"));
+        assertFalse(DocumentHeaderCodec.isNewerVersion("1.0"));
+        assertFalse(DocumentHeaderCodec.isNewerVersion("unknown"));
+        assertFalse(DocumentHeaderCodec.isNewerVersion(null));
+    }
+
+    @Test
+    public void theVersionReadIsKeptInTheDocument() throws Exception {
+        byte[] file = "++JSesh_Info 2.5 +s\nA1-!\n".getBytes(java.nio.charset.StandardCharsets.UTF_8);
+        MDCDocument document = new MDCDocumentReader()
+                .readStream(new java.io.ByteArrayInputStream(file), new java.io.File("newer.gly"));
+        assertEquals("2.5", document.getFormatVersion());
     }
 }
