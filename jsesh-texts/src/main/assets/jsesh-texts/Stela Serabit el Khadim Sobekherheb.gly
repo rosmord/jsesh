@@ -1,22 +1,48 @@
-++JSesh_Info 1.0 +s
-++JSesh_use_lines_for_shading true +s
-++JSesh_max_quadrant_width 22.0 +s
-++JSesh_line_skip 6.0 +s
-++JSesh_small_skip 2.0 +s
-++JSesh_column_skip 10.0 +s
-++JSesh_standard_sign_height 18.0 +s
-++JSesh_small_body_scale_limit 12.0 +s
+++JSesh_Info 2.0 +s
+++JSesh_alphabetic_text_baseline 4.0 +s
 ++JSesh_cartouche_line_width 1.0 +s
-++JSesh_small_sign_centered false +s
-++JSesh_page_direction LEFT_TO_RIGHT +s
+++JSesh_cartouchelinewidth 5.555556 +s
+++JSesh_cartouchemargin 11.111111 +s
+++JSesh_centresmallsigns no +s
+++JSesh_column_skip 10.0 +s
+++JSesh_columngap 55.555556 +s
+++JSesh_dir lr +s
+++JSesh_fit_lone_signs true +s
+++JSesh_fitsigns yes +s
+++JSesh_honourmaxquadratwidth yes +s
+++JSesh_hwtsquaresize 33.333333 +s
+++JSesh_layout lines +s
+++JSesh_limit_quadrat_width_in_lines true +s
+++JSesh_line_skip 6.0 +s
+++JSesh_linegap 33.333333 +s
 ++JSesh_max_quadrantHeight 18.0 +s
+++JSesh_max_quadrant_width 22.0 +s
+++JSesh_page_direction LEFT_TO_RIGHT +s
 ++JSesh_page_orientation HORIZONTAL +s
+++JSesh_quadratheight 100 +s
+++JSesh_quadratwidth 122.222222 +s
+++JSesh_redsigns colour +s
+++JSesh_retrograde no +s
+++JSesh_shading lines +s
+++JSesh_signgap 11.111111 +s
+++JSesh_signheight 100 +s
+++JSesh_small_body_scale_limit 12.0 +s
+++JSesh_small_sign_centered false +s
+++JSesh_small_skip 2.0 +s
+++JSesh_smallbodylimit 12 +s
+++JSesh_smalltextsize 40 +s
+++JSesh_standard_sign_height 18.0 +s
+++JSesh_textbaseline 22.222222 +s
+++JSesh_underlinegap 11.111111 +s
+++JSesh_uniformquadratscaling no +s
+++JSesh_unit 18 +s
+++JSesh_use_lines_for_shading true +s
 +bSobekherheb stela in Serabit el-Khadim+s-!
 +lcopied from a fac-simile in :+s-!
 +lTallet and Lehner, +s-+iLes papyrus de la Mer Rouge,+s-+l p. 65+s-!
 +lPhotography in Valbelle, Bonnet, +s-+iLe sanctuaire d'Hathor maîtresse de la turquoise, +s-+lp. 122.+s-!
 +lPeet, Gardiner, Cerny, +s-+iThe inscription of Sinai, p. ??? +s-+l(in particular for variants)+s-!
-+lcopied by Serge Rosmorduc+s-!
++icopied by Serge Rosmorduc+s-!
 +bLicence : Creative commons CC-BY+s-!
 |1-wn-n:O31:a-H-t:t:pr-r:tp-nfr-f:r-s-t-[?-V24-?]-mSa-Z3-s-r:a:t-n:t*t:i*m-s-r:n-s-!
 |2-M4-t:zp-20:20-2:2-x:r-Hm-1:n-sw:t-bit:t-nbty-V15*t:E9-iwa:tA:tA-G106-aA:G30-<-ra-n:U4-a:t->-O10-nb:t:m-f:kA-t:Z3-!
@@ -37,10 +63,10 @@
 !
 +bNotes on encoding and glyphs+s-!
 +ll. 2 : JSesh does not allow vertical cartouche in horizontal text. In l. 2, the cartouche is vertical.+s-!
-+ll. 6 and 7 : note the determinative change between +s-sbk-Hr-W4-Sps-+l and +s-sbk-Hr-W4-A1-+l : funerary formula vs. autobiography.+s-+l +s-!
++ll. 6 and 7 : note the determinative change between +s-sbk-Hr-W4-Sps-+l and +s-sbk-Hr-W4-A1-+l : funerary formula vs. autobiography. +s-!
 +ll.13, nice example of the problems met with large fonts: I chose the "standard" R3 code for+s-R3-+l.+s-!
 +lThe actual sign has got two libation vases, much like R1F, +s-R1F-+l, but two feet. Using R1F might give+s-!
 +la closer approximation, but at the same time it would give a deceptive impression of accuracy.+s-!
-+ll.15 +s-+lI might be reading too much in the choice of sign, but the offering table written with R1E +s-R1E-+l (the shape is really close) is interesting, +s-!
++ll.15 I might be reading too much in the choice of sign, but the offering table written with R1E +s-R1E-+l (the shape is really close) is interesting, +s-!
 +lbecause it's empty... and Seberherheb is indeed saying that he is going to provide it with offerings.+s-!
 !

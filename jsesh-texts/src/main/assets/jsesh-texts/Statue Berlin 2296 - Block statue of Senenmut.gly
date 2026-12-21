@@ -1,16 +1,43 @@
-++JSesh_Info 1.0 +s
-++JSesh_use_lines_for_shading false +s
-++JSesh_max_quadrant_width 22.0 +s
-++JSesh_line_skip 6.0 +s
-++JSesh_small_skip 2.0 +s
-++JSesh_column_skip 8.0 +s
-++JSesh_standard_sign_height 18.0 +s
-++JSesh_small_body_scale_limit 12.0 +s
+++JSesh_Info 2.0 +s
+++JSesh_alphabetic_text_baseline 4.0 +s
 ++JSesh_cartouche_line_width 1.0 +s
-++JSesh_small_sign_centered true +s
-++JSesh_page_direction LEFT_TO_RIGHT +s
+++JSesh_cartouchelinewidth 5.555556 +s
+++JSesh_cartouchemargin 11.111111 +s
+++JSesh_centresmallsigns yes +s
+++JSesh_column_skip 8.0 +s
+++JSesh_columngap 44.444444 +s
+++JSesh_dir lr +s
+++JSesh_fit_lone_signs true +s
+++JSesh_fitsigns yes +s
+++JSesh_honourmaxquadratwidth yes +s
+++JSesh_hwtsquaresize 33.333333 +s
+++JSesh_layout lines +s
+++JSesh_limit_quadrat_width_in_lines true +s
+++JSesh_line_skip 6.0 +s
+++JSesh_linegap 33.333333 +s
 ++JSesh_max_quadrantHeight 18.0 +s
+++JSesh_max_quadrant_width 22.0 +s
+++JSesh_page_direction LEFT_TO_RIGHT +s
 ++JSesh_page_orientation HORIZONTAL +s
+++JSesh_quadratheight 100 +s
+++JSesh_quadratwidth 122.222222 +s
+++JSesh_redsigns colour +s
+++JSesh_retrograde no +s
+++JSesh_shading gray +s
+++JSesh_signgap 11.111111 +s
+++JSesh_signheight 100 +s
+++JSesh_small_body_scale_limit 12.0 +s
+++JSesh_small_sign_centered true +s
+++JSesh_small_skip 2.0 +s
+++JSesh_smallbodylimit 12 +s
+++JSesh_smalltextsize 40 +s
+++JSesh_standard_sign_height 18.0 +s
+++JSesh_textbaseline 22.222222 +s
+++JSesh_underlinegap 11.111111 +s
+++JSesh_uniformquadratscaling no +s
+++JSesh_unit 18 +s
+++JSesh_use_lines_for_shading false +s
++bStatue Berlin 2296 - Senenmut+s-!
 +bStatua cubo di Senenmut Berlino 2296   +s-!
 +l   Trascrizione geroglifica by Nico Pollone.   +s-!
 +bLicence : Creative commons CC-BY+s-!
@@ -116,7 +143,7 @@ PF4-|6-z:z-D19:n-sn*(n:mwt\shading1234)-A51#1234-Aa11:P8h-TAw-z:z-D19:z-TAw-S24:
 +lthe sign is most probably quite clearly written (thrice).+s-!
 !
 +bBack pillar+s-!
-PF5-imAx&&&x-i*i-x:r-Q2:ir-A40-nb-iAb*(Dw^^^b)-niwt-F20&&&(pr*Z1):n-i*(mn:n)-sn*(n:mwt)#1234-!
+PF5-imAx&&&x-i*i-x:r-Q2:ir-A40-nb-iAb*Dw^^^b-niwt-F20&&&(pr*Z1):n-i*(mn:n)-sn*(n:mwt)#1234-!
 !
 +l +s-!
 +t +s-!

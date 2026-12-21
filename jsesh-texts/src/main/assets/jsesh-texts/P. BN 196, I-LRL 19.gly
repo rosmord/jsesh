@@ -1,26 +1,51 @@
-++JSesh_Info 1.0 +s
-++JSesh_use_lines_for_shading false +s
-++JSesh_max_quadrant_width 22.0 +s
-++JSesh_line_skip 6.0 +s
-++JSesh_small_skip 2.0 +s
-++JSesh_column_skip 8.0 +s
-++JSesh_standard_sign_height 18.0 +s
-++JSesh_small_body_scale_limit 12.0 +s
+++JSesh_Info 2.0 +s
+++JSesh_alphabetic_text_baseline 4.0 +s
 ++JSesh_cartouche_line_width 1.0 +s
-++JSesh_small_sign_centered false +s
-++JSesh_page_direction LEFT_TO_RIGHT +s
+++JSesh_cartouchelinewidth 5.555556 +s
+++JSesh_cartouchemargin 11.111111 +s
+++JSesh_centresmallsigns no +s
+++JSesh_column_skip 8.0 +s
+++JSesh_columngap 44.444444 +s
+++JSesh_dir lr +s
+++JSesh_fit_lone_signs true +s
+++JSesh_fitsigns yes +s
+++JSesh_honourmaxquadratwidth yes +s
+++JSesh_hwtsquaresize 33.333333 +s
+++JSesh_layout lines +s
+++JSesh_limit_quadrat_width_in_lines true +s
+++JSesh_line_skip 6.0 +s
+++JSesh_linegap 33.333333 +s
 ++JSesh_max_quadrantHeight 18.0 +s
+++JSesh_max_quadrant_width 22.0 +s
+++JSesh_page_direction LEFT_TO_RIGHT +s
 ++JSesh_page_orientation HORIZONTAL +s
-+bLRL 19+s-!
-+b=Pap. Bibl. Nat. 196, I+s-!
+++JSesh_quadratheight 100 +s
+++JSesh_quadratwidth 122.222222 +s
+++JSesh_redsigns colour +s
+++JSesh_retrograde no +s
+++JSesh_shading gray +s
+++JSesh_signgap 11.111111 +s
+++JSesh_signheight 100 +s
+++JSesh_small_body_scale_limit 12.0 +s
+++JSesh_small_sign_centered false +s
+++JSesh_small_skip 2.0 +s
+++JSesh_smallbodylimit 12 +s
+++JSesh_smalltextsize 40 +s
+++JSesh_standard_sign_height 18.0 +s
+++JSesh_textbaseline 22.222222 +s
+++JSesh_underlinegap 11.111111 +s
+++JSesh_uniformquadratscaling no +s
+++JSesh_unit 18 +s
+++JSesh_use_lines_for_shading false +s
++bP. BN 196, I - LRL 19+s-!
 +ityped by Serge ROSMORDUC+s-!
 +bLicence : Creative commons CC-BY+s-!
-G41-G1-m:r-mSa-Z3-n-aA:pr*`*`*`*`*`-s-n-Y3-TA-Z1-r-Z1-i-i-A1-n-G41-G1-x:r-pr-O\30-.-H-`-`-`-D&d-!
-i-x:Y1-t:A-md-`-`-`-`-A2-n-#b-.-.-.-#e-D54-A1:3-n-G41-G1-x:r-pr-O\30-i-A2-wn:n-Z7-D37:t-aq-q-`-`-`-`-X4:3-!
-n:A-m:a-SA-A-wA-`-SA-`-qmA-#b-A1:3-#e-a:r-rw-Z1-N31-.-m-t*Z7:V31A-t:tm-m-y:Y1-D37:t-D37:t*`-Z7-Z3-n:Z7*3-!
-aq-q-`-`-`-X4:3-m-t:A-O\30-wn:n-nw:t-N3-ra-Z1-O\30-.-wn:n:n-`-`-`-`-arq-spr:r-`*`*`:V31A-.-i-G43:V31A-p-t:r-i-tr-D6-!
-G41-G1-wn:n-Z7-D37:t-#b-[[-aq-]]-#e-q-`-`-`-X4:3-n-n:A-m:a-SA-A-wA-`-SA-`-qmA-a:r-rw-Z1-O\30:N31-.-m-t*Z7:V31A-!
-s-M14-O\30:Y1-t-`-`-Z3-n-Ax-x:Y1-mn:n-nw-`-`-A53-O\30:Y1-r-D37:t-Sd:d-`-`-`-A24-f-aq-q-`-`-`-n-!
-m:a-SA-A-wA-`-SA-`-qmA-A1:3-m-D37-Z7-Z3-O\30-.-i-x:Y1-r:x-Y1:V31A#12-sw-Z7-!
+G41-G1-m:r-mSa-Z3-n-aA:pr*Ff1*Ff1*Ff1*Ff1*Ff1-s-n-Y3-TA-Z1-r-Z1-i-i-A1-n-G41-G1-x:r-pr-O\30-.-H-Ff1-Ff1-Ff1-D&d-!
+i-x:Y1-t:A-md-Ff1-Ff1-Ff1-Ff1-A2-n-#b-.-.-.-#e-D54-A1:Z2-n-G41-G1-x:r-pr-O\30-i-A2-wn:n-Z7-D37:t-aq-q-Ff1-Ff1-Ff1-Ff1-X4:Z2-!
+n:A-m:a-SA-A-wA-Ff1-SA-Ff1-qmA-#b-A1:Z2-#e-a:r-rw-Z1-N31-.-m-t*Z7:V31A-t:tm-m-y:Y1-D37:t-D37:t*Ff1-Z7-Z3-n:Z7*Z2-!
+aq-q-Ff1-Ff1-Ff1-X4:Z2-m-t:A-O\30-wn:n-nw:t-N3-ra-Z1-O\30-.-wn:n:n-Ff1-Ff1-Ff1-Ff1-arq-spr:r-Ff1*Ff1*Ff1:V31A-.-i-G43:V31A-p-t:r-i-tr-D6-!
+G41-G1-wn:n-Z7-D37:t-#b-[[-aq-]]-#e-q-Ff1-Ff1-Ff1-X4:Z2-n-n:A-m:a-SA-A-wA-Ff1-SA-Ff1-qmA-a:r-rw-Z1-O\30:N31-.-m-t*Z7:V31A-!
+s-M14-O\30:Y1-t-Ff1-Ff1-Z3-n-Ax-x:Y1-mn:n-nw-Ff1-Ff1-A53-O\30:Y1-r-D37:t-Sd:d-Ff1-Ff1-Ff1-A24-f-aq-q-Ff1-Ff1-Ff1-n-!
+m:a-SA-A-wA-Ff1-SA-Ff1-qmA-A1:Z2-m-D37-Z7-Z3-O\30-.-i-x:Y1-r:x-Y1:V31A#12-sw-Z7-!
 !
-G41-G1-m:r-mSa-Z3-n-aA:pr*`*`*`*`-s-n-Y3-TA-Z1-E23-Z1-r-Z1-i-i-#b-A1#e-
+G41-G1-m:r-mSa-Z3-n-aA:pr*Ff1*Ff1*Ff1*Ff1-s-n-Y3-TA-Z1-E23-Z1-r-Z1-i-i-#b-A1#e-

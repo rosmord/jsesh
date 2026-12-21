@@ -1,17 +1,43 @@
-++JSesh_Info 1.0 +s
-++JSesh_use_lines_for_shading true +s
-++JSesh_max_quadrant_width 22.0 +s
-++JSesh_line_skip 6.0 +s
-++JSesh_small_skip 2.0 +s
-++JSesh_column_skip 10.0 +s
-++JSesh_standard_sign_height 18.0 +s
-++JSesh_small_body_scale_limit 12.0 +s
+++JSesh_Info 2.0 +s
+++JSesh_alphabetic_text_baseline 4.0 +s
 ++JSesh_cartouche_line_width 1.0 +s
-++JSesh_small_sign_centered true +s
-++JSesh_page_direction RIGHT_TO_LEFT +s
+++JSesh_cartouchelinewidth 5.555556 +s
+++JSesh_cartouchemargin 11.111111 +s
+++JSesh_centresmallsigns yes +s
+++JSesh_column_skip 10.0 +s
+++JSesh_columngap 55.555556 +s
+++JSesh_dir rl +s
+++JSesh_fit_lone_signs true +s
+++JSesh_fitsigns yes +s
+++JSesh_honourmaxquadratwidth yes +s
+++JSesh_hwtsquaresize 33.333333 +s
+++JSesh_layout lines +s
+++JSesh_limit_quadrat_width_in_lines true +s
+++JSesh_line_skip 6.0 +s
+++JSesh_linegap 33.333333 +s
 ++JSesh_max_quadrantHeight 18.0 +s
+++JSesh_max_quadrant_width 22.0 +s
+++JSesh_page_direction RIGHT_TO_LEFT +s
 ++JSesh_page_orientation HORIZONTAL +s
-+bStela British Museum EA 551 - from Horemheb Tomb in Saqqarah+s-!
+++JSesh_quadratheight 100 +s
+++JSesh_quadratwidth 122.222222 +s
+++JSesh_redsigns colour +s
+++JSesh_retrograde no +s
+++JSesh_shading lines +s
+++JSesh_signgap 11.111111 +s
+++JSesh_signheight 100 +s
+++JSesh_small_body_scale_limit 12.0 +s
+++JSesh_small_sign_centered true +s
+++JSesh_small_skip 2.0 +s
+++JSesh_smallbodylimit 12 +s
+++JSesh_smalltextsize 40 +s
+++JSesh_standard_sign_height 18.0 +s
+++JSesh_textbaseline 22.222222 +s
+++JSesh_underlinegap 11.111111 +s
+++JSesh_uniformquadratscaling no +s
+++JSesh_unit 18 +s
+++JSesh_use_lines_for_shading true +s
++bStela BM EA 551 - from Horemheb Tomb in Saqqarah+s-!
 +lTyped by Mustafa Bilgin+s-!
 +lSee also https://www.britishmuseum.org/collection/object/Y_EA551+s-!
 |1-dwA*A30-A52-C2-s-Htp:t*p-sw*w-m-G43-D58-n:ra:f-r:p*t:a-G5-Aa15:Hb-A52-D&&&(d:f)-i-nD-D:Y1-Hr*Z1:k-Ax&x-ti*i-s-p:d-M44-ti*i-t:tm-A40-G5&N19-i-w:k-N28:D36:Y1-ti-i-m-N27:X1*pr-n:t-Q3*X1:N1-M17*Z2*A30-!
@@ -31,7 +57,7 @@
 |15-mwt-t:k-nw*t:pt-D37:z-snD-A2-k:Aa15-ib*Z1:Z2-N17:N17:N21*N21-aHa-a:D54-s-n:Z2-r:q-b-F47:Y1-k:N10*N10-E16-n:I10&&&(X1:N17)-A20-n:pH-y-w-!
 |16-H-ra-H-DA*A-P3-p*t:pt-m-Aa15:a-s-sk-k:t*t-P38-aA:a:Y1-xa:a-w-Y1v-m-V27:d-t:P36-i-N-r:p*t:a-G5-Aa15:Hb-A52-D&f-dwA-A-!
 |17-w-A30-Y1:t-w-A52-nfr*nfr*nfr-k:M-ir:ir-A52-xpr:r-Ax&x-w-N8-Z2:k-Hr:Z1-Sn:n-b-t:F51A-A52-s-a:r-w-N31:D54-A52-U4-t-C10-!
-|18-x:r-Hm-Z1-k:D219-n:t-ra*Z1:nb-i-G1&Z2D-A30-n:k-G26:X1*Z4-nb:((Z1A:Z1A:Z1A:Z1A)*(Z1A:Z1A:Z1A:Z1A))-nw:O49-xpr:r-D&&&(z:f)-D35:t*y-G37-ms-s-t*W:f-R8-T21v-s-T32:M-D54-dwA*t:pr-!
+|18-x:r-Hm-Z1-k:D219-n:t-ra*Z1:nb-i-G1&Z2D-A30-n:k-G26:X1*Z4-nb:(Z1A:Z1A:Z1A:Z1A)*(Z1A:Z1A:Z1A:Z1A)-nw:O49-xpr:r-D&&&(z:f)-D35:t*y-G37-ms-s-t*W:f-R8-T21v-s-T32:M-D54-dwA*t:pr-!
 |19-D37:D37-tp:Z1-r:d-rd-D54:n-imnt-.:t-tyw-i-i-A40-.:Z2D-wn:n-i-i-Z2:M-Sms-s-D54-C2-s-t:n-nw&w-T14-G41-Z3-F20:F51A-n:N25:t*Z2D-nb:t-D37:k-r:d-w-rwD-sw-Y4-!
 |20-G5-M:Hb-A52-r:Aa16*Z1-i-ti-i-i-A23-mi-i-wn:n-k:r-Aa16:Z1-nb:r-Dr:r-A40-mi-i-r:r:n:n-B5-.:k-sw-w-m-pr:r-D54:f-m-X:t*Z1-i-A-Z2D-A30-!
 |21-n:t-U4-t-C10-nb:t-V22&&&(V28*i*i)-P5-Z2D-s-wn:n-t:O31-F63*Z1:Z2:n-anx*anx*anx-D37:t:D37-P5-Z2D-w-n:Hr*ib-w-i-A-P3:f-D37:t-x:n-nm-.#1234-!

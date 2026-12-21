@@ -1,23 +1,49 @@
-++JSesh_Info 1.0 +s
-++JSesh_use_lines_for_shading false +s
-++JSesh_max_quadrant_width 22.0 +s
-++JSesh_line_skip 6.0 +s
-++JSesh_small_skip 2.0 +s
-++JSesh_column_skip 8.0 +s
-++JSesh_standard_sign_height 18.0 +s
-++JSesh_small_body_scale_limit 12.0 +s
+++JSesh_Info 2.0 +s
+++JSesh_alphabetic_text_baseline 4.0 +s
 ++JSesh_cartouche_line_width 1.0 +s
-++JSesh_small_sign_centered false +s
-++JSesh_page_direction LEFT_TO_RIGHT +s
+++JSesh_cartouchelinewidth 5.555556 +s
+++JSesh_cartouchemargin 11.111111 +s
+++JSesh_centresmallsigns no +s
+++JSesh_column_skip 8.0 +s
+++JSesh_columngap 44.444444 +s
+++JSesh_dir lr +s
+++JSesh_fit_lone_signs true +s
+++JSesh_fitsigns yes +s
+++JSesh_honourmaxquadratwidth yes +s
+++JSesh_hwtsquaresize 33.333333 +s
+++JSesh_layout lines +s
+++JSesh_limit_quadrat_width_in_lines true +s
+++JSesh_line_skip 6.0 +s
+++JSesh_linegap 33.333333 +s
 ++JSesh_max_quadrantHeight 18.0 +s
+++JSesh_max_quadrant_width 22.0 +s
+++JSesh_page_direction LEFT_TO_RIGHT +s
 ++JSesh_page_orientation HORIZONTAL +s
+++JSesh_quadratheight 100 +s
+++JSesh_quadratwidth 122.222222 +s
+++JSesh_redsigns colour +s
+++JSesh_retrograde no +s
+++JSesh_shading gray +s
+++JSesh_signgap 11.111111 +s
+++JSesh_signheight 100 +s
+++JSesh_small_body_scale_limit 12.0 +s
+++JSesh_small_sign_centered false +s
+++JSesh_small_skip 2.0 +s
+++JSesh_smallbodylimit 12 +s
+++JSesh_smalltextsize 40 +s
+++JSesh_standard_sign_height 18.0 +s
+++JSesh_textbaseline 22.222222 +s
+++JSesh_underlinegap 11.111111 +s
+++JSesh_uniformquadratscaling no +s
+++JSesh_unit 18 +s
+++JSesh_use_lines_for_shading false +s
 +bO. Gardiner 185+s-!
 +ityped by Serge Rosmorduc+s-!
 +bLicence : Creative commons CC-BY+s-!
 +i= KRI VII, 297 an 29 Ramsès III+s-!
-++SCRCOD 1+s-++COORDSYS $2, $1+s-M4-t:zp-10:10-1*1*1:1*1*1:1*1*1-Abd:1-M8:t-ra-10\R270-1*1*1:1*1*1:1*1*1-D37:t-G41-A-aA:mt:t*`-F27-n-!
-bA:k-i-A1-wr:r-n:3-r-1-A1-r-bA:k-W-Y1-A24-f-!
+++SCRCOD 1+s-++COORDSYS $2, $1+s-M4-t:zp-10:10-1*1*1:1*1*1:1*1*1-Abd:1-M8:t-ra-10\R270-1*1*1:1*1*1:1*1*1-D37:t-G41-A-aA:mt:t*Ff1-F27-n-!
+bA:k-i-A1-wr:r-n:Z2-r-1-A1-r-bA:k-W-Y1-A24-f-!
 n-ini:n-mw-xa:a-Y1-m-t:r-tr-A1-m-D53-!
-r:T-A1*B1:1*1*1-M40-t:1-A1:3-n:x-mwt:t*`-!
-r:T-A1*B1:1*1*1-M40-t:1-A1:3-ms-S29-Z5:A1-!
+r:T-A1*B1:1*1*1-M40-t:1-A1:Z2-n:x-mwt:t*Ff1-!
+r:T-A1*B1:1*1*1-M40-t:1-A1:Z2-ms-S29-Z5:A1-!
 Y3-qd-d:nw*W-G5-i-S:r-i-G37-A1-!

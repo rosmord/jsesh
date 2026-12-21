@@ -1,23 +1,49 @@
-++JSesh_Info 1.0 +s
-++JSesh_use_lines_for_shading false +s
-++JSesh_max_quadrant_width 22.0 +s
-++JSesh_line_skip 6.0 +s
-++JSesh_small_skip 2.0 +s
-++JSesh_column_skip 8.0 +s
-++JSesh_standard_sign_height 18.0 +s
-++JSesh_small_body_scale_limit 12.0 +s
+++JSesh_Info 2.0 +s
+++JSesh_alphabetic_text_baseline 4.0 +s
 ++JSesh_cartouche_line_width 1.0 +s
-++JSesh_small_sign_centered false +s
-++JSesh_page_direction LEFT_TO_RIGHT +s
+++JSesh_cartouchelinewidth 5.555556 +s
+++JSesh_cartouchemargin 11.111111 +s
+++JSesh_centresmallsigns no +s
+++JSesh_column_skip 8.0 +s
+++JSesh_columngap 44.444444 +s
+++JSesh_dir lr +s
+++JSesh_fit_lone_signs true +s
+++JSesh_fitsigns yes +s
+++JSesh_honourmaxquadratwidth yes +s
+++JSesh_hwtsquaresize 33.333333 +s
+++JSesh_layout lines +s
+++JSesh_limit_quadrat_width_in_lines true +s
+++JSesh_line_skip 6.0 +s
+++JSesh_linegap 33.333333 +s
 ++JSesh_max_quadrantHeight 18.0 +s
+++JSesh_max_quadrant_width 22.0 +s
+++JSesh_page_direction LEFT_TO_RIGHT +s
 ++JSesh_page_orientation HORIZONTAL +s
-+bProcès des membres et de l'estomac+s-!
+++JSesh_quadratheight 100 +s
+++JSesh_quadratwidth 122.222222 +s
+++JSesh_redsigns colour +s
+++JSesh_retrograde no +s
+++JSesh_shading gray +s
+++JSesh_signgap 11.111111 +s
+++JSesh_signheight 100 +s
+++JSesh_small_body_scale_limit 12.0 +s
+++JSesh_small_sign_centered false +s
+++JSesh_small_skip 2.0 +s
+++JSesh_smallbodylimit 12 +s
+++JSesh_smalltextsize 40 +s
+++JSesh_standard_sign_height 18.0 +s
+++JSesh_textbaseline 22.222222 +s
+++JSesh_underlinegap 11.111111 +s
+++JSesh_uniformquadratscaling no +s
+++JSesh_unit 18 +s
+++JSesh_use_lines_for_shading false +s
++bP. Torino 58004 - Procès des membres et de l'estomac+s-!
 +btyped by S. Rosmorduc+s-!
 +bLicence : Creative commons CC-BY+s-!
 +bP. Turin 58004 (cat. 6238)+s-!
 +lMaspéro, +s-+iétudes égyptiennes, +s-+lp. 260-264+s-!
 +lLopez, +s-+iOstraca ieratici, +s-+lIII.4 50-51, pl. 184+s-!
-+lcorrection l.1 d'après +s-+lPosener, RdE 33, p. 140+s-!
++lcorrection l.1 d'après Posener, RdE 33, p. 140+s-!
 +lécriture fin XXième dyn.+s-!
 F13:p*W-t:Z9-A2-X:t*1*F51-H-n:a-tp-1-F51-O:.-r-wHa:a-W-y:bH-A2-i-A2-ir:t*W-Z3-O:.-s-D&d-y:bH-A2-q-#b-..-#e-Ff1-Ff1-A53-Z3A-m-D53:1:Y1-10:10*10-1-i-i-t-sr-A1:Z2-O:.-p-t:r-i-M4-D6-G41-A-i-i-s-n:Z2-tp:1-F51-O:.-m-t-W-t-W-s-HA-[[-A-W*W:bH-A2-]]-!
 G41-A-a:DA-A-i-W-y:bH-A2-O:.-ir:t*1*F51-Ff1-Ff1-f-i-W-m-ir-rmi-Z3-r-mn:n-O:D41:D54-i-A2-ir:r*Ff1-t-W-Sw-t:H8-G7-Z2:n-G41-A-nTr-G7-b-Ff1-Ff1-K2:Aa2#34-Ff1-Ff1-f-z:p*zp-i-i-Z3A-a:DA-A-i-W-G37-O:.-D&d-Ff1-Ff1-F32:t*1*F51-sn-t:1*1-A1-#b-s-t-O:.-#e-!

@@ -1,21 +1,47 @@
-++JSesh_Info 1.0 +s
-++JSesh_use_lines_for_shading false +s
-++JSesh_max_quadrant_width 22.0 +s
-++JSesh_line_skip 6.0 +s
-++JSesh_small_skip 2.0 +s
-++JSesh_column_skip 8.0 +s
-++JSesh_standard_sign_height 18.0 +s
-++JSesh_small_body_scale_limit 12.0 +s
+++JSesh_Info 2.0 +s
+++JSesh_alphabetic_text_baseline 4.0 +s
 ++JSesh_cartouche_line_width 1.0 +s
-++JSesh_small_sign_centered false +s
-++JSesh_page_direction RIGHT_TO_LEFT +s
+++JSesh_cartouchelinewidth 5.555556 +s
+++JSesh_cartouchemargin 11.111111 +s
+++JSesh_centresmallsigns no +s
+++JSesh_column_skip 8.0 +s
+++JSesh_columngap 44.444444 +s
+++JSesh_dir lr +s
+++JSesh_fit_lone_signs true +s
+++JSesh_fitsigns yes +s
+++JSesh_honourmaxquadratwidth yes +s
+++JSesh_hwtsquaresize 33.333333 +s
+++JSesh_layout lines +s
+++JSesh_limit_quadrat_width_in_lines true +s
+++JSesh_line_skip 6.0 +s
+++JSesh_linegap 33.333333 +s
 ++JSesh_max_quadrantHeight 18.0 +s
+++JSesh_max_quadrant_width 22.0 +s
+++JSesh_page_direction LEFT_TO_RIGHT +s
 ++JSesh_page_orientation HORIZONTAL +s
+++JSesh_quadratheight 100 +s
+++JSesh_quadratwidth 122.222222 +s
+++JSesh_redsigns colour +s
+++JSesh_retrograde no +s
+++JSesh_shading gray +s
+++JSesh_signgap 11.111111 +s
+++JSesh_signheight 100 +s
+++JSesh_small_body_scale_limit 12.0 +s
+++JSesh_small_sign_centered false +s
+++JSesh_small_skip 2.0 +s
+++JSesh_smallbodylimit 12 +s
+++JSesh_smalltextsize 40 +s
+++JSesh_standard_sign_height 18.0 +s
+++JSesh_textbaseline 22.222222 +s
+++JSesh_underlinegap 11.111111 +s
+++JSesh_uniformquadratscaling no +s
+++JSesh_unit 18 +s
+++JSesh_use_lines_for_shading false +s
 +bP. Caire 58055+s-!
 +lKRI I, 324-325+s-!
 +bLicence : Creative commons CC-BY+s-!
 +ityped by Serge Rosmorduc+s-!
-|recto, 1-TA-A-i-i-W-D51:D40-s-y:r-1-i-i-t:xt-mA-A-i-F27-E21-i-A1:3-"sic"-D&&&(d:n)-n:A:n-pt-W-A1:3-E9:a-i-i-t-D40:3-n:t*y-m-a-1-mH&&&(t*y)-N23-1-[[{{419,0,100}}**sDm{{0,11,100}}**]]{{936,11,100}}-!
+%zone[dir=rl](|recto, 1-TA-A-i-i-W-D51:D40-s-y:r-1-i-i-t:xt-mA-A-i-F27-E21-i-A1:3-"sic"-D&&&(d:n)-n:A:n-pt-W-A1:3-E9:a-i-i-t-D40:3-n:t*y-m-a-1-mH&&&(t*y)-N23-1-[[{{419,0,100}}**sDm{{0,11,100}}**]]{{936,11,100}}-!
 |recto, 2-[[#1234-m#1234-]]#1234-Y1:A1-Y1:A1#13-r:D&d-t-W-t:n:3-Hr-1-t:h-Z5-rd-D54-r-n:A:n-r:T-B1:3-"sic"-n-G41-A-nTr-G7-m-G41-A-iw:1*N23-n-i-mn:n-G7-r-xt:t*1-sw-Y4-!
 |recto, 3-iwn-1-i-i-A1-i-x:Y1-p-W-G41-A-i-i-t:n:3-ir-mi-t:t-Y1-wAH-H-Y1-i-mn:n-wAH-H-Y1-<1--0>-G41-A-HqA-q-G7-<0--2>-<0--2>#2-[[-anx#1234-DA#1234-s#1234-]]-!
 |recto, 4-i-r-Ff4-m-r:D&d-t:h-Z5-rd-D54-t:n:3:r-n:A:n-r:T-B1:3-n-G41-A-nTr-G7-n:t*Z4-[&-m-&]-Z9-W-W-N23-1-t:n:3-g:r-Y1-m-a:V31A-!
@@ -28,3 +54,4 @@
 |verso 2-n:X1*Z4-n:X1*Z4#13-H-n:a-X1:n:3-D&d-H-W-Y1-A24-i-x:Y1-r:x-Y1:V31A-X1:n:3-s-X1-!
 |adresse-D&&&(d:n)-n:A:n-W-A1:3-aA:Y1-10-n:X1*Z4-m-a-1-mH&&&(X1*Z4)-[[-N23-1-]]-!
 |expéditeur-TA-A-i-i-D51:D40-s-r-1-Z4-xt-mA-A-i-F27-E21-i-A1-!
+)

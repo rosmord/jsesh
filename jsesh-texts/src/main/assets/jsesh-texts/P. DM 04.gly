@@ -1,20 +1,48 @@
-++JSesh_Info 1.0 +s
-++JSesh_use_lines_for_shading false +s
-++JSesh_max_quadrant_width 22.0 +s
-++JSesh_line_skip 6.0 +s
-++JSesh_small_skip 2.0 +s
-++JSesh_column_skip 8.0 +s
-++JSesh_standard_sign_height 18.0 +s
-++JSesh_small_body_scale_limit 12.0 +s
+++JSesh_Info 2.0 +s
+++JSesh_alphabetic_text_baseline 4.0 +s
 ++JSesh_cartouche_line_width 1.0 +s
-++JSesh_small_sign_centered false +s
-++JSesh_page_direction LEFT_TO_RIGHT +s
+++JSesh_cartouchelinewidth 5.555556 +s
+++JSesh_cartouchemargin 11.111111 +s
+++JSesh_centresmallsigns no +s
+++JSesh_column_skip 8.0 +s
+++JSesh_columngap 44.444444 +s
+++JSesh_dir lr +s
+++JSesh_fit_lone_signs true +s
+++JSesh_fitsigns yes +s
+++JSesh_honourmaxquadratwidth yes +s
+++JSesh_hwtsquaresize 33.333333 +s
+++JSesh_layout lines +s
+++JSesh_limit_quadrat_width_in_lines true +s
+++JSesh_line_skip 6.0 +s
+++JSesh_linegap 33.333333 +s
 ++JSesh_max_quadrantHeight 18.0 +s
+++JSesh_max_quadrant_width 22.0 +s
+++JSesh_page_direction LEFT_TO_RIGHT +s
 ++JSesh_page_orientation HORIZONTAL +s
-+lP. DM 4. J. Cerny, Papyrus hiératiques de Deir El-Medineh, Tome 1, planches 19-20a+s-!
+++JSesh_quadratheight 100 +s
+++JSesh_quadratwidth 122.222222 +s
+++JSesh_redsigns colour +s
+++JSesh_retrograde no +s
+++JSesh_shading gray +s
+++JSesh_signgap 11.111111 +s
+++JSesh_signheight 100 +s
+++JSesh_small_body_scale_limit 12.0 +s
+++JSesh_small_sign_centered false +s
+++JSesh_small_skip 2.0 +s
+++JSesh_smallbodylimit 12 +s
+++JSesh_smalltextsize 40 +s
+++JSesh_standard_sign_height 18.0 +s
+++JSesh_textbaseline 22.222222 +s
+++JSesh_underlinegap 11.111111 +s
+++JSesh_uniformquadratscaling no +s
+++JSesh_unit 18 +s
+++JSesh_use_lines_for_shading false +s
++bP. DM 4.+s-!
++lJ. Cerny, Papyrus hiératiques de Deir El-Medineh, Tome 1, planches 19-20a+s-!
 +l= KRI VI, 264-265+s-!
 +lLettre du scribe Nakhtsobek à l'ouvrier Amennakht+s-!
 +ityped by Patricia Cassonnet+s-!
++bLicence : Creative commons CC-BY+s-!
 +lRecto+s-!
 |1-.-[[*Y3*]]#1234-n:xt:x*t#12-A24-I5A-[[*A1*]]#1234-n-r:t-A1:Z2-M40-t:Z1-A1:Z2-i-mn:n#24-n:[[*(xt:x*t)*]]#1234-A24#34-Ff1-Ff1-A1-m-anx-U28-s-m-H-W14-s-[[*t*]]#34-A2-!
 |2-.-i-mn:n-G7-ra-G7-sw-Ff1-G7-nTr-nTr-nTr-[[*G7*Z3A*]]#1234-r:n:t*y#3-Ff1-Ff1-A1-Hr-Z1-D&d:n-i-mn:n#2-G7-mwt:[[*t*H8*]]#34-I12#34-x:n-sw#34-Z7#34-G7-nTr-nTr-nTr-G7-[[*Z3A*(nb:Z7*Z2)*wAs*(t:niwt)*]]#12-!

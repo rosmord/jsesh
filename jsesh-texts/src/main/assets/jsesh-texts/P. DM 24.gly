@@ -1,19 +1,47 @@
-++JSesh_Info 1.0 +s
-++JSesh_use_lines_for_shading false +s
-++JSesh_max_quadrant_width 22.0 +s
-++JSesh_line_skip 6.0 +s
-++JSesh_small_skip 2.0 +s
-++JSesh_column_skip 8.0 +s
-++JSesh_standard_sign_height 18.0 +s
-++JSesh_small_body_scale_limit 12.0 +s
+++JSesh_Info 2.0 +s
+++JSesh_alphabetic_text_baseline 4.0 +s
 ++JSesh_cartouche_line_width 1.0 +s
-++JSesh_small_sign_centered false +s
-++JSesh_page_direction LEFT_TO_RIGHT +s
+++JSesh_cartouchelinewidth 5.555556 +s
+++JSesh_cartouchemargin 11.111111 +s
+++JSesh_centresmallsigns no +s
+++JSesh_column_skip 8.0 +s
+++JSesh_columngap 44.444444 +s
+++JSesh_dir lr +s
+++JSesh_fit_lone_signs true +s
+++JSesh_fitsigns yes +s
+++JSesh_honourmaxquadratwidth yes +s
+++JSesh_hwtsquaresize 33.333333 +s
+++JSesh_layout lines +s
+++JSesh_limit_quadrat_width_in_lines true +s
+++JSesh_line_skip 6.0 +s
+++JSesh_linegap 33.333333 +s
 ++JSesh_max_quadrantHeight 18.0 +s
+++JSesh_max_quadrant_width 22.0 +s
+++JSesh_page_direction LEFT_TO_RIGHT +s
 ++JSesh_page_orientation HORIZONTAL +s
-+lP. DM 24. J. Cerny - Y. Koenig, "Papyrus hiératiques de Deir El-Medineh", Tome 2, planches 9-9a+s-!
+++JSesh_quadratheight 100 +s
+++JSesh_quadratwidth 122.222222 +s
+++JSesh_redsigns colour +s
+++JSesh_retrograde no +s
+++JSesh_shading gray +s
+++JSesh_signgap 11.111111 +s
+++JSesh_signheight 100 +s
+++JSesh_small_body_scale_limit 12.0 +s
+++JSesh_small_sign_centered false +s
+++JSesh_small_skip 2.0 +s
+++JSesh_smallbodylimit 12 +s
+++JSesh_smalltextsize 40 +s
+++JSesh_standard_sign_height 18.0 +s
+++JSesh_textbaseline 22.222222 +s
+++JSesh_underlinegap 11.111111 +s
+++JSesh_uniformquadratscaling no +s
+++JSesh_unit 18 +s
+++JSesh_use_lines_for_shading false +s
++lP. DM 24.+s-!
++lJ. Cerny - Y. Koenig, "Papyrus hiératiques de Deir El-Medineh", Tome 2, planches 9-9a+s-!
 +lCompte-rendu d'une livraison de produits à l'équipe de la nécropole  (C. Eyre, GM 98, 1987)+s-!
 +ityped by Patricia Cassonnet+s-!
++bLicence : Creative commons CC-BY+s-!
 |1-.-M4-t:O50-3-Abd:4-M8:t*ra-10\\R90-i-Z7-t:A-M40-t#34-Z1#34-A1:Z2#34-Hr#34-Z1#34-[[-#b-..-#e-]]-G41-A-i-i#34-s#34-n:Z2#3-H-b-s-Z7-V6-Z3-m-mi#34-t:t#34-Y1-G41-A-i-i-s-n:Z2-s-g:n:n-W22-Z3-i-Z7-10-2:n-h-n:nw*Z7-W22-n-s-g:n:n-W22-..#1234-..:n#12-G41-A-z:A1*Z1-!
 |2-.-m-mi-t:t-Y1-G41-#b-A-i-..-..-..-G41-[[-A-i-i-]]-s-#e-n:Z2-r-m-Z7#34-#b-K5:..-#e-n:A-i-i-s-n:Z2-#b-..-..:mA-#e-A-m-Z7-i-i-[[-#b-..-#e-]]-m#34-mi#34-t:..#34-#b-..-G41-A-s-g:..-W22-Z3-#e-!
 |3-.-n-s-t:U30#34-A#34-Z7#34-#b-Q7-..-W22-#e-10:10-m-D53:Ff100#2-TA-t**sic{{38,294,100}}-Z1-A1-nfr-f:r-M4-t-Z1-A1-m:r-pr-#b-HD-pr-T14-#e-mn:n-ti-.#1234-tA:tA:N23*N23-A1-sw-Y3-xa:a*Ff1-#b-i-..-..-..-tp-#e-p:y-ra-ms-s#1234-s-sw:sic-A24-Ff1-Ff1-A1-!
@@ -22,6 +50,6 @@
 |6-.-..-..-+l...+s-..#1234-..-Ff100:W22-..#1234-..#1234-h-n:nw*Z7-W22-i-mn\91**..{{25,248,71}}#34-niwt:t*Z1-A24-..#1234-+l....................................................+s-..-..#1234-mn:n-t:Z9-..#1234-+l...+s-!
 |7-..-..-+l...+s-#b-..-A24-#e-R22:R12-..-m:a-Z1-..#1234-+l...+s-Y3-i-mn:n#1234-A24-Ff1-Ff1-#b-..-..-#e-+l................................................+s-..-..#1234-mn:n-t:Z9-..#1234-+l...+s-.#1234-+l...+s-!
 |8-..-..-+l...+s-..#1234-..-..-..-..#1234-+l...+s-!
-|9-..-..-+l(a)+s-+l...+s-..#1234-xa:a#13-Ff1-m-nw-nw-nw-..#1234-+l...+s-!
-|10-..-..-+l(a)+s-+l...+s-..#1234-..-..-..-..#1234-+l...+s-!
+|9-..-..-+l(a)...+s-..#1234-xa:a#13-Ff1-m-nw-nw-nw-..#1234-+l...+s-!
+|10-..-..-+l(a)...+s-..#1234-..-..-..-..#1234-+l...+s-!
 !

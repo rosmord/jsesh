@@ -1,21 +1,48 @@
-++JSesh_Info 1.0 +s
-++JSesh_use_lines_for_shading false +s
-++JSesh_max_quadrant_width 22.0 +s
-++JSesh_line_skip 6.0 +s
-++JSesh_small_skip 2.0 +s
-++JSesh_column_skip 8.0 +s
-++JSesh_standard_sign_height 18.0 +s
-++JSesh_small_body_scale_limit 12.0 +s
+++JSesh_Info 2.0 +s
+++JSesh_alphabetic_text_baseline 4.0 +s
 ++JSesh_cartouche_line_width 1.0 +s
-++JSesh_small_sign_centered false +s
-++JSesh_page_direction LEFT_TO_RIGHT +s
+++JSesh_cartouchelinewidth 5.555556 +s
+++JSesh_cartouchemargin 11.111111 +s
+++JSesh_centresmallsigns no +s
+++JSesh_column_skip 8.0 +s
+++JSesh_columngap 44.444444 +s
+++JSesh_dir lr +s
+++JSesh_fit_lone_signs true +s
+++JSesh_fitsigns yes +s
+++JSesh_honourmaxquadratwidth yes +s
+++JSesh_hwtsquaresize 33.333333 +s
+++JSesh_layout lines +s
+++JSesh_limit_quadrat_width_in_lines true +s
+++JSesh_line_skip 6.0 +s
+++JSesh_linegap 33.333333 +s
 ++JSesh_max_quadrantHeight 18.0 +s
+++JSesh_max_quadrant_width 22.0 +s
+++JSesh_page_direction LEFT_TO_RIGHT +s
 ++JSesh_page_orientation HORIZONTAL +s
-+bP. Gurob III 1, recto (RAD 14-15)+s-!
+++JSesh_quadratheight 100 +s
+++JSesh_quadratwidth 122.222222 +s
+++JSesh_redsigns colour +s
+++JSesh_retrograde no +s
+++JSesh_shading gray +s
+++JSesh_signgap 11.111111 +s
+++JSesh_signheight 100 +s
+++JSesh_small_body_scale_limit 12.0 +s
+++JSesh_small_sign_centered false +s
+++JSesh_small_skip 2.0 +s
+++JSesh_smallbodylimit 12 +s
+++JSesh_smalltextsize 40 +s
+++JSesh_standard_sign_height 18.0 +s
+++JSesh_textbaseline 22.222222 +s
+++JSesh_underlinegap 11.111111 +s
+++JSesh_uniformquadratscaling no +s
+++JSesh_unit 18 +s
+++JSesh_use_lines_for_shading false +s
++bP. UC 32784 - P. Gurob III 1, recto +s-!
++bRAD 14-15+s-!
 +ityped by Serge ROSMORDUC+s-!
 +bLicence : Creative commons CC-BY+s-!
 i-W-Z3A-mi-i-qd-d:nw*W-Y1-n:A*y-Z3-ir-i-i-t:Y1-n-G41-A-ra-G7-a:q-A-D50-D50-zp:y-zp:y-i-W-B1:r-D37:t-ir-i-i-t-W-s-W-h-A-A2-n:t*B1-Hr-Z1-r:r-W-Z3A-!
-b:n-i-W-B1-r-D37:t-TA-A-i-i-D51:D40-t-W-n:B1-Ax-x-W-Y1:A1-G41-A-D37:t-i-A2-ir:r*W-G41-A-i-i-B1-nb-G7-anx-`-`-s-D37:t-ini-n:t*W-n:B1-!
+b:n-i-W-B1-r-D37:t-TA-A-i-i-D51:D40-t-W-n:B1-Ax-x-W-Y1:A1-G41-A-D37:t-i-A2-ir:r*W-G41-A-i-i-B1-nb-G7-anx-Ff1-Ff1-s-D37:t-ini-n:t*W-n:B1-!
 r:T-A1*B1:Z2-r-s-b-sbA-A-A24-W-Z3A-r-mt:t-r:t-D50-D50-A2-W-Z3A-r-ir:r-t:A-y-wp:p-W-t:Z9-A2-aA:t*Y1-s-b-i-A53-Y1-gm-m-Y1-G41-A-i-i-B1:nb-!
 r-D37:t-ir-i-i-s-t-n:t*y-b-W-ir:r-i-i-t:Y1-n-G41-A-ra-G7-mi-i-qd-d:nw*W-Y1-s-t-G41-A-wn:n-n:A-n:t*y-d:y*N31-m-X:r*d-W-Xrd-A1*B1:Z2-!
 aA:a-i-i-Y1:Z2-n:A-r:T-A1*B1:Z2-n:t*y-mi-i-qd-d:nw*W-Y1-n:A-y-Z3-r:T-A1*B1:Z2-i-A2-D37-W-G41-A-i-i-B1-nb-G7-anx-DA-s-ini-n:t*W-Z3-n:A-n:t*y-Hr-Z1-!

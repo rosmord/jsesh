@@ -37,6 +37,7 @@ import jsesh.appli.actions.windows.ToggleGlyphPaletteAction;
 import jsesh.appli.commands.FindCommandDialog;
 import jsesh.ui.editor.ActionsID;
 import jsesh.ui.editor.InputMode;
+import jsesh.ui.editor.Typing;
 import jsesh.ui.editor.JMDCEditor;
 import jsesh.ui.editor.TypingListener;
 
@@ -117,6 +118,9 @@ public final class DocumentToolBar {
     ///
     /// A second click on the line number button, when this mode is already
     /// selected, inserts the next line number ([InsertNextLineNumberAction]).
+    /// A second click on the latin, italic or bold button, when this mode is
+    /// already selected, gives its style to the alphabetic text in the selection
+    /// ([Typing#restyleSelection(InputMode)]).
     private Map<InputMode, JToggleButton> inputModeButtons(JMDCEditor editor) {
         Map<InputMode, JToggleButton> buttons = new EnumMap<>(InputMode.class);
         ButtonGroup group = new ButtonGroup();
@@ -154,15 +158,23 @@ public final class DocumentToolBar {
                 }
             }
             Action next = m[0] == InputMode.LINE_NUMBER ? map.get(InsertNextLineNumberAction.ID) : null;
-            if (next == null) {
+            boolean textStyle = m[0] == InputMode.LATIN || m[0] == InputMode.ITALIC || m[0] == InputMode.BOLD;
+            if (textStyle) {
+                b.setToolTipText("<html>" + toolTip(action) + "<br>"
+                        + bundle.getLabel("toolbar.textStyle.secondClick") + "</html>");
+            } else if (next == null) {
                 b.setToolTipText(toolTip(action));
             } else {
                 b.setToolTipText("<html>" + toolTip(action) + "<br>"
                         + bundle.getLabel("toolbar.lineNumbers.secondClick") + " " + toolTip(next) + "</html>");
             }
             b.setFocusable(false);
+            InputMode buttonMode = (InputMode) m[0];
             b.addActionListener(e -> {
-                if (next != null && editor.getWorkflow().typing().getMode() == InputMode.LINE_NUMBER) {
+                Typing typing = editor.getWorkflow().typing();
+                if (typing.getMode() == buttonMode && typing.canRestyleSelection(buttonMode)) {
+                    typing.restyleSelection(buttonMode);
+                } else if (next != null && typing.getMode() == InputMode.LINE_NUMBER) {
                     next.actionPerformed(new ActionEvent(editor, ActionEvent.ACTION_PERFORMED, InsertNextLineNumberAction.ID));
                 } else {
                     action.actionPerformed(new ActionEvent(editor, ActionEvent.ACTION_PERFORMED, (String) m[1]));

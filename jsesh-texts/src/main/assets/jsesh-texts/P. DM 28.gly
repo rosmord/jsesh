@@ -1,18 +1,46 @@
-++JSesh_Info 1.0 +s
-++JSesh_use_lines_for_shading false +s
-++JSesh_max_quadrant_width 22.0 +s
-++JSesh_line_skip 6.0 +s
-++JSesh_small_skip 2.0 +s
-++JSesh_column_skip 8.0 +s
-++JSesh_standard_sign_height 18.0 +s
-++JSesh_small_body_scale_limit 12.0 +s
+++JSesh_Info 2.0 +s
+++JSesh_alphabetic_text_baseline 4.0 +s
 ++JSesh_cartouche_line_width 1.0 +s
-++JSesh_small_sign_centered false +s
-++JSesh_page_direction LEFT_TO_RIGHT +s
+++JSesh_cartouchelinewidth 5.555556 +s
+++JSesh_cartouchemargin 11.111111 +s
+++JSesh_centresmallsigns no +s
+++JSesh_column_skip 8.0 +s
+++JSesh_columngap 44.444444 +s
+++JSesh_dir lr +s
+++JSesh_fit_lone_signs true +s
+++JSesh_fitsigns yes +s
+++JSesh_honourmaxquadratwidth yes +s
+++JSesh_hwtsquaresize 33.333333 +s
+++JSesh_layout lines +s
+++JSesh_limit_quadrat_width_in_lines true +s
+++JSesh_line_skip 6.0 +s
+++JSesh_linegap 33.333333 +s
 ++JSesh_max_quadrantHeight 18.0 +s
+++JSesh_max_quadrant_width 22.0 +s
+++JSesh_page_direction LEFT_TO_RIGHT +s
 ++JSesh_page_orientation HORIZONTAL +s
-+lP. DM 28. J. Cerny - Y. Koenig, "Papyrus hiératiques de Deir El -Medineh", Tome 2, planches 18-19a+s-!
+++JSesh_quadratheight 100 +s
+++JSesh_quadratwidth 122.222222 +s
+++JSesh_redsigns colour +s
+++JSesh_retrograde no +s
+++JSesh_shading gray +s
+++JSesh_signgap 11.111111 +s
+++JSesh_signheight 100 +s
+++JSesh_small_body_scale_limit 12.0 +s
+++JSesh_small_sign_centered false +s
+++JSesh_small_skip 2.0 +s
+++JSesh_smallbodylimit 12 +s
+++JSesh_smalltextsize 40 +s
+++JSesh_standard_sign_height 18.0 +s
+++JSesh_textbaseline 22.222222 +s
+++JSesh_underlinegap 11.111111 +s
+++JSesh_uniformquadratscaling no +s
+++JSesh_unit 18 +s
+++JSesh_use_lines_for_shading false +s
++lP. DM 28.+s-!
++lJ. Cerny - Y. Koenig, "Papyrus hiératiques de Deir El -Medineh", Tome 2, planches 18-19a+s-!
 +ityped by Patricia Cassonnet+s-!
++bLicence : Creative commons CC-BY+s-!
 +lRecto+s-!
 |1-.-TA-A-i-i-D51:D40-S37-Z1-G7-sw-t:n-G7-Hr-Z1-R14-m-y:D41-m:r-niwt:t*Z1-TA-t:Z1-A1-nfr-f:r-M4-t:Z1-A1-[[-#b-n-n:A-rwD-Ff1-Ff1-A24-A1:Z2-n-#e-]]-!
 |2-.-G41-A-x:r-pr-aA:Y1*n-M40-t:Z1-#b-A1:Z2-n:x-Ff1-Ff1-#e-Y1-A24-m-mwt:t*Z5-A1-Ff100:..-aA:Y1-n-M40-t:Z1-A1:..#34-#b-..-+l...+s-#e-!

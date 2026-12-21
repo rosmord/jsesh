@@ -1,19 +1,46 @@
-++JSesh_Info 1.0 +s
-++JSesh_use_lines_for_shading false +s
-++JSesh_max_quadrant_width 22.0 +s
-++JSesh_line_skip 6.0 +s
-++JSesh_small_skip 2.0 +s
-++JSesh_column_skip 8.0 +s
-++JSesh_standard_sign_height 18.0 +s
-++JSesh_small_body_scale_limit 12.0 +s
+++JSesh_Info 2.0 +s
+++JSesh_alphabetic_text_baseline 4.0 +s
 ++JSesh_cartouche_line_width 1.0 +s
-++JSesh_small_sign_centered false +s
-++JSesh_page_direction LEFT_TO_RIGHT +s
+++JSesh_cartouchelinewidth 5.555556 +s
+++JSesh_cartouchemargin 11.111111 +s
+++JSesh_centresmallsigns no +s
+++JSesh_column_skip 8.0 +s
+++JSesh_columngap 44.444444 +s
+++JSesh_dir lr +s
+++JSesh_fit_lone_signs true +s
+++JSesh_fitsigns yes +s
+++JSesh_honourmaxquadratwidth yes +s
+++JSesh_hwtsquaresize 33.333333 +s
+++JSesh_layout lines +s
+++JSesh_limit_quadrat_width_in_lines true +s
+++JSesh_line_skip 6.0 +s
+++JSesh_linegap 33.333333 +s
 ++JSesh_max_quadrantHeight 18.0 +s
+++JSesh_max_quadrant_width 22.0 +s
+++JSesh_page_direction LEFT_TO_RIGHT +s
 ++JSesh_page_orientation HORIZONTAL +s
+++JSesh_quadratheight 100 +s
+++JSesh_quadratwidth 122.222222 +s
+++JSesh_redsigns colour +s
+++JSesh_retrograde no +s
+++JSesh_shading gray +s
+++JSesh_signgap 11.111111 +s
+++JSesh_signheight 100 +s
+++JSesh_small_body_scale_limit 12.0 +s
+++JSesh_small_sign_centered false +s
+++JSesh_small_skip 2.0 +s
+++JSesh_smallbodylimit 12 +s
+++JSesh_smalltextsize 40 +s
+++JSesh_standard_sign_height 18.0 +s
+++JSesh_textbaseline 22.222222 +s
+++JSesh_underlinegap 11.111111 +s
+++JSesh_uniformquadratscaling no +s
+++JSesh_unit 18 +s
+++JSesh_use_lines_for_shading false +s
 +bO. DM 303+s-!
-+i typed by Patricia Cassonnet+s-!
++ityped by Patricia Cassonnet+s-!
 +i=J. Cerny,Catalogue des ostraca hiératiques non littéraires de Deir el Médineh,tome 4 (n°242 à 339), DIFAO VI, Le Caire,1939+s-!
++bLicence : Creative commons CC-BY+s-!
 Y3-qd-d:nw*Z7-D51:D40-G41-A-r:a-ra-Htp:t-p-Z7-Y1:A1-Hr-Z1-s-Z7-DA-A-ib-Z1-n-Hr:r-y:pt-A1:f-Y3-A1:n-st-t:pr-U5:a-t:H8-I12-!
 q:n-A24-Hr-Z1-x:p-S:F23-A24-f:A1-m-anx-U29-s-i-x:Y1-G41-A-y-s-x:r-Z7-Y1:3-b:n-i-G37-n:t*y-t*Z7:V31A-Hr-Z1-ir:r#12-f-i-#b-A2-#e-!
 r:A1-t-Z7-A1-m-D37:V31A-mi-i-G41-A-aA:D52:t-i-E20-F27-Z1-i-r-wn:n-Y1#34-bA:V31A-Z7-A24-A1:3-W25:n-G41-A-aA:mt:t-i-E20-F27-Z1-!

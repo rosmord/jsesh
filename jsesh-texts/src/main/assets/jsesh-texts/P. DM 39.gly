@@ -1,21 +1,47 @@
-++JSesh_Info 1.0 +s
-++JSesh_use_lines_for_shading false +s
-++JSesh_max_quadrant_width 22.0 +s
-++JSesh_line_skip 6.0 +s
-++JSesh_small_skip 2.0 +s
-++JSesh_column_skip 8.0 +s
-++JSesh_standard_sign_height 18.0 +s
-++JSesh_small_body_scale_limit 12.0 +s
+++JSesh_Info 2.0 +s
+++JSesh_alphabetic_text_baseline 4.0 +s
 ++JSesh_cartouche_line_width 1.0 +s
-++JSesh_small_sign_centered false +s
-++JSesh_page_direction LEFT_TO_RIGHT +s
+++JSesh_cartouchelinewidth 5.555556 +s
+++JSesh_cartouchemargin 11.111111 +s
+++JSesh_centresmallsigns no +s
+++JSesh_column_skip 8.0 +s
+++JSesh_columngap 44.444444 +s
+++JSesh_dir lr +s
+++JSesh_fit_lone_signs true +s
+++JSesh_fitsigns yes +s
+++JSesh_honourmaxquadratwidth yes +s
+++JSesh_hwtsquaresize 33.333333 +s
+++JSesh_layout lines +s
+++JSesh_limit_quadrat_width_in_lines true +s
+++JSesh_line_skip 6.0 +s
+++JSesh_linegap 33.333333 +s
 ++JSesh_max_quadrantHeight 18.0 +s
+++JSesh_max_quadrant_width 22.0 +s
+++JSesh_page_direction LEFT_TO_RIGHT +s
 ++JSesh_page_orientation HORIZONTAL +s
+++JSesh_quadratheight 100 +s
+++JSesh_quadratwidth 122.222222 +s
+++JSesh_redsigns colour +s
+++JSesh_retrograde no +s
+++JSesh_shading gray +s
+++JSesh_signgap 11.111111 +s
+++JSesh_signheight 100 +s
+++JSesh_small_body_scale_limit 12.0 +s
+++JSesh_small_sign_centered false +s
+++JSesh_small_skip 2.0 +s
+++JSesh_smallbodylimit 12 +s
+++JSesh_smalltextsize 40 +s
+++JSesh_standard_sign_height 18.0 +s
+++JSesh_textbaseline 22.222222 +s
+++JSesh_underlinegap 11.111111 +s
+++JSesh_uniformquadratscaling no +s
+++JSesh_unit 18 +s
+++JSesh_use_lines_for_shading false +s
 +bP. DM 39+s-!
-+bLicence : Creative commons CC-BY+s-!
 +lSauneron-Koenig, "Deux pages d'un texte littéraire inédit", Centenaire de l'IFAO, MIFAO 104 (1980), p. 135-141 et pl. 10/11. T+s-!
 +l19e dynastie+s-!
 +lRecto+s-!
++bLicence : Creative commons CC-BY+s-!
 |1-.-#b-t:tm-#e-m:t-Y1-Sm-m-t:D54-i-A2-ir:r*(n:sic)-f-r-b-#b-Z1-b-Z7-#e-T30:D40-V28#12-n:a-Hr:r-y:pt-S:f-i-i-t:Z5-G7-G41-A-n:x:t*Z5-A53-#b-..-#e-!
 |2-.-#b-..-#e-Z3A#13-ra:mr-i-i-A2-A1-Hr-Z1-D&d-n:f-i-m-m:a-ir-i-i-t-Z7-n:A1-t:A-wp:p*Z7-t:Y1-A2-i-nw:V31A-r-n:t*y-!
 |3-.-#b-..-#e-D51:D40-r-i-q:r-y:Y1-O48A:Z4A-$r-wn:n-i-n-t-Z7-$b-Hr-Z1-W25:n-G41-A-Z1:n-A35-A1:Z2-m-D53:Y1-Hr:r-y:pt-S:f-i-i-t:Z5-G7-i-Z7-f-Hr-Z1-D&d#24-!

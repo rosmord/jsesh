@@ -26,6 +26,7 @@ import jsesh.model.MDCPosition;
 import jsesh.model.ModelElement;
 import jsesh.model.Superscript;
 import jsesh.model.TopItem;
+import jsesh.model.constants.ScriptCode;
 import jsesh.model.constants.SymbolCodes;
 import jsesh.model.tools.CadratStarInserter;
 import jsesh.model.tools.HorizontalGrouper;
@@ -166,6 +167,62 @@ public class Typing {
         possibilitiesHandler.clear();
         changeMode(mode);
         clearSeparator();
+    }
+
+    /// Can the selected text be changed to `target` style?
+    ///
+    /// The styles are the three variants of plain alphabetic text
+    /// ([InputMode#LATIN], [InputMode#ITALIC], [InputMode#BOLD]).
+    /// Transliteration is left out: its letters are MdC codes (`A`, `x`...), not plain text.
+    ///
+    /// @param target the style.
+    /// @return true if `target` is a style and the selection contains a styled character.
+    public boolean canRestyleSelection(InputMode target) {
+        MDCCaret caret = session.getCaret();
+        if (!isTextStyle(target) || !caret.hasSelection()) {
+            return false;
+        }
+        return session.scope().getTopItemsBetween(caret.getLocalMinPosition(), caret.getLocalMaxPosition())
+                .stream()
+                .anyMatch(Typing::isStyledCharacter);
+    }
+
+    /// Changes the style (latin, italic, bold) of the alphabetic text in the
+    /// selection. Hieroglyphs, transliteration and the other items are kept as they are.
+    /// The change can be undone in one step.
+    ///
+    /// @param target the new style: [InputMode#LATIN], [InputMode#ITALIC] or [InputMode#BOLD].
+    /// @see #canRestyleSelection(InputMode)
+    public void restyleSelection(InputMode target) {
+        if (!canRestyleSelection(target)) {
+            return;
+        }
+        ScriptCode script = target.getScript().orElseThrow();
+        MDCCaret caret = session.getCaret();
+        MDCPosition min = caret.getLocalMinPosition();
+        MDCPosition max = caret.getLocalMaxPosition();
+        List<TopItem> newItems = new ArrayList<>();
+        for (TopItem item : session.scope().getTopItemsBetween(min, max)) {
+            if (isStyledCharacter(item)) {
+                AlphabeticCharacter c = (AlphabeticCharacter) item;
+                AlphabeticCharacter restyled = new AlphabeticCharacter(script, c.getCodePoint());
+                restyled.setState(c.getState().duplicate());
+                newItems.add(restyled);
+            } else {
+                newItems.add(item.deepCopy());
+            }
+        }
+        session.scope().replaceElement(min, max, newItems);
+    }
+
+    private static boolean isTextStyle(InputMode mode) {
+        return mode == InputMode.LATIN || mode == InputMode.ITALIC || mode == InputMode.BOLD;
+    }
+
+    /// Is this item a latin, italic or bold character?
+    private static boolean isStyledCharacter(TopItem item) {
+        return item instanceof AlphabeticCharacter c
+                && InputMode.forScript(c.getScript()).filter(Typing::isTextStyle).isPresent();
     }
 
     /// @param key a typed character.

@@ -1,27 +1,53 @@
-++JSesh_Info 1.0 +s
-++JSesh_use_lines_for_shading false +s
-++JSesh_max_quadrant_width 22.0 +s
-++JSesh_line_skip 6.0 +s
-++JSesh_small_skip 2.0 +s
-++JSesh_column_skip 8.0 +s
-++JSesh_standard_sign_height 18.0 +s
-++JSesh_small_body_scale_limit 12.0 +s
+++JSesh_Info 2.0 +s
+++JSesh_alphabetic_text_baseline 4.0 +s
 ++JSesh_cartouche_line_width 1.0 +s
-++JSesh_small_sign_centered true +s
-++JSesh_page_direction RIGHT_TO_LEFT +s
+++JSesh_cartouchelinewidth 5.555556 +s
+++JSesh_cartouchemargin 11.111111 +s
+++JSesh_centresmallsigns yes +s
+++JSesh_column_skip 8.0 +s
+++JSesh_columngap 44.444444 +s
+++JSesh_dir lr +s
+++JSesh_fit_lone_signs true +s
+++JSesh_fitsigns yes +s
+++JSesh_honourmaxquadratwidth yes +s
+++JSesh_hwtsquaresize 33.333333 +s
+++JSesh_layout lines +s
+++JSesh_limit_quadrat_width_in_lines true +s
+++JSesh_line_skip 6.0 +s
+++JSesh_linegap 33.333333 +s
 ++JSesh_max_quadrantHeight 18.0 +s
+++JSesh_max_quadrant_width 22.0 +s
+++JSesh_page_direction LEFT_TO_RIGHT +s
 ++JSesh_page_orientation HORIZONTAL +s
-+bStèle Boston 25 632+s-!
-+bTyped by S. Rosmorduc+s-!
+++JSesh_quadratheight 100 +s
+++JSesh_quadratwidth 122.222222 +s
+++JSesh_redsigns colour +s
+++JSesh_retrograde no +s
+++JSesh_shading gray +s
+++JSesh_signgap 11.111111 +s
+++JSesh_signheight 100 +s
+++JSesh_small_body_scale_limit 12.0 +s
+++JSesh_small_sign_centered true +s
+++JSesh_small_skip 2.0 +s
+++JSesh_smallbodylimit 12 +s
+++JSesh_smalltextsize 40 +s
+++JSesh_standard_sign_height 18.0 +s
+++JSesh_textbaseline 22.222222 +s
+++JSesh_underlinegap 11.111111 +s
+++JSesh_uniformquadratscaling no +s
+++JSesh_unit 18 +s
+++JSesh_use_lines_for_shading false +s
++bStela Boston 25 632+s-!
++iTyped by S. Rosmorduc+s-!
 +bLicence : Creative commons CC-BY+s-!
 +bReprésentation+s-!
-|1-[[-z:t*U30-sTA:D54-mn\120:nw*nw*nw-aA:a-w-]]-N33:N33:N33-!
+%zone[dir=rl](|1-[[-z:t*U30-sTA:D54-mn\120:nw*nw*nw-aA:a-w-]]-N33:N33:N33-!
 |2-[[-w-s-x-wsx-]]-3:nw*1#12-Dam:nbw-!
 |3-[[-mH-O2-]]-m-!
 |4-[[-bA-]]-k:D40:3-n-k:S-qmA:xAst-X:[[*z*]]-G37&t-[[-i-n-]]-sw-zA&1-mH&&&(ib*1)#12-!
-|5-n-Hm-1:f-wsr-s-t{{0,760,100}}**F29{{129,0,98}}**t{{776,743,100}}-A52-!
+|5-n-Hm-1:f-wsr-s-t{{0,760,100}}**F29{{129,0,98}}**t{{776,743,100}}-A52)-!
 +bTexte+s-!
-|1-M4-t:[[*zp*]]-10*10:3-Abd:4-M8:t-ra-1-ra*1:n:Hb-sw-xa:t:a-I12-mi*(t:y):n-V25-w-O26-ir:n-Hm*1:f-M:a:a-1:f:y-D&&&(z:f)-[[-n-sw-zA&&&1-wsr-s-t{{0,760,100}}**F29{{129,0,98}}**t{{776,743,100}}-A52-]]-!
+%zone[dir=rl](|1-M4-t:[[*zp*]]-10*10:3-Abd:4-M8:t-ra-1-ra*1:n:Hb-sw-xa:t:a-I12-mi*(t:y):n-V25-w-O26-ir:n-Hm*1:f-M:a:a-1:f:y-D&&&(z:f)-[[-n-sw-zA&&&1-wsr-s-t{{0,760,100}}**F29{{129,0,98}}**t{{776,743,100}}-A52-]]-!
 |2-[[-i-s-t-Hm-1-f-m-niwt:t*1-M24-t:N21:1-m-kp\:p*pr-n-]]-aA:pr*pr-anx-DA-s-ti-sw-m-#b-A3-#e-s-wr:r-i-mw-A115-ir:ra*1-[[-nfr-f:r-]]-!
 |3-[[-M:a:k-W25-n:t*w-n:k-V25-w-arq-p:n-n-sw-t:n-A42-aA-]]-z:x*t#124-T16\\R90-[[-n:xt:x*t#124-D40-a:1-q:n:D40-Hr-1-xpS:f-]]-w-a:f:100-!
 |4-[[-D40-mH&t-tyw-T14-A1*B1:3-s-x:r-xr-S22:t-tyw-T14-tyw&&&(1*1*1)-]]-m#123-Q1-pr-z:n:Z2:nb-D35:n-r:q-i-i-A14A-A1-M:tA:nb-(N41:z)*A2:k-!
@@ -34,4 +60,4 @@
 |11-H-kA-G1-w-A1:Z2-p*t:r-i-tr-D6-pA-bA\98**k{{578,5,100}}**.{{1214,506,100}}**n{{923,771,100}}-n:nm*m-H-i-i-w-A17-Z2:G37-W25-n:k:r-D37:t:f-r-A19-!
 |12-i-w-b:n-A19-p^^^w-n:pA-i-i-k-s-mi-i-A2-t&w-f:n-U36-1:f-r*1:p-w-r:D37:t-Ff4:t-w-n:g-w-Aa2-G37-!
 |13-i-q-H-w-T7A-m-Dam:nbw-N33:N33:N33-i-s-t:n:nw-w-100:D40-m-U32-N33:N33:N33-tyw-sw-w\98**xt{{655,39,100}}-Dr:r-i-D40:M-Q1-t:pr-n:t:mw-N36:1*N21-!
-|14-pA-k-i-i-m-b:a-r:1-Sn:n-d:t-M1A-M:ir-Ff4:n-md-d:t:Z2-s-n:Z2-m-D&a-T14-A2-wp*t:p*Z9-A2-s-n:Z2-!
+|14-pA-k-i-i-m-b:a-r:1-Sn:n-d:t-M1A-M:ir-Ff4:n-md-d:t:Z2-s-n:Z2-m-D&a-T14-A2-wp*t:p*Z9-A2-s-n:Z2)-!

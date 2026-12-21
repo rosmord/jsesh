@@ -1,17 +1,44 @@
-++JSesh_Info 1.0 +s
-++JSesh_use_lines_for_shading false +s
-++JSesh_max_quadrant_width 22.0 +s
-++JSesh_line_skip 6.0 +s
-++JSesh_small_skip 2.0 +s
-++JSesh_column_skip 8.0 +s
-++JSesh_standard_sign_height 18.0 +s
-++JSesh_small_body_scale_limit 12.0 +s
+++JSesh_Info 2.0 +s
+++JSesh_alphabetic_text_baseline 4.0 +s
 ++JSesh_cartouche_line_width 1.0 +s
-++JSesh_small_sign_centered true +s
-++JSesh_page_direction LEFT_TO_RIGHT +s
+++JSesh_cartouchelinewidth 5.555556 +s
+++JSesh_cartouchemargin 11.111111 +s
+++JSesh_centresmallsigns yes +s
+++JSesh_column_skip 8.0 +s
+++JSesh_columngap 44.444444 +s
+++JSesh_dir lr +s
+++JSesh_fit_lone_signs true +s
+++JSesh_fitsigns yes +s
+++JSesh_honourmaxquadratwidth yes +s
+++JSesh_hwtsquaresize 33.333333 +s
+++JSesh_layout lines +s
+++JSesh_limit_quadrat_width_in_lines true +s
+++JSesh_line_skip 6.0 +s
+++JSesh_linegap 33.333333 +s
 ++JSesh_max_quadrantHeight 18.0 +s
+++JSesh_max_quadrant_width 22.0 +s
+++JSesh_page_direction LEFT_TO_RIGHT +s
 ++JSesh_page_orientation HORIZONTAL +s
-+b PAPYRUS JUDICIAIRE DE TURIN (PJT) - catalogue de FABRETTI  n° 1875+s-!
+++JSesh_quadratheight 100 +s
+++JSesh_quadratwidth 122.222222 +s
+++JSesh_redsigns colour +s
+++JSesh_retrograde no +s
+++JSesh_shading gray +s
+++JSesh_signgap 11.111111 +s
+++JSesh_signheight 100 +s
+++JSesh_small_body_scale_limit 12.0 +s
+++JSesh_small_sign_centered true +s
+++JSesh_small_skip 2.0 +s
+++JSesh_smallbodylimit 12 +s
+++JSesh_smalltextsize 40 +s
+++JSesh_standard_sign_height 18.0 +s
+++JSesh_textbaseline 22.222222 +s
+++JSesh_underlinegap 11.111111 +s
+++JSesh_uniformquadratscaling no +s
+++JSesh_unit 18 +s
+++JSesh_use_lines_for_shading false +s
++bP. Torino 1875 - PAPYRUS JUDICIAIRE DE TURIN (PJT)+s-!
++bcatalogue de FABRETTI  n° 1875+s-!
 +bSaisi par Jean-Yves BARRÉ+s-!
 +bLicence : Creative commons CC-BY+s-!
 +ld'après Théodule DEVÉRIA :+s-+i"Le Papyrus Judiciaire de Turin et les Papyrus Lee et Rollin" - +s-+lParis 1868+s-!
@@ -24,10 +51,10 @@
 +l 1,2 +s-#b-.-.-.-#e-G41\shading1234-A-tA:Z1*N23-n-#b-.-.-.-#e-!
 +l 1,3 +s-#b-.-.-.-#e-G41-A-tA:Z1*N23-r#1234-#b-.-.-.-#e-!
 +l 1,4 +s-#b-.-.-.-#e-W-Z3A-mn:n-mn:n-E1:t-#b-.-.-.-#e-!
-+l 1,5 +s-#b-.-.-.-#e-(r:D54)#13-r-ini-n:t*W-Z3A-r#1234-#b-.-.-.-#e-!
++l 1,5 +s-#b-.-.-.-#e-r:D54#13-r-ini-n:t*W-Z3A-r#1234-#b-.-.-.-#e-!
 +l 1,6 +s-#b-.-.-.-#e-nb-m-D53:Y1-W-Z3A#1234-#b-.-.-.-#e-!
-+l 1,7 +s-#b-.-.-.-(ir:r)-#e-W-Z3A-i-W-n:A-#b-.-.-.-#e-!
-#b-+l 1,8 +s-.-.-.-#e-(r:T)#13-A1:Z2-#b-r:(D&d)-.-.-.-#e-!
++l 1,7 +s-#b-.-.-.-ir:r-#e-W-Z3A-i-W-n:A-#b-.-.-.-#e-!
+#b-+l 1,8 +s-.-.-.-#e-r:T#13-A1:Z2-#b-r:D&d-.-.-.-#e-!
 +l 1,9 +s-#b-.-.-.-#e-i-W-m-n:t*W-Z3A#1234-#b-.-.-.-#e-!!
 +b PJT Page 2  +s-!
 +lIntroduction et composition du tribunal+s-!
@@ -230,7 +257,7 @@ ir:r*t-W-Z3A-i-W-U4:a-t-Sw-Y1-i-m-W-Z3A-i-W-ir-i-i-f-s-t:Z2-r-M36:r-W-Y1:Z2-i-A2
 n:A-s-b-sbA-A-i-i-t:Y1-A24:Z2-aA:a-A-i-i-Y1:Z2:n-m:t-Z6-i-A2-D&d#1234-W-n:A-nTrw-G7-Z1-Z3A-i-A2-ir:r-s-t:Z2-r:f-!
 !!
 +b PAPYRUS LEE 2 +s-!
-|L2,1-#b-.-.-.-#e-N34-m-n:A-#b-W-Z3A-.-.-.-#e-(Hr:O\40)#13-Z1-G41-A-Htp:t-p-Aa19-#b-i-W-#e-f-Sm-m-y:D54-#b-.-.-.-#e-m#1234-d:t*Z1-f-g-n:n-#b-.-.-.-#e-x:r#13-i-!
+|L2,1-#b-.-.-.-#e-N34-m-n:A-#b-W-Z3A-.-.-.-#e-Hr:O\40#13-Z1-G41-A-Htp:t-p-Aa19-#b-i-W-#e-f-Sm-m-y:D54-#b-.-.-.-#e-m#1234-d:t*Z1-f-g-n:n-#b-.-.-.-#e-x:r#13-i-!
 ++ L2,2 +s-!
 |L2,2-#b-n:A-sr-Z3A-W-A1:Z2-..-..-..-mt##s-t:r-W-Dba-Dba-A2-f-(Hr:O\40)*Z1-(Hr:O\40)*Z1-#e-W-Z3A-i-W-t-W-gm#1234-m-Y1-U4:a-t-Sw-Y1-!
 m-b-t:U30-#b-A-W-#e-G37:Z2#13-nb-b-i-n:G37-nb#1234-i-A2-gm-m-Y1-HAt:t*y##v/-ib*Z1-f-ir:r*t-W-Z3A-#b-W-U4:a-#e-t-Sw-Y1-!

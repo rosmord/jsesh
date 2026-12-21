@@ -1,20 +1,46 @@
-++JSesh_Info 1.0 +s
-++JSesh_use_lines_for_shading false +s
-++JSesh_max_quadrant_width 22.0 +s
-++JSesh_line_skip 6.0 +s
-++JSesh_small_skip 2.0 +s
-++JSesh_column_skip 8.0 +s
-++JSesh_standard_sign_height 18.0 +s
-++JSesh_small_body_scale_limit 12.0 +s
+++JSesh_Info 2.0 +s
+++JSesh_alphabetic_text_baseline 4.0 +s
 ++JSesh_cartouche_line_width 1.0 +s
-++JSesh_small_sign_centered false +s
-++JSesh_page_direction LEFT_TO_RIGHT +s
+++JSesh_cartouchelinewidth 5.555556 +s
+++JSesh_cartouchemargin 11.111111 +s
+++JSesh_centresmallsigns no +s
+++JSesh_column_skip 8.0 +s
+++JSesh_columngap 44.444444 +s
+++JSesh_dir lr +s
+++JSesh_fit_lone_signs true +s
+++JSesh_fitsigns yes +s
+++JSesh_honourmaxquadratwidth yes +s
+++JSesh_hwtsquaresize 33.333333 +s
+++JSesh_layout lines +s
+++JSesh_limit_quadrat_width_in_lines true +s
+++JSesh_line_skip 6.0 +s
+++JSesh_linegap 33.333333 +s
 ++JSesh_max_quadrantHeight 18.0 +s
+++JSesh_max_quadrant_width 22.0 +s
+++JSesh_page_direction LEFT_TO_RIGHT +s
 ++JSesh_page_orientation HORIZONTAL +s
-+bNaunakhte, document IV =+s-+lP. Ashmolean Museum 1945.97+s-!
-+lVoir aussi J. Cerny, "The will of Naunakhte and the related documents", JEA 31 (1945) = document IV+s-!
-+let KRI VI, 242, 11 - 243, 11+s-!
+++JSesh_quadratheight 100 +s
+++JSesh_quadratwidth 122.222222 +s
+++JSesh_redsigns colour +s
+++JSesh_retrograde no +s
+++JSesh_shading gray +s
+++JSesh_signgap 11.111111 +s
+++JSesh_signheight 100 +s
+++JSesh_small_body_scale_limit 12.0 +s
+++JSesh_small_sign_centered false +s
+++JSesh_small_skip 2.0 +s
+++JSesh_smallbodylimit 12 +s
+++JSesh_smalltextsize 40 +s
+++JSesh_standard_sign_height 18.0 +s
+++JSesh_textbaseline 22.222222 +s
+++JSesh_underlinegap 11.111111 +s
+++JSesh_uniformquadratscaling no +s
+++JSesh_unit 18 +s
+++JSesh_use_lines_for_shading false +s
++bP. Ashmolean Museum 1945.97 - Naunakhte, document IV+s-!
++lVoir aussi J. Cerny, "The will of Naunakhte and the related documents", JEA 31 (1945) = document IV et KRI VI, 242, 11 - 243, 11+s-!
 +ityped by Patricia Cassonnet+s-!
++bLicence : Creative commons CC-BY+s-!
 |1-.-D&d:n-r:T-A1:Z2-M40-Ff1#34-Z1-A1:Z2-xa:a-m-Ff100:nw#34-Ff100:nw-Ff100:nw-pt-mw-N36:N23-A1-m-D53:Y1-r:T-A1:Z2-M40-Ff1-Z1-A-n:Z2-i-i-A24-Ff1#34-Ff1-A1-r:T-A1:Z2-M40-Ff1-Z1-A1:Z2-qd-d:nw*Z7-A35-Y1-A24-A-x:t-sic:t:Y1-Z2:t*Ff1-f-A1-r:T-A1:Z2-M40-[[-t#34-]]-Z1-A1:Z2-G5\99**i{{760,14,56}}-!
 |2-.-nfr#1234-f:r#12-A1-r:T-A1:Z2#12-M40-t-Z1-A1:Z2-nfr-f:r-Htp:t-p-Z7-A1-[[\64**r{{53,188,90}}**]]{{792,0,64}}**T{{0,723,84}}#12-A1:Z2-M40-t#34-Z1-A1:Z2-i-mn:n-A24-t-Ff1-A1#1234-r:T-A1:Z2-M40-t-Z1-A1:Z2-U2:N33*[[*N33*]]#4-A24-.#34-Ff1-A1-r:T-A1:Z2-M40-t-Z1-A1:Z2-x:n-sw-Z7-A1-p-t:r-i-tr-D6-i-A2#34-D37#3-Z7-Ff100-G41-A-[[-y#34-]]-i-a:mw-N34-Z1-N33:Z2-i-Z7-f-!
 |3-.-Hr-Z1-ir:r*[[*t*]]#34-N34-Z1-N33:Z2-F46:n-O39-10-3-i-Z7-sic{{666,12,100}}**f{{0,603,78}}**n{{636,812,78}}**q{{1340,0,78}}**n{{1163,595,78}}-A24-Hr-Z1-xpS:D40-f-b:n-S43-d:t*Ff1#34-A2-S:r-i-Z7-A17**A1{{834,474,52}}-S:r-i-Z7-A17**B1{{799,397,65}}-i-m-f-b:n#34-sDm-m-Ff100#34-r#34-Z1-f-i-Z7-b:n-sw-Z7-p:S-t:Z9-A24-nb-!
