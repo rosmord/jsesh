@@ -14,7 +14,6 @@ import java.util.function.Supplier;
 import javax.swing.BorderFactory;
 import javax.swing.ButtonGroup;
 import javax.swing.JButton;
-import javax.swing.JCheckBox;
 import javax.swing.JComponent;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
@@ -32,8 +31,9 @@ import net.miginfocom.swing.MigLayout;
 /// Presenter for the *Document Settings* dialog: all the settings of a
 /// document in one dialog, with three tabs.
 ///
-/// - *Layout*: lines or columns, the direction of the text, the centring of
-///   small signs, and the drawing settings of [DrawingSpecificationsPresenter];
+/// - *Layout*: lines or columns, the direction of the text, and the drawing
+///   settings of [DrawingSpecificationsPresenter] (which include the yes/no
+///   settings, such as the centring of small signs);
 /// - *Pages*: the page and its margins, from [PageSpecificationPresenter];
 /// - *Model*: the settings used for new documents ("Set as Model" and "Use
 ///   Model preferences" in the older menus).
@@ -53,11 +53,10 @@ public class DocumentSettingsPresenter {
 			JSeshMessages.getString("format.setDirection_LEFT_TO_RIGHT.text"));
 	private final JRadioButton rightToLeftButton = new JRadioButton(
 			JSeshMessages.getString("format.setDirection_RIGHT_TO_LEFT.text"));
-	private final JCheckBox centerSmallSignsBox = new JCheckBox(
-			JSeshMessages.getString("format.centerSmallSigns.text"));
 	private final JLabel modelMessage = new JLabel(" ");
 
-	private final JTabbedPane tabs = new JTabbedPane();
+	/// The content of the dialog (package-private for the tests).
+	final JTabbedPane tabs = new JTabbedPane();
 
 	private final Supplier<JSeshStyle> model;
 	private final Consumer<JSeshStyle> modelSaver;
@@ -89,7 +88,6 @@ public class DocumentSettingsPresenter {
 		text.add(columnsButton, "wrap");
 		text.add(leftToRightButton);
 		text.add(rightToLeftButton, "wrap");
-		text.add(centerSmallSignsBox, "span 2");
 		text.setBorder(BorderFactory.createTitledBorder(
 				JSeshMessages.getString("documentSettings.text.title")));
 		JPanel panel = new JPanel(new MigLayout("", "[grow, fill]", ""));
@@ -144,7 +142,6 @@ public class DocumentSettingsPresenter {
 		boolean rtl = style.options().textDirection() == TextDirection.RIGHT_TO_LEFT;
 		rightToLeftButton.setSelected(rtl);
 		leftToRightButton.setSelected(!rtl);
-		centerSmallSignsBox.setSelected(style.options().smallSignCentered());
 	}
 
 	/// Applies the values of the dialog to the last loaded style.
@@ -157,10 +154,8 @@ public class DocumentSettingsPresenter {
 				: TextOrientation.HORIZONTAL;
 		TextDirection direction = rightToLeftButton.isSelected() ? TextDirection.RIGHT_TO_LEFT
 				: TextDirection.LEFT_TO_RIGHT;
-		boolean centered = centerSmallSignsBox.isSelected();
 		return result.copy().options(o -> o.textOrientation(orientation)
-				.textDirection(direction)
-				.smallSignCentered(centered)).build();
+				.textDirection(direction)).build();
 	}
 
 	/// Checks the values of the dialog.
