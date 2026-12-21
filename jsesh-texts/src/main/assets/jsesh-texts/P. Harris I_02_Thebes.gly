@@ -1,18 +1,43 @@
-++JSesh_Info 1.0 +s
-++JSesh_use_lines_for_shading true +s
-++JSesh_max_quadrant_width 22.0 +s
-++JSesh_line_skip 6.0 +s
-++JSesh_small_skip 2.0 +s
-++JSesh_column_skip 8.0 +s
-++JSesh_standard_sign_height 18.0 +s
-++JSesh_small_body_scale_limit 12.0 +s
+++JSesh_Info 2.0 +s
+++JSesh_alphabetic_text_baseline 4.0 +s
 ++JSesh_cartouche_line_width 1.0 +s
-++JSesh_small_sign_centered false +s
-++JSesh_page_direction LEFT_TO_RIGHT +s
+++JSesh_cartouchelinewidth 5.555556 +s
+++JSesh_cartouchemargin 11.111111 +s
+++JSesh_centresmallsigns no +s
+++JSesh_column_skip 8.0 +s
+++JSesh_columngap 44.444444 +s
+++JSesh_dir lr +s
+++JSesh_fit_lone_signs true +s
+++JSesh_fitsigns yes +s
+++JSesh_honourmaxquadratwidth yes +s
+++JSesh_hwtsquaresize 33.333333 +s
+++JSesh_layout lines +s
+++JSesh_limit_quadrat_width_in_lines true +s
+++JSesh_line_skip 6.0 +s
+++JSesh_linegap 33.333333 +s
 ++JSesh_max_quadrantHeight 18.0 +s
+++JSesh_max_quadrant_width 22.0 +s
+++JSesh_page_direction LEFT_TO_RIGHT +s
 ++JSesh_page_orientation HORIZONTAL +s
-+bPapyrus Harris I+s-!
-+bPart 02 : Thebes+s-!
+++JSesh_quadratheight 100 +s
+++JSesh_quadratwidth 122.222222 +s
+++JSesh_redsigns colour +s
+++JSesh_retrograde no +s
+++JSesh_shading lines +s
+++JSesh_signgap 11.111111 +s
+++JSesh_signheight 100 +s
+++JSesh_small_body_scale_limit 12.0 +s
+++JSesh_small_sign_centered false +s
+++JSesh_small_skip 2.0 +s
+++JSesh_smallbodylimit 12 +s
+++JSesh_smalltextsize 40 +s
+++JSesh_standard_sign_height 18.0 +s
+++JSesh_textbaseline 22.222222 +s
+++JSesh_underlinegap 11.111111 +s
+++JSesh_uniformquadratscaling no +s
+++JSesh_unit 18 +s
+++JSesh_use_lines_for_shading true +s
++bPapyrus Harris I - Part 02 : Thebes+s-!
 +iTyped by Raymond Monfort+s-!
 !
 +lNote : the arrows, like +s-PF4-+l or +s-PF2-+l, follow the conventions used by the IFAO. They indicate+s-!
@@ -299,7 +324,7 @@ PF2-|3,1-$r-s-Ax-x-W-A2-Z3-$b-z:n-s-A30-A2-Z3A-ti-n:Z2-r-Ff301-A24-Ax-x-W-Y1:Z2-
 |16,13-$r-V6-1-it**3{{643,759,68}}-$b-n-nTr-Htp:t-p-iw:Z2-H-b-Hb:ra-Z3A-nw-1-p-t:pt-H-b-Hb:ra-Z3A-tp-p-t:r-M4-Hb:ra-Z3A-sk-H-Y1:n-sw-t:n-<-ra-wsr-Sw-mr-i-mn:n-G7->-anx-DA-s-G41-A-nTr-G7-aA:Y1-n-!
 |16,14-i-t:f-G7-f-i-mn:n-G7-ra-G7-sw-t:n-G7-nTrw-G7-Z3-mwt:t-t:H8-I14-x:n-sw-W-G7-nTrw-G7-Z3-nb:W*3-R19-t:O49-G7-m-HA-A-W-Y1-nTr-Htp:t-p-iw:Z2-m-HA-G1-W-Y1-i-mn:n-i-i-t:Y1-!
 r-q&b-F48:Y1-wn:n-W-m-D53:Y1-G7-!
-|16,15-r-q&b-F48:Y1-wn:n-W-m-D53:Y1-G7-SA-G1-a:Y1-m-M4-t:ra-1-r-M4-t:ra-10*10:10-1-n-M4-t-1-V19-+l2981674+s-+lG41rie+s-!!
+|16,15-r-q&b-F48:Y1-wn:n-W-m-D53:Y1-G7-SA-G1-a:Y1-m-M4-t:ra-1-r-M4-t:ra-10*10:10-1-n-M4-t-1-V19-+l2981674G41rie+s-!!
 |17a,1-$r-W-d:n-nw-W-U32-iw:Z2-$b-a{{0,367,78}}**b{{721,0,97}}-t:Z5-Hb:ra-Z3A-sk-H-Y1:n-sw-t:n-G7-<-ra-wsr-U5:a-t-Sw-mr-i-mn:n-G7->-G7-anx-DA-s-G41-G1-nTr-G7-aA:Y1-n-i-t:f-G7-f-!
 |17a,2-i-mn:n-G7-ra-G7-sw-t:n-G7-nTrw-G7-mwt:t-t:H8-I64-x:n-sw-W-G7-nTrw-G7-Z3-nb:W*3-R19-t:O49-G7-m-G41-G1-10:10-n-h-r:W*ra-1-n-W-d:n-nw-W-U32-a:b-t:Z5-Z3A-!
 |17a,3-<-ra-wsr-U5:a-t-Sw-mr-i-mn:n-G7->-anx-DA-s-s-H-b-Hb:ra-Z3A-R19-t:O49-G7-n-i-mn:n-G7-m-N12:1-N37A-mw-ra-10\70\R270-10\70\R270-Z3A-Z3A-N12:r*2-N37A_-mw-ra-Z3A:1\R90-!

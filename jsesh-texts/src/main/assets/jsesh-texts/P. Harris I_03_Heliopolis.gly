@@ -1,18 +1,43 @@
-++JSesh_Info 1.0 +s
-++JSesh_use_lines_for_shading true +s
-++JSesh_max_quadrant_width 22.0 +s
-++JSesh_line_skip 6.0 +s
-++JSesh_small_skip 2.0 +s
-++JSesh_column_skip 10.0 +s
-++JSesh_standard_sign_height 18.0 +s
-++JSesh_small_body_scale_limit 12.0 +s
+++JSesh_Info 2.0 +s
+++JSesh_alphabetic_text_baseline 4.0 +s
 ++JSesh_cartouche_line_width 1.0 +s
-++JSesh_small_sign_centered false +s
-++JSesh_page_direction LEFT_TO_RIGHT +s
+++JSesh_cartouchelinewidth 5.555556 +s
+++JSesh_cartouchemargin 11.111111 +s
+++JSesh_centresmallsigns no +s
+++JSesh_column_skip 10.0 +s
+++JSesh_columngap 55.555556 +s
+++JSesh_dir lr +s
+++JSesh_fit_lone_signs true +s
+++JSesh_fitsigns yes +s
+++JSesh_honourmaxquadratwidth yes +s
+++JSesh_hwtsquaresize 33.333333 +s
+++JSesh_layout lines +s
+++JSesh_limit_quadrat_width_in_lines true +s
+++JSesh_line_skip 6.0 +s
+++JSesh_linegap 33.333333 +s
 ++JSesh_max_quadrantHeight 18.0 +s
+++JSesh_max_quadrant_width 22.0 +s
+++JSesh_page_direction LEFT_TO_RIGHT +s
 ++JSesh_page_orientation HORIZONTAL +s
-+bPapyrus Harris I+s-!
-+bPart 03 : Heliopolis+s-!
+++JSesh_quadratheight 100 +s
+++JSesh_quadratwidth 122.222222 +s
+++JSesh_redsigns colour +s
+++JSesh_retrograde no +s
+++JSesh_shading lines +s
+++JSesh_signgap 11.111111 +s
+++JSesh_signheight 100 +s
+++JSesh_small_body_scale_limit 12.0 +s
+++JSesh_small_sign_centered false +s
+++JSesh_small_skip 2.0 +s
+++JSesh_smallbodylimit 12 +s
+++JSesh_smalltextsize 40 +s
+++JSesh_standard_sign_height 18.0 +s
+++JSesh_textbaseline 22.222222 +s
+++JSesh_underlinegap 11.111111 +s
+++JSesh_uniformquadratscaling no +s
+++JSesh_unit 18 +s
+++JSesh_use_lines_for_shading true +s
++bPapyrus Harris I - Part 03 : Heliopolis+s-!
 +iTyped by Raymond Monfort+s-!
 +lNote : the arrows, like +s-PF4-+l or +s-PF2-+l, follow the conventions used by the IFAO. They indicate+s-!
 +lthe orientation of the signs. Thus, +s-PF4-+l means : signs in column, looking toward the left (+s-A-+l),+s-!
@@ -137,8 +162,7 @@ PF2-|25,1-$r-n:A-$b-z:n-nm-m-H-A30-A2-Z3A-s-Ax-x-W-A2-Z3-z:n-s-A30-A2-Z3-ti-n:Z2
 |32b,12-D36:N37A-Aa2-M1A-DA-A-i-i-P1-..-..-+l1+s-!
 |32b,13-V49A-t:y-M1A-W-s-x:P1-kA-1-y:D21-1-P1-..-..-+l7+s-!
 |32b,14-x:t-Y1:Z2-Aa2:t*1-T14-N25-m-D21:x-t:Y1-aSA:t*3-D21-pA-A-nTr-Htp:t-p-O39-!!
-+b
-+s-+bCadeaux du roi+s-!
++b Cadeaux du roi+s-!
 |33a,1-$r-nbw-HD-nbw-$b-x:z-b-D46:N33-Z3A-Sw-Y1-m:D36-f:k\-N33:3-Sw-Y1-aA:t*Z5-O39:3-nb:t-A51-s-y:Y1-A51-N34-1-N33:3-km-m-D3:Z2-H-b-s-V6-Z3A-!
 |33a,2-sw-t:n-V33-1-V6-m-D36:k\-W-V6-Sma-nfr-Sma-H-b-s-V6-Z3A-n:D36:D36-Y4-Y1:Z2-A-D36:D36-Y4-Y1:Z2-A-D36:D36-W24-Z3A-x:t-Y1:Z2-nb-i-A2-D37-W-!
 |33a,3-sw-t:n-G7-<-ra-wsr-Sw-mr-i-mn:n-G7->-G7-anx-DA-s-pA-A-nTr-G7-aA:Y1-m-W25-n:W24*W-Y1:Z2-n-nb-G7-anx-DA-s-t:tm:M-G7-nb:tA:tA:N23*N23-iwn-W24:O49-G7-ra-G7-G5-G7-iw:iw-G7-G7-!
@@ -154,8 +178,7 @@ PF2-|25,1-$r-n:A-$b-z:n-nm-m-H-A30-A2-Z3A-s-Ax-x-W-A2-Z3-z:n-s-A30-A2-Z3-ti-n:Z2
 |33a,13-x:z-b-d:N33-Z3A-m:a-f:k\-N33:3-xpr:r-i-zA-aA:Y1-..-..-+l36+s-!
 |33a,14-N34-1-N33:3-km-m-D3:n-t:A-m:a-L6-A-T14-T14-t:xt-..-pXr\R180:n-O39-..-..-+l67,3+s-..-..-!
 |33a,15-N34-1-N33:3-m-q-H-q-H-D51:D40-a:n-nw-W-xt-2-..-..-ir:n-pXr\R180:n-O39-..-..-+l400,3+s-!!
-+b
-+s-|34a,1-N34-1-N33:3-m-H-Hn:n-nw-W-W22-Z3A-pXr\R180:n-O39-..-..-+l1416,1+s-a-!
++b +s-|34a,1-N34-1-N33:3-m-H-Hn:n-nw-W-W22-Z3A-pXr\R180:n-O39-..-..-+l1416,1+s-a-!
 |34b,2-$r-Y1-$b-N34-1-N33:3-pXr\R180:n-O39-..-..-..-+l1819+s-..-qd-t:O39-!
 |33b,3-sw-t:n-V33-1-V6-m-a:k\-W-V6-Sma-nfr-!
 ..-Sma-Y4-H-b-s-V6-Z3A-Z9:n-Y1-..-..-+l18793+s-!
@@ -200,8 +223,7 @@ PF2-|25,1-$r-n:A-$b-z:n-nm-m-H-A30-A2-Z3A-s-Ax-x-W-A2-Z3-z:n-s-A30-A2-Z3-ti-n:Z2
 |34b,11-m-HA-A-W-Y1:Z2-n:A:a-t:Z5-Hb:ra-Z3A-n-Xr:r-HAt:t*1-rnp-t-1-n-rnp-t-1-r-SA-A-a:Y1-m-rnp-t:ra-3:3:3-r-rnp-t:ra-10*10:10-1-ir:n-10:10-2:1-n-rnp-t-!
 |34b,12-t:X2-iw:Z2-nfr-W-d:n-nw-W-U32-pr-aA:Y1-n-nbw-..-..-..-+l460+s-!
 |34b,13-t:X2-iw:Z2-nfr-b-H-D53:Y1-V19\70-..-..-..-..-..-+l4600+s-!!
-+b
-+s-|35a,1-t:X2-iw:Z2-nfr-W-d:n-nw-W-U32-V19\70-aA:Y1-..-..-..-..-..-+l23000+s-!
++b +s-|35a,1-t:X2-iw:Z2-nfr-W-d:n-nw-W-U32-V19\70-aA:Y1-..-..-..-..-..-+l23000+s-!
 |35a,2-t:X2-iw:Z2-nfr-Htp:t-p-V19\70-n-W-d:n-nw-W-U32:Y1-..-..-..-+l80500+s-!
 |35a,3-t:X2-iw:Z2-nfr-aq-q-iw:Z2:n-h-A-W-Q7:Y1-..-..-..-+l920+s-!
 |35a,4-t:X2-iw:Z2-nfr-aq-q-iw:Z2:n-aA:Y1-..-..-..-..-+l460000+s-!
@@ -229,8 +251,7 @@ PF2-|25,1-$r-n:A-$b-z:n-nm-m-H-A30-A2-Z3A-s-Ax-x-W-A2-Z3-z:n-s-A30-A2-Z3-ti-n:Z2
 |35b,13-E1-..-..-..-..-..-..-$r-+l5911+s-$b-!
 |35b,14-$r-Y1-$b-E2:Z2_-Z9:n_-Y1:Z2-..-..-..-..-+l11960+s-!
 |35b,15-i-wA-A-E1:n-U1-A-i-W-F27-HD-t:ra-..-+l230+s-!!
-+b
-+s-|36a,1-r-1-zA-anx-Z5\70-..-..-..-..-+l1150+s-!
++b +s-|36a,1-r-1-zA-anx-Z5\70-..-..-..-..-+l1150+s-!
 |36a,2-ms-s-i-zA-anx-Z5\70-..-..-..-..-+l2300+s-!
 |36a,3-zA:Z2:n-mw-anx-Z5\70-..-..-..-..-..-+l13800+s-!
 |36a,4-$r-Y1-$b-zA:Z2:n-mw-anx-Z5\70-..-..-..-..-+l17250+s-!
@@ -285,8 +306,7 @@ PF2-|25,1-$r-n:A-$b-z:n-nm-m-H-A30-A2-Z3A-s-Ax-x-W-A2-Z3-z:n-s-A30-A2-Z3-ti-n:Z2
 |37b,12-V6-Z1-it**3{{643,759,68}}-.-V19\70-..-..-..-+l61172....1/2+s-!
 |37b,13-i-wA-A-E1-..-..-..-$r-+l291+s-$b-!
 |37b,14-r:n:n-Z5:n-i-wA-A-E1-..-..-..-$r-+l17+s-$b-!!
-+b
-+s-|38a,1-imi:Dw-W-E1-..-..-..-..-..-..-$r-+l51+s-$b-!
++b +s-|38a,1-imi:Dw-W-E1-..-..-..-..-..-..-$r-+l51+s-$b-!
 |38a,2-E1-..-..-..-..-..-..-$r-+l2564+s-$b-..-..-Y1-..-..-..-..-..-$r-+l2923+s-$b-!
 |38a,3-anx-n:x-F27-Z3-..-..-..-..-..-+l1089+s-!
 |38a,4-r-Z1-zA-Aa2-..-..-..-..-..-+l192+s-!
@@ -359,8 +379,7 @@ PF2-|25,1-$r-n:A-$b-z:n-nm-m-H-A30-A2-Z3A-s-Ax-x-W-A2-Z3-z:n-s-A30-A2-Z3-ti-n:Z2
 |40b,13-D46-H-t:N33-Z3-t-W-A53-G7-n-H-a:p-y:inb-mw-N36:N23-G7-..-..-..-n:U19-W24-W-Aa18-Z1-O39-..-.-..-+l6784+s-!
 |40b,14-D-H-i-i-N33:3-t-W-A53-G7-n-H-a:p-y:inb-mw-N36:N23-G7-..-..-..-n:U19-W24-W-Aa18-Z1-O39-..-.-..-+l6784+s-!
 |40b,15-mn:n-i-t:N33-Z3A-V25-W-N33:3-t-W-A53-G7-n-H-a:p-y:inb-mw-N36:N23-G7-..-..-..-n:U19-W24-W-Aa18-Z1-O39-..-.-..-+l6784+s-!!
-+b
-+s-|41a,1-mi-i-n:U19-W24-W-N33:3-t-W-A53-G7-n-H-a:p-y:inb-mw-N36:N23-G7-..-..-..-n:U19-W24-W-Aa18-Z1-O39-..-.-..-+l6784+s-!
++b +s-|41a,1-mi-i-n:U19-W24-W-N33:3-t-W-A53-G7-n-H-a:p-y:inb-mw-N36:N23-G7-..-..-..-n:U19-W24-W-Aa18-Z1-O39-..-.-..-+l6784+s-!
 |41a,2-V6:z-m:t-N33:3-t-W-A53-G7-n-H-a:p-y:inb-mw-N36:N23-G7-..-..-..-n:U19-W24-W-Aa18-Z1-O39-..-.-..-+l6784+s-!
 |41a,3-n:N37A-m:t-N33:3-t-W-A53-G7-n-H-a:p-y:inb-mw-N36:N23-G7-..-..-..-n:U19-W24-W-Aa18-Z1-O39-..-.-..-+l6784+s-!
 |41a,4-V6:z-y:O39-t-W-A53-G7-n-H-a:p-y:inb-mw-N36:N23-G7-..-..-..-n:U19-W24-W-Aa18-Z1-O39-..-.-..-+l6784+s-!
@@ -381,8 +400,7 @@ PF2-|25,1-$r-n:A-$b-z:n-nm-m-H-A30-A2-Z3A-s-Ax-x-W-A2-Z3-z:n-s-A30-A2-Z3-ti-n:Z2
 |41b,4-i-n:r-O39-wbA-b-bA-O39-..-..-..-..-+l31650+s-!
 |41b,3-xt:t*Z1:n-N37A-m-W-Q7-..-..-..-..-+l510+s-!
 |41b,4-D&a-b-W-Q7:Y1-M:z-y:r-Z1-V19\70-..-..-..-..-+l17+s-!!
-+b
-+s-+bPrière finale+s-!
++b Prière finale+s-!
 |42,1-mn:n-q-W-Z9-A24:k\-n-A42A-n:A-ti-n:Z2-r-Z1-A24-i-A2-ir:r-W-A42A-n:k\-i-t:f-G7-pH:D54-A42A-imi-m:y-wr:r-t:N25-mi-i-U40-ra-G7-i-m-m:a-O42-p-A24-A42A-Htp:t-p-Hn-pr:r-D54-m-D53:Y1:k\-x:n-nm-m-D20-!
 |42,2-nTr-sn-t:r-i-M4-N33:3-a:n-t-G4A-N33:3-mi-i-N10:t-nTrw-G7-Z3A-ti:k\-i-m-m:a-wr:r-H-W-W24-A24-F29-W:t-N8-Z3:k\-tp-Z1-A42A-m-mn:n-t:ra-anx-n:x-bA-Z1-G7-A42A-gm-m-H-D6:f-t-W-Hr-Z1-tp-Z1-dwA-A-i-i-t:ra-ir-!
 |42,3-m:a-D46:n-sDm:Y1-n-ib\70-Z1-G7-i-t:f-G7-A51-s-y:Y1-G7-mi-i-Ax-x-W-Y1-A42A-n-kA-Z1-G7:k\-i-W-A1-Hr-Z1-tp*Z1:tA-sDm\70-m-Y1-spr:r-W-A2-A42A-ir-i-A2-D&D46-A42A-s-mi-i-A2-n:k\-nTrw-G7-Z3A-mi-t:t-Y1-!

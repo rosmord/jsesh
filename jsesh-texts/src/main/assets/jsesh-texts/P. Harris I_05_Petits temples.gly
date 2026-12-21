@@ -1,18 +1,43 @@
-++JSesh_Info 1.0 +s
-++JSesh_use_lines_for_shading true +s
-++JSesh_max_quadrant_width 22.0 +s
-++JSesh_line_skip 6.0 +s
-++JSesh_small_skip 2.0 +s
-++JSesh_column_skip 10.0 +s
-++JSesh_standard_sign_height 18.0 +s
-++JSesh_small_body_scale_limit 12.0 +s
+++JSesh_Info 2.0 +s
+++JSesh_alphabetic_text_baseline 4.0 +s
 ++JSesh_cartouche_line_width 1.0 +s
-++JSesh_small_sign_centered false +s
-++JSesh_page_direction LEFT_TO_RIGHT +s
+++JSesh_cartouchelinewidth 5.555556 +s
+++JSesh_cartouchemargin 11.111111 +s
+++JSesh_centresmallsigns no +s
+++JSesh_column_skip 10.0 +s
+++JSesh_columngap 55.555556 +s
+++JSesh_dir lr +s
+++JSesh_fit_lone_signs true +s
+++JSesh_fitsigns yes +s
+++JSesh_honourmaxquadratwidth yes +s
+++JSesh_hwtsquaresize 33.333333 +s
+++JSesh_layout lines +s
+++JSesh_limit_quadrat_width_in_lines true +s
+++JSesh_line_skip 6.0 +s
+++JSesh_linegap 33.333333 +s
 ++JSesh_max_quadrantHeight 18.0 +s
+++JSesh_max_quadrant_width 22.0 +s
+++JSesh_page_direction LEFT_TO_RIGHT +s
 ++JSesh_page_orientation HORIZONTAL +s
-+bPapyrus Harris I+s-!
-+bPart 05: Small temples+s-!
+++JSesh_quadratheight 100 +s
+++JSesh_quadratwidth 122.222222 +s
+++JSesh_redsigns colour +s
+++JSesh_retrograde no +s
+++JSesh_shading lines +s
+++JSesh_signgap 11.111111 +s
+++JSesh_signheight 100 +s
+++JSesh_small_body_scale_limit 12.0 +s
+++JSesh_small_sign_centered false +s
+++JSesh_small_skip 2.0 +s
+++JSesh_smallbodylimit 12 +s
+++JSesh_smalltextsize 40 +s
+++JSesh_standard_sign_height 18.0 +s
+++JSesh_textbaseline 22.222222 +s
+++JSesh_underlinegap 11.111111 +s
+++JSesh_uniformquadratscaling no +s
+++JSesh_unit 18 +s
+++JSesh_use_lines_for_shading true +s
++bPapyrus Harris I - Part 05: Small temples+s-!
 +iTyped by Raymond Monfort+s-!
 +lNote : the arrows, like +s-PF4-+l or +s-PF2-+l, follow the conventions used by the IFAO. They indicate+s-!
 +lthe orientation of the signs. Thus, +s-PF4-+l means : signs in column, looking toward the left (+s-A-+l),+s-!
@@ -43,7 +68,7 @@ PF2-!
 |58,10-G5-G7-st-t:H8\80-I64-m-s-b-t:y-inb-pr-aA:Y1-t:n-i-A19-mi-i-Dw-1-O39:n-b-i-A-t:O39-O39-m-aA:t*Y1-y:r-Ff301-ti-i-pr-Z3A-TA-1-k\:A-y:r-1-pr-Z3A-Xr:r-T:z-m:z-inb-N23-Ff301-Z3A-Xr:r-H-t:r-i-M4-O39:3-n-i-n:r-O39-ti-y:r-Ff301-i-A-xt:pr-Z2:n-a:N37A-Aa2-M1A-Z3-!
 |58,11-S10A-H-W-Y1-A24-A42A-n:N37A-m:t-P1-wr:r*t-n-U40-D6-G7-mi-t:t-Y1-aD:d-d-P1-n:t*y-Xr:r-y:Y1-i-t:n-ra-G7-!
 |58,12-ir-i-i-A42A-s-w-r:d-rwD-D51:D40-i-in:n-b-W-inb-N23-Ff301-Z3A-m-pr-1-i-t:f-G7-wp:N31-G7-Sma-Z5:O49-nb-z:zA-A-i-i-W:t-O49-A35-A24-A42A-O6-t:pr-A42A-i-m-s-m-i-n:r-O39:n-a:y-i-i-n:A-O39-Y4-W-V12:Z2-TA-m-W-D51:D40-m-Y1:t*1-Hr-Ff301-r:n-A2:f-A51-s-y:Y1-G7-!!
-+b+s-|59,1-t:tm-m-A42A-sw-W-m-b-Ff301-nfr-f:r-W24-1-tA:1*N23-nb-d:h-n:y-Y4-A42A-n:f-s-m-d:t*Z5-A1:Z2-m-r:x-t:Y1-Z3A-aSA:t*3-ir-i-i-A42A-n:f-Sna:a-pr-m-U1-A-w:t-Y1-Xr:r-nTr-Htp:t-p-N18:Z2-r-s-U5:a-W-Y1-W-Z2:n-kA-1-Y1:Z2-f-m-Xr:r-t:Y1-h-r:W*ra-Ff301-S10A-H-W-Y1-A24-A42A-n:f-!
++b +s-|59,1-t:tm-m-A42A-sw-W-m-b-Ff301-nfr-f:r-W24-1-tA:1*N23-nb-d:h-n:y-Y4-A42A-n:f-s-m-d:t*Z5-A1:Z2-m-r:x-t:Y1-Z3A-aSA:t*3-ir-i-i-A42A-n:f-Sna:a-pr-m-U1-A-w:t-Y1-Xr:r-nTr-Htp:t-p-N18:Z2-r-s-U5:a-W-Y1-W-Z2:n-kA-1-Y1:Z2-f-m-Xr:r-t:Y1-h-r:W*ra-Ff301-S10A-H-W-Y1-A24-A42A-n:f-!
 |59,2-w-i-A-P1-G7-aA:Y1-n-tp-Z1-i-t:r-W-mw-N36:X1*N23-mi-i-s-sk:k\-t:y-P1-r:a-ra-G7-n:t*y-m-Hr:r-t:pt-i-in:n-b-W-Y1-A24-A42A-pr-Z1-f-m-s-b-t:y-inb-pr-mn:n-x-mnx-Y1-m-ir:r-m-10\70*10\70:n-DA-DA-W:t-N23-Ff301-m-z:n:n-y-V5:Y1-tA:1*N23-m-x:y-i-i-pt-V23A:D41-10\70*10\70:10\70-Xr:r-a:t*Y1-y:r-Ff301-ti-i-pr-Z3A-!
 |59,3-TA-Ff301-k\:A-y:r-Z1-pr-Z3A-T:z-m:t-inb-pr-Z3A-m-A35-d:D54-f-nb-H-t:r-i-M4-O39:3-aA:a-A-i-i-Y1:Z2-m-i-n:r-O39-s-b-A-w:t-xt:pr-Z3A-m-a:N37A-Aa2\80-M1A-Z3A-bH:Y1-TA-Ff301-D51:D40-Xr:r-U5:a-W-N34-Z3-m-F36-A-m-W-D51:D40-n:t-3:3-xt:x*t-i-i-D51:D40-Hr-Ff301-r:n-A2-wr:r-Hm-Ff301-G7:k\-d-D\99**tA{{38,754,67}}**t{{207,424,67}}-!
 |59,4-ir-i-i-A42A-s-w-r:d-rwD-D51:D40-pr-Ff301-sw-W-t:x-E21-G7-nb-S13-t:y-O49-A35-A42A-n:A-i-i-Z3-f-i-in:n-b-W-inb-pr-Z3A-wn:n-W-wAs-m-W-G37-g:r-grg-Y1-A42A-pt-Ff301-m-Xn:n-W24-W-O1-Hr-Ff301-r:n-A2-f-nTr-t:r-y:Y1-G7-A35-A24-m-ir:r-mn:n-x-mnx-Y1-!
@@ -65,7 +90,7 @@ PF2-!
 |60,8-m-nfr-Ff301-it**3{{643,759,68}}-i-r:p-W-W22-Z3A-nTr-sn-t:r-i-M4-N33:3-d:g-A-D51:N33-Z3A-E1:Z2-zA:Z2-A35-A24-A42A-N35:A-R1h-Ff301-O1-ra-G7-N35-N35:A-i-i-W-Z3A-Aa8:t*1-O49-Z3A-mn:N35-U32:Y1-Xr:r-nTr-Htp:t-p-N18:Z2-N35-ra*Z1:nb-ir-i-i-A42A-V25-w:t-V12:Z2-aA:a-A-i-i-Y1:Z2-r-H-Hn:N35-V36-A2-nTr-O6-t:O1-W-Z3A-!
 |60,9-s-t:3-mn:N35-U32:Y1-m-xA-Ff301-O1:N35-Y4-W-V12:Z2-r-SA-A-a:Y1-r:N35-H-ra-H-!
 |60.10-p-t:r-i-M4-D6-s-H-W-W-G41:Y1-Z3A-m-D53:Y1-t:N35:Z2-nTrw-G7-Z3A-nTr-t:r-i-i-t:H8\80-I64-a:U2-A-m-W-D6-t:N35:Z2-m-N35:A-Ax-x-W-Y1:Z2-i-A2-ir:D21-W-A42A-N35-kA-Ff301-Y1:Z2-t:N35:Z2-!!
-+b+s-|61a.1-$r-s-H-W:y-G41:Y1-Z3A-$b-x:t-Y1:Z2-i-A:t-O44-F27-Z3-kA-A-m-W-M1A-O1-Z3-A-H-t:N23-Z3A-mn:N35-N37A-P1-Z3-W-x:D21-w:t-O1-Z3-d:mi*i-N23:O49-Z3A-x:t-Y1:Z2-nb-!
++b +s-|61a.1-$r-s-H-W:y-G41:Y1-Z3A-$b-x:t-Y1:Z2-i-A:t-O44-F27-Z3-kA-A-m-W-M1A-O1-Z3-A-H-t:N23-Z3A-mn:N35-N37A-P1-Z3-W-x:D21-w:t-O1-Z3-d:mi*i-N23:O49-Z3A-x:t-Y1:Z2-nb-!
 |61a.2-i-A2-D36-W-sw-t:N35-G7-<-ra-wsr-U5:a-t-Sw-mr-i-mn:N35-G7->-anx-DA-s-G41-A-nTr-G7-aA:Y1-N35-i-t:f-G7-Z3-f-nTrw-G7-Z3-nTr-t:y-i-i-t:H8\80-G7-Z3-nb:W*3-Sma-a:t*Z5-V23A-H-i-i-M15-Hn-O49:O49-!
 |61a.3-t:A-O6-t:O1-<-ra-ms-s-s-HqA-iwn->-anx-DA-s-W-D&a-T14-Hw-A2-md-Ff301-G7-m-O1-Ff301-W25-t:pt-G7-..-tp-i-W-A1:Z2-..-+l457+s-!
 |61a.4-D21:T-A1:Z2-D21:a:N35-f-D21-O1-Ff301-W25-t:pt-G7-q-A-A28-Y1-Sw-W-t:y-S9:t*y-G7-Hr:D21-y:ib-t:N35-y-G41:O49-..-+l160+s-!
@@ -97,7 +122,7 @@ PF2-!
 |61b.15-D21:T-A1:Z2-D21:a:N35-f-D21-O1-Ff301-E21-G7-nb-s-s-s-W-ra-Ff301-..-..-..-..-..-+l-+s-..-..-+l35+s-!
 |61b.16-D21:T-A1:Z2-D21:a:N35-f-D21-O1-Ff301-i-mn:N35-G7-ra-G7-nb-g:t*3-tA:tA:N23*N23-m-pH-W-W-N23-Ff301-..-+l-+s-..-..-+l62+s-!
 |61b.17-D21:T-A1:Z2-D21:a:N35-f-D21-O1-Ff301-O6-t:O1-Hr:D21-t:H8\80-I64-nb:t-tp-p:y-E1-O49-..-..-..-+l-+s-..-..-+l124+s-!!
-+b+s-|62a.1-t:A-mn:N35-mn:N35-E1{{0,19,100}}**t{{646,0,100}}:Z2-<-ra-ms-s-s-HqA-iwn->-anx-DA-s-ir-Ax-x-W-Y1-N35-mwt:t*H8-f-W2-t:H8\80-I64-..-tp-Ff301-W-A1:Z2-..-..-+l1533+s-!
++b +s-|62a.1-t:A-mn:N35-mn:N35-E1{{0,19,100}}**t{{646,0,100}}:Z2-<-ra-ms-s-s-HqA-iwn->-anx-DA-s-ir-Ax-x-W-Y1-N35-mwt:t*H8-f-W2-t:H8\80-I64-..-tp-Ff301-W-A1:Z2-..-..-+l1533+s-!
 |62a.2-D21:T-A1:Z2-D21:a:N35-f-D21-O1-Ff301-W2-t:H8\80-I64-nb:t-b-bA-A-y:D21-Ff301-st-t:O1-O49-m-G41-A-mw-..-..-..-..-N35-G41-A-ra-G7-..-..-..-..-..-O-..-..-+l169+s-!
 |62a.3-O1-Ff301-<-ra-ms-s-s-HqA-iwn->-G7-anx-DA-s-m-O1-Ff301-sw-W-t:x-E21-G7-m-O1-Ff301-<-ra-ms-s-sw-W-mr-i-mn:N35-G7->-anx-DA-s-O-..-+l10+s-!
 |62a.4-t:A-mn:N35-mn:N35-E1:Z2-<-ra-ms-s-s-HqA-iwn->-G7-anx-DA-s-Ax:N35-i-t:f-G7-f-G5-G7-W17-N35:t*N23-Ff301-..-..-..-..-..-..-X:t-ti-i-i-P1-A1:N35-km-m:t-E1-..-..-..-..-..-..-O-..-..-+l124+s-!
@@ -177,7 +202,7 @@ PF2-!
 |63c,15 -aD:d-W-W22-V25-Z5\70-mn:N35-t:Z9-W22-..-..-..-..-..-+l273+s-!
 |63c,16 -aD:d-W-W22-D21-Ff301-zA-mn:N35-t:Z9-W22-..-..-..-..-+l44+s-!
 |63c,17 -s-mi-M17-M17-W22-mn:N35-t:Z9-W22-..-..-..-..-..-..-+l31+s-!!
-+b+s-|64a,1 -s-f:t-W22-mn:N35-t:Z9-W22-..-..-..-..-..-..-+l1+s-!
++b +s-|64a,1 -s-f:t-W22-mn:N35-t:Z9-W22-..-..-..-..-..-..-+l1+s-!
 |64a,2 -$r-Y1-$b-A-a:a-W22-d:N35-s-mn:N35-U32:O39-t:Z9-W22-..-..-+l2688+s-!
 |64a,3 -Sd:d-H-W-W22-mn:N35-t:Z9-W22-..-..-..-..-..-+l134+s-!
 |64a,4 -Sd:d-H-W-W22-kA-Ff301-b-W-W22-..-..-..-..-..-+l287+s-!
@@ -286,7 +311,7 @@ PF2-!
 |66b,8-m-ib\70-1-W:y-Z3-m-m-A1*B1:Z2-H-a:y-i-i-A28-Y1-N35:f-tA:1*N23-Dr:D21-f-N35-G41-A-p-t:y-i-M4-D6-f-i-m-m:a-N35:f-km-m-t:O49-D21-Aw-W:t-ib\70-Ff301-s-Xr:D21-y:Y1-!
 |66b,9-i-A2-h-A-h-A-i-i-A2-Z3A-dmD:d-t:Y1-Xr:D21-t&b-X:t-S33-S33-ti-f-G7-SA-A-a:Y1-H-ra-H-sw-L2-nb:tA:tA:N23*N23-<-ra-wsr-U5:a-t-Sw-stp:N35-i-mn:N35-G7->-anx-DA-s-!
 |66b,10-zA&ra-1-G7-nb:xa-W-G7-Z3-mi-i-i-mn:N35-G7-<-ra-ms-s-s-HqA-q-U5:a-t-Sw-mr-i-mn:N35-G7->-anx-DA-s-!!
-+b+s-|67,1-$r-s-H-W:y-G41:Y1-Z3A-$b-nn-N35:N35-N35-N35:A-nTrw-G7-Z3-D21:T-A1:Z2-S12-HD-S12-x:z-b-d:N33-Z3A-U5:a-t-Sw-Y1-m:a-f:k\-N33:3-U5:a-t-Sw-Y1-aA:t*Z5-O39:Z2-nb-U5:a-t-Sw-Y1-!
++b +s-|67,1-$r-s-H-W:y-G41:Y1-Z3A-$b-nn-N35:N35-N35-N35:A-nTrw-G7-Z3-D21:T-A1:Z2-S12-HD-S12-x:z-b-d:N33-Z3A-U5:a-t-Sw-Y1-m:a-f:k\-N33:3-U5:a-t-Sw-Y1-aA:t*Z5-O39:Z2-nb-U5:a-t-Sw-Y1-!
 |67,2-i-A:t-O44-F27-Z3A-kA-A-m-W-M1A-O1-Z3-A-H-t:N23-Z3A-mn-N37A-P1-Z3-W-x:D21-w:D21-O1-Z3-d:mi*i-N23:3-a{{0,378,65}}**b{{535,0,97}}-t:Z5-Hb:ra-Z3A-W-d:N35-W24-W-U32-Y1:Z2-Y1:t*1-V12:1-H-a:p-y:inb-mw-N36:X1*N23-x:t-Y1:Z2-nb-i-A2-ir:D21-W-!
 |67,3-sw-t:N35-G7-<-ra-wsr-U5:a-t-Sw-mt-i-mn:N35-G7->-anx-DA-s-G41-A-nTr-G7-aA:Y1-N35-i-t:f-G7-f-A51-s-y:Y1-G7-i-mn:N35-ra-G7-sw-t:N35-G7-nTrw-G7-Z3-t:tm:M-G7-nb:tA:tA:N23*N23-iwn-W24:O49-G7-ra:D21:a-G7-G5-G7-Axt:t-O1-O1-G7-G7-!
 |67,4-p:t-H-G7-aA:Y1-M24-inb-f-nb-anx-N35:x-tA:tA:N23*N23-nTrw-G7-Z3-nTr-t:y-i-i-t:H8\80-G7-Z3-nb:W*3-Sma-a:Z5-V23A-H-i-i-M15-Hn-O49:O49-i-W-f-m-sw-t:N35-G7-Hr-Ff301-tp-Ff301-tA:1*N23-!
