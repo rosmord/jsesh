@@ -1,38 +1,66 @@
-++JSesh_Info 1.0 +s
-++JSesh_use_lines_for_shading true +s
-++JSesh_max_quadrant_width 22.0 +s
-++JSesh_line_skip 6.0 +s
-++JSesh_small_skip 2.0 +s
-++JSesh_column_skip 10.0 +s
-++JSesh_standard_sign_height 18.0 +s
-++JSesh_small_body_scale_limit 12.0 +s
+++JSesh_Info 2.0 +s
+++JSesh_alphabetic_text_baseline 4.0 +s
 ++JSesh_cartouche_line_width 1.0 +s
-++JSesh_small_sign_centered false +s
-++JSesh_page_direction LEFT_TO_RIGHT +s
+++JSesh_cartouchelinewidth 5.555556 +s
+++JSesh_cartouchemargin 11.111111 +s
+++JSesh_centresmallsigns no +s
+++JSesh_column_skip 10.0 +s
+++JSesh_columngap 55.555556 +s
+++JSesh_dir lr +s
+++JSesh_fit_lone_signs true +s
+++JSesh_fitsigns yes +s
+++JSesh_honourmaxquadratwidth yes +s
+++JSesh_hwtsquaresize 33.333333 +s
+++JSesh_layout lines +s
+++JSesh_limit_quadrat_width_in_lines true +s
+++JSesh_line_skip 6.0 +s
+++JSesh_linegap 33.333333 +s
 ++JSesh_max_quadrantHeight 18.0 +s
+++JSesh_max_quadrant_width 22.0 +s
+++JSesh_page_direction LEFT_TO_RIGHT +s
 ++JSesh_page_orientation HORIZONTAL +s
+++JSesh_quadratheight 100 +s
+++JSesh_quadratwidth 122.222222 +s
+++JSesh_redsigns colour +s
+++JSesh_retrograde no +s
+++JSesh_shading lines +s
+++JSesh_signgap 11.111111 +s
+++JSesh_signheight 100 +s
+++JSesh_small_body_scale_limit 12.0 +s
+++JSesh_small_sign_centered false +s
+++JSesh_small_skip 2.0 +s
+++JSesh_smallbodylimit 12 +s
+++JSesh_smalltextsize 40 +s
+++JSesh_standard_sign_height 18.0 +s
+++JSesh_textbaseline 22.222222 +s
+++JSesh_underlinegap 11.111111 +s
+++JSesh_uniformquadratscaling no +s
+++JSesh_unit 18 +s
+++JSesh_use_lines_for_shading true +s
++bLitany of Re+s-!
 +lLes Litanies de Rê dans les tombeaux royaux+s-!
 +lRéférence principale :Hornung Erik, Brodbeck Andreas +s-!
 +l"Das Buch Der Anbetung Des Re Im Westen (Sonnenlitanei); Nach Den Versionen Des Neuen Reiches. Teil I."+s-!
 +lSaisie basée sur les colonnes de la KV17, parties manquantes complétées par les textes dans les autres tombeaux +s-!
 +lSaisie: Raymond Monfort, septembre 2021+s-!
-|a-HAt:a_-m_-Y1:t*Z1_-n_:t-dwA:Y1_-r:a-C1-m_-i-(mn:n:t)-N25_-dwA:Y1-d_-m_-d:Y1_-A40_-m_-i-(mn:n:t)-N25_-!
++bLicence : Creative commons CC-BY+s-!
+|a-HAt:a_-m_-Y1:t*Z1_-n_:t-dwA:Y1_-r:a-C1-m_-i-mn:n:t-N25_-dwA:Y1-d_-m_-d:Y1_-A40_-m_-i-mn:n:t-N25_-!
 Sd:d_-d:t_-A2_-Y1v_-t*Z1:T:n_-i-w_-ir_-nn_-n_-m_-H-s-b_-w_-O39:3_-Hr:Z1-|b-z:zA_-t&w_-N21:3_-x*t:f#34-#b-w_-SA_-#e-A_-w_-N2_-Z3_-!
 z:U5:a_-xrw*w_-Y1_-x:r_-xrw*w_-Y1_-r:a_-C1_-p*w_-r_-x*t:f_-tyw_-A14A_-Z3_-f_-m_-i_-mn:n-t:N25-!
-|c-i_-w_-Ax_-x:Y1_-n:z_-#b-A1_-tp:Z1_-tA:N21*Z1_-#e-i_-w_-Ax_-x:Y1_-n:f_-m_-xt:x*t_-D54_-mn:n_-i-i-P11_-f_-i_-w_-Ax_-x:Y1_-n:f_-n:ir_-sw_-(.:t)-st_-n_-<-ra_-C10A_-mn_->-Aa11:a:xrw\R270-!
+|c-i_-w_-Ax_-x:Y1_-n:z_-#b-A1_-tp:Z1_-tA:N21*Z1_-#e-i_-w_-Ax_-x:Y1_-n:f_-m_-xt:x*t_-D54_-mn:n_-i-i-P11_-f_-i_-w_-Ax_-x:Y1_-n:f_-n:ir_-sw_-.:t-st_-n_-<-ra_-C10A_-mn_->-Aa11:a:xrw\R270-!
 +l75 formes de Rê+s-!
-|1-H-(k:n:nw)-Y1v_-w_-n:k_-ra:Z1-A40_-(.:q)-A28_-sxm-A40_-nb:q-r:t_-pr:Z2_-mn:n:t_-Y1:Z2_-ir:r_-w-A53_-Y1v__-n:t*2_-Htp:t*p_-f_-m_-S:t*U30_-Z3_-w_-ir:f_-#b-xpr:r_-#e-W*Z1:Z2_-m_-d_-A_-M:d_-A40-Y1v-!
-|2-H-(k:n:nw)-Y1v_-w_-n:k_-ra:Z1-A40_-(.:q)-A28_-sxm-A40_-xpr:r_-i-i_-Y1v_-#b-A40_-z:x_-n:Y1_-d:n_-H-w_-#e-H5:H5_-p:n_-n:t*2_-Htp:t*p_-f_-m_-dwA*t:pr_-ir:f_-xpr:r_-w_-Y1:Z2_-pr:r_-D54_-m_-H-(a:F51)-Z2:f_-A40-!
-|3-H-(k:n:nw)-Y1v_-w_-n:k_-ra:Z1-A40_-(.:q)-A28_-sxm-A40_-#b-tA:Z1*N23_-T_-nn_-A40_-ms-s_-nTr-(1:3)-#e-f_-p:n_-n:t*2_-nD-nw:Y1:f_-i_-imi_-Z3_-f_-ir:f_-xpr:r_-w_-A53_-Z3_-m_-xnt_-n:t*2_-D19:pr_-r:r_-t:pr_-f_-A40-!
-|4-H-(k:n:nw)-Y1v_-w_-n:k_-ra:Z1-A40_-(.:q)-A28_-sxm-A40_-U3_-A_-N17:1*N21-s-HD__-D&ra_-i-(mn:n:t)-tyw_-N25_-A40_-p:n_-n:t*2_-i-ir-w-Y1v_-Z3_-f_-xpr_-#b-r:f_-ir:f_-xpr:r_-w_-#e-Y1:Z2_-f_-m_-i-(t:n:ra)-f_-aA:a_-tyw_-Y1v-!
-|5-H-(k:n:nw)-Y1v_-w_-n:k_-ra:Z1-A40_-(.:q)-A28_-sxm-A40_-md-w_-R7{{0,460,70}}**bA{{171,0,98}}-Htp:t*p_-Hr:Z1_-Tz:z_-p:f_-p:n_-n:t*2_-n_-nD-D&nw_-Y1:f_-Ax&x_-A40-Z3_-i-(mn:n:t)-i-.:t-i_-N25_-A40*Z3_-z:r_-q:Y1_-s_-n:Z2_-i-m_-f-!
-|6-H-(k:n:nw)-Y1v_-w_-n:k_-ra:Z1-A40_-(.:q)-A28_-sxm-A40_-wa:a*Z1_-sxm-m-Y1v_-ib:Z1_-Xnm-m_-Y1v_-K4_-F51-A&t_-f_-p:n_-n:t*2_-Dw_-w_-i-Y1v_-f_-nTr-Z1:3_-T_-f:a_-p:D54_-f_-q:r:r_-t:pr\70_-f_-S:t*U30_-A_-A_-Y1:Z2_-f-!
-|7-H-(k:n:nw)-Y1v_-w_-n:k_-ra:Z1-A40_-(.:q)-A28_-sxm-A40_-i-s_-ir:t*Z1_-f_-Dw_-w_-Y1v_-i-tp:f_-p:n_-n:t*2__-D37_-#b-f_-n:f_-w_-nD-Z2B_-#e-m_-R7\70-bA&Z1_-n_-st-Z3_-z:n:Z2_-Szp:p_-D40__-z:n:Z2_-z:q:r_-w_-Y1:Z2_-s_-n:Z2-!
-|8-H-(k:n:nw)-Y1v_-w_-n:k_-ra:Z1-A40_-(.:q)-A28_-sxm-A40_-z:p-r:spr-D54_-f_-R7\70-bA&Z1_-H-st_-t:tm_-G80_-G37_-x*t:f_-A14A_-Z2:f_-p:n_-n:t*2_-HD-w-Y1:n_-k:n_-i-k:wr:Z2_-m_-t&m_-i-i_-w_-tyw_-A14A_-Z3-!
-|9-H-(k:n:nw)-Y1v_-w_-n:k_-ra:Z1-A40_-(.:q)-A28_-sxm-A40_-z:n:k_-N33_-w_-i-imi_-m_-q:r:r_-t:pr_-f_-p:n_-n:t*2_-wD-w_-Y1:f_-k:k_-t*w_-N3_-Z2:f_-m_-q:r:r_-t:pr_-i-mn:n:t_-Y1v_-i#1234-imi_-w_-A40-Z3_-s-!
-|10-H-(k:n:nw)-Y1v_-w_-n:k_-ra:Z1-A40_-(.:q)-A28_-sxm-A40_-s-HD_-D&ra_-K4_-A&t_-Z3_-i_-imi_-m_-#b-Axt:t_-#e-A40_-p:n_-n:t*2_-a:q*D54_-f_-m_-q:r:r_-t:pr_-f-!
-|11-H-(k:n:nw)-Y1v_-w_-n:k_-ra:Z1-A40_-(.:q)-A28_-sxm-A40_-a:r_-i-i_-O41_-r_-q:r_-i-.:t-i_-pr\70_-i-mn:n:t_-A40_-t&w&t_-Y1v_-i-s_-K4_-A&t_-t:F51_-t:tm_-m_-w_-A40-!
-|12-H-(k:n:nw)-Y1v_-w_-n:k_-ra:Z1-A40_-(.:q)-A28_-sxm-A40_-a:r_-i-i_-O41_-r_-z:S_-iw:Y1_-i-n:p_-w_-A40_-T_-t&w_-Y1v_-i-s_-K4_-A&t_-t:H8_-xpr:r_-i-A40-!
+|1-H-k:n:nw-Y1v_-w_-n:k_-ra:Z1-A40_-.:q-A28_-sxm-A40_-nb:q-r:t_-pr:Z2_-mn:n:t_-Y1:Z2_-ir:r_-w-A53_-Y1v__-n:t*2_-Htp:t*p_-f_-m_-S:t*U30_-Z3_-w_-ir:f_-#b-xpr:r_-#e-W*Z1:Z2_-m_-d_-A_-M:d_-A40-Y1v-!
+|2-H-k:n:nw-Y1v_-w_-n:k_-ra:Z1-A40_-.:q-A28_-sxm-A40_-xpr:r_-i-i_-Y1v_-#b-A40_-z:x_-n:Y1_-d:n_-H-w_-#e-H5:H5_-p:n_-n:t*2_-Htp:t*p_-f_-m_-dwA*t:pr_-ir:f_-xpr:r_-w_-Y1:Z2_-pr:r_-D54_-m_-H-a:F51-Z2:f_-A40-!
+|3-H-k:n:nw-Y1v_-w_-n:k_-ra:Z1-A40_-.:q-A28_-sxm-A40_-#b-tA:Z1*N23_-T_-nn_-A40_-ms-s_-nTr-1:3-#e-f_-p:n_-n:t*2_-nD-nw:Y1:f_-i_-imi_-Z3_-f_-ir:f_-xpr:r_-w_-A53_-Z3_-m_-xnt_-n:t*2_-D19:pr_-r:r_-t:pr_-f_-A40-!
+|4-H-k:n:nw-Y1v_-w_-n:k_-ra:Z1-A40_-.:q-A28_-sxm-A40_-U3_-A_-N17:1*N21-s-HD__-D&ra_-i-mn:n:t-tyw_-N25_-A40_-p:n_-n:t*2_-i-ir-w-Y1v_-Z3_-f_-xpr_-#b-r:f_-ir:f_-xpr:r_-w_-#e-Y1:Z2_-f_-m_-i-t:n:ra-f_-aA:a_-tyw_-Y1v-!
+|5-H-k:n:nw-Y1v_-w_-n:k_-ra:Z1-A40_-.:q-A28_-sxm-A40_-md-w_-R7{{0,460,70}}**bA{{171,0,98}}-Htp:t*p_-Hr:Z1_-Tz:z_-p:f_-p:n_-n:t*2_-n_-nD-D&nw_-Y1:f_-Ax&x_-A40-Z3_-i-mn:n:t-i-.:t-i_-N25_-A40*Z3_-z:r_-q:Y1_-s_-n:Z2_-i-m_-f-!
+|6-H-k:n:nw-Y1v_-w_-n:k_-ra:Z1-A40_-.:q-A28_-sxm-A40_-wa:a*Z1_-sxm-m-Y1v_-ib:Z1_-Xnm-m_-Y1v_-K4_-F51-A&t_-f_-p:n_-n:t*2_-Dw_-w_-i-Y1v_-f_-nTr-Z1:3_-T_-f:a_-p:D54_-f_-q:r:r_-t:pr\70_-f_-S:t*U30_-A_-A_-Y1:Z2_-f-!
+|7-H-k:n:nw-Y1v_-w_-n:k_-ra:Z1-A40_-.:q-A28_-sxm-A40_-i-s_-ir:t*Z1_-f_-Dw_-w_-Y1v_-i-tp:f_-p:n_-n:t*2__-D37_-#b-f_-n:f_-w_-nD-Z2B_-#e-m_-R7\70-bA&Z1_-n_-st-Z3_-z:n:Z2_-Szp:p_-D40__-z:n:Z2_-z:q:r_-w_-Y1:Z2_-s_-n:Z2-!
+|8-H-k:n:nw-Y1v_-w_-n:k_-ra:Z1-A40_-.:q-A28_-sxm-A40_-z:p-r:spr-D54_-f_-R7\70-bA&Z1_-H-st_-t:tm_-G80_-G37_-x*t:f_-A14A_-Z2:f_-p:n_-n:t*2_-HD-w-Y1:n_-k:n_-i-k:wr:Z2_-m_-t&m_-i-i_-w_-tyw_-A14A_-Z3-!
+|9-H-k:n:nw-Y1v_-w_-n:k_-ra:Z1-A40_-.:q-A28_-sxm-A40_-z:n:k_-N33_-w_-i-imi_-m_-q:r:r_-t:pr_-f_-p:n_-n:t*2_-wD-w_-Y1:f_-k:k_-t*w_-N3_-Z2:f_-m_-q:r:r_-t:pr_-i-mn:n:t_-Y1v_-i#1234-imi_-w_-A40-Z3_-s-!
+|10-H-k:n:nw-Y1v_-w_-n:k_-ra:Z1-A40_-.:q-A28_-sxm-A40_-s-HD_-D&ra_-K4_-A&t_-Z3_-i_-imi_-m_-#b-Axt:t_-#e-A40_-p:n_-n:t*2_-a:q*D54_-f_-m_-q:r:r_-t:pr_-f-!
+|11-H-k:n:nw-Y1v_-w_-n:k_-ra:Z1-A40_-.:q-A28_-sxm-A40_-a:r_-i-i_-O41_-r_-q:r_-i-.:t-i_-pr\70_-i-mn:n:t_-A40_-t&w&t_-Y1v_-i-s_-K4_-A&t_-t:F51_-t:tm_-m_-w_-A40-!
+|12-H-k:n:nw-Y1v_-w_-n:k_-ra:Z1-A40_-.:q-A28_-sxm-A40_-a:r_-i-i_-O41_-r_-z:S_-iw:Y1_-i-n:p_-w_-A40_-T_-t&w_-Y1v_-i-s_-K4_-A&t_-t:H8_-xpr:r_-i-A40-!
 !
 +l=========================================================================================+s-!
 +b2ème Litanie+s-!
@@ -41,7 +69,7 @@ i*A2_-r_:a-A40_-i_-imi_-m_-q_:r-t_:pr-Z2:f-H_-k_:nw-!
 |col 77-w_-Y1_:n:k-r_:a-C1_-g_-S_-i*i_-z_-p*zp:4-!
 i_-w_-H*(k:n)-nw-w-Y1_:n-R7{{0,543,54}}**bA{{122,0,98}}**Z1{{878,0,98}}_-g_:S-i*i-A40_-q_:r-tyw_-pr_:Z2-!
 H-k:n:Y1-z:n:Z2-n_-R7{{0,543,54}}**bA{{122,0,98}}**Z1{{878,0,98}}_-A40-f_-dwA_-A_-Y1-z:n:Z2-K4_-A-!
-|col 78 -(t*F51):k_-i_-imi_-m_-t-n:k-H_-k_:n-nw_-w_-Y1_-n_:k-aA_:a-A_-Y1_-g_:S-i*i_-A40_-z_-p*zp:4-!
+|col 78 -t*F51:k_-i_-imi_-m_-t-n:k-H_-k_:n-nw_-w_-Y1_-n_:k-aA_:a-A_-Y1_-g_:S-i*i_-A40_-z_-p*zp:4-!
 i_-w_-H_-k_:n-nw*w_-R7{{0,543,54}}**bA{{122,0,98}}**Z1{{878,0,98}}_-g_:S-i*i_-A40_-m_-30:30:10-4-k_-N-"entrée corridor C"-!
 |col 79-xpr_-r_-w_-A53_-Y1_:Z2-m_-30:30-10:5-k:n:q-r_:r-t_:pr-!
 i*w_-ir_-st*A40_-sw*(t:n)-<-ra_-mn_-C12A_->-Aa11_:P8h-di*anx_-D\99**t{{224,480,79}}**N17{{15,858,79}}-r:x:Y1-s*m&t_-r_:n:Z2-s*(n:Z2)-!
@@ -229,12 +257,12 @@ ib:1-Hr*Z1_-z:n:Z2-s*i-p-Y1_-z:n:Z2-n_-H*st_-t-tm-m-i*i-t-G52-!
 z:X-b*i*i-w-A2:Z2-R7{{0,460,64}}**bA{{123,1,98}}_**Z1{{945,0,100}}-Z2_-a-m-i*i-w-A2-Z2_-Swt*(t:3)-n_-m-t-tyw-A14A-Z2_-a:p*p-!
 |col 195-i*i-w-D54-Z2_-Hr*Z1_-z:n:Z2-s*(.:p)*i-Y1_:z:n:Z2-n_-H*st-t-tm-m-i*i-t-G52-pr_-!
 i*(.:Z1)-U5:a:Y1-R7{{0,460,64}}**bA{{123,1,98}}_**Z1{{945,0,100}}-p#1234-n#1234-n_-Ax_-mn:n-D12*mnx-Y1_-aA:a:Y1-D\98**z{{19,405,69}}**r{{86,671,64}}-Y1:Z2-m_-st*(t:pr)-Z2_-i*(g:r:t)-N25_-R7{{0,460,64}}**bA{{123,1,98}}_**Z1{{945,0,100}}-i*i-A40_-mi*i_-n:t*2-(D12:Z1)*A40-!
-|col 196-H*(k:n)-i*i-Y1_-A40_-mi*i_-n:t:Y1-Z2_-st:ir-A40_-i-n_:n-H*(z:niwt:(t*Z1))-B7C_-Dw-i*(.:t)*i-Y1_:r-ir_-sw{{0,17,98}}**t{{352,19,84}}**.{{87,463,100}}**st{{552,0,98}}_-<-ra_-mn_-C10A_->-#b-Aa11:xrw\R90-#e-!
-i*A2#1234-H*(niwt:(t*Z1))#13-A40#1234-U5:a:Y1#1-sw*w_-i*A2_-H*(niwt:t:1)-B7C_-z-T32-m-D54_-z_-ir-sw{{0,17,98}}**t{{352,19,84}}**.{{87,463,100}}**st{{552,0,98}}_-<-(p:t)*H_-C98A*i*i_-N36_-n_->-Aa11:xrw\R90-!
-|col 197-i*A2_-H*(niwt:(t*Z1))-B7C_-wp-p-Y1_:n:f-dwA-t*pr_-i*w_-ir-sw{{0,17,98}}**t{{352,19,84}}**.{{87,463,100}}**st{{552,0,98}}_-<-ra_-mn_-C10A_->-Aa11:xrw\R90_-#b-D37:f-#e-Aw*w-t#1234-Y1:Z2-n_-#b-dwA-t*pr-A40_-#e-!
+|col 196-H*(k:n)-i*i-Y1_-A40_-mi*i_-n:t:Y1-Z2_-st:ir-A40_-i-n_:n-H*(z:niwt:t*Z1)-B7C_-Dw-i*(.:t)*i-Y1_:r-ir_-sw{{0,17,98}}**t{{352,19,84}}**.{{87,463,100}}**st{{552,0,98}}_-<-ra_-mn_-C10A_->-#b-Aa11:xrw\R90-#e-!
+i*A2#1234-H*(niwt:t*Z1)#13-A40#1234-U5:a:Y1#1-sw*w_-i*A2_-H*(niwt:t:1)-B7C_-z-T32-m-D54_-z_-ir-sw{{0,17,98}}**t{{352,19,84}}**.{{87,463,100}}**st{{552,0,98}}_-<-(p:t)*H_-C98A*i*i_-N36_-n_->-Aa11:xrw\R90-!
+|col 197-i*A2_-H*(niwt:t*Z1)-B7C_-wp-p-Y1_:n:f-dwA-t*pr_-i*w_-ir-sw{{0,17,98}}**t{{352,19,84}}**.{{87,463,100}}**st{{552,0,98}}_-<-ra_-mn_-C10A_->-Aa11:xrw\R90_-#b-D37:f-#e-Aw*w-t#1234-Y1:Z2-n_-#b-dwA-t*pr-A40_-#e-!
 #b-z:mn_-#e-n:Y1-f_-nm*s-S28_-n_-i*imi_-f_-A40_-xnt-n:t*2-pr-a:t-pr-i*(mn:n)-t:N25_-h-i*i-Y1_:n-T_-a:p*D54-f_-T_:n-H*(niwt:t)-!
 |col 198-B7C_-z:T32-m&t-D54_-sw*w_-r-N31:t*2-Z2_-Dw-i-Y1:Z2-T:n:f-!
-H*(k:n:Y1)-f_-m_-i*s#13-#b-A26_-T-H*(a:a)-Y1_-T-U3_-#e-A-A-T_-R7{{0,460,64}}**bA{{123,1,98}}_**Z1{{945,0,100}}-f_-H*(niwt:(t*Z1))-B7C_-Dw-i*i-t-A26_-wn:n-O31:D40-s*b-dwA*w_-#b-pr:Z2_-#e-imi*w-!
+H*(k:n:Y1)-f_-m_-i*s#13-#b-A26_-T-H*(a:a)-Y1_-T-U3_-#e-A-A-T_-R7{{0,460,64}}**bA{{123,1,98}}_**Z1{{945,0,100}}-f_-H*(niwt:t*Z1)-B7C_-Dw-i*i-t-A26_-wn:n-O31:D40-s*b-dwA*w_-#b-pr:Z2_-#e-imi*w-!
 |col 199-dwA*(t:pr)-wp:p-Y1-N17:1*N21-q:r-t-pr:Z2-f_-i*s-T:n-aHa*(Z1:D12)-A40_-i*imi_-a*Z1_-ir-sw{{0,17,98}}**t{{352,19,84}}**.{{87,463,100}}**st{{552,0,98}}_-<-(p:t)*H_-C98A*i*i_-N36_-n_->-#b-i*A_-t*A-xt_-#e-i*imi_-x-f:a-D265_-f_-!
 i*w_-aHa_-ir-sw*st_-<-ra_-mn_-C10A_->-Aa11:xrw\R90_-H*A24-D40_:f-x*t:f-A14A-Z2_:f-f_-i*w-!
 |col 200-i*A-A-t-xt_:f-H*st-t-tm-m_-G52_-wr-z_:n-i-k-i*i-w_-wr:Z2-!
@@ -297,7 +325,7 @@ nb_-Aa21-a-w-A2-Z2_-Hr_-DA*(nw:t)*DA-Aa8-A40*(t:3)-f_-._-!
 |col 230-+l col 230 +s-Y1:Z2-r:1-A40_-#b-z:T32-M_-D54:Z2_-z:n:Z2_-sw*(t:n)-#e-<-(p:t)*H_-C98A*i*i_-N36_-n_->-Aa11:xrw\R90_-i*w_-H*(k:n)-nw:Y1:Z2_-n_-T:n:Z2_-Htp:t*p-A-A40:Z2_-i*w_-H*(k:n:nw)-Y1:Z2_-T:n:Z2_-n_-ir-st*A40_-st-t-A40-<-ra_-mn_-C10A_->-Aa11:xrw\R90_-Htp:t*p-A-A40:Z2_-H*(a:Y1)-T:n:Z2-i*m_-f-!
 |col 231-+l col 231 +s-mi*i_-r:a-C1_-H*(k:n)-nw:Y1-T:n:Z2_-i*m#1234-f#1234-mi*i_-ir-st*A40_-s*(mn:n:Y1)-f:n_-T:n:Z2_-Htp:t*p-t:Y1:Z2_-T:n:Z2_-D37:f_-sxm*m-Y1_-T:n:Z2-m_-Aw-t*w-Y1-Z2_-T:n:Z2_-mi*i_-wD*w-t-Y1_-n_-i*(t:f)-A40_-f_-r-a-C1_-n-t-f_-V23A-(t:2)*w-!
 |col 232-+l col 232 +s-A40_-f_-n-t-f_-i-a-w-Y1_-A40_-f_-tp*Z1_-iw_-Htp-t*p-A-A40-Z2_-ir_-z-n-Z2_-n_-f_-N31-t*Z1_-m_-a_-T-n-Z2_-sw*w_-a-q-D54_-m_-dwA-t-pr_-wbA-bA-Y1_-n_-f_-i*(mn:n:t)-N25_-nfr*(f:r:t)-i*w_-ir-st*A40_-sw*(t:.)*st_-<-(p:t)*H_-C98A*i*i_-N36_-n_->-Aa11_-xrw\R90_-s*(mn:n)-Y1_-f-!
-|col 233-+l col 233 +s-tp*p-t-S2_-ir-st*A40_-n_-f_-s*(Htp:(t*p))-f_-gb-b*A40_-m_-i*w_-a-Y1-Z2_-f_-i*w_-f_-s*(mn:n)-Y1_-f_-D&a-m-S40_-n_-s*Aa18-H*A40_-D37_-f_-n-nm*s-S28_-n_-i*(mn:n)-Y1_-r-n_-f_-A40_-U3-A-Z2#1234-i*(r:T:n)-Z2_-sw*w_-Htp-t*p-A-!
+|col 233-+l col 233 +s-tp*p-t-S2_-ir-st*A40_-n_-f_-s*(Htp:t*p)-f_-gb-b*A40_-m_-i*w_-a-Y1-Z2_-f_-i*w_-f_-s*(mn:n)-Y1_-f_-D&a-m-S40_-n_-s*Aa18-H*A40_-D37_-f_-n-nm*s-S28_-n_-i*(mn:n)-Y1_-r-n_-f_-A40_-U3-A-Z2#1234-i*(r:T:n)-Z2_-sw*w_-Htp-t*p-A-!
 |col 234-+l col 234 +s-A40-Z2_-m_-a_-T-n-Z2_-sw*w_-O42A-p-D40_-Ax-Z2_-f_-xa-a-Y1_-m_-Hr-r_-S-iw-w-Y1-Z2_-f_-A40_-n-N104-m-D40_-T-n-Z2_-sw*w_-m_-a_-mn-n-i*A-xt-A40-Z2_-stp-nw*w_-H*i*i-W*w-D40-Z2_-n_-i*(mn:n:t)-xt-Z2_-z-n-Z2_-D35-n-n_-stp-nw*w-!
 |col 235-+l col 235 +s-H*(W:D40)-z-n-Z2_-ir-st*A40_-sw*(t:.)*st_-<-ra_-mn_-C10A_->-Aa11_-xrw\R90_-Aa11_-mn-n-i*(t:xt:Z2)-z-n-Z2_-D35-n_-D37_-z-n-Z2_-sw*w_-r_-st*(t:pr)-Z2_-n_-i*k-i*i-w-G37-Z2_-n-t-f_-p-n_-i*(a:w)-Y1_-A40_-st-ir-A40_-D37_-f_-O42A-p-D40_-f_-n-nm-m-s-S28_-m_-dwA-t-pr-!
 |col 236-+l col 236 +s-q*A-A28-Y1_-R7{{0,460,64}}**bA{{123,1,98}}_**Z1{{945,0,100}}-r-a-C1_-m_-i*(mn:n:t)-N25_-wA-A-S-Y1_-K4-A-t*F51-Z2_-f_-m_-t*w-w-Y1-Z2_-z-H-a-Y1_-R7{{0,460,64}}**bA{{123,1,98}}_**Z1{{945,0,100}}-Z2_-m_-z-r-q-Y1-Z2_-z-n-Z2_-xpr-r_-i*A-Y1-Z2_-m_-q-r-t-pr-Z2_-dwA-t-pr_-n_-R7&bA&Z1_-n_-(D12:Z1)*A40-!

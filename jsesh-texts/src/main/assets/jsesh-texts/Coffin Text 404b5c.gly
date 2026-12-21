@@ -1,17 +1,43 @@
-++JSesh_Info 1.0 +s
-++JSesh_use_lines_for_shading false +s
-++JSesh_max_quadrant_width 22.0 +s
-++JSesh_line_skip 6.0 +s
-++JSesh_small_skip 2.0 +s
-++JSesh_column_skip 8.0 +s
-++JSesh_standard_sign_height 18.0 +s
-++JSesh_small_body_scale_limit 12.0 +s
+++JSesh_Info 2.0 +s
+++JSesh_alphabetic_text_baseline 4.0 +s
 ++JSesh_cartouche_line_width 1.0 +s
-++JSesh_small_sign_centered false +s
-++JSesh_page_direction LEFT_TO_RIGHT +s
+++JSesh_cartouchelinewidth 5.555556 +s
+++JSesh_cartouchemargin 11.111111 +s
+++JSesh_centresmallsigns no +s
+++JSesh_column_skip 8.0 +s
+++JSesh_columngap 44.444444 +s
+++JSesh_dir lr +s
+++JSesh_fit_lone_signs true +s
+++JSesh_fitsigns yes +s
+++JSesh_honourmaxquadratwidth yes +s
+++JSesh_hwtsquaresize 33.333333 +s
+++JSesh_layout lines +s
+++JSesh_limit_quadrat_width_in_lines true +s
+++JSesh_line_skip 6.0 +s
+++JSesh_linegap 33.333333 +s
 ++JSesh_max_quadrantHeight 18.0 +s
+++JSesh_max_quadrant_width 22.0 +s
+++JSesh_page_direction LEFT_TO_RIGHT +s
 ++JSesh_page_orientation HORIZONTAL +s
-+bCT404B5C+s-!
+++JSesh_quadratheight 100 +s
+++JSesh_quadratwidth 122.222222 +s
+++JSesh_redsigns colour +s
+++JSesh_retrograde no +s
+++JSesh_shading gray +s
+++JSesh_signgap 11.111111 +s
+++JSesh_signheight 100 +s
+++JSesh_small_body_scale_limit 12.0 +s
+++JSesh_small_sign_centered false +s
+++JSesh_small_skip 2.0 +s
+++JSesh_smallbodylimit 12 +s
+++JSesh_smalltextsize 40 +s
+++JSesh_standard_sign_height 18.0 +s
+++JSesh_textbaseline 22.222222 +s
+++JSesh_underlinegap 11.111111 +s
+++JSesh_uniformquadratscaling no +s
+++JSesh_unit 18 +s
+++JSesh_use_lines_for_shading false +s
++bCT 404 B5C+s-!
 +iTyped by Serge Rosmorduc+s-!
 +bLicence : Creative commons CC-BY+s-!
 r*Z1-n-z-pr:r-spr:D54-r-D54-r-s*b-sbA*pr-T8*(pr:n)-sxt:t*N23-i*A-r-w*Hn-N33*N33*N33-pt-D&d:t-n-i*r-iry-O31-A40-!
@@ -32,7 +58,7 @@ D&d-x:r:f-n-s-n:3-i*nD-Hr*Z1-V31A-p:z:D-imAx-F51*n-ra-A40-(Sn:n)*(a:w)-Sna-F51*(
 s*(x:n:n)-G41-D54-n:t*R25-B1-n-mzH:mzH:mzH-w-DA*A-D54-r:k-ii*i-D54-Ax-x:Y1-sn*(n:A40)-A50-r-b*w-r:x:Y1-n:V31A-i*m-!
 D&d:t-n-m-Xn-n:t*y-P1-A40-n-sxt:t*N23-i*A-r-w*Hn-3-niwt-x:r-Hr*Z1:f-n-nTr*(Z1:3)-i*(p:n)-wn-n-w-3-Hr*Z1-p:f-gs*Z1-n-i*(t:r)-S-D&d-x:r:f-#b-.-.-#e-a-A-S-Y1-#b-f-#e-!
 i*Y1-H*(Hn:n)-z-wA-A*A40-ns-F51*Z1-n-ra-A40-!
-i*(in:n)-b-D:w-A40-s-sSm-m*w-(tA:tA):N23*N23-m-N41*w-m*(n:D54)-s*(n:3)-i*A2-sxm*m-m-wn:n-O31-i*(t:n:ra)-i*A2-ra-A40-nb-dSr-w:3-!
+i*(in:n)-b-D:w-A40-s-sSm-m*w-tA:tA:N23*N23-m-N41*w-m*(n:D54)-s*(n:3)-i*A2-sxm*m-m-wn:n-O31-i*(t:n:ra)-i*A2-ra-A40-nb-dSr-w:3-!
 ini*(n:n)-A50-m-E9-w*w-P1*A50-!
 D&d-r:n-A50-i*t*i-n-HAt-(t:t)*100-i*A2-H*(Hn:n)-s*(k:t)-t*D3-w*(n:t)-st*(t:A40)-(mn:n)*i-t*T14*(P1:n)-E16-A40*m-(kA:t)*A9-Y1:3-w*Aa2-t*A40-!
 D&d-r:n-A50-i*t*i-n-(mn:n)*i*t-T14*(xt:Z1)-nb-t-tA:tA:N23*N23-m-V31A-A-r-pr-r:n-n:T-r:n:n-x:r-p*w-xrw*xt-x*p-d-pH-p*w-n-TAw*E1-A40-!

@@ -1,60 +1,65 @@
-++JSesh_Info 1.0 +s
-++JSesh_small_skip 2.0 +s
-++JSesh_column_skip 8.0 +s
-++JSesh_small_body_scale_limit 12.0 +s
-++JSesh_cartouche_line_width 1.0 +s
-++JSesh_small_sign_centered false +s
-++JSesh_page_direction LEFT_TO_RIGHT +s
-++JSesh_max_quadrantHeight 18.0 +s
-++JSesh_use_lines_for_shading false +s
-++JSesh_max_quadrant_width 22.0 +s
-++JSesh_line_skip 6.0 +s
+++JSesh_Info 2.0 +s
 ++JSesh_alphabetic_text_baseline 4.0 +s
-++JSesh_standard_sign_height 18.0 +s
+++JSesh_cartouche_line_width 1.0 +s
+++JSesh_cartouchelinewidth 5.555556 +s
+++JSesh_centresmallsigns no +s
+++JSesh_column_skip 8.0 +s
+++JSesh_columngap 44.444444 +s
+++JSesh_columnquadratgap 33.333333 +s
+++JSesh_dir lr +s
+++JSesh_fit_lone_signs true +s
+++JSesh_fitsigns yes +s
+++JSesh_layout lines +s
+++JSesh_limit_quadrat_width_in_lines true +s
+++JSesh_limitquadratwidth yes +s
+++JSesh_line_skip 6.0 +s
+++JSesh_linegap 33.333333 +s
+++JSesh_max_quadrantHeight 18.0 +s
+++JSesh_max_quadrant_width 22.0 +s
+++JSesh_page_direction LEFT_TO_RIGHT +s
+++JSesh_page_height 841.89 +s
+++JSesh_page_margin_bottom 56.69 +s
+++JSesh_page_margin_left 56.69 +s
+++JSesh_page_margin_right 56.69 +s
+++JSesh_page_margin_top 56.69 +s
+++JSesh_page_number_position BOTTOM_CENTER +s
 ++JSesh_page_orientation HORIZONTAL +s
+++JSesh_page_title Manuel de Codage +s
+++JSesh_page_title_position TOP_CENTER +s
+++JSesh_page_width 595.28 +s
+++JSesh_quadratgap 11.111111 +s
+++JSesh_quadratheight 100 +s
+++JSesh_quadratwidth 122.222222 +s
+++JSesh_shading gray +s
+++JSesh_signheight 100 +s
+++JSesh_small_body_scale_limit 12.0 +s
+++JSesh_small_sign_centered false +s
+++JSesh_small_skip 2.0 +s
+++JSesh_smallbodylimit 12 +s
+++JSesh_standard_sign_height 18.0 +s
+++JSesh_textbaseline 22.222222 +s
+++JSesh_unit 18 +s
+++JSesh_use_lines_for_shading false +s
 +bJSesh Demonstration File+s-!
-+lThis file (allmdc.gly) demonstrates Jsesh capabilities +s-!
-+las far as the Manuel de Codage is concerned+s-!
-+lIt contains tests for the usual constructs+s-!
++lThis file (allmdc.gly) demonstrates Jsesh capabilities as far as the Manuel de Codage is concerned+s-!
++lIt contains tests for the usual constructs.+s-!
 +lIts also a tutorial about the +s-+iManuel de Codage+s-!=200%
 +lJsesh Is a work in progress. +s-!
 +bEncoding hieroglyphic texts, tips and trics+s-!
-+lBefore describing the +s-+imanuel de codage +s-+litself, I'd like to make a point or+s-!
-+ltwo about how one should encode a hieroglyphic text.+s-!
++lBefore describing the +s-+imanuel de codage +s-+litself, I'd like to make a point or two about how one should encode a hieroglyphic text.+s-!
 !
-+lTypically, you have a source, which might be a) a printed source, with typeset hieroglyphs,+s-!
-+lb) a photograph or an acurate facsimile of the original text, or c) handwritten hieroglyph from +s-!
-+lan egyptological publication (for instance, the +s-+iUrkunden).+s-!
++lTypically, you have a source, which might be a) a printed source, with typeset hieroglyphs, b) a photograph or an acurate facsimile of the original text, or c) handwritten hieroglyph from  an egyptological publication (for instance, the +s-+iUrkunden).+s-!
 !
-+lYou must decide how faithfull to the original you must be, and it's not a simple question.+s-!
-+lThe first point is that you can be sure that your +s-+iManuel de Codage +s-+ltext can't be a facsimile, so, one +s-!
-+lway or another, it will betray the original. If the text is ultimately a hieratic text, you are already +s-!
-+lcreating something completely different anyway.+s-!
++lYou must decide how faithfull to the original you must be, and it's not a simple question. The first point is that you can be sure that your +s-+iManuel de Codage +s-+ltext can't be a facsimile, so, one way or another, it will betray the original. If the text is ultimately a hieratic text, you are already creating something completely different anyway.+s-!
 !
-+lNow, when you have a sign, should you look for the most precise variant for it, or use +s-!
-+la somehow standardised one? To answer this, you should wonder if this variant is+s-!
-+lrelevant, in the text, and in the use you intend to make of it. For instance, in the Kanaïs texts+s-!
-+lby Sethi the Ist, the first person pronoun uses many variants of A40 (+s-A40-+l).  If you intend the+s-!
-+ltext to be for grammatical study, it's not very relevant. If you wonder whether it's a free play+s-!
-+lto add diversity to the text, then you may take the time to use code the variants. As a rule,+s-!
-+lif you are a beginner in Egyptian, I'd advise you to encode the "standard" sign, as it will+s-!
-+lforce you to read the text, not to copy signs. The problem you have when you want to be+s-!
-+lvery accurate is that you will find many cases of variants which have no encoding anyway.+s-!
++lNow, when you have a sign, should you look for the most precise variant for it, or use a somehow standardised one? To answer this, you should wonder if this variant is relevant, in the text, and in the use you intend to make of it. For instance, in the Kanaïs texts by Sethi the Ist, the first person pronoun uses many variants of A40 (+s-A40-+l).  If you intend the text to be for grammatical study, it's not very relevant. If you wonder whether it's a free play to add diversity to the text, then you may take the time to use code the variants. As a rule, if you are a beginner in Egyptian, I'd advise you to encode the "standard" sign, as it will force you to read the text, not to copy signs. The problem you have when you want to be very accurate is that you will find many cases of variants which have no encoding anyway.+s-!
 !
-+lWhen your source is an handwritten version of a text, like in the Urkunden, beware of one+s-!
-+lpoint: unless a sign is very particular, an egyptologist will usually draw his glyphs in the easiest +s-!
-+lway. That means, for instance, he will use V23A (+s-V23A-+l) instead of +s-V22-+l (V22) which is the normal+s-!
-+lhieroglyphic sign. You must understand that, and when a sign selection is simply caused+s-!
-+lby the individual hand of the author, render it with the "standard" sign. On the other hand, when +s-!
-+lthe author has drawn a very specific sign form, this demands more work.+s-!
++lWhen your source is an handwritten version of a text, like in the Urkunden, beware of one point: unless a sign is very particular, an egyptologist will usually draw his glyphs in the easiest way. That means, for instance, he will use V23A (+s-V23A-+l) instead of +s-V22-+l (V22) which is the normal hieroglyphic sign. You must understand that, and when a sign selection is simply caused by the individual hand of the author, render it with the "standard" sign. On the other hand, when the author has drawn a very specific sign form, this demands more work.+s-!
+!
 +bEncoding hieratic texts+s-!
-+lThe above rule is even stronger for hieratic texts. There is no point in making a distinction+s-!
-+lbetween +s-V23A-+l and +s-V22-+l, as both are rendered the same in hieratic!+s-!
++lThe above rule is even stronger for hieratic texts. There is no point in making a distinction between +s-V23A-+l and +s-V22-+l, as both are rendered the same in hieratic!+s-!
 !
-+lNow, there are a number of peculiarities of hieratic which deserve more care. Those have+s-!
-+lbeen pinpointed by sir Alan Gardiner in his article "The Transcription of New Kingdom Hieratic", +s-+iJEA+s-+l 15 (1929), p. 48-55. The rendering of hieratic texts should hint at the way+s-!
-+lthe original signs are placed, in order to allow the reader to understand the reason for the rendering,+s-!
-+land to go back to the original when necessary. +s-!
++lNow, there are a number of peculiarities of hieratic which deserve more care. Those have been pinpointed by sir Alan Gardiner in his article "The Transcription of New Kingdom Hieratic", +s-+iJEA+s-+l 15 (1929), p. 48-55. The rendering of hieratic texts should hint at the way the original signs are placed, in order to allow the reader to understand the reason for the rendering, and to go back to the original when necessary. +s-!
 !
 +lJSesh includes a number of signs which are usefull for rendering hieratic texts:+s-!
 ?800-Ff1-+l(Ff1)+s-?2000-+la sign particular to Ramesside texts, which serves as a kind of "wildcard".+s-!
@@ -63,26 +68,20 @@
 ?2000-+lvarious dots a scribe may use, when they are not a ponctuation.+s-!
 ?800-Ff101-+l(Ff101)+s-?2000-+la non standard sign, horizontal space filler. Use it to render various+s-a-!
 ?2000-+lmeaningless horizontal sign the scribe may use to fill voids.+s-!
-+lJSesh includes also specific signs for numbers in hieratic texts. In those texts,+s-!
-+lthe "determinative" +s-1-+l is often smaller than the "digit" +s-Z1-+l. Careless rendering might cause+s-!
-h:r-W:ra-Z1-Z1-Z1-+l to be read +s-+thrw 3, +s-+lwhereas the original has +s-h:r-W:ra-Z1-Z1\200-Z1\200-+l, which is clearly +s-+thrw 2.+s-!
++lJSesh includes also specific signs for numbers in hieratic texts. In those texts, the "determinative" +s-1-+l is often smaller than the "digit" +s-Z1-+l. Careless rendering might cause+s-h:r-W:ra-Z1-Z1-Z1-+l to be read +s-+thrw 3, +s-+lwhereas the original has +s-h:r-W:ra-Z1-Z1\200-Z1\200-+l, which is clearly +s-+thrw 2.+s-!!
++t +s-+bDescription of the manuel de codage+s-!
++lThe +s-+iManuel de codage+s-+l is a system for describing hieroglyphic texts in ASCII characters. It's the result of the work of an international working group, and it's described in :+s-!
+?200-+lJ. Buurman, N. Grimal, M. Hainsworth, J. Hallof, D. van der Plas, +s-+iInventaire des signes hiéroglyphiques en vue de leur saisie informatique, +s-+lParis, 1988 (first ed. 1984) +s-!
++lThe +s-+imanuel+s-+l was inspired by a software called GLYPH, by J. Buurman ; the first versions of glyph can be traced back to the early 70s.+s-!
++lMost hieroglyphic editors use a more or less modified version of the +s-+imanuel,+s-+l notable modifications have been proposed in 1994 by H. van den Berg for winglyph. In the Pisa 2002 +s-+iTable ronde Informatique et √âgyptologie,+s-+l M.-J. Nederhof has proposed a very interesting +s-+iRevised Encoding System,+s-+l which addresses some of the +s-+imanuel+s-+l' shortcomings; some ideas from RES have made their way to JSesh 9\++s-!
 !
-+bDescription of the manuel de codage+s-!
-+lThe +s-+iManuel de codage+s-+l is a system for describing hieroglyphic texts in ASCII characters+s-!
-+lIt's the result of the work of an international working group, and it's described in :+s-!
-?200-+lJ. Buurman, N. Grimal, M. Hainsworth, J. Hallof, D. van der Plas, +s-+iInventaire des signes hi√©roglyphiques en vue de leur saisie informatique, +s-+lParis, 1988 (first ed. 1984) +s-!
-+lThe +s-+imanuel+s-+l was inspired by a software called GLYPH, by J. Buurman ; the first versions of glyph can be traced back to the early 70s+s-!
-+lMost hieroglyphic editors use a more or less modified version of the +s-+imanuel,+s-+l notable modifications have been proposed in 1994 by H. van den Berg for winglyph+s-!
-+lIn the Pisa 2002 +s-+iTable ronde Informatique et √âgyptologie,+s-+l M.-J. Nederhoff has proposed a very interesting +s-+iRevised Encoding System,+s-+l which addresses some of the +s-+imanuel+s-+l' shortcomings.+s-!
-+lWe plan to take it into account later on.+s-!=200%
 +bSimple manuel de codage codes+s-!
 +lThe basic principle of the +s-+imanuel+s-+l is that a sign is described by its code in Gardiner's fonts. +s-!
 +lFor example, +s-A1-+l is "A1" and +s-G5-+l is "G5"+s-!
-+lVariant signs (those with a "*" in Gardiner's list) are indicated by uppercase letters after the code +s-!
-+lFor instance, +s-A14A-+l is "A14A", vs. +s-A14-+l which is "A14"+s-!
++lVariant signs (those with a "*" in Gardiner's list) are indicated by uppercase letters after the code.+s-!
++lFor instance, +s-A14A-+l is "A14A", vs. +s-A14-+l which is "A14".+s-!
 +lA number of signs can also be described by their phonetic value.+s-!
 +lFor instance, +s-b-+l can be coded "b".+s-!
-+lA complete list of these will be given in JSesh's help.+s-!
 !
 +lThe codes for the egyptian consonnants are the following : +s-!
 ?200-+tA+s-?400-+lA+s-?800-+ti+s-?1000-+li+s-?1400-+ty+s-?1600-+ly+s-?2000-+ta+s-?2200-+la+s-!
@@ -378,10 +377,10 @@ xA\50-xA\50\R45-xA\\R45-xA\\50\R45-!
 +lThe first number is the start position, the second is the ending position.+s-!
 +lThe unit is 1/200th of the width of a +s-n-+l sign+s-!
 +lThe letter can be either 'l' or "L", for a thin or bold line+s-!
-?800-+l{l200,800}+s-!
-{l200,800}-!
-?800-+l{L200,800}+s-!
-{L200,800}-!
+?800-+l{l10,90}+s-!
+{l10,90}-!
+?800-+l{L5,95}+s-!
+{L5,95}-!
 !
 +bTabulation+s-!
 +l tabulation is indicated by "?+s-+inumber+s-+l"; the number is expressed in 1/200th of the size of an +s-n-+l sign.+s-!
@@ -397,8 +396,11 @@ xA\50-xA\50\R45-xA\\R45-xA\\50\R45-!
 +lAn+s-?500-..-..-..-..-.-#b-Dr:r-rw-.-#e-+lEnde+s-!
 +lAOS+s-?500-mn:n-mn:n-E1-Z3A-nb:t-Dr:r-W-W-N31:Z2-O:.-?2800-s-U23-m:r-sr-G7&&&"sic"-nw*1-stp:t*p-Y1:Z2-O:.-!
 !
-!!
-+bCritical Apparatus Codes+s-!
++bDemonstration with JSesh 9+s-!
+%zone(+lR+s-..-%tab-mn:n-mn:n-t-E1:Z2-nb:t-%tab-D35:n#12-Dr:r#34-W-N31:Z2-s-%tab-|17-s-U23-m:r-W-sr-A1:Z2-nw*1-stp:z-pr-!
++lAn+s-%tab-%tab-#b-Dr:r-rw-.-#e-+lEnde+s-..-%tab-!
++lAOS+s-%tab-mn:n-mn:n-E1-Z3A-nb:t-%tab-Dr:r-W-W-N31:Z2-O:.-%tab-s-U23-m:r-sr-G7&&&"sic"-nw*1-stp:t*p-Y1:Z2-O:.)-!!
++b Critical Apparatus Codes+s-!
 +lAdded by editor+s-!
 ?800-+l-[&-i-w-r:a-ra-m-p*t:pt-&]+s-!
 ?800-[&-i-w-r:a-ra-m-p*t:pt-&]-!
@@ -453,7 +455,8 @@ xA\50-xA\50\R45-xA\\R45-xA\\50\R45-!
 +lThus, a line like :+s-!
 .\0:PF2:.\0-i-w-r:a-C1-m-p*t:pt-!
 +lcorresponds to an original which would be :+s-!
-t*p:pt\-m\-C1\-r:a\-w\-i\-!!
+%zone[dir=rl](i-w-r:a-C1-m-p*t:pt)-!
+!!
 +bUnsupported Manuel de Codage functions+s-!
 +lA few functionalities of the original +s-+iManuel de Codage+s-+l are +s-+bnot supported by JSesh.+s-+l It might change, or be replaced by an equivalent functionality.+s-!
 !

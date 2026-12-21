@@ -1,18 +1,47 @@
-++JSesh_Info 1.0 +s
-++JSesh_use_lines_for_shading false +s
-++JSesh_max_quadrant_width 22.0 +s
-++JSesh_line_skip 6.0 +s
-++JSesh_small_skip 2.0 +s
-++JSesh_column_skip 8.0 +s
-++JSesh_standard_sign_height 18.0 +s
-++JSesh_small_body_scale_limit 12.0 +s
+++JSesh_Info 2.0 +s
+++JSesh_alphabetic_text_baseline 4.0 +s
 ++JSesh_cartouche_line_width 1.0 +s
-++JSesh_small_sign_centered false +s
-++JSesh_page_direction RIGHT_TO_LEFT +s
+++JSesh_cartouchelinewidth 5.555556 +s
+++JSesh_cartouchemargin 11.111111 +s
+++JSesh_centresmallsigns no +s
+++JSesh_column_skip 8.0 +s
+++JSesh_columngap 44.444444 +s
+++JSesh_dir lr +s
+++JSesh_fit_lone_signs true +s
+++JSesh_fitsigns yes +s
+++JSesh_honourmaxquadratwidth yes +s
+++JSesh_hwtsquaresize 33.333333 +s
+++JSesh_layout lines +s
+++JSesh_limit_quadrat_width_in_lines true +s
+++JSesh_line_skip 6.0 +s
+++JSesh_linegap 33.333333 +s
 ++JSesh_max_quadrantHeight 18.0 +s
-++JSesh_page_orientation VERTICAL +s
-+bBalat letter 3686+s-+iTyped by S. Rosmorduc+s-+bLicence : Creative commons CC-BY+s-+bBIFAO 98, p. 307.+s-!
-D&d-bA:V31A-A1-i*m-di-r:x-r-Y2-t*A1-n-t*m-!
-DA-D:nw*t-iw-A1*Z3A-wn-n-t-i*M40-d-nw*w-A376-D35-s-p:r:t-spr-N31*f-!
-r-rwd-t-niwt-r-ir-t-wA-t-N31:t*1-HqA*A1-n-d-mi*i-E9-W-iw-!
-wD*w-kA*1-n-r-Y2-t-A1-mA*(a:mAa)-D54-A376-!
+++JSesh_max_quadrant_width 22.0 +s
+++JSesh_page_direction LEFT_TO_RIGHT +s
+++JSesh_page_orientation HORIZONTAL +s
+++JSesh_quadratheight 100 +s
+++JSesh_quadratwidth 122.222222 +s
+++JSesh_redsigns colour +s
+++JSesh_retrograde no +s
+++JSesh_shading gray +s
+++JSesh_signgap 11.111111 +s
+++JSesh_signheight 100 +s
+++JSesh_small_body_scale_limit 12.0 +s
+++JSesh_small_sign_centered false +s
+++JSesh_small_skip 2.0 +s
+++JSesh_smallbodylimit 12 +s
+++JSesh_smalltextsize 40 +s
+++JSesh_standard_sign_height 18.0 +s
+++JSesh_textbaseline 22.222222 +s
+++JSesh_underlinegap 11.111111 +s
+++JSesh_uniformquadratscaling no +s
+++JSesh_unit 18 +s
+++JSesh_use_lines_for_shading false +s
++bBalat letter 3686+s-!
++iTyped by S. Rosmorduc+s-!
++bLicence : Creative commons CC-BY+s-!
++bBibliography: BIFAO 98, p. 307.+s-!
+%zone[layout=columns,dir=rl](|1-%insert[dir=bs](D,d)-bA:V31A-A1-i*m-di-r:x-r-Y2-t*A1-n-t*m-!
+|2-DA-D-nw*t-iw-A1*Z3A-wn-n-t-i*M40-d-nw*w-A376-D35-s-p:r:t-spr-N31*f-!
+|3-r-rwd-t-niwt-r-ir-t-wA-t-N31:t*1-HqA*A1-n-d-mi*i-E9-%vkern-W-iw-!
+|4-wD*w-kA*1-n-r-Y2-t-A1-mA\120*%hkern*(a:mAa)-mA-D54-A376)-![align=center]

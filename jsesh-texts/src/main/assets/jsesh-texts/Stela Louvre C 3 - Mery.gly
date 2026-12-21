@@ -1,16 +1,43 @@
-++JSesh_Info 1.0 +s
-++JSesh_use_lines_for_shading true +s
-++JSesh_max_quadrant_width 22.0 +s
-++JSesh_line_skip 6.0 +s
-++JSesh_small_skip 2.0 +s
-++JSesh_column_skip 10.0 +s
-++JSesh_standard_sign_height 18.0 +s
-++JSesh_small_body_scale_limit 12.0 +s
+++JSesh_Info 2.0 +s
+++JSesh_alphabetic_text_baseline 4.0 +s
 ++JSesh_cartouche_line_width 1.0 +s
-++JSesh_small_sign_centered false +s
-++JSesh_page_direction LEFT_TO_RIGHT +s
+++JSesh_cartouchelinewidth 5.555556 +s
+++JSesh_cartouchemargin 11.111111 +s
+++JSesh_centresmallsigns no +s
+++JSesh_column_skip 10.0 +s
+++JSesh_columngap 55.555556 +s
+++JSesh_dir lr +s
+++JSesh_fit_lone_signs true +s
+++JSesh_fitsigns yes +s
+++JSesh_honourmaxquadratwidth yes +s
+++JSesh_hwtsquaresize 33.333333 +s
+++JSesh_layout lines +s
+++JSesh_limit_quadrat_width_in_lines true +s
+++JSesh_line_skip 6.0 +s
+++JSesh_linegap 33.333333 +s
 ++JSesh_max_quadrantHeight 18.0 +s
+++JSesh_max_quadrant_width 22.0 +s
+++JSesh_page_direction LEFT_TO_RIGHT +s
 ++JSesh_page_orientation HORIZONTAL +s
+++JSesh_quadratheight 100 +s
+++JSesh_quadratwidth 122.222222 +s
+++JSesh_redsigns colour +s
+++JSesh_retrograde no +s
+++JSesh_shading lines +s
+++JSesh_signgap 11.111111 +s
+++JSesh_signheight 100 +s
+++JSesh_small_body_scale_limit 12.0 +s
+++JSesh_small_sign_centered false +s
+++JSesh_small_skip 2.0 +s
+++JSesh_smallbodylimit 12 +s
+++JSesh_smalltextsize 40 +s
+++JSesh_standard_sign_height 18.0 +s
+++JSesh_textbaseline 22.222222 +s
+++JSesh_underlinegap 11.111111 +s
+++JSesh_uniformquadratscaling no +s
+++JSesh_unit 18 +s
+++JSesh_use_lines_for_shading true +s
++bStela Louvre C3 - Mery+s-!
 +bLouvre C3 : stèle di Mery +s-!
 +l    Trascrizione geroglifica By  Nico Pollone.   +s-!
 +lCollated on photo and revised.+s-!
@@ -57,9 +84,9 @@ Aa5A-+l looks like a +s-S-+l sign with a small descending part in front of it. +
 N2-+l for the shape of this sign, see the TLA, Digitalisiertes Zettelarchiv, DZA 30.671.940 +s-!
 +lThe determinative for all sacred barks is more like +s-P30-+l than +s-P3-+l. We chose P3 to ease searches, and because +s-!
 +lthe typology of some of the P signs is still missing.+s-!
-+lThe sign after +s-m-+l in +s-m_-V29_-t*t:P3-+l (l. 11)+s-+l and +s-m_-wAH-i_-i_-t:P3-+l (l. 12) is the same. But it's probably to be intepreted as +s-aD\R90-+l in the second+s-!
++lThe sign after +s-m-+l in +s-m_-V29_-t*t:P3-+l (l. 11) and +s-m_-wAH-i_-i_-t:P3-+l (l. 12) is the same. But it's probably to be intepreted as +s-aD\R90-+l in the second+s-!
 +lcase, which makes a better sense.+s-!
-+lAlso note +s-D218-+l (D218)+s-+l in line 20, easier to understand in its variant D218A (recently added to JSesh) : +s-D218A-+l.+s-!
++lAlso note +s-D218-+l (D218) in line 20, easier to understand in its variant D218A (recently added to JSesh) : +s-D218A-+l.+s-!
 +lThe sign noted as+s-Hn-+lin l. 21 in the mother's name is not sure. The actual sign seems to be a rendering from hieratic.+s-!
 !
 !

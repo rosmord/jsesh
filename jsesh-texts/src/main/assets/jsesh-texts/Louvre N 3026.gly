@@ -1,20 +1,49 @@
-++JSesh_Info 1.0 +s
-++JSesh_use_lines_for_shading false +s
-++JSesh_max_quadrant_width 18.0 +s
-++JSesh_line_skip 2.0 +s
-++JSesh_small_skip 2.0 +s
-++JSesh_column_skip 8.0 +s
-++JSesh_standard_sign_height 18.0 +s
-++JSesh_small_body_scale_limit 12.0 +s
+++JSesh_Info 2.0 +s
+++JSesh_alphabetic_text_baseline 4.0 +s
 ++JSesh_cartouche_line_width 1.0 +s
-++JSesh_small_sign_centered false +s
-++JSesh_page_direction RIGHT_TO_LEFT +s
+++JSesh_cartouchelinewidth 5.555556 +s
+++JSesh_cartouchemargin 11.111111 +s
+++JSesh_centresmallsigns no +s
+++JSesh_column_skip 8.0 +s
+++JSesh_columngap 44.444444 +s
+++JSesh_dir lr +s
+++JSesh_fit_lone_signs true +s
+++JSesh_fitsigns yes +s
+++JSesh_honourmaxquadratwidth yes +s
+++JSesh_hwtsquaresize 33.333333 +s
+++JSesh_layout lines +s
+++JSesh_limit_quadrat_width_in_lines true +s
+++JSesh_line_skip 2.0 +s
+++JSesh_linegap 11.111111 +s
 ++JSesh_max_quadrantHeight 18.0 +s
-++JSesh_page_orientation VERTICAL +s
-+bLouvre N 3026+s-+iTyped by Serge ROSMORDUC+s-+bLicence : Creative commons CC-BY+s-+iVotive scribe palette of vizir Ptahmes+s-!
-r-p:a-HAt:a-r*Z1-z-h-r:r-Y1-m-tA:r-Dr:r-f-F20-Hwt-t-pr-Z2-wr:r-i*i-t:3-Z1*Z1*Z1-Z1*Z1*Z1-r:a-i-i-n:f-tA:tA-m*x-f:a-D49:f-Dba-a:w*t-xtm:3-G5-m-A-mm-D49:f-D35-z:X-sDm-n:f-Hr*Z1-f-r-H6-t*Z1:Y1:3-m*Hr-r-i-i-t-Aa19-!
+++JSesh_max_quadrant_width 18.0 +s
+++JSesh_page_direction LEFT_TO_RIGHT +s
+++JSesh_page_orientation HORIZONTAL +s
+++JSesh_quadratheight 100 +s
+++JSesh_quadratwidth 100 +s
+++JSesh_redsigns colour +s
+++JSesh_retrograde no +s
+++JSesh_shading gray +s
+++JSesh_signgap 11.111111 +s
+++JSesh_signheight 100 +s
+++JSesh_small_body_scale_limit 12.0 +s
+++JSesh_small_sign_centered false +s
+++JSesh_small_skip 2.0 +s
+++JSesh_smallbodylimit 12 +s
+++JSesh_smalltextsize 40 +s
+++JSesh_standard_sign_height 18.0 +s
+++JSesh_textbaseline 22.222222 +s
+++JSesh_underlinegap 11.111111 +s
+++JSesh_uniformquadratscaling no +s
+++JSesh_unit 18 +s
+++JSesh_use_lines_for_shading false +s
++bPalette Louvre N 3026+s-!
++iTyped by Serge ROSMORDUC+s-!
++bLicence : Creative commons CC-BY+s-!
++iVotive scribe palette of vizir Ptahmes+s-!
+%zone[layout=columns,dir=rl](r-p:a-HAt:a-r*Z1-z-h-r:r-Y1-m-tA:r-Dr:r-f-F20-%vkern-Hwt-t-pr-Z2-wr:r-i*i-t:3-Z1*Z1*Z1-Z1*Z1*Z1-r:a-i-i-n:f-tA:tA-m*x-f:a-D49:f-Dba-a:w*t-xtm:3-G5-m-A-mm-D49:f-D35-z:X-sDm-n:f-Hr*Z1-f-r-H6-t*Z1:Y1:3-m*Hr-r-i-i-t-Aa19-!
 p:t-H-ms-s-A52-mAa:xrw\R90-m-sw-t:n-pr*Z1-!
-r:p-a:t-HAt:a-r:a-n-sw-t:n-A42-km:t-niwt-Xr-h-p-Y1:N33A-w-f-N21*N21-Xr:r-wD-w-t:Y1:3-w-f-E17-O16-TA-G5-sxm-wbA-s-m-A52-!!
+r:p-a:t-HAt:a-r:a-n-sw-t:n-A42-km:t-niwt-Xr-h-p-Y1:N33A-w-f-N21*N21-Xr:r-wD-w-t:Y1:3-w-f-E17-O16-TA-G5-sxm-wbA-s-m-A52-!
 a-N33A-n-wDAt-f-F20&&&(niwt:t*Z1)-TA-t*y-!
 wr:r-sxm-wbA-s-m-A52-!
-(p:t)*H-ms*s-A52-wHm\*anx_
+(p:t)*H-ms*s-A52-wHm\*anx_)-![align=center]

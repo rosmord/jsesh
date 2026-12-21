@@ -1,20 +1,43 @@
-++JSesh_Info 1.0 +s
-++JSesh_use_lines_for_shading false +s
-++JSesh_max_quadrant_width 22.0 +s
-++JSesh_line_skip 6.0 +s
-++JSesh_small_skip 2.0 +s
-++JSesh_column_skip 8.0 +s
-++JSesh_standard_sign_height 18.0 +s
-++JSesh_small_body_scale_limit 12.0 +s
+++JSesh_Info 2.0 +s
+++JSesh_alphabetic_text_baseline 4.0 +s
 ++JSesh_cartouche_line_width 1.0 +s
-++JSesh_small_sign_centered true +s
-++JSesh_page_direction LEFT_TO_RIGHT +s
+++JSesh_cartouchelinewidth 5.555556 +s
+++JSesh_centresmallsigns yes +s
+++JSesh_column_skip 8.0 +s
+++JSesh_columngap 44.444444 +s
+++JSesh_columnquadratgap 33.333333 +s
+++JSesh_dir lr +s
+++JSesh_fit_lone_signs true +s
+++JSesh_fitsigns yes +s
+++JSesh_honourmaxquadratwidth yes +s
+++JSesh_layout lines +s
+++JSesh_limit_quadrat_width_in_lines true +s
+++JSesh_line_skip 6.0 +s
+++JSesh_linegap 33.333333 +s
 ++JSesh_max_quadrantHeight 18.0 +s
+++JSesh_max_quadrant_width 22.0 +s
+++JSesh_page_direction LEFT_TO_RIGHT +s
 ++JSesh_page_orientation HORIZONTAL +s
+++JSesh_quadratgap 11.111111 +s
+++JSesh_quadratheight 100 +s
+++JSesh_quadratwidth 122.222222 +s
+++JSesh_retrograde no +s
+++JSesh_shading gray +s
+++JSesh_signheight 100 +s
+++JSesh_small_body_scale_limit 12.0 +s
+++JSesh_small_sign_centered true +s
+++JSesh_small_skip 2.0 +s
+++JSesh_smallbodylimit 12 +s
+++JSesh_standard_sign_height 18.0 +s
+++JSesh_textbaseline 22.222222 +s
+++JSesh_uniformquadratscaling no +s
+++JSesh_unit 18 +s
+++JSesh_use_lines_for_shading false +s
++bAbydos, grande inscription dédicatoire+s-!
 +bRéf. KRI II, pp. 323-336+s-!
-+bsaisie sous Jsesh 3.3.0 by R.MONFORT+s-!
++isaisie sous Jsesh 3.3.0 by R.MONFORT+s-!
 +bLicence : Creative commons CC-BY+s-!
-++JSeshInfo 1.0 +s-++JSeshpagedirection LEFTTORIGHT +s-++JSeshpageorientation HORIZONTAL +s-++JSeshsmallsigncentered 1 +s-+l-+s-+lColonnes 1-6 et 7 bis, au dessus d'Osiris, Planche 5 de Mariette +s-!
+++JSeshInfo 1.0 +s-++JSeshpagedirection LEFTTORIGHT +s-++JSeshpageorientation HORIZONTAL +s-++JSeshsmallsigncentered 1 +s-+l-Colonnes 1-6 et 7 bis, au dessus d'Osiris, Planche 5 de Mariette +s-!
 |1-D\99**md{{27,259,76}}**i{{424,318,71}}:n-ir:st*A40-nb-D{{31,0,99}}**t{{205,461,88}}**N17{{0,859,84}}-x:r-G39{{0,276,100}}**[[{{718,0,77}}**Z1{{856,218,100}}**]]{{936,17,77}}-f-sw:t-L2:t-<-N5-wsr-C10A-stp{{0,48,100}}**ra{{564,0,58}}:n->-!
 |2-ib:Z1-A40-Htp:t*p-Hr-Z1-ir:t-n:k-N-A40-[[-H-#b-..-#e-]]-[[{{0,33,40}}**.{{170,87,71}}**k{{38,639,71}}**W{{67,865,71}}**Z1{{636,877,71}}**]]{{831,0,43}}**]]{{760,566,57}}**[[{{473,551,60}}#12-Hr-[[\68**Z1{{129,148,100}}**]]{{225,2,69}}-V25-G43{{0,76,100}}**[[{{563,4,44}}**t{{643,143,76}}**]]{{1023,0,44}}-[[-#b-n:k-#e-]]-!
 |3-r:S-F63:k-k-w-A40-n-ir:r:k-[[{{0,3,56}}**N{{113,3,100}}**]]{{879,0,56}}-A40-C10A-t:Y1v*Z3-mi-anx-A40-!
@@ -144,7 +167,7 @@ s-b#1234-w-#b-ir:r-#e-wa:1:a-ir:r-[[{{341,0,147}}**r{{0,297,126}}**t{{0,1110,76}
 r:a-[[{{538,308,100}}**n**k{{0,763,100}}**]]{{900,295,100}}-HA-A-w-Y1v-Z2:Hr*1-ir:r-i-i-t:Y1:Z2-N18:N21*1-TA-[[{{1033,26,58}}**[[{{37,684,61}}**A{{0,112,99}}**A2{{1117,112,99}}**]]{{2005,0,133}}-!
 |58-z:p*zp:n-Ax{{5,3,100}}**x{{653,0,55}}**t{{0,566,59}}-[[{{27,576,46}}**Y1\75**w{{81,249,75}}**]]{{674,648,37}}#34-[[-#b-..-..-..-#e-]]-T32:Aa15#12-n:Z2-sw-w-r-D\99**d{{65,373,43}}**t{{14,750,75}}**V1{{544,662,58}}-f:Aa15-D53:Y1-[[-#b-i-#e-]]-N-G20-[[{{0,30,124}}**D54{{62,640,97}}**w{{758,147,100}}**]]{{928,0,124}}#13-[[-S29-]]-!
 xA-A-A2:f-T32:Aa15-Y1:n:k-r:a:n:k-x{{0,581,53}}**m{{166,0,99}}-D35:Aa15-r-t{{0,687,100}}**w{{351,8,100}}**Z4A{{988,0,86}}-[[-#b-.-#e-]]-pr-[[-#b-..-..-..-#e-]]-s-f:n:nw*W-F63:Y1-ib*1:k-i-M1-Aa15:Y1:n-t:f-A40-k-<-ra-C10A-mn->-!
-|59-nTr-i-t:f-A40-[[{{0,351,48}}**nTr{{15,140,67}}**U6{{417,140,73}}**r{{15,905,88}}**]]{{895,0,61}}-i-i-A2-<-p:t-H-..-..->#24-Aa11:P8h-Dr:r-k:W*D12-nTr-A40-sw-t:n-Hr-Z1-xa:a-(i*(.:t)*i):Y1-!
+|59-nTr-i-t:f-A40-[[{{0,351,48}}**nTr{{15,140,67}}**U6{{417,140,73}}**r{{15,905,88}}**]]{{895,0,61}}-i-i-A2-<-p:t-H-..-..->#24-Aa11:P8h-Dr:r-k:W*D12-nTr-A40-sw-t:n-Hr-Z1-xa:a-i*(.:t)*i:Y1-!
 D35:n-p-w-k:i*i-xpr:r-mi-i-Aa28-d:nw-Y1:Z2-k-D35:n-U3-A-A-Aa15:Hr*Z1-D35:n-sDm-m-Y1:t&w-#b-Aa15:D&d-#e-[[-#b-..-#e-]]-[[{{0,13,58}}**zA{{110,153,100}}**Z1{{1115,278,99}}**]]{{1280,0,60}}#12-Hr-Z1-wHm-m-Y1-mn:nw\*nw*nw-n:t:f-A40:f-D35:n-aHa-a:D54-[[{{0,357,77}}**wa{{51,0,85}}**a{{63,398,65}}**Z1{{450,723,69}}**]]{{844,328,77}}-!
 |60-nD-nw:D40-f:Hr*Z1-t:f-A40:f-ir:r-n:f-z:A1*Z1-nb:Hr*Z1-r:n-V10:f-wp-p-w&Z9-Y1-Hr*Z1:k-H-[&{{0,575,69}}**n{{139,0,120}}**a{{156,641,94}}**&]{{1410,524,73}}-G5-p-w-!
 x:2-i-i-n:t:k-x:2-i-i-zA&Z1-ir:st*A40-G20-k:A-t&w-m-E9:a-iwa-A17-nfr-f:r-mi-i-[[-Aa28-d:nw:Y1-]]-Z2:f-sw-.:t-i-i-Y1:Z2:f-ir:r:k-z:t-m-[[{{0,279,78}}**mi{{22,0,99}}**t{{402,0,100}}**t{{402,757,100}}**]]{{911,270,79}}-[[-Y1-]]-!

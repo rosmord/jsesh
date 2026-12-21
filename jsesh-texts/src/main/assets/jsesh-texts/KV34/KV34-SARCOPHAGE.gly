@@ -1,40 +1,67 @@
-++JSesh_Info 1.0 +s
-++JSesh_use_lines_for_shading false +s
-++JSesh_max_quadrant_width 22.0 +s
-++JSesh_line_skip 6.0 +s
-++JSesh_small_skip 2.0 +s
-++JSesh_column_skip 8.0 +s
-++JSesh_standard_sign_height 18.0 +s
-++JSesh_small_body_scale_limit 12.0 +s
+++JSesh_Info 2.0 +s
+++JSesh_alphabetic_text_baseline 4.0 +s
 ++JSesh_cartouche_line_width 1.0 +s
-++JSesh_small_sign_centered true +s
-++JSesh_page_direction LEFT_TO_RIGHT +s
+++JSesh_cartouchelinewidth 5.555556 +s
+++JSesh_cartouchemargin 11.111111 +s
+++JSesh_centresmallsigns yes +s
+++JSesh_column_skip 8.0 +s
+++JSesh_columngap 44.444444 +s
+++JSesh_dir lr +s
+++JSesh_fit_lone_signs true +s
+++JSesh_fitsigns yes +s
+++JSesh_honourmaxquadratwidth yes +s
+++JSesh_hwtsquaresize 33.333333 +s
+++JSesh_layout lines +s
+++JSesh_limit_quadrat_width_in_lines true +s
+++JSesh_line_skip 6.0 +s
+++JSesh_linegap 33.333333 +s
 ++JSesh_max_quadrantHeight 18.0 +s
+++JSesh_max_quadrant_width 22.0 +s
+++JSesh_page_direction LEFT_TO_RIGHT +s
 ++JSesh_page_orientation HORIZONTAL +s
+++JSesh_quadratheight 100 +s
+++JSesh_quadratwidth 122.222222 +s
+++JSesh_redsigns colour +s
+++JSesh_retrograde no +s
+++JSesh_shading gray +s
+++JSesh_signgap 11.111111 +s
+++JSesh_signheight 100 +s
+++JSesh_small_body_scale_limit 12.0 +s
+++JSesh_small_sign_centered true +s
+++JSesh_small_skip 2.0 +s
+++JSesh_smallbodylimit 12 +s
+++JSesh_smalltextsize 40 +s
+++JSesh_standard_sign_height 18.0 +s
+++JSesh_textbaseline 22.222222 +s
+++JSesh_underlinegap 11.111111 +s
+++JSesh_uniformquadratscaling no +s
+++JSesh_unit 18 +s
+++JSesh_use_lines_for_shading false +s
++bKV 34 - Sarcophagus of Thutmosis III+s-!
 +bTombe KV34  - Textes du Sarcophage de Thoutmosis III d'après William C. HAYES :  +s-+i"Royal Sarcophagi of the XVIII DYNASTY" +s-+l(Princeton 1935) - pp. 183-204+s-!
 +bTexte saisi par Jean-Yves BARRÉ+s-!
 +bLicence : Creative commons CC-BY+s-!
 +lEtude, photos, schémas, traduction de ces textes à voir sur : +s-+ihttps://jy-barre.pagesperso-orange.fr/eecth3/eec-th3.htm +s-!
 +lTextes saisis initialement en+s-+iGlyph for Windows ® +s-+lpuis adaptés à +s-+iJSesh+s-+lSaisis d'abord en +s-+iGlyph for Windows ® +s-+lpuis adaptés à +s-+iJSesh+s-+l par Jean-Yves Barré et ses élèves.+s-!
-+lLes hiéroglyphes figurant entre accolades +s-[{-.-+bcomme ici+s-.-}]-+l sont contenus dans des cartouches très allongés pouvant contenir eux-mêmes d'autres cartouches.+s-!!
++lJSesh 9 allows embedded cartouches, which were used to render those found on the sarcophagus.+s-!!
 +bExtérieur du sarcophage +s-!
 +lA la +s-+btête+s-+l (extérieur) +s-!
-|S,13-[{-.-D&md_-sw_-t:n_-<-ra:mn_-xpr->-zA&ra_-n_-X:t:f_-N36:Z1:f_-<-G26-ms_-nfr_-xpr:Z2\80->-nw:k_-B1_-st_-t:H8_-B1_-nw:k_-B1_-O9_-.-}]-!
-|14-[{-.-D&md_-ii_-D54:n_-n:Z2\80_-T:z_-U39_-n:Z2\80_-t&w_-anx_-n:x_-ib*Z1:k_-.-}]-!
+|S,13-<-%insert[dir=b](D,md_)-sw_-t:n_-<-ra:mn_-xpr->-zA&ra_-n_-X:t:f_-N36:Z1:f_-<-G26-ms_-nfr_-xpr:Z2\80->-nw:k_-B1_-st_-t:H8_-B1_-nw:k_-B1_-O9_->-!
+|14-<-D&md_-ii_-D54:n_-n:Z2\80_-T:z_-U39_-n:Z2\80_-t&w_-anx_-n:x_-ib*Z1:k_->-!
 ++15+s-|15-D&md_-i_-n_-O9_-nTr_-F47:r_-D54:n_-HA_-A_-tp_-sn:n_-B1_-sw_-t:n_-<-ra:mn_-xpr->-mAa:xrw\R270_-n:g*H_-A7_-a:t_-F51D*F51D*F51D:f_-i_-p*t:n_-zA&ra_-<-G26-ms_-nfr_-xpr->-!
 |12-D&md_-i_-n:nw*t:pt_-Hr:t_-tp_-O7_-t:pr_-H_-U8:n_-nw_-w_-zA&Z1_-sw_-t:n_-<-ra:mn_-xpr->-mAa:xrw\R270_-zA&ra_-<-G26-ms_-nfr_-xpr->-t:f_-Sw_-w_-nTr_-t&mwt_-f_-t:f:nw*t_-nTr_-mr:r_-r:t:f_-!
-|17-[{-.-D&md_-i_-n:q_-n:Z2\80_-i_-f:F51:F51*F51*F51_-k_-H_-n:n:Z2\80_-a:t_-F51B*F51B*F51B:k_-anx_-n:x_-n_-m_-t:D12_-k_-.-}]-!
+|17-<-D&md_-i_-n:q_-n:Z2\80_-i_-f:F51:F51*F51*F51_-k_-H_-n:n:Z2\80_-a:t_-F51B*F51B*F51B:k_-anx_-n:x_-n_-m_-t:D12_-k_->-!
 +lAu +s-+bpied+s-+l (extérieur) +s-!
-|S,20-[{-.-D&md_-sw_-t:n_-<-ra:mn_-xpr->-zA&ra_-<-G26-ms_-nfr_-xpr:Z2\80->-nw:k_-i_-sn_-n:t:k_-st_-t:H8_-nTr_-.-}]-!
-|21-[{-.-D&md_-sw_-t:n_-<-ra:mn_-xpr->-ii_-i_-D54:n_-H_-n:a_-k:n_-U7:r:t_-k_-.-}]-!
+|S,20-<-D&md_-sw_-t:n_-<-ra:mn_-xpr->-zA&ra_-<-G26-ms_-nfr_-xpr:Z2\80->-nw:k_-i_-sn_-n:t:k_-st_-t:H8_-nTr_->-!
+|21-<-D&md_-sw_-t:n_-<-ra:mn_-xpr->-ii_-i_-D54:n_-H_-n:a_-k:n_-U7:r:t_-k_->-!
 |22-D&md_-i_-n_-st_-t:H8_-zA_-b_-nTr_-a:a_-k_-i_-HA_-A_-tp_-sw_-t:n_-<-ra:mn_-xpr->-s_-T5_-k_-Hr*Z1:f_-wn:O31_-k:n:f_-ir:ir_-f_-!
 |19-D&md_-i_-n:nw*t:pt_-sw_-t:n_-<-ra:mn_-xpr->-zA&ra_-<-G26-ms_-nfr_-xpr:Z2\80->-r:D37_-n:n:k_-tp*Z1:k_-n:D\98**t{{65,639,88}}**Z1{{606,487,89}}_-k_-n:g_-H_-A7_-a:t_-F51D*F51D*F51D:k_-i_-p*t:n_-!
-|23-[{-.-D&md_-sw_-t:n_-<-G26-ms_-nfr_-xpr:Z2\80->-mAa:xrw\R270_-ii_-i_-n:n_-Dr:r_-i_-m_-k_-.-}]-!
+|23-<-D&md_-sw_-t:n_-<-G26-ms_-nfr_-xpr:Z2\80->-mAa:xrw\R270_-ii_-i_-n:n_-Dr:r_-i_-m_-k_->-!
 +bFlanc+s-+l extérieur droit+s-!
-|S,26-[{-.-D&md_-i_-n:ir_-st_-A44_-zA&Z1_-sw:t_-bit:t_-nb:ir:t_-x:t_-<-ra:mn_-xpr->-E9:a_-F44_-w_-HqA_-q_-imnt_-t:xAst_-G5_-p_-w_-ms_-s_-n_-st_-t:H8_-nTr_-D37:n:n:k_-z:t:xAst:Z2\80_-a:a:z:n_-HA_-A_-tp:k_-anx_-ti_-D\98**t{{164,445,98}}**tA{{45,861,69}}_-zA&ra_-<-G26-ms:z_-nfr_-xpr:Z2\80->-U5:a_-xrw\R270:x:r_-ir:st_-A40_-.-}]-!
-|27-[{-.-D&md_-i_-n_-mH_-N_-Htp:k_-w_-Hr:r_-z_-mr:r_-n_-sw_-t:n_-<-G26-ms_-nfr_-xpr->-.-}]-!
+|S,26-<-D&md_-i_-n:ir_-st_-A44_-zA&Z1_-sw:t_-bit:t_-nb:ir:t_-x:t_-<-ra:mn_-xpr->-E9:a_-F44_-w_-HqA_-q_-imnt_-t:xAst_-G5_-p_-w_-ms_-s_-n_-st_-t:H8_-nTr_-D37:n:n:k_-z:t:xAst:Z2\80_-a:a:z:n_-HA_-A_-tp:k_-anx_-ti_-D\98**t{{164,445,98}}**tA{{45,861,69}}_-zA&ra_-<-G26-ms:z_-nfr_-xpr:Z2\80->-U5:a_-xrw\R270:x:r_-ir:st_-A40_->-!
+|27-<-D&md_-i_-n_-mH_-N_-Htp:k_-w_-Hr:r_-z_-mr:r_-n_-sw_-t:n_-<-G26-ms_-nfr_-xpr->->[kern=no]-..-!
 |29-D&md_-i_-n:M:z_-ti_-nw:k_-M:s*ti_-zA_-ir_-st_-nTr_-sw_-t:n_-<-ra:mn_-xpr->-ii_-i_-D54:n_-wn:n_-A40_-m_-V16:k_-z:r_-w_-d:rwd_-i_-pr*Z1:k_-mn:n:ra*2_-m_-V25_-w_-n_-p:t_-H_-mi_-t_-V25_-n_-C1_-D&s_-f_-!
-|2b-[{-.-nTr_-nfr_-nb:tA:tA_-nb:ir_-x:t_-sw:t_-bit:t_-<-ra:mn_-xpr->-mAa:xrw\R270_-x:r_-ir:st*nTr_-.-}]-!
+|2b-<-nTr_-nfr_-nb:tA:tA_-nb:ir_-x:t_-sw:t_-bit:t_-<-ra:mn_-xpr->-mAa:xrw\R270_-x:r_-ir:st*nTr_->-!
 +lGrand panneau de texte - chap. 72 du +s-+iLivre des Morts+s-!
 |S,30 i-D\98**md{{173,415,60}}**i{{493,419,57}}_-n:sw*(t:n)-<-ra:mn_-xpr->-i_-Aa27_-Hr:T:n_-nb:kA*Z2A_-Sw_-w&Z2_-m_-i_-s_-f:t:Z2\80_-wn:n_-._-._-!
 |ii-w&Z2_-n:r_-H_-ra_-H_-V36_-t:y_-D\98**t{{164,445,98}}**tA{{45,861,69}}_-U26_-r:n_-T:n_-Ax&x_-k_-w_-m_-A53_-w&Z2_-i_-sxm_-D49:D37:k_-w_-m_-._-._-!
@@ -51,21 +78,21 @@
 |xiii-wn:n:n_-mn:n_-Y1:n_-D\98**t{{164,445,98}}**tA{{45,861,69}}_-m_-xpr_-w_-A53_-Z2\80:nb_-mr_-i_-i_-sw_-t:n_-<-ra:mn_-xpr->-x:d_-P1:f_-m_-sxt:t*N21_-._-._-!
 |xiv-i_-A_-rw_:Z1_-w_-Hn:niwt_-Xnm_-m_-sw_-t:n_-<-ra:mn_-xpr->-sxt:t*N21_-Htp:t*p_-A40_-zA&ra_-<-G26-ms_-s->-mAa\R90_-xrw_-p_-w_-rw:rw_-ti_-i_-!
 +lAutres textes+s-!
-|S,4b-[{-.-nTr_-nfr_-nb:tA:tA_-nb:ir_-x:t_-zA&ra_-<-G26-ms_-nfr_-xpr:Z2\80->-mAa:xrw\R270_-x:r_-ir_-st_-nTr_-.-}]-!
+|S,4b-<-nTr_-nfr_-nb:tA:tA_-nb:ir_-x:t_-zA&ra_-<-G26-ms_-nfr_-xpr:Z2\80->-mAa:xrw\R270_-x:r_-ir_-st_-nTr_->-!
 |S,31-D&md_-i_-n_-E16_-i_-imi_-Aa2_-w&t_-h_-A_-D54_-mwt_-st_-t:H8_-nTr_-m_-D54_-d:r:t_-D40_-TA_-m_-w_-S28_-Z3_-Hr:r_-i_-m_-a_-ir:r_-i_-!
-|5b-[{-.-nTr_-nfr_-nb:tA:tA_-nb:ir_-x:t_-sw:t_-bit:t_-<-ra:mn_-xpr->-mAa:xrw\R270_-x:r_-ir:st*nTr_-.-}]-!
+|5b-<-nTr_-nfr_-nb:tA:tA_-nb:ir_-x:t_-sw:t_-bit:t_-<-ra:mn_-xpr->-mAa:xrw\R270_-x:r_-ir:st*nTr_->-!
 |32-D&md_-i_-n:sbA_-D38:t:f_-nw:k_-sbA_-D38:t:f_-nTr_-nw:k_-zA&Z1_-k_-G5_-mr:r_-i_-i_-k_-ii_-i_-D54:n_-nD_-nw_-i_-t:f_-nTr_-ir:st*nTr_-sw_-t:n_-<-ra:mn_-xpr->-m_-a_-ir:n:k_-n:f_-di_-i_-sw_-w_-Xr_-rd_-rd_-f_-D\98**t{{164,445,98}}**tA{{45,861,69}}_-!
-|34-[{-.-D&md_-i_-n_-z:k:r_-A40_-r:D37:n_-imAx_-nfr_-n_-sw_-t:n_-<-G26-ms_-nfr_-xpr:Z2\80->-.-}]-!
+|34-<-D&md_-i_-n_-z:k:r_-A40_-r:D37:n_-imAx_-nfr_-n_-sw_-t:n_-<-G26-ms_-nfr_-xpr:Z2\80->->[kern=no]-!
 +bFlanc+s-+l extérieur gauche+s-!
-|S,36-[{-.-D&md_-i_-n_-nw*t:pt_-wr&t:r_-Ax&x_-t:Y1_-zA&Z1_-sw_-t:n_-<-ra:mn_-xpr->-zA&ra_-n_-X:t:f_-<-G26-ms*nfr:z_-xpr:Z2\80->-ms_-s_-tyw_-t:y_-zA_-b_-nTr_-HqA_-q:N21\:N21\_-zA&Z1_-f:N36:f_-nTr_-nfr_-nb:tA:tA_-nb:ir_-x:t_-nb:xa:a_-T:t:D40_-nfr_-S1_-sw:t_-bit:t__-<-ra:mn_-xpr->-U4:a_-xrw_-.-}]-!
-|37-[{-.-D&md_-i_-n:ra*Z1_-A40_-s_-mn:n:n_-sw_-t:n_-<-G26-ms_-nfr_-xpr->-Hr:tp_-xA\_-bA_-s_-sbA\80:sbA*sbA_-.-}]-!
+|S,36-<-D&md_-i_-n_-nw*t:pt_-wr&t:r_-Ax&x_-t:Y1_-zA&Z1_-sw_-t:n_-<-ra:mn_-xpr->-zA&ra_-n_-X:t:f_-<-G26-ms*nfr:z_-xpr:Z2\80->-ms_-s_-tyw_-t:y_-zA_-b_-nTr_-HqA_-q:N21\:N21\_-zA&Z1_-f:N36:f_-nTr_-nfr_-nb:tA:tA_-nb:ir_-x:t_-nb:xa:a_-T:t:D40_-nfr_-S1_-sw:t_-bit:t__-<-ra:mn_-xpr->-U4:a_-xrw_->-!
+|37-<-D&md_-i_-n:ra*Z1_-A40_-s_-mn:n:n_-sw_-t:n_-<-G26-ms_-nfr_-xpr->-Hr:tp_-xA\_-bA_-s_-sbA\80:sbA*sbA_->-!
 |39-D&md_-i_-n_-Hp:p_-i_-i_-A40_-zA&Z1_-ir:st*nTr_-sw_-t:n_-<-ra:mn_-xpr->-ii_-i_-D54:n_-wn:n_-m_-V16:k_-Tz:z_-V1:D40_-A40_-n_-tp:tp*tp_-a:t_-F51D*F51D*F51D:k_-H_-D40:n_-A40_-n:k_-x*t:f_-tyw_-D12:k_-Xr:r_-k_-D37:n_-n:k_-tp*Z1:k_-D\98**t{{164,445,98}}**tA{{45,861,69}}_-!
-|8b-[{-.-nTr_-nfr_-nb:tA:tA_-nb:ir_-x:t_-sw:t_-bit:t_-<-ra:mn_-xpr->-mAa:xrw\R270_-x:r_-ir_-st_-nTr_-.-}]-!
-|9b-[{-.-nTr_-nfr_-nb:tA:tA_-nb:ir_-x:t_-zA&ra_-<-G26-ms_-nfr_-xpr:Z2\80->-mAa:xrw\R270_-x:r_-ir_-st_-nTr_-.-}]-!
+|8b-<-nTr_-nfr_-nb:tA:tA_-nb:ir_-x:t_-sw:t_-bit:t_-<-ra:mn_-xpr->-mAa:xrw\R270_-x:r_-ir_-st_-nTr_->-!
+|9b-<-nTr_-nfr_-nb:tA:tA_-nb:ir_-x:t_-zA&ra_-<-G26-ms_-nfr_-xpr:Z2\80->-mAa:xrw\R270_-x:r_-ir_-st_-nTr_->-!
 |40-D&md_-i_-n_-E16_-xnt_-n:t_-O175_-n:i*i_-A7_-n:nn__-i_-i_-A7_-sw_-t:n_-<-ra:mn_-xpr->-zA&ra_-<-G26-ms_-nfr_-xpr->-mAa:xrw\R270_-n:g*H_-A7_-a:t_-F51D*F51D*F51D:f_-i_-p*t:n_-!
-|10b-[{-.-nTr_-nfr_-nb:tA:tA_-nb:ir_-x:t_-sw:t_-bit:t_-<-ra:mn_-xpr->-mAa:xrw\R270_-x:r_-ir_-st_-nTr_-.-}]-!
+|10b-<-nTr_-nfr_-nb:tA:tA_-nb:ir_-x:t_-sw:t_-bit:t_-<-ra:mn_-xpr->-mAa:xrw\R270_-x:r_-ir_-st_-nTr_->-!
 |41-D&md_-i_-n_-W16\_-sn*sn*sn_-f_-nw:k_-W16\_-sn*sn*sn_-f_-nw:k_-zA&Z1_-k_-ii_-i_-n_-wn:n_-m_-V16:k_-dmD_-n:k_-T19*T19*T19_-k:mzH_-n:k_-a:t_-F51D*F51D*F51D:k_-ini_-n:n:k_-ib*Z1:k_-D37:n:n:k_-sw_-w_-Hr:Z1_-st_-t:pr_-f_-m_-X:k_-s_-rwd_-pr*Z1:k_-m_-xt:x*t_-k_-anx_-ti_-D\98**t{{164,445,98}}**tA{{45,861,69}}_-!
-|43-[{-.-D&md_-i_-n_-rsw_-N_-Htp:k_-w_-i_-Hr:r_-s_-mr:n_-sw_-t:n_-<-G26-ms*nfr:z_-xpr:Z2\80->-.-}]-!
+|43-<-D&md_-i_-n_-rsw_-N_-Htp:k_-w_-i_-Hr:r_-s_-mr:n_-sw_-t:n_-<-G26-ms*nfr:z_-xpr:Z2\80->->[kern=no]-!
 +bRebord supérieur des parois +s-!
 |S,50-D&md_-zA_-b_-A40_-a:a:k_-HA_-A#1234-tp_-sw_-t:n#34-#b-<-ra:mn-xpr->-#e-U4:a_-xrw_-w_-#b-s_-HD-#e-D&N8#34-k#1234-Hr*Z1:f#134-wn:N36#13-k:n:f_-ir:ir:f_-!
 |51-D&md_-i_-n_-sw_-t:n_-<-ra:mn_-xpr->-D&d_-f_-F47:r_-D54:n_-HA_-sn*sn*sn_-i_-n:g_-A7_-a:t:F51*F51*F51_-A42_-i_-p*t:n_-!
@@ -93,11 +120,11 @@ nb:M_-nfr_-i_-N17:Z1*N21_-Xr:r_-i_-r_-Dr:r_-f_-iTi:t:n_-i_-sw_-w_-iTi:t:n_-i_-Sm
 |c-Sn_-n:V1:n_-i_-x*t:nb:t_-m_-Xn:n_-nw:pr_-a:a_-i_-s_-anx_-n:x_-i_-sw:t_-bit:t_-nb:tA:tA_-nb:ir_-x:t_-<-ra:mn_-xpr->-zA&ra_-n:X:f_-N36:Z1:f_-!
 <-G26-ms_-nfr_-xpr:Z2\80->-U4:a_-x:r_-xrw_-w_-x:r_-R8A_-nTr_-t:r_-i_-i_-t*B1:Z2\80_-imi_-w_-R10_-!
 +lFace extérieure +s-!
-|S,1-[{-.-D&md_-i_-n_-sw_-t:n_-<-ra:mn_-xpr->-mAa:xrw\R270_-D&d_-f_-mwt&t_-i_-nw*t:pt_-p:z:S_-T:n_-Hr:r_-i_-D37:t_-w_-m_-i_-x_-m_-w_-Z3_-s_-wAH_-k_-sbA\80:sbA*sbA_-imi_-m&t_-n_-m_-t:D12_-A42_-.-}]-!
-|2a-[{-.-imAx_-i_-i_-x:r_-M:z_-ti_-i_-nTr_-.-}]-!
-|4a-[{-.-imAx_-i_-i_-x:r_-E15_-xnt_-n:t_-O175_-.-}]-!
-|5a-[{-.-imAx_-i_-i_-x:r_-sbA_-D38:t:f_-nTr_-.-}]-!
-|8a-[{-.-imAx_-i_-i_-x:r_-Hp:p_-i_-i_-.-}]-!
-|9a-[{-.-imAx_-i_-i_-x:r_-E15_-imi_-Aa2:t_-.-}]-!
-|10a-[{-.-imAx_-i_-i_-x:r_-W16\_-sn*sn*sn_-f-.-}]-!
+|S,1-<-D&md_-i_-n_-sw_-t:n_-<-ra:mn_-xpr->-mAa:xrw\R270_-D&d_-f_-mwt&t_-i_-nw*t:pt_-p:z:S_-T:n_-Hr:r_-i_-D37:t_-w_-m_-i_-x_-m_-w_-Z3_-s_-wAH_-k_-sbA\80:sbA*sbA_-imi_-m&t_-n_-m_-t:D12_-A42_->-!
+|2a-<-imAx_-i_-i_-x:r_-M:z_-ti_-i_-nTr_->-!
+|4a-<-imAx_-i_-i_-x:r_-E15_-xnt_-n:t_-O175_->-!
+|5a-<-imAx_-i_-i_-x:r_-sbA_-D38:t:f_-nTr_->-!
+|8a-<-imAx_-i_-i_-x:r_-Hp:p_-i_-i_->-!
+|9a-<-imAx_-i_-i_-x:r_-E15_-imi_-Aa2:t_->-!
+|10a-<-imAx_-i_-i_-x:r_-W16\_-sn*sn*sn_-f->-!
 !

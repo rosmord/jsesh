@@ -1,43 +1,69 @@
-++JSesh_Info 1.0 +s
-++JSesh_use_lines_for_shading false +s
-++JSesh_max_quadrant_width 22.0 +s
-++JSesh_line_skip 6.0 +s
-++JSesh_small_skip 2.0 +s
-++JSesh_column_skip 8.0 +s
-++JSesh_standard_sign_height 18.0 +s
-++JSesh_small_body_scale_limit 12.0 +s
+++JSesh_Info 2.0 +s
+++JSesh_alphabetic_text_baseline 4.0 +s
 ++JSesh_cartouche_line_width 1.0 +s
-++JSesh_small_sign_centered true +s
-++JSesh_page_direction LEFT_TO_RIGHT +s
+++JSesh_cartouchelinewidth 5.555556 +s
+++JSesh_cartouchemargin 11.111111 +s
+++JSesh_centresmallsigns yes +s
+++JSesh_column_skip 8.0 +s
+++JSesh_columngap 44.444444 +s
+++JSesh_dir lr +s
+++JSesh_fit_lone_signs true +s
+++JSesh_fitsigns yes +s
+++JSesh_honourmaxquadratwidth yes +s
+++JSesh_hwtsquaresize 33.333333 +s
+++JSesh_layout lines +s
+++JSesh_limit_quadrat_width_in_lines true +s
+++JSesh_line_skip 6.0 +s
+++JSesh_linegap 33.333333 +s
 ++JSesh_max_quadrantHeight 18.0 +s
+++JSesh_max_quadrant_width 22.0 +s
+++JSesh_page_direction LEFT_TO_RIGHT +s
 ++JSesh_page_orientation HORIZONTAL +s
-+bAutobiography of +s-+bIneni+s-!
-+bUrk.  IV, 53-62, +s-!
-+b Rectrav,XII Bouriant, 1892: 105-107, Boussac, Mém. Misc. franç. 18, Dziobek, 1992: Das Grab des Ineni Theben Nr. 81: 57+s-!
+++JSesh_quadratheight 100 +s
+++JSesh_quadratwidth 122.222222 +s
+++JSesh_redsigns colour +s
+++JSesh_retrograde no +s
+++JSesh_shading gray +s
+++JSesh_signgap 11.111111 +s
+++JSesh_signheight 100 +s
+++JSesh_small_body_scale_limit 12.0 +s
+++JSesh_small_sign_centered true +s
+++JSesh_small_skip 2.0 +s
+++JSesh_smallbodylimit 12 +s
+++JSesh_smalltextsize 40 +s
+++JSesh_standard_sign_height 18.0 +s
+++JSesh_textbaseline 22.222222 +s
+++JSesh_underlinegap 11.111111 +s
+++JSesh_uniformquadratscaling no +s
+++JSesh_unit 18 +s
+++JSesh_use_lines_for_shading false +s
++bUrk.  IV, 53-62, Autobiography of Ineni+s-!
++bBibliography+s-!
+..-+iRectrav,XII Bouriant, 1892: 105-107, Boussac, Mém. Misc. franç. 18, Dziobek, 1992: Das Grab des Ineni Theben Nr. 81: 57+s-!
 +iTyped by S. Rosmorduc+s-!
 +iHeavily modified by M. Bilgin+s-!
 +bLicence : Creative commons CC-BY+s-!
 |x+-#b-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-#e-!
 |1-<H-nbw->-s-aHa-w-O31:Z2:f-m-N34:N33A-q&mA-qmA-Y1v-m-sTA:t*t:O39-wa\R90-D17*t:Z2-i-r:Z2-m-S40:nbw-N33AV-i-w-U3:n-i-ir:Hm*(Z1:f)-U31\R270-#b-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-#e-!
-|2-U32-N34:N33A-N34:S22-t*t:iw-mn:n-i-t:mnit-Z3-q:r-H-t-ib:Z2-S21:Z2-i-w-A1-sxm-A1-U24-t*Z1:(nb:t)-O44-t:Z2-nb:t-Xr-st-t:D2-A1-V25-t:w-Y1v-#b-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-#e-!
+|2-U32-N34:N33A-N34:S22-t*t:iw-mn:n-i-t:mnit-Z3-q:r-H-t-ib:Z2-S21:Z2-i-w-A1-sxm-A1-U24-t*Z1:nb:t-O44-t:Z2-nb:t-Xr-st-t:D2-A1-V25-t:w-Y1v-#b-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-#e-!
 |3-i-m-H-b-w-Hb:Z2:tp-t:r:Z1-tr-ra:Z2:r-mi-t:t-Y1v-i-r:Z2:n-t:f-i-mn:n-nb:nst*(t:Z2D):tA:tA-i-w&Z2D-r:xt:t*Z1-i-s-i-p:t-w-n:A1-nw:k:Aa2-Y1v-r:r:..#34-#b-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-#e-!
 |4-i-m-O35:t-b:D54-Hm*(Z1:f)-aHa-a:ra-m-nfr-rnp-t:Z2D-m-R4:R4:R4-pr:r:D54-r:p*t:pt-Xnm*N23:n:f#2-i-T:n:ra-U23-x&b-Z9:Y1-n:f-pr:r-D54:n:f-#b-i-m-f-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-#e-!
 |5-R8-nfr-H-A24-T9\R270:t-tyw-A13-Z3-nb:p-H-t:y-F9:F9-s-s-H-D40:mn:n-t&tyw-A47-Z3-ir:n:f-t:U30-S:Z9*N23:f-r:wp:tA-N42*N42:N42-m&q-b-H-W15-pt:n-pt:n#12-#b-m-D54&w-n:f-a:S:iwa-#e-n:xnt:t-S:N23*Z1:N25#12-mi-xt:t*Z2#124-#b-nw:Z1-tA:U7:r-i-tr-niwt-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-#e-!
-|6-#b-mi-#e-D37:D37-i-N33A:n-U23-niwt-w-D2:r-w-Z3-S:a:y-A47-Z3-Xr:r-ini-W22:3-s-n:(mi*i)-bA:k-D40:Z2-sw-M16-niwt:niwt-x:r-p:D40-s-t-Hm-Z1:f:r-R19-t:spAt-n:t:f-i-mn:n:r-T:n:nw-w-qmA-G41-Y1v_-rnp-t:Z1-s-M14_-Y1:t_-w-n:A1-x*t:nb:t-x:r-#b-sw:t-bit:t-R8-p:n-nfr-.-.-.-.-.-.-.-.-.-.-.-.-.-.-#e-!
+|6-#b-mi-#e-D37:D37-i-N33A:n-U23-niwt-w-D2:r-w-Z3-S:a:y-A47-Z3-Xr:r-ini-W22:3-s-n:mi*i-bA:k-D40:Z2-sw-M16-niwt:niwt-x:r-p:D40-s-t-Hm-Z1:f:r-R19-t:spAt-n:t:f-i-mn:n:r-T:n:nw-w-qmA-G41-Y1v_-rnp-t:Z1-s-M14_-Y1:t_-w-n:A1-x*t:nb:t-x:r-#b-sw:t-bit:t-R8-p:n-nfr-.-.-.-.-.-.-.-.-.-.-.-.-.-.-#e-!
 |7-n:V23&&&(Y1:f)-ib:Z1-i-m-A1-W25_-n:k-w-A1-r:HAt:a-F20:O51-A-H-t:N23:3-R8-R4:X2*Hnqt-iw:3-Xr:r-st-t:pr-D2:Z1-A1-kA:t-A9-r:t-mn:n-x:t-mnx-Y1v-dmD:d-Y1:r-xt:t*Z1-A1-i-w-U3:n-A1-mn:n:nw*nw*nw-wr:wr-wr-ir:n:f-#b-m-i-p:t-st-t:3-niwt-s-aHa-iwn-iwn-iwn-t:pr-A51-s-t-m-wAD-wAD-wAD-s-aHa-sr-.-.-.-.-#e-!
-|8-b:x-n:t*F5-O21-Z3-wr:r-i-i-t:Z2-Hr:Z1-gs:Z1-s-y-m-i-n:r:O39-wD-nfr-n:a_-nw:D8-s-aHa-A22-sn-i-i-t:xt:Z2-A51-s-t-M40-Z2:r:r-w-t:y-O32:O32-R8-O7-m-a:S:iwa-mA-Y1v-n:(tp*Z1)-n:(xt:x*t)-tyw-O40:tp_-tp:tp-s-n:m-S40:nbw-i-w-U3:n-i-#b-s-aHa-sr-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-#e-!
-|9-bA:k_-D40:m-S40:nbw:N33A-i-w-U3:n-i-s-aHa-A21-s-sbA-b-O32-O29v-Y1v-i-mn:n-sxm-m-f:Aw-w-Y1:3-aA:O31:Z1:f-wr:r-m-N34:N33A\R270-S22:(t*t):iw-R8-S36-t:Z1-mnw-Hr:r:f-ms-s-B3-m-nbw:N33A-i-w-U3:n-A1-s-aHa-sr-t*x:n-txn-txn-#b-wr:r-w&y-r:r-w-t:y-O32-O32-R8-O7-m-i-n:r:O39-n:mA*(t:O39)-i-w-U3:n-A1-.-.-#e-!
-|10-S10-H-T30:D40-d:(p*t):P1-A51-s-t:Y1-n:t:(mH:a)-100:10:10-m-Aw&w-Y1v-s-mH&&&(a:Z1)-10*10:10*10-m-w-s-x:W10-Y1v-s-r:D33-n:t:P1-M22-M22-n:n:t*x:n-nw&w-txn-Z3-D54-w-m-R4:V26:d-DA-w-s-Aa18-A-H-sAH:D54-n:tA:(N23*Z1):r-i-p:t-st-t:3:niwt#12-#b-i-w-U3:n-A1-SA-A-d-A24-S:Z1*N23-ir:n-n:f-U36-Z1:f-Hr:Z1-imnt-t*t:xAst-.-.-.-.-#e-!
-|11-n:t:niwt*(t:Z1)-w-d:Z9:D40-U5:a-(H2*N23):Z2D:f-m-xt:x*Z1:nb-b-n:r-i-bnr-Y1:Z2-i-w-U3:n-A1-SA-A-d-A24-Hr*(r:t):xAst-n:t-U36-Z1:f-m-wa:a:a-w-G37:D35-U2:ir-AA-D35:sDm-m-i-w-D&a:r-xt\R270-D54:D35-A1-x&Ax-t:Z2-Hr:r:Z2-#b-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-#e-!
-|12-mn:n:(x*t:mnx\R270)-Y1v-tp:Z1-A1-U40:ir-Hr:Z1-H-H-y:D54-x-Ax&t-s-y-i-w-s-xpr-n:A1-A-H-t:N23:3-q-A-H-Y1:Z2-r:z:X:r-i-M40-s-w-pr:Z2-s-n:nw*Z1-R10-kA:t-A9-Z3-p-w-D35:ir:t-s-Dr:r-mt:Y1-Sps-Z3-SA:n-A1-ir:t-i-m-xpr-wr:t-i-d:n-F21:n-s-O36-O36-O36-#b-.-.-.-.-.-.-.-.-.-.-.-#e-!
-|13-D&a:r-xt\R90-n:A1-n:(imi*Z2D&w)-xt:x*t:D54-A1-Z3-Hmt-Z1*Z1-w-Y1:p-w-n:(ib:Z1)*i-z:p*zp-A1-m-r:x:Y1-D35:r:D37-t-w-n:A1-tp:Z1-rd-Z1-i-N-T:n-i-A19-Hz-t-w-A1-Hr:Z1-r:x:Y1-A1-m-xt:x*t:D54-rnp-t:Z2-i-n:n:t-tyw&Z2-r:z:n-t:X4-D54:r-ir:t-n:A1-sxm-n:A1-i-w-A1-#b-.-.-.-.-.-.-.-.-#e-!
-|14-i-w-A1-m-r*Z1:Hr:r_-pt:n:kA*t-A9-nb:t-i-w-Hz-t:Z2D-A1-mn:ti*i-m-aH-U7:(t:Z2D)*A1-x:r-Sn:n-i*i*t-sr-Z3-sAH:Y1:n-w-A1-U36-Z1:f-m-U7:r:t-A1*B1:Z2-aq&q-iw:Z2-A1-Hr:Z1-Snwt:t*Z1-n:t-pr:sw-m-N7-n:t:(ra*Z1:nb)-R4:t*p-sw-A44-m-anx-pr:r:r-Hr:r:t-pt:km-n:f-rnp-t:Z2:f-m-nDm-ib:Z1-b*i:k-G5-imi-S:G49-/*/:Z1*S-#b-.-.-.-.-#e-!
-|15-sw:t-bit:t-<-ra*O29v*xpr*S4->-sw:t-i*i:f-km:t:niwt-HqA-q:Y1:f-G27-t:N25-V15:t-n:f-N21:m-N21:Aa11\R90*xrw-i*w-A1-m-mH&&&(ib*Z1:n)-sw-t-A44-m-st-t:f:nb:t-aA:ir:t-n:f-n:A1-r:(imi*Z2D&w)-HAt:t-A51-Z3-pH:D54:n-A1-i-A-w&t-A19-imAx&&&(i*i)-w-A51-Z3-i-w-A1-m-Hz-t&w:Z2-U36-Z1:f-m-(Xr:N5)*(t:Z1)-z:n:(nm*m)-gm:t-w*A1-D2:Z1-R3-(t*Z1):(n:t)-sw-!
-|16-m-t*X2:iw:Z2-n:a-F17&b-w-Y1:Z2-(r*Z1):(sw*t)-A44-H-q:t-Hnqt:Z2D-mi-t:t-i-f:F51*F51*F51-D&&&(d:D19)-M7-t:W10:Z2-d:q-r:xt-N33AV-Z9:n-bit:(t*Aa2)-S:a-t:N33A-i-r:p:W21-q&b-M1-W23:Z2-i-w-nD-t&w-x:r-t:Y1:Z2-A1-m-s-n:b-anx-m-D&d-U36-Z1:f-D&&&(z:f)-n:U7:r:t-A1-pr:r:D54_-r:p*t:pt-Xnm:n:f-m-R8*R8*R8-G39:f-aHa-m-st-t:f-m-sw-t:N17:N17-HqA-q:n:f-D2*(nst:t):n:t-w&&&(t:t)-D53:sw*w-!
-|17-T22-t:f-R8-N41:t-<-(HAt:t)*A51A*(t:Z2D)->-D2*Z1:(ir:t)-m-Xr:r-w-tA:N23*Z1-tA:tA:(D2*Z1)-s-x:r-Y1:Z2-s-bA:k_-D40:t-w-n:s-km:t:niwt-m-wAH-tp:Z1-R8-Sna:t:Z2-x&Ax&t-pr:r:(t*D54)-xnt_-t:f-HAt:t*t:100-n:t:(M27*w)-spAt-mn:t-qd-M24-(N21*w):Z2-pH:i*i*(t:100)-p-w-mn:x*t:mnx-n:t:tA:mH-H-w-M15-nb:t-V25-w-md*(d:w)-mn:(x:t)*mnx-s-x:r:Y1-Z3-s-h:r:r-t:N21*N21-x*t:f-md*(d:w)-s-Hz-n:w*i-!
-|18-Hm*(t:Z1)*s-U7:r:n-s-w-A1-r:x:Y1:n-s*i-q:r-w-Y1:Z2-A1-m-stp:V16:pr-s-x:D43:d_-Y1:n-s*w-A1-m-x*t:Y1:Z2-s-aA:a:n-s*w*A1-mH:Y1:n-s-M1-m&pr-i*m-HD-(nbw:N33A):(nbw:N33A)-m-V6*Z1:nb-nfr-n-pr:sw-D35-D&d-A1-HA-A-A2-n:A1-r:(x*t):nb:t-D&d-A1-n:T:n:Z2-t*H4:Z2-F21-m&Z2D-ir:T:n:Z2-b-w-nfr-ir:n-A1-!
-|19-ir:T:n:Z2-mi-t:t-zb_**b{{40,361,97}}-t:D54-A1-aHa-ra-w-m-R4:D35-xpr-b-t:U30-A-G37:Z2-A1-rnp-t:Z2D-A1-m-nDm-ib:Z1-D35:n-Sn:n-ti*i*i-A14:3-A1-D35:n-s-r:x-A2-A1-D35:n-k:t:G37-A1-D35:n-qmA:a-w-G37-A1-nw:k-A1-sxm-xrp-xrp-xrp-D35:xpr-(s*sk):k-A1-mn:(x*mnx):(ib*Z1)-n:nb:f-Sw-w-m-b:g-A7-nw:k-A1-sDm-m-D&d:t_-n:Hr*tp:f-D35:(b*q)-Y1v-!
-|20-ib:Z1-i-r:wr_-wr:wr-imi-w&Z2D-aH-i-w-ir:n-A1-U7:r-r:t-R8-A1-niwt:t:y#34-Sw-S:w-A1-m*DA-(t*Z9):r:Z1-Hr:Z1-x*t:Y1:Z2-R8-A40-i-r:(s*sk)-k:k:Y1-rnp-t:Z2D-m-Hz-i*i*A1-wn:n:n-W10A-G29-f:anx-r:a:Z1-nb:r:Dr-A40-r:n:f-nfr*m-r:Z1-anx-w&Z2D-s-xA-t-A2-f:x&Ax-Y1:f:n-D&t:N17-imAx&&&(x*i*i)-HAt:a-F20&&&Snwt-n:(i*(mn:n))-zS-i-A2-n:n-A40-mAa\R270-xrw-!
+|8-b:x-n:t*F5-O21-Z3-wr:r-i-i-t:Z2-Hr:Z1-gs:Z1-s-y-m-i-n:r:O39-wD-nfr-n:a_-nw:D8-s-aHa-A22-sn-i-i-t:xt:Z2-A51-s-t-M40-Z2:r:r-w-t:y-O32:O32-R8-O7-m-a:S:iwa-mA-Y1v-n:tp*Z1-n:xt:x*t-tyw-O40:tp_-tp:tp-s-n:m-S40:nbw-i-w-U3:n-i-#b-s-aHa-sr-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-#e-!
+|9-bA:k_-D40:m-S40:nbw:N33A-i-w-U3:n-i-s-aHa-A21-s-sbA-b-O32-O29v-Y1v-i-mn:n-sxm-m-f:Aw-w-Y1:3-aA:O31:Z1:f-wr:r-m-N34:N33A\R270-S22:t*t:iw-R8-S36-t:Z1-mnw-Hr:r:f-ms-s-B3-m-nbw:N33A-i-w-U3:n-A1-s-aHa-sr-t*x:n-txn-txn-#b-wr:r-w&y-r:r-w-t:y-O32-O32-R8-O7-m-i-n:r:O39-n:mA*(t:O39)-i-w-U3:n-A1-.-.-#e-!
+|10-S10-H-T30:D40-d:p*t:P1-A51-s-t:Y1-n:t:mH:a-100:10:10-m-Aw&w-Y1v-s-mH&&&(a:Z1)-10*10:10*10-m-w-s-x:W10-Y1v-s-r:D33-n:t:P1-M22-M22-n:n:t*x:n-nw&w-txn-Z3-D54-w-m-R4:V26:d-DA-w-s-Aa18-A-H-sAH:D54-n:tA:N23*Z1:r-i-p:t-st-t:3:niwt#12-#b-i-w-U3:n-A1-SA-A-d-A24-S:Z1*N23-ir:n-n:f-U36-Z1:f-Hr:Z1-imnt-t*t:xAst-.-.-.-.-#e-!
+|11-n:t:niwt*(t:Z1)-w-d:Z9:D40-U5:a-H2*N23:Z2D:f-m-xt:x*Z1:nb-b-n:r-i-bnr-Y1:Z2-i-w-U3:n-A1-SA-A-d-A24-Hr*(r:t):xAst-n:t-U36-Z1:f-m-wa:a:a-w-G37:D35-U2:ir-AA-D35:sDm-m-i-w-D&a:r-xt\R270-D54:D35-A1-x&Ax-t:Z2-Hr:r:Z2-#b-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-#e-!
+|12-mn:n:x*t:mnx\R270-Y1v-tp:Z1-A1-U40:ir-Hr:Z1-H-H-y:D54-x-Ax&t-s-y-i-w-s-xpr-n:A1-A-H-t:N23:3-q-A-H-Y1:Z2-r:z:X:r-i-M40-s-w-pr:Z2-s-n:nw*Z1-R10-kA:t-A9-Z3-p-w-D35:ir:t-s-Dr:r-mt:Y1-Sps-Z3-SA:n-A1-ir:t-i-m-xpr-wr:t-i-d:n-F21:n-s-O36-O36-O36-#b-.-.-.-.-.-.-.-.-.-.-.-#e-!
+|13-D&a:r-xt\R90-n:A1-n:imi*Z2D&w-xt:x*t:D54-A1-Z3-Hmt-Z1*Z1-w-Y1:p-w-n:(ib:Z1)*i-z:p*zp-A1-m-r:x:Y1-D35:r:D37-t-w-n:A1-tp:Z1-rd-Z1-i-N-T:n-i-A19-Hz-t-w-A1-Hr:Z1-r:x:Y1-A1-m-xt:x*t:D54-rnp-t:Z2-i-n:n:t-tyw&Z2-r:z:n-t:X4-D54:r-ir:t-n:A1-sxm-n:A1-i-w-A1-#b-.-.-.-.-.-.-.-.-#e-!
+|14-i-w-A1-m-r*Z1:Hr:r_-pt:n:kA*t-A9-nb:t-i-w-Hz-t:Z2D-A1-mn:ti*i-m-aH-U7:(t:Z2D)*A1-x:r-Sn:n-i*i*t-sr-Z3-sAH:Y1:n-w-A1-U36-Z1:f-m-U7:r:t-A1*B1:Z2-aq&q-iw:Z2-A1-Hr:Z1-Snwt:t*Z1-n:t-pr:sw-m-N7-n:t:ra*Z1:nb-R4:t*p-sw-A44-m-anx-pr:r:r-Hr:r:t-pt:km-n:f-rnp-t:Z2:f-m-nDm-ib:Z1-b*i:k-G5-imi-S:G49-/*/:Z1*S-#b-.-.-.-.-#e-!
+|15-sw:t-bit:t-<-ra*O29v*xpr*S4->-sw:t-i*i:f-km:t:niwt-HqA-q:Y1:f-G27-t:N25-V15:t-n:f-N21:m-N21:Aa11\R90*xrw-i*w-A1-m-mH&&&(ib*Z1:n)-sw-t-A44-m-st-t:f:nb:t-aA:ir:t-n:f-n:A1-r:imi*Z2D&w-HAt:t-A51-Z3-pH:D54:n-A1-i-A-w&t-A19-imAx&&&(i*i)-w-A51-Z3-i-w-A1-m-Hz-t&w:Z2-U36-Z1:f-m-(Xr:N5)*(t:Z1)-z:n:nm*m-gm:t-w*A1-D2:Z1-R3-t*Z1:n:t-sw-!
+|16-m-t*X2:iw:Z2-n:a-F17&b-w-Y1:Z2-r*Z1:sw*t-A44-H-q:t-Hnqt:Z2D-mi-t:t-i-f:F51*F51*F51-D&&&(d:D19)-M7-t:W10:Z2-d:q-r:xt-N33AV-Z9:n-bit:t*Aa2-S:a-t:N33A-i-r:p:W21-q&b-M1-W23:Z2-i-w-nD-t&w-x:r-t:Y1:Z2-A1-m-s-n:b-anx-m-D&d-U36-Z1:f-D&&&(z:f)-n:U7:r:t-A1-pr:r:D54_-r:p*t:pt-Xnm:n:f-m-R8*R8*R8-G39:f-aHa-m-st-t:f-m-sw-t:N17:N17-HqA-q:n:f-D2*(nst:t):n:t-w&&&(t:t)-D53:sw*w-!
+|17-T22-t:f-R8-N41:t-<-(HAt:t)*A51A*(t:Z2D)->-D2*Z1:ir:t-m-Xr:r-w-tA:N23*Z1-tA:tA:D2*Z1-s-x:r-Y1:Z2-s-bA:k_-D40:t-w-n:s-km:t:niwt-m-wAH-tp:Z1-R8-Sna:t:Z2-x&Ax&t-pr:r:t*D54-xnt_-t:f-HAt:t*t:100-n:t:M27*w-spAt-mn:t-qd-M24-N21*w:Z2-pH:i*i*(t:100)-p-w-mn:x*t:mnx-n:t:tA:mH-H-w-M15-nb:t-V25-w-md*(d:w)-mn:(x:t)*mnx-s-x:r:Y1-Z3-s-h:r:r-t:N21*N21-x*t:f-md*(d:w)-s-Hz-n:w*i-!
+|18-Hm*(t:Z1)*s-U7:r:n-s-w-A1-r:x:Y1:n-s*i-q:r-w-Y1:Z2-A1-m-stp:V16:pr-s-x:D43:d_-Y1:n-s*w-A1-m-x*t:Y1:Z2-s-aA:a:n-s*w*A1-mH:Y1:n-s-M1-m&pr-i*m-HD-nbw:N33A:nbw:N33A-m-V6*Z1:nb-nfr-n-pr:sw-D35-D&d-A1-HA-A-A2-n:A1-r:x*t:nb:t-D&d-A1-n:T:n:Z2-t*H4:Z2-F21-m&Z2D-ir:T:n:Z2-b-w-nfr-ir:n-A1-!
+|19-ir:T:n:Z2-mi-t:t-zb_**b{{40,361,97}}-t:D54-A1-aHa-ra-w-m-R4:D35-xpr-b-t:U30-A-G37:Z2-A1-rnp-t:Z2D-A1-m-nDm-ib:Z1-D35:n-Sn:n-ti*i*i-A14:3-A1-D35:n-s-r:x-A2-A1-D35:n-k:t:G37-A1-D35:n-qmA:a-w-G37-A1-nw:k-A1-sxm-xrp-xrp-xrp-D35:xpr-s*sk:k-A1-mn:x*mnx:ib*Z1-n:nb:f-Sw-w-m-b:g-A7-nw:k-A1-sDm-m-D&d:t_-n:Hr*tp:f-D35:b*q-Y1v-!
+|20-ib:Z1-i-r:wr_-wr:wr-imi-w&Z2D-aH-i-w-ir:n-A1-U7:r-r:t-R8-A1-niwt:t:y#34-Sw-S:w-A1-m*DA-t*Z9:r:Z1-Hr:Z1-x*t:Y1:Z2-R8-A40-i-r:s*sk-k:k:Y1-rnp-t:Z2D-m-Hz-i*i*A1-wn:n:n-W10A-G29-f:anx-r:a:Z1-nb:r:Dr-A40-r:n:f-nfr*m-r:Z1-anx-w&Z2D-s-xA-t-A2-f:x&Ax-Y1:f:n-D&t:N17-imAx&&&(x*i*i)-HAt:a-F20&&&Snwt-n:i*(mn:n)-zS-i-A2-n:n-A40-mAa\R270-xrw-!
 !
 !
 +b Urk. IV, 62.14-66.5; Bouriant, Rec. de trav. 14 73/4+s-!

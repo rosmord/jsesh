@@ -1,0 +1,207 @@
+# JSesh files to adapt to JSesh 9.x
+
+- [ ] A_demonstration_of_the_mdc.gly
+- [x] A_key_to_jsesh_file_names.gly
+- [ ] AA_TO-PROCESS.md
+- [x] Abydos-Ramses II-procession.gly
+- [ ] Abydos, grande inscription dedicatoire.gly
+- [x] Autobiography of Ineni, Urk IV 53-62.gly
+- [ ] Autobiography of Weni.gly
+- [x] Balat 3686.gly
+- [ ] Book of the dead Chapter 17.gly
+- [ ] Bryce tablet.gly
+- [ ] Cairo CG 18435.gly
+- [ ] Cairo CGC 25515-extracts.gly
+- [x] Cairo JE 67573.gly
+- [x] Coffin Text 160s2p.gly
+- [x] Coffin Text 404b5c.gly
+- [x] Coffin Text 885.gly
+- [x] Destruction of Mankind.gly
+- [ ] Graffito Hammamat 19v.gly
+- [ ] Graffito Theban Mountain 1400.gly
+- [ ] Graffito tombe 321.gly
+- [x] Great Hymn to the Aten.gly
+- [x] Kah10.gly
+- [ ] KV34
+- [ ] Litany of Re.gly
+- [x] Louvre E 116a.gly
+- [x] Louvre E 25550.gly
+- [x] Louvre N 3026.gly
+- [x] Mask of Tutankhamon.gly
+- [x] Neferhotep harpist song (TT50).gly
+- [x] O. Berlin 12398.gly
+- [x] O. Bruxelles E 305.gly
+- [x] O. Cairo 25338.gly
+- [x] O. Cairo 25589.gly
+- [x] O. Cairo 409.gly
+- [x] O. Cairo 429.gly
+- [x] O. Cairo 447.gly
+- [x] O. Cairo 50729.gly
+- [x] O. Cairo CGC 25339-djhoutymes.gly
+- [x] O. DM 1057 - Love Charm.gly
+- [x] O. DM 118.gly
+- [x] O. DM 119.gly
+- [x] O. DM 123.gly
+- [x] O. DM 1251+O. Gardiner 306+O. Turin 6619 and 6806.gly
+- [x] O. DM 1252+O. Firenze 2617+O. Torino 6620,6638,6851.gly
+- [x] O. DM 132.gly
+- [x] O. DM 1610.gly
+- [x] O. DM 235.gly
+- [x] O. DM 246.gly
+- [ ] O. DM 303.gly
+- [ ] O. DM 446.gly
+- [ ] O. DM 580.gly
+- [ ] O. DM 607.gly
+- [x] O. Firenze 2616.gly
+- [ ] O. Gardiner 185.gly
+- [ ] O. Gardiner 4.gly
+- [ ] O. Gardiner 67.gly
+- [ ] O. Gardiner Oracle.gly
+- [ ] O. Letellier.gly
+- [x] O. Louvre 667+700.gly
+- [ ] O. Louvre E 11178a.gly
+- [ ] O. Mond 179.gly
+- [ ] O. Naprstek Museum P 2027 - O. Prague 1826.gly
+- [ ] O. Petrie 34.gly
+- [ ] O. Petrie 65.gly
+- [ ] O. Strasbourg H 174.gly
+- [ ] O. Strasbourg H 44.gly
+- [ ] O. University College 19614.gly
+- [x] O. Wien 3722a.gly
+- [ ] O. Wien H9.gly
+- [ ] oracle_of_amon_Urk.IV.341-348.17.gly
+- [ ] P. Anastasi 05-09-2-10-2.gly
+- [ ] P. Ashmolean Museum 1945.95-Naunakhte 1.gly
+- [ ] P. Ashmolean Museum 1945.97-Naunakhte 4.gly
+- [ ] P. Bankes I.gly
+- [ ] P. Bankes II.gly
+- [ ] P. Berlin 10463.gly
+- [ ] P. Berlin 11238.gly
+- [ ] P. Berlin 3024-Lebensmuede.gly
+- [ ] P. Berlin 3033-Westcar.gly
+- [ ] P. Berlin 3053.gly
+- [ ] P. Berlin 8523.gly
+- [ ] P. Berlin 8869.gly
+- [x] P. Berlin Medical 3038, 1,5.gly
+- [ ] P. BM 10055-Salt 124.gly
+- [ ] P. BM 10060-Harris 500-Doomed prince-LES 1,9.gly
+- [ ] P. BM 10326.gly
+- [ ] P. BM 10373.gly
+- [ ] P. BM 10375-LRL 28.gly
+- [ ] P. BM 10416.gly
+- [ ] P. BM 10474-Teaching of Amenemope.gly
+- [ ] P. BM 10681-CB I-Horus and Seth.gly
+- [x] P. BM 10682-CB II-blinding_of_truth.gly
+- [ ] P. BM 10687-P. Torino x-Seth and Anat.gly
+- [ ] P. BM 10731.gly
+- [ ] P. BM EA 10183-Orbiney-the two brothers.gly
+- [ ] P. BM EA 10683-Chester Beatty III, verso 4-5.gly
+- [ ] P. BM EA 10684-Chester Beatty IV.gly
+- [x] P. BM EA 5645-Teaching of Khakhepereseneb.gly
+- [ ] P. BM. EA 1470,29 - Book of the dead Chapter 175.gly
+- [ ] P. BN 196, I-LRL 19.gly
+- [ ] P. BN 197,4-LRL 07.gly
+- [ ] P. BN 198, III-LRL 47.gly
+- [ ] P. Bologna 1094.gly
+- [ ] P. Cairo 58055.gly
+- [ ] P. Cairo 58059.gly
+- [ ] P. DM 02.gly
+- [ ] P. DM 03.gly
+- [ ] P. DM 04.gly
+- [ ] P. DM 05.gly
+- [ ] P. DM 06.gly
+- [ ] P. DM 07.gly
+- [ ] P. DM 08.gly
+- [ ] P. DM 09.gly
+- [ ] P. DM 10.gly
+- [ ] P. DM 11.gly
+- [ ] P. DM 12.gly
+- [ ] P. DM 13.gly
+- [ ] P. DM 14.gly
+- [ ] P. DM 15.gly
+- [ ] P. DM 16.gly
+- [ ] P. DM 17.gly
+- [ ] P. DM 18.gly
+- [ ] P. DM 19.gly
+- [ ] P. DM 20.gly
+- [ ] P. DM 21.gly
+- [ ] P. DM 22.gly
+- [ ] P. DM 23-Naunakhte.gly
+- [ ] P. DM 24.gly
+- [ ] P. DM 25-Naunakhte.gly
+- [ ] P. DM 27.gly
+- [ ] P. DM 28.gly
+- [ ] P. DM 29.gly
+- [ ] P. DM 30.gly
+- [ ] P. DM 31.gly
+- [ ] P. DM 32.gly
+- [ ] P. DM 34.gly
+- [ ] P. DM 39.gly
+- [ ] P. Ebers, n. 63.gly
+- [ ] P. Geneve Ms fr. 1062 B, 21-P. Rifaud F.gly
+- [ ] P. Harris I_01_Introduction.gly
+- [ ] P. Harris I_02_Thebes.gly
+- [ ] P. Harris I_03_Heliopolis.gly
+- [ ] P. Harris I_04_Memphis.gly
+- [ ] P. Harris I_05_Petits temples.gly
+- [ ] P. Harris I_06_Sections Historiques.gly
+- [ ] P. Hermitage 1115-Shipwrecked sailor-naufrage.gly
+- [ ] P. Leiden I. 353.gly
+- [ ] P. Moscow 120-Wenamun-Ounamon.gly
+- [ ] P. Nevill-JEA 35, 1949, 69-71.gly
+- [ ] P. Northumberland I.gly
+- [ ] P. Prisse (Gemnikai and Ptahotep).gly
+- [ ] P. Prisse-Teaching of Kagemni.gly
+- [ ] P. Pushkine 167.gly
+- [ ] P. Torino 1875 (PJT) with Lee & Rollin.gly
+- [ ] P. Torino 1887-the indictment papyrus.gly
+- [ ] P. Torino 58004 (Proces des membres et de l'estomac).gly
+- [ ] P. Torino CGT 54101-LRL 38.gly
+- [ ] P. UC 32784-Gurob III 1,recto.gly
+- [ ] P. Valancay 1.gly
+- [ ] Pacherereniset.gly
+- [ ] Paouah graffito.gly
+- [ ] Qadesh Poem-Pentaour.gly
+- [ ] Sethe, lesestuecke 7.gly
+- [ ] Sethy I Kanais inscription.gly
+- [ ] Sinuhe.gly
+- [ ] Statue Berlin 2296 - Block statue of Senenmut.gly
+- [ ] Statue BM 1513 - Block statue of Senenmut.gly
+- [x] Statue MET 23.10.1 - Horemheb, hymn to Thot.gly
+- [ ] Statue Torino Cat. 1377 - Aanen.gly
+- [ ] Stela Berlin 1204-Ikhernofret.gly
+- [ ] Stela Berlin 2081.gly
+- [ ] Stela BM EA551 - main text - Horemheb (Saqqara).gly
+- [ ] Stela BM EA551 - upper part - Horemheb (Saqqara).gly
+- [ ] Stela Boston 25632.gly
+- [ ] Stela Bruxelles E. 5300, May.gly
+- [ ] Stela Cairo CGC 32177 - JE 29748 - Any.gly
+- [ ] Stela Cairo CGC 34025-Israel Stela.gly
+- [x] Stela Cairo CGC 34504.gly
+- [ ] Stela Cairo JE 60539-Year 400 Stela.gly
+- [ ] Stela Glasgow temp. No. EGNN.68.3-Penbui Stela.gly
+- [ ] Stela Kamose - Cairo, Luxor and Tablet.gly
+- [x] Stela Louvre C 11 - Amenyseneb.gly
+- [x] Stela Louvre C 14.gly
+- [x] Stela Louvre C 2 - Hor.gly
+- [x] Stela Louvre C 200.gly
+- [x] Stela Louvre C 26.gly
+- [x] Stela Louvre C 286.gly
+- [x] Stela Louvre C 3 - Mery.gly
+- [x] Stela Louvre C 65 - Paser.gly
+- [x] Stela Louvre E 6247.gly
+- [ ] Stela Serabit el Khadim Sobekherheb.gly
+- [ ] Stela Wien KHM AS 125 - Horemakhet.gly
+- [ ] Stela-Merneptah stela at Amada.gly
+- [ ] Stela-Setnakht stela in Elephantine.gly
+- [ ] Stele Firenze 6365 - Samontuweser.gly
+- [x] TT 359 - Inherkhau - Harpist Song.gly
+- [ ] URK IV 103.16-104.13.gly
+- [ ] URK IV 156-162 (Jungenzeit von Thutmosis III).gly
+- [ ] Urk.IV.1-IV.11.10(autobiography of ahmose son of ibana).gly
+- [ ] Urk.IV.1228.5-1243.8(Gebel Barkal Stela of Thutmose III).gly
+- [ ] Urk.IV.137.1-IV.141.9(aswan and philae victory inscription of thutmose II).gly
+- [ ] Urk.IV.2140-2151.10(decree_of_horemheb_main_text).gly
+- [x] Vase in Granada.gly
+- [ ] Weight Gardiner 12.gly
+- [ ] Weight Qenna.gly

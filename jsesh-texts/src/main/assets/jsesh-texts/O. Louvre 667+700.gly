@@ -1,22 +1,47 @@
-++JSesh_Info 1.0 +s
-++JSesh_use_lines_for_shading false +s
-++JSesh_max_quadrant_width 22.0 +s
-++JSesh_line_skip 6.0 +s
-++JSesh_small_skip 2.0 +s
-++JSesh_column_skip 8.0 +s
-++JSesh_standard_sign_height 18.0 +s
-++JSesh_small_body_scale_limit 12.0 +s
+++JSesh_Info 2.0 +s
+++JSesh_alphabetic_text_baseline 4.0 +s
 ++JSesh_cartouche_line_width 1.0 +s
-++JSesh_small_sign_centered false +s
-++JSesh_page_direction LEFT_TO_RIGHT +s
+++JSesh_cartouchelinewidth 5.555556 +s
+++JSesh_cartouchemargin 11.111111 +s
+++JSesh_centresmallsigns no +s
+++JSesh_column_skip 8.0 +s
+++JSesh_columngap 44.444444 +s
+++JSesh_dir lr +s
+++JSesh_fit_lone_signs true +s
+++JSesh_fitsigns yes +s
+++JSesh_honourmaxquadratwidth yes +s
+++JSesh_hwtsquaresize 33.333333 +s
+++JSesh_layout lines +s
+++JSesh_limit_quadrat_width_in_lines true +s
+++JSesh_line_skip 6.0 +s
+++JSesh_linegap 33.333333 +s
 ++JSesh_max_quadrantHeight 18.0 +s
+++JSesh_max_quadrant_width 22.0 +s
+++JSesh_page_direction LEFT_TO_RIGHT +s
 ++JSesh_page_orientation HORIZONTAL +s
-+bKhensuemhab and the spirit+s-!
-+bO. Louvre 667\+700+s-!
+++JSesh_quadratheight 100 +s
+++JSesh_quadratwidth 122.222222 +s
+++JSesh_redsigns colour +s
+++JSesh_retrograde no +s
+++JSesh_shading gray +s
+++JSesh_signgap 11.111111 +s
+++JSesh_signheight 100 +s
+++JSesh_small_body_scale_limit 12.0 +s
+++JSesh_small_sign_centered false +s
+++JSesh_small_skip 2.0 +s
+++JSesh_smallbodylimit 12 +s
+++JSesh_smalltextsize 40 +s
+++JSesh_standard_sign_height 18.0 +s
+++JSesh_textbaseline 22.222222 +s
+++JSesh_underlinegap 11.111111 +s
+++JSesh_uniformquadratscaling no +s
+++JSesh_unit 18 +s
+++JSesh_use_lines_for_shading false +s
++bO. Louvre 667\+700 - Khensuemhab and the spirit+s-!
 +i typed by Serge Rosmorduc+s-!
 +bLicence : Creative commons CC-BY+s-!
 +iO. Louvre 667\+700 d'après Beckerath, ZÄS 119 p.99-100 +s-!
-<-ra-H-p-i-`-G7->-G7-anx-DA-s-i-m-#b-.-.-#e-((([[-nTr-Hm-1-A1-tp-p:y:n-]])))-!
+<-ra-H-p-i-Ff1-G7->-G7-anx-DA-s-i-m-#b-.-.-#e-([[-nTr-Hm-1-A1-tp-p:y:n-]])-!
 i-mn:n-G7-ra-G7-sw-t:n-G7-nTr-nTr-nTr-Z3A-z:A1*1-1-1-1-1:nb-#b-.-.-.-#e-!
 i-W-f-Hr-1-DA-A-i-i-P1-i-W-f-Hr-T:z-U40-rd-#b-y:D54-.-.-#e-!
 r:gs*1-t:A-Hwt-t:pr-Dsr:r-t:N23*1-n-sw-t:n-G7-<-ra-H-p:t-xrw-G7->-#b-G7-anx-DA-s-zA-1-ra-1-#e-<-mn:n-ti-Htp:t-p-W-G7->-anx-DA-s-i-W-s-n:3-Hr-1-#b-.-.-.-#e-!
