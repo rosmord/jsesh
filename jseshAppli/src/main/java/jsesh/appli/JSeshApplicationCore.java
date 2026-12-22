@@ -57,7 +57,6 @@ import jsesh.defaults.HieroglyphResources;
 import jsesh.defaults.UserFontDirectoryManager;
 import jsesh.glyphs.fonts.HieroglyphShapeRepository;
 import jsesh.glyphs.signdata.HieroglyphDatabase;
-import jsesh.glyphs.possibilities.PossibilityRepository;
 import jsesh.appli.constants.ExportType;
 import jsesh.appli.dialogs.CorpusSearchDialogFrame;
 import jsesh.appli.documentview.JSeshViewCore;
@@ -141,16 +140,9 @@ public class JSeshApplicationCore {
 
     private final GlossaryManager glossaryManager;
 
-    /**
-     * Hieroglyphic database.
-     */
-    private final HieroglyphDatabase hieroglyphDatabase;
-
-    /**
-     * Hieroglyphic fonts
-     */
-
-    private final HieroglyphShapeRepository hieroglyphShapeRepository;
+    /// The hieroglyph resources (shapes, sign database, possibility repository),
+    /// shared by the whole application.
+    private final HieroglyphResources hieroglyphResources;
 
     /**
      * Extended resources for the search UI (mainly exitended font with wildcards).
@@ -163,11 +155,6 @@ public class JSeshApplicationCore {
      */
 
     private UserFontDirectoryManager userFontDirectoryManager;
-
-    /**
-     * the Possibility repository, allowing one to use autocompletion on signs.
-     */
-    private final PossibilityRepository possibilityRepository;
 
     /**
      * Other information for copy/paste (file formats, for instance).
@@ -236,16 +223,14 @@ public class JSeshApplicationCore {
         );
         this.userFontDirectoryManager = userFontDirectoryManager;
         this.glossaryManager = glossaryManager;
-        this.hieroglyphDatabase = hieroglyphResources.database();
-        this.hieroglyphShapeRepository = hieroglyphResources.hieroglyphShapeRepository();
-        this.possibilityRepository = hieroglyphResources.possibilityRepository();
+        this.hieroglyphResources = hieroglyphResources;
         this.searchUIResources = new SearchUIResources(jseshComponentsStyle, hieroglyphResources);
         this.mdcIconFactory = mdcIconFactory;
         this.newDocumentStyle = JSeshStyle.DEFAULT;
         loadPreferences();
         // derived fields.
         this.pdfExportPreferences = new PDFExportPreferences();
-        this.htmlExporter = new HTMLExporter(hieroglyphShapeRepository);
+        this.htmlExporter = new HTMLExporter(hieroglyphResources.hieroglyphShapeRepository());
 
         // Dialogs (lazily built)
         glossaryEditorFrame = null; // new JGlossaryEditorFrame(new JGlossaryEditor(glossaryManager, jseshComponentsStyle, hieroglyphResources));
@@ -510,14 +495,14 @@ public class JSeshApplicationCore {
      * @return the hieroglyphDatabase
      */
     public HieroglyphDatabase getHieroglyphDatabase() {
-        return hieroglyphDatabase;
+        return hieroglyphResources.database();
     }
 
     /**
      * @return the hieroglyphShapeRepository
      */
     public HieroglyphShapeRepository getHieroglyphShapeRepository() {
-        return hieroglyphShapeRepository;
+        return hieroglyphResources.hieroglyphShapeRepository();
     }
 
     // ---------- private methods
@@ -542,7 +527,7 @@ public class JSeshApplicationCore {
      * @return a hieroglyph compendium.
      */
     public HieroglyphResources getHieroglyphResources() {
-        return new HieroglyphResources(hieroglyphShapeRepository, hieroglyphDatabase, possibilityRepository);
+        return hieroglyphResources;
     }
 
     /**
@@ -661,7 +646,7 @@ public class JSeshApplicationCore {
      */
     public PalettePresenter palettePresenter() {
         if (palettePresenter == null) {
-            palettePresenter = new PalettePresenter(hieroglyphShapeRepository, hieroglyphDatabase);
+            palettePresenter = new PalettePresenter(hieroglyphResources.hieroglyphShapeRepository(), hieroglyphResources.database());
             palettePresenter.setHieroglyphPaletteListener(code -> frontEnd().insertCodeInActiveDocument(code));
             // The sizes chosen by the user are at 100 %: follow the interface scale.
             palettePresenter.setDisplayScale(UIScale.getUserScaleFactor());
@@ -677,9 +662,6 @@ public class JSeshApplicationCore {
      */
     public JGlossaryEditorFrame glossaryEditor() {
         if (glossaryEditorFrame == null) {
-            // Rebuilt hieroglyphResources
-            // TODO : consider using it directly everywhere (possibly replacing field access by aux. methods)
-            HieroglyphResources hieroglyphResources = new HieroglyphResources(hieroglyphShapeRepository, hieroglyphDatabase, possibilityRepository);
             glossaryEditorFrame = new JGlossaryEditorFrame(
                 new JGlossaryEditor(glossaryManager, jseshComponentsStyle, hieroglyphResources, mdcIconFactory));
         }
@@ -690,7 +672,7 @@ public class JSeshApplicationCore {
 
     public ExternalSignImporter externalSignImporter() {
         if (externalSignImporter == null) {
-            externalSignImporter = new ExternalSignImporter(userFontDirectoryManager, hieroglyphShapeRepository);
+            externalSignImporter = new ExternalSignImporter(userFontDirectoryManager, hieroglyphResources.hieroglyphShapeRepository());
         }
         return externalSignImporter;
     }
