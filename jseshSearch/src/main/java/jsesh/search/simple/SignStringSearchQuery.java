@@ -60,6 +60,8 @@ public class SignStringSearchQuery implements MdCSearchQuery {
 
     private final List<String> search;
 
+    private final boolean includeIgnoredSigns;
+
     /**
      * Build the query from a list of codes.
      * <p>Codes are either sign codes, or special codes :
@@ -71,6 +73,17 @@ public class SignStringSearchQuery implements MdCSearchQuery {
      * @param search
      */
     public SignStringSearchQuery(HieroglyphDatabase hieroglyphDatabase, List<String> search) {
+        this(hieroglyphDatabase, search, false);
+    }
+
+    /**
+     * Build the query from a list of codes.
+     *
+     * @param includeIgnoredSigns if false, signs marked {@code \i} are skipped in the searched text.
+     * @see #SignStringSearchQuery(HieroglyphDatabase, List)
+     */
+    public SignStringSearchQuery(HieroglyphDatabase hieroglyphDatabase, List<String> search, boolean includeIgnoredSigns) {
+        this.includeIgnoredSigns = includeIgnoredSigns;
         this.search = new ArrayList<>();
         for (String rawCode : search) {
             CanonicalCode normalized = ManuelDeCodage.getInstance()
@@ -92,7 +105,7 @@ public class SignStringSearchQuery implements MdCSearchQuery {
     @Override
     public List<MDCPosition> doSearch(HieroglyphicText items, EmbeddedSignList embeddedSigns) {
         ArrayList<MDCPosition> result= new ArrayList<>();
-        OccurrenceStringBuilder codeExtractors= new OccurrenceStringBuilder(embeddedSigns);
+        OccurrenceStringBuilder codeExtractors= new OccurrenceStringBuilder(embeddedSigns, !includeIgnoredSigns);
         List<HieroglyphOccurrence> l = codeExtractors.analyzeQuadrat(items);
         for (int i= 0; i < l.size(); i++) {
             if (match(l, i))

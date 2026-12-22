@@ -27,13 +27,24 @@ public class OccurrenceStringBuilder extends ModelElementDeepAdapter {
 	/// Embedded sign code → Gardiner equivalent.
 	private final Map<String, String> gardinerEquivalents;
 
-	/// A builder for texts without embedded signs.
+	/// Should signs marked `\i` (ignored signs) be left out?
+	private final boolean skipIgnoredSigns;
+
+	/// A builder for texts without embedded signs. Ignored signs are skipped.
 	public OccurrenceStringBuilder() {
 		this(new EmbeddedSignList());
 	}
 
 	/// @param embeddedSigns the signs embedded in the document of the text.
+	///                      Ignored signs (`\i`) are skipped.
 	public OccurrenceStringBuilder(EmbeddedSignList embeddedSigns) {
+		this(embeddedSigns, true);
+	}
+
+	/// @param embeddedSigns   the signs embedded in the document of the text.
+	/// @param skipIgnoredSigns if true, signs marked `\i` are not part of the result.
+	public OccurrenceStringBuilder(EmbeddedSignList embeddedSigns, boolean skipIgnoredSigns) {
+		this.skipIgnoredSigns = skipIgnoredSigns;
 		// Can be a singleton. There is only ONE manuel de codage (it holds only standard codes),
 		// and it is costly to build.
 		this.manuelDeCodage = ManuelDeCodage.getInstance();
@@ -57,6 +68,9 @@ public class OccurrenceStringBuilder extends ModelElementDeepAdapter {
 
 	@Override
 	public void visitHieroglyph(Hieroglyph h) {
+		if (skipIgnoredSigns && h.getModifiers().getBoolean("i")) {
+			return;
+		}
 		CanonicalCode code = manuelDeCodage.getCanonicalCode(h.getCode());
 		String equivalent = gardinerEquivalents.get(h.getCode());
 		String canonicalEquivalent = equivalent == null ? null : manuelDeCodage.getCanonicalCode(equivalent).code();

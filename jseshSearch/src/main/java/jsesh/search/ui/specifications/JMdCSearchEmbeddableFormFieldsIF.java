@@ -32,4 +32,7 @@ public interface JMdCSearchEmbeddableFormFieldsIF {
 
     JCheckBox getMatchLayoutCheckBox();
 
+    /// The check box for taking ignored signs (`\i`) into account.
+    JCheckBox getIncludeIgnoredSignsCheckBox();
+
 }

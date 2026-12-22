@@ -58,6 +58,7 @@ class JMdCSearchEmbeddableForm extends JPanel implements JMdCSearchEmbeddableFor
      */
     private final JMDCField searchField;
     private final JCheckBox matchLayoutCheckBox;
+    private final JCheckBox includeIgnoredSignsCheckBox;
     private final JButton addSkipButton;
     private final JButton addSetButton;
     private final JSpinner matchLengthSpinner;
@@ -93,6 +94,9 @@ class JMdCSearchEmbeddableForm extends JPanel implements JMdCSearchEmbeddableFor
 
         this.matchLayoutCheckBox = new JCheckBox(JSeshMessages.getString("jsesh.search.matchLayout.text"));
 
+        this.includeIgnoredSignsCheckBox = new JCheckBox(JSeshMessages.getString("jsesh.search.includeIgnored.text"));
+        this.includeIgnoredSignsCheckBox.setToolTipText(JSeshMessages.getString("jsesh.search.includeIgnored.tooltip"));
+
         this.addSkipButton.setToolTipText(JSeshMessages.getString("jsesh.search.skip.tooltip"));
         this.addSetButton.setToolTipText(JSeshMessages.getString("jsesh.search.set.tooltip"));
         this.matchLengthSpinner.setToolTipText(JSeshMessages.getString("jsesh.search.maxLength.tooltip"));
@@ -100,7 +104,8 @@ class JMdCSearchEmbeddableForm extends JPanel implements JMdCSearchEmbeddableFor
         this.variantLevel = new JComboBox<>(VariantLevelForSearch.values());
 
         this.signOriented = new JComponent[]{
-            addSetButton, addSkipButton, matchLengthSpinner, matchLengthSpinnerLabel, variantLevel};
+            addSetButton, addSkipButton, matchLengthSpinner, matchLengthSpinnerLabel, variantLevel,
+            includeIgnoredSignsCheckBox};
         SpinnerModel spinnerModel = new SpinnerNumberModel(0, 0, 1000, 1);
         matchLengthSpinner.setModel(spinnerModel);
        
@@ -119,7 +124,8 @@ class JMdCSearchEmbeddableForm extends JPanel implements JMdCSearchEmbeddableFor
         this.setLayout(new MigLayout("fillx, insets 0"));
         this.add(searchField, "span, grow, wrap 10");
         this.add(matchLayoutCheckBox, "span 2");
-        this.add(variantLevel, "wrap 10");
+        this.add(variantLevel, "wrap");
+        this.add(includeIgnoredSignsCheckBox, "span, wrap 10");
         this.add(addSkipButton, "sg bt");
         this.add(addSetButton, "sg bt");
         this.add(matchLengthSpinnerLabel);
@@ -144,7 +150,8 @@ class JMdCSearchEmbeddableForm extends JPanel implements JMdCSearchEmbeddableFor
             result = new WildCardQuery(getSearchFieldContent(), 
                     (Integer) matchLengthSpinner.getValue(),
                     hieroglyphDatabase,
-                    (VariantLevelForSearch)variantLevel.getSelectedItem()
+                    (VariantLevelForSearch)variantLevel.getSelectedItem(),
+                    includeIgnoredSignsCheckBox.isSelected()
             );
         }
         return result;
@@ -161,6 +168,21 @@ class JMdCSearchEmbeddableForm extends JPanel implements JMdCSearchEmbeddableFor
     @Override
     public JCheckBox getMatchLayoutCheckBox() {
         return matchLayoutCheckBox;
+    }
+
+    @Override
+    public JCheckBox getIncludeIgnoredSignsCheckBox() {
+        return includeIgnoredSignsCheckBox;
+    }
+
+    @Override
+    public void setIncludeIgnoredSigns(boolean include) {
+        this.includeIgnoredSignsCheckBox.setSelected(include);
+    }
+
+    @Override
+    public boolean isIncludeIgnoredSigns() {
+        return this.includeIgnoredSignsCheckBox.isSelected();
     }
 
     @Override

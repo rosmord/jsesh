@@ -29,7 +29,7 @@ is *not* when there is a trap. Entries are alphabetical inside each section.
 - [Text and model](#text-and-model): quadrat, hbox, inner group, ligature, insert,
   overwrite (overlay), stack, Unicode export, absolute group, philology, kerning, cartouche loop kerning, absolute tab, tab (tab stop, tab cell, tab
   column), running annotation, margin note, text block, retrograde writing, quadrat direction, zone, free zone, picture, layout settings, unit, document header, scope, position, range,
-  mark, caret granularity, alphabetic text, superscript, sign id
+  mark, caret granularity, alphabetic text, superscript, sign id, ignored sign
 - [Parsing and writing MdC](#parsing-and-writing-mdc): MdC, literal AST, model builder, lexer
 - [Signs and fonts](#signs-and-fonts): embedded sign, embedded picture, Gardiner code, phonetic code, shape
   repository, sign icon, hieroglyph database, glossary, hieroglyph resources, possibility list
@@ -439,6 +439,14 @@ start of the text. Such a position is not an `MDCPosition` (a path of integers i
 see *Mark, position, range*): ids do not follow text order, so two of them can't be compared.
 `SignIdManager.getId` also returns 0 for an item without id, which must not be read as
 "start of the text".
+
+### Ignored sign (`\i`)
+
+A sign carrying the boolean modifier `i` (`A1\i`): drawn in gray, and not part of the text.
+Sign searches (`jsesh.search.simple.SignStringSearchQuery`, `jsesh.search.wildcard.WildCardQuery`,
+hence both document and folder search) skip such signs by default, so `A1-C1` finds `A1-B1\i-C1`;
+the search form has a check box to take them into account. Whole-quadrat search
+(`QuadratSearchQuery`) is exact and doesn't skip them.
 
 ### Superscript
 

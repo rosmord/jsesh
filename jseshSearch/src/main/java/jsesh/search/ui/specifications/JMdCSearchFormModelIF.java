@@ -58,5 +58,12 @@ public interface JMdCSearchFormModelIF extends JSearchFormModelIF {
      * @see #setMatchLayout(boolean) 
      */
     boolean isMatchLayout();
+
+    /// Should signs marked `\i` (ignored signs) be taken into account?
+    /// By default they are not. Meaningless when matching the layout.
+    void setIncludeIgnoredSigns(boolean include);
+
+    /// @see #setIncludeIgnoredSigns(boolean)
+    boolean isIncludeIgnoredSigns();
     
 }

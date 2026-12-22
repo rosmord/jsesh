@@ -63,6 +63,11 @@ public class WildCardQuery implements MdCSearchQuery {
     int maxLength;
 
     /**
+     * Should signs marked {@code \i} (ignored signs) be taken into account ?
+     */
+    private final boolean includeIgnoredSigns;
+
+    /**
      * Build a wildcard query from a top item list.
      *
      * @param items items to search
@@ -71,6 +76,22 @@ public class WildCardQuery implements MdCSearchQuery {
      * @param variantLevel to what extend sign variants should match.
      */
     public WildCardQuery(HieroglyphicText items, int maxLength, HieroglyphDatabase hieroglyphDatabase, VariantLevelForSearch variantLevel) {
+        this(items, maxLength, hieroglyphDatabase, variantLevel, false);
+    }
+
+    /**
+     * Build a wildcard query from a top item list.
+     *
+     * @param items items to search
+     * @param maxLength maximum length of individual results, 0 meaning "no length limit".
+     * @param hieroglyphDatabase sign database, used to find variants.
+     * @param variantLevel to what extend sign variants should match.
+     * @param includeIgnoredSigns if false (the default elsewhere), signs marked {@code \i} are
+     * skipped in the searched text.
+     */
+    public WildCardQuery(HieroglyphicText items, int maxLength, HieroglyphDatabase hieroglyphDatabase,
+            VariantLevelForSearch variantLevel, boolean includeIgnoredSigns) {
+        this.includeIgnoredSigns = includeIgnoredSigns;
         this.hieroglyphDatabase = hieroglyphDatabase;
         this.maxLength = maxLength;
         if (items.getNumberOfChildren() == 0) {
@@ -93,7 +114,7 @@ public class WildCardQuery implements MdCSearchQuery {
     public List<MDCPosition> doSearch(HieroglyphicText items, EmbeddedSignList embeddedSigns) {
         List<MDCPosition> result = Collections.emptyList();
         if (extractor != null) {
-            List<HieroglyphOccurrence> text = new OccurrenceStringBuilder(embeddedSigns).analyzeQuadrat(items);
+            List<HieroglyphOccurrence> text = new OccurrenceStringBuilder(embeddedSigns, !includeIgnoredSigns).analyzeQuadrat(items);
             result = extractor.search(text).stream()
                     .map(m -> extractPosition(text, m))
                     .collect(Collectors.toList());
