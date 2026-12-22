@@ -169,7 +169,6 @@ public class RTFLexer {
 		 * @see jsesh.io.importer.rtf.RTFLexer.LexerState#accept(int)
 		 */
 		public LexerState accept(int charCode) {
-			// TODO Auto-generated method stub
 			return null;
 		}
 

@@ -11,7 +11,6 @@ import jsesh.appli.documentview.JSeshView;
 import jsesh.appli.utils.AbstractCoreViewAction;
 import jsesh.model.HieroglyphicText;
 import jsesh.render.draw.MDCIconFactory;
-import jsesh.ui.glossary.JGlossaryEditor;
 import jsesh.ui.glossary.JGlossaryEditorFrame;
 
 /**

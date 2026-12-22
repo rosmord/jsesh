@@ -1,6 +1,5 @@
 package jsesh.appli.utils;
 
-import java.awt.Component;
 import java.awt.event.ComponentAdapter;
 import java.awt.event.ComponentEvent;
 

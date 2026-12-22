@@ -73,7 +73,6 @@ class CircularEnclosureDrawer extends AbstractCartoucheDrawer {
 
         // Half line width : allows to have a close bounding box.
         double dy = geometry.cartoucheLineWidth() / 2.0;
-        double dx = geometry.cartoucheLineWidth() / 2.0;
 
         Point2D.Double p1, p2, p3, p4;
 

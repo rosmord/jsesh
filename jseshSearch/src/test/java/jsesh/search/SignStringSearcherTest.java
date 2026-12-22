@@ -18,7 +18,6 @@ import java.util.stream.Collectors;
 
 import org.junit.jupiter.api.Test;
 
-import jsesh.defaults.HieroglyphResources;
 import jsesh.defaults.HieroglyphResourcesBuilder;
 import jsesh.glyphs.signdata.HieroglyphDatabase;
 import jsesh.mdcreader.MDCParserModelGenerator;

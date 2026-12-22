@@ -3,8 +3,6 @@ package jsesh.parser;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
 
-import jsesh.parser.MDCParser;
-import jsesh.parser.MDCSyntaxError;
 import jsesh.parser.ast.AstDocument;
 
 /**

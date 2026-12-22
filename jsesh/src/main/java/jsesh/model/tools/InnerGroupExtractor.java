@@ -47,7 +47,7 @@ public class InnerGroupExtractor {
 	/**
 	 * @return
 	 */
-	public List getInnerGroups() {
+	public List<InnerGroup> getInnerGroups() {
 		return innerGroups;
 	}
 	

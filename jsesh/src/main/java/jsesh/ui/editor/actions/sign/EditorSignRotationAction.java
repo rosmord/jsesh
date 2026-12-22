@@ -41,7 +41,6 @@ import java.util.TreeMap;
 import java.util.TreeSet;
 
 import javax.swing.Action;
-import javax.swing.ImageIcon;
 
 import jsesh.render.draw.MDCIconFactory;
 import jsesh.ui.editor.JMDCEditor;

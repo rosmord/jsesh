@@ -54,7 +54,6 @@ import java.awt.Shape;
 import java.awt.geom.Point2D;
 import java.awt.geom.Rectangle2D;
 import java.beans.PropertyChangeListener;
-import java.util.List;
 import java.util.Optional;
 import java.util.function.Consumer;
 import java.util.Objects;

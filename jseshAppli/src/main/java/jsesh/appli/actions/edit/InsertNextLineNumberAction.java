@@ -8,7 +8,6 @@ package jsesh.appli.actions.edit;
 import java.awt.event.ActionEvent;
 
 import jhd.applicationframework.app.Application;
-import jhd.applicationframework.app.View;
 import jsesh.appli.documentview.JSeshView;
 
 import jsesh.appli.actions.BundleHelper;

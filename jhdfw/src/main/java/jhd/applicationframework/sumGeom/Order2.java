@@ -27,7 +27,6 @@ package jhd.applicationframework.sumGeom;
 
 import java.awt.geom.Rectangle2D;
 import java.awt.geom.PathIterator;
-import java.awt.geom.QuadCurve2D;
 import java.util.Vector;
 
 final class Order2 extends Curve {

@@ -4,7 +4,6 @@ import java.lang.reflect.Field;
 
 import javax.swing.Action;
 import javax.swing.JMenu;
-import javax.swing.JMenuItem;
 
 import jsesh.render.draw.MDCIconFactory;
 import jsesh.resources.JSeshMessages;

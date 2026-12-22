@@ -9,7 +9,6 @@ package jsesh;
 
 import java.io.IOException;
 import java.util.Properties;
-import java.lang.System.Logger;
 import java.lang.System.Logger.Level;
 
 /**

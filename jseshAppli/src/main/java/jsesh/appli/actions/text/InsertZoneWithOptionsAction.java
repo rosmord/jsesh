@@ -11,7 +11,6 @@ import java.awt.event.ActionEvent;
 import javax.swing.JOptionPane;
 
 import jhd.applicationframework.app.Application;
-import jhd.applicationframework.app.View;
 
 import jsesh.appli.actions.BundleHelper;
 import jsesh.appli.dialogs.ZoneParametersPanel;

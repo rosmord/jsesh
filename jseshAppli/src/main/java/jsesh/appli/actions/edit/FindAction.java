@@ -43,7 +43,6 @@ import jhd.applicationframework.app.Application;
 import jsesh.document.MdCSearchQuery;
 import jsesh.appli.actions.BundleHelper;
 import jsesh.appli.utils.AbstractCoreApplicationAction;
-import jsesh.render.draw.MDCIconFactory;
 import jsesh.search.clientApi.SearchTarget;
 import jsesh.search.ui.JWildcardPanel;
 

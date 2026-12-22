@@ -12,7 +12,6 @@ import java.awt.event.ActionEvent;
 import javax.swing.Action;
 
 import jhd.applicationframework.app.Application;
-import jhd.applicationframework.app.View;
 
 import jsesh.appli.actions.BundleHelper;
 import jsesh.appli.documentview.JSeshView;

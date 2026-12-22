@@ -8,8 +8,6 @@ import java.util.HashMap;
 
 import org.junit.jupiter.api.Test;
 
-import jsesh.render.style.PaintingSpecifications;
-import jsesh.render.style.ShadingMode;
 
 public class ColorSpecTest {
 

@@ -28,7 +28,7 @@ public class InnerGroupBuilder {
 	 * @param list
 	 * @return
 	 */
-	public void buildHorizontalElement(List list) {
+	public void buildHorizontalElement(List<InnerGroup> list) {
 		innerGroup = null;
 
 		// First, try the case where the list contains an innergroup and nothing else (except the cadrat, etc... needed for this group).

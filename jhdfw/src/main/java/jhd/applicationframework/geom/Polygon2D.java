@@ -13,7 +13,6 @@ package jhd.applicationframework.geom;
 import jhd.applicationframework.sumGeom.Crossings;
 
 import java.awt.Point;
-import java.awt.Polygon;
 import java.awt.Rectangle;
 import java.awt.Shape;
 import java.awt.geom.AffineTransform;

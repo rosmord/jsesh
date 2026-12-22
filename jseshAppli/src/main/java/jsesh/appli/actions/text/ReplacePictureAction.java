@@ -13,7 +13,6 @@ import java.util.Optional;
 import javax.swing.JOptionPane;
 
 import jhd.applicationframework.app.Application;
-import jhd.applicationframework.app.View;
 import jsesh.appli.actions.BundleHelper;
 import jsesh.appli.documentview.JSeshView;
 import jsesh.appli.utils.AbstractCoreViewAction;

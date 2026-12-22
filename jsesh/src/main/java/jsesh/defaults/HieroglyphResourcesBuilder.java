@@ -1,7 +1,6 @@
 package jsesh.defaults;
 
 import java.io.File;
-import java.lang.System.Logger;
 import java.lang.System.Logger.Level;
 
 import jsesh.glossary.Glossary;
