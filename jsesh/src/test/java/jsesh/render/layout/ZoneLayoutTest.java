@@ -20,6 +20,8 @@ import org.junit.jupiter.api.Test;
 
 import jsesh.glyphs.fonts.PredefinedFonts;
 import jsesh.mdcreader.MDCParserModelGenerator;
+import jsesh.model.Cadrat;
+import jsesh.model.Hieroglyph;
 import jsesh.model.Zone;
 import jsesh.model.ZoneContent;
 import jsesh.model.constants.TextDirection;
@@ -372,5 +374,47 @@ public class ZoneLayoutTest {
     /// The vertical position of the second item, relative to the first one.
     private static double relativeY(MDCView view) {
         return view.getSubView(1).getPosition().y - view.getSubView(0).getPosition().y;
+    }
+
+    /// The free space under the line of each quadrat made of a lone `t`, in
+    /// the order of the text (0 when the sign sits on the bottom of its
+    /// quadrat).
+    private static List<Double> spacesUnderT(MDCView view) {
+        java.util.ArrayList<Double> result = new java.util.ArrayList<>();
+        collectSpacesUnderT(view, result);
+        return result;
+    }
+
+    private static void collectSpacesUnderT(MDCView view, List<Double> result) {
+        if (view.getModel() instanceof Cadrat c && c.getNumberOfHBoxes() == 1
+                && c.getHBox(0).getNumberOfChildren() == 1
+                && c.getHBox(0).getHorizontalListElementAt(0) instanceof Hieroglyph h
+                && "t".equals(h.getCode())) {
+            MDCView line = view.getFirstSubView();
+            result.add(view.getInternalHeight() - line.getPosition().y - line.getHeight());
+            return;
+        }
+        for (MDCView sub : view.getSubViews()) {
+            collectSpacesUnderT(sub, result);
+        }
+    }
+
+    @Test
+    public void aZoneCanCentreSmallSigns() throws MDCSyntaxError {
+        List<Double> spaces = spacesUnderT(layout("t-%zone[centresmallsigns=yes](t)-t"));
+        assertEquals(3, spaces.size());
+        assertEquals(0, spaces.get(0), EPSILON);
+        assertTrue(spaces.get(1) > 1, "centred in the zone: " + spaces.get(1));
+        assertEquals(0, spaces.get(2), EPSILON, "the text after the zone keeps its own setting");
+    }
+
+    @Test
+    public void aZoneCanStopCentringSmallSigns() throws MDCSyntaxError {
+        JSeshStyle centred = STYLE.copy().options(o -> o.smallSignCentered(true)).build();
+        List<Double> spaces = spacesUnderT(layout("t-%zone[centresmallsigns=no](t)-t", centred));
+        assertEquals(3, spaces.size());
+        assertTrue(spaces.get(0) > 1, "centred in the document: " + spaces.get(0));
+        assertEquals(0, spaces.get(1), EPSILON);
+        assertTrue(spaces.get(2) > 1, "the text after the zone keeps its own setting");
     }
 }

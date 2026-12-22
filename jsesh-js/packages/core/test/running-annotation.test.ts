@@ -25,7 +25,6 @@ import type { MDCView } from "../src/render/view.js";
 import { toMdc } from "../src/writer/writer.js";
 import { glyphDataAvailable, nodeGlyphProvider, ReplayMeasurer } from "./layout-support.js";
 
-const EPSILON = 1e-2;
 const QUADRAT = DEFAULT_STYLE.geometry.maxCadratHeight;
 const GAP = DEFAULT_STYLE.geometry.smallSkip;
 const COLUMN_GAP = DEFAULT_STYLE.geometry.smallSkip;

@@ -33,8 +33,6 @@ import {
   type LineAlignment,
   type RunningAnnotationKind,
   type ScriptCode,
-  type TextDirection,
-  type TextOrientation,
   type WordEndingCode,
 } from "./constants.js";
 

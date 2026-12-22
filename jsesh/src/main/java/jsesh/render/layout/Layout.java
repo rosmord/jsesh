@@ -142,7 +142,7 @@ public class Layout {
 	private final Deque<SavedZoneState> savedZoneStates = new ArrayDeque<>();
 
 	private record SavedZoneState(JSeshRenderContext renderContext, TextOrientation orientation,
-			TextDirection direction) {
+			TextDirection direction, boolean centerSigns) {
 	}
 
 	/// The lengths given by their parents to the zones which fill their line,
@@ -210,7 +210,8 @@ public class Layout {
 				&& content.getParent() instanceof TextBlock block) {
 			// The content of a zone, and everything in it, is laid out with the
 			// zone's own settings, until postLayoutHook.
-			savedZoneStates.push(new SavedZoneState(renderContext, currentTextOrientation, currentTextDirection));
+			savedZoneStates.push(new SavedZoneState(renderContext, currentTextOrientation, currentTextDirection,
+					centerSigns));
 			Double forced = forcedLengths.get(block);
 			if (forced == null) {
 				renderContext = zoneRenderContext(renderContext, block.getParameters());
@@ -224,6 +225,7 @@ public class Layout {
 			}
 			currentTextOrientation = renderContext.jseshStyle().options().textOrientation();
 			currentTextDirection = renderContext.jseshStyle().options().textDirection();
+			centerSigns = renderContext.jseshStyle().options().smallSignCentered();
 		}
 	}
 
@@ -234,6 +236,7 @@ public class Layout {
 			renderContext = saved.renderContext();
 			currentTextOrientation = saved.orientation();
 			currentTextDirection = saved.direction();
+			centerSigns = saved.centerSigns();
 		}
 	}
 

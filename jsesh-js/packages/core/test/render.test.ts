@@ -14,6 +14,12 @@ const available = fixturesAvailable && glyphDataAvailable;
 const cases: ParserCase[] = available ? readFixture("parser-cases.json") : [];
 const corpus: string[] = available ? readFixture("corpus/index.json") : [];
 
+/// Checks that no coordinate or length is NaN. The data of embedded pictures (`data:...;base64,`)
+/// is left out: base64 text may contain the letters "NaN" by chance.
+function expectNoNaN(svg: string): void {
+  expect(svg.replace(/data:[^;,"']*;base64,[A-Za-z0-9+/=\s]*/g, "")).not.toContain("NaN");
+}
+
 /// Checks that tags are balanced (a cheap well-formedness test).
 function checkBalanced(svg: string): void {
   const stack: string[] = [];
@@ -32,13 +38,13 @@ describe.skipIf(!available)("SVG rendering", () => {
     const svg = await renderToSvg(mdc, options());
     expect(svg.startsWith("<svg")).toBe(true);
     checkBalanced(svg);
-    expect(svg).not.toContain("NaN");
+    expectNoNaN(svg);
   });
 
   it.each(corpus)("renders %s", async (file) => {
     const svg = await renderToSvg(readCorpusFile(file), { ...options(), title: file });
     checkBalanced(svg);
-    expect(svg).not.toContain("NaN");
+    expectNoNaN(svg);
     // eslint-disable-next-line no-control-regex
     expect(svg).not.toMatch(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/);
     if (process.env.JSESH_SVG_DIR) writeFileSync(`${process.env.JSESH_SVG_DIR}/${file}.svg`, svg);

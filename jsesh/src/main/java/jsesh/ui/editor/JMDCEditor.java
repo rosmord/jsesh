@@ -1014,24 +1014,6 @@ public class JMDCEditor extends JPanel implements Scrollable {
     }
 
     /**
-     * Should <em>all</em> small signs be vertically centered
-     *
-     * @param center
-     */
-    public void setSmallSignsCentered(boolean center) {
-        setJSeshStyle(getJSeshStyle().copy().options(o -> o.smallSignCentered(center)).build());
-    }
-
-    /**
-     * are <em>all</em> small signs be vertically centered
-     *
-     * @return true if it is the case.
-     */
-    public boolean isSmallSignsCentered() {
-        return getJSeshStyle().options().smallSignCentered();
-    }
-
-    /**
      * Returns the current render context.
      * <p>
      * This is the context for the document itself, as used for exports and

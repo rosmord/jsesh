@@ -52,6 +52,7 @@ It takes time (it renders all the texts from the database!).
 npm install
 npm test            # compares the parser, writer and layout with what JSesh produces
 npm run build       # builds the packages (and runs the type check)
+npm run lint        # ESLint on the TypeScript and JavaScript sources (not the .vue files yet)
 ```
 
 **3. Try it**:

@@ -584,11 +584,6 @@ public class JSeshView extends AbstractView {
         viewCore.setMessage(message);
     }
 
-    public void setSmallSignsCentered(boolean selected) {
-        viewCore.setJSeshStyle(viewCore.getJSeshStyle().copy().options(o -> o.smallSignCentered(selected)).build());
-        firePropertyChange(DOCUMENT_INFO_PROPERTY, false, true);
-    }
-
     public void setTextOrientation(TextOrientation textOrientation) {
         viewCore.setTextOrientation(textOrientation);
         firePropertyChange(DOCUMENT_INFO_PROPERTY, false, true);

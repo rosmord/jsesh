@@ -227,6 +227,8 @@ class Layout {
   /// The styles of the enclosing zones, saved while the content of a zone is
   /// laid out with its own style (see [preLayoutHook]).
   private readonly savedZoneStyles: JSeshStyle[] = [];
+  /// The values of [centerSigns] in the enclosing zones, saved with [savedZoneStyles].
+  private readonly savedZoneCenterSigns: boolean[] = [];
   private readonly hieroglyphsDrawer: HieroglyphDrawer;
   private readonly measurer: TextMeasurer;
   readonly pictures: PictureProvider;
@@ -279,6 +281,7 @@ class Layout {
       // zone's own settings, until postLayoutHook.
       const zone = view.model.parent;
       this.savedZoneStyles.push(this.style);
+      this.savedZoneCenterSigns.push(this.centerSigns);
       const forced = this.forcedLengths.get(zone);
       if (forced === undefined) {
         this.setStyle(zoneStyle(this.style, zone.parameters));
@@ -291,6 +294,7 @@ class Layout {
             : zoneStyle(this.style, zone.parameters, NaN, inner),
         );
       }
+      this.centerSigns = this.style.options.smallSignCentered;
     }
   }
 
@@ -372,6 +376,7 @@ class Layout {
   postLayoutHook(view: MDCView): void {
     if (view.model instanceof ZoneContent && this.savedZoneStyles.length > 0) {
       this.setStyle(this.savedZoneStyles.pop()!);
+      this.centerSigns = this.savedZoneCenterSigns.pop()!;
     }
   }
 

@@ -11,7 +11,7 @@
 import { describe, expect, it } from "vitest";
 import type { TextDirection, TextOrientation } from "../src/model/constants.js";
 import { parseMdc } from "../src/mdcreader/builder.js";
-import { Cartouche } from "../src/model/model.js";
+import { Cartouche, type ModelElement } from "../src/model/model.js";
 import { signCodes } from "../src/render/codes.js";
 import { HieroglyphDrawer } from "../src/render/glyphs.js";
 import { buildView } from "../src/render/layout.js";
@@ -22,7 +22,7 @@ import { toMdc } from "../src/writer/writer.js";
 import { glyphDataAvailable, nodeGlyphProvider } from "./layout-support.js";
 
 function cartoucheOf(mdc: string): Cartouche {
-  let e: any = parseMdc(mdc);
+  let e: ModelElement = parseMdc(mdc);
   while (!(e instanceof Cartouche)) e = e.getChildAt(0);
   return e;
 }
