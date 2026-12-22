@@ -33,6 +33,7 @@ knowledge of the CeCILL license and that you accept its terms.
  */
 package jsesh.appli.utils;
 
+import jsesh.appli.documentview.JSeshView;
 import java.awt.Component;
 import java.awt.Frame;
 
@@ -68,7 +69,7 @@ public class WindowsHelper {
      * @param view        the view
      * @return a frame, or null if non could be found.
      */
-    public static Frame getRootFrame(Application application, View view) {
+    public static Frame getRootFrame(Application<JSeshView> application, JSeshView view) {
         Frame result = null;
         try {
             Component component = null;

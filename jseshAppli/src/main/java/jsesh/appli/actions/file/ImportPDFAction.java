@@ -14,6 +14,7 @@ import jsesh.appli.actions.BundleHelper;
 import jsesh.appli.actions.generic.AbstractOpenDocumentAction;
 
 import jhd.applicationframework.app.Application;
+import jsesh.appli.documentview.JSeshView;
 
 /**
  * Import a PDF pasted on the clipboard.
@@ -21,10 +22,10 @@ import jhd.applicationframework.app.Application;
  *
  */
 @SuppressWarnings("serial")
-public class ImportPDFAction extends AbstractOpenDocumentAction {
+public class ImportPDFAction extends AbstractOpenDocumentAction<JSeshView> {
 	public static final String ID= "file.import.pdf";
 
-	public ImportPDFAction(Application app) {
+	public ImportPDFAction(Application<JSeshView> app) {
 		super(app);
 		BundleHelper.getInstance().configureActionWithID(this, ID);
 	}

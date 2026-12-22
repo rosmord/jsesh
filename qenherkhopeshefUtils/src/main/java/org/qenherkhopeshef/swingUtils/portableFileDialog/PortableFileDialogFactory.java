@@ -25,11 +25,6 @@ public class PortableFileDialogFactory {
         PortableFileDialog dialog;
         if (PlatformDetection.getPlatform() == PlatformDetection.MACOSX) {
                 dialog = new AwtPortableFileDialog(parent);
-//            if ("1.7".compareTo(System.getProperty("java.version")) > 0) {
-//                dialog = new AwtPortableFileDialog(parent);
-//            } else {
-//                dialog= new MacPortableFileDialog(parent);
-//            }
         } else {
             dialog = new SwingFileDialog(parent);
         }

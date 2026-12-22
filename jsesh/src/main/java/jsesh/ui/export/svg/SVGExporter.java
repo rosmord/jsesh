@@ -1,29 +1,28 @@
 package jsesh.ui.export.svg;
 
-import jsesh.ui.export.generic.ExportData;
-import jsesh.ui.export.generic.AbstractGraphicalExporter;
 import java.awt.Component;
 import java.awt.Graphics2D;
 import java.awt.HeadlessException;
 import java.awt.geom.Dimension2D;
-import java.io.File;
 import java.io.IOException;
 import java.util.Locale;
 import java.util.prefs.Preferences;
 
 import javax.swing.JOptionPane;
 
-import jsesh.render.draw.ConfigurableSignAnnotator;
-import jsesh.render.draw.SignAnnotator;
-import jsesh.render.draw.SvgSignAnnotationOptions;
-import jsesh.ui.export.generic.SelectionExporter;
-import jsesh.utils.preferences.JSeshPreferencesRoot;
-import jsesh.utils.swing.FileSaveConfirmDialog;
-import jsesh.resources.JSeshMessages;
-
 import org.qenherkhopeshef.graphics.svg.SVGGraphics2D;
 import org.qenherkhopeshef.graphics.svg.XMLUtils;
 import org.qenherkhopeshef.swingUtils.portableFileDialog.FileOperationResult;
+
+import jsesh.render.draw.ConfigurableSignAnnotator;
+import jsesh.render.draw.SignAnnotator;
+import jsesh.render.draw.SvgSignAnnotationOptions;
+import jsesh.resources.JSeshMessages;
+import jsesh.ui.export.generic.AbstractGraphicalExporter;
+import jsesh.ui.export.generic.ExportData;
+import jsesh.ui.export.generic.SelectionExporter;
+import jsesh.utils.preferences.JSeshPreferencesRoot;
+import jsesh.utils.swing.FileSaveConfirmDialog;
 
 /// Export SVG files.
 ///
@@ -55,8 +54,6 @@ public class SVGExporter extends AbstractGraphicalExporter {
     private static final String PREF_GRAMMAR = "svg.annotate.grammar";
     private static final String PREF_ZONE = "svg.annotate.zone";
     private static final String PREF_MODIFIERS = "svg.annotate.modifiers";
-
-    private File exportFile;
 
     private Component frame;
 

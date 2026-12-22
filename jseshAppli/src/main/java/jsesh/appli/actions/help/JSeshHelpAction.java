@@ -1,5 +1,6 @@
 package jsesh.appli.actions.help;
 
+import jsesh.appli.documentview.JSeshView;
 import java.awt.Desktop;
 import java.awt.event.ActionEvent;
 import java.io.IOException;
@@ -11,11 +12,11 @@ import jhd.applicationframework.app.Application;
 import jhd.applicationframework.app.action.app.AboutAction;
 
 @SuppressWarnings("serial")
-public class JSeshHelpAction extends AboutAction {
+public class JSeshHelpAction extends AboutAction<JSeshView> {
 
 	public static final String ID = "help.documentation";
 
-	public JSeshHelpAction(Application app) {
+	public JSeshHelpAction(Application<JSeshView> app) {
 		super(app);
 		BundleHelper.getInstance().configureActionNoIcon(this);
 	}

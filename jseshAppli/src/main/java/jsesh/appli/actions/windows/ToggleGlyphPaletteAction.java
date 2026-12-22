@@ -1,5 +1,6 @@
 package jsesh.appli.actions.windows;
 
+import jsesh.appli.documentview.JSeshView;
 import java.awt.event.ActionEvent;
 import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
@@ -29,7 +30,7 @@ public class ToggleGlyphPaletteAction extends AbstractCoreApplicationAction {
 	 * @param onFirstDisplay
 	 *            (not used currently).
 	 */
-	public ToggleGlyphPaletteAction(Application app, JFrame palette,
+	public ToggleGlyphPaletteAction(Application<JSeshView> app, JFrame palette,
 			Runnable onFirstDisplay) {
 		super(app);
 		BundleHelper.getInstance().configureActionWithIcon(this, appCore().getMdcIconFactory());

@@ -258,7 +258,7 @@ public class JSeshApplicationModel extends DefaultApplicationModel<JSeshView> im
     /// @param a        the application.
     /// @param v        the view.
     /// @param actionID the id of the action, in the action map of the view.
-    private static void bindShortcutInWindow(Application a, View v, String actionID) {
+    private static void bindShortcutInWindow(Application<JSeshView> a, JSeshView v, String actionID) {
         Action action = a.getActionMap(v).get(actionID);
         if (action == null || !(action.getValue(Action.ACCELERATOR_KEY) instanceof KeyStroke key)) {
             return;
@@ -297,7 +297,7 @@ public class JSeshApplicationModel extends DefaultApplicationModel<JSeshView> im
             // Application-level actions
             // Only on mac ?
             map.put(OpenApplicationFileAction.ID,
-                    new OpenApplicationFileAction(a));
+                    new OpenApplicationFileAction<>(a));
             map.put(JSeshApplicationPreferenceAction.ID,
                     new JSeshApplicationPreferenceAction(a));
             map.put(AboutAction.ID, new JSeshAboutAction(a));
@@ -622,7 +622,7 @@ public class JSeshApplicationModel extends DefaultApplicationModel<JSeshView> im
     }
 
     @Override
-    public void destroyApplication(Application a) {
+    public void destroyApplication(Application<JSeshView> a) {
         jseshApplicationCore.palettePresenter().getDialog().savePreferences();
         jseshApplicationCore.savePreferences();
     }
@@ -661,7 +661,7 @@ public class JSeshApplicationModel extends DefaultApplicationModel<JSeshView> im
                 newView.setEnabled(false);
                 application.show(newView);
                 application.setActiveView(newView);
-                newView.execute(new ViewOpenerWorker(hit.getFile().toUri(), newView, application) {
+                newView.execute(new ViewOpenerWorker<JSeshView>(hit.getFile().toUri(), newView, application) {
                     // When the file is loaded, move to the correct position.
                     @Override
                     protected void done(Object value) {

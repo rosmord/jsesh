@@ -12,7 +12,6 @@ import java.awt.event.ActionEvent;
 import javax.swing.Action;
 
 import jhd.applicationframework.app.Application;
-import jhd.applicationframework.app.View;
 import jhd.applicationframework.app.action.AbstractViewAction;
 
 import jsesh.appli.actions.BundleHelper;
@@ -24,11 +23,11 @@ import jsesh.appli.documentview.JSeshView;
 /// The setting belongs to the window and is not saved; printing and exports never
 /// show the limits. Meant for a `JCheckBoxMenuItem`.
 @SuppressWarnings("serial")
-public class ToggleZoneLimitsAction extends AbstractViewAction {
+public class ToggleZoneLimitsAction extends AbstractViewAction<JSeshView> {
 
     public static final String ID = "view.toggleZoneLimits";
 
-    public ToggleZoneLimitsAction(Application app, View view) {
+    public ToggleZoneLimitsAction(Application<JSeshView> app, JSeshView view) {
         super(app, view);
         BundleHelper.getInstance().configureActionWithID(this, ID);
         putValue(Action.SELECTED_KEY, false);

@@ -29,7 +29,7 @@ public class BasicItemListGrouper {
 	 *            a list of TopItem elements
 	 * @return the list of BasicItems contained in elts.
 	 */
-	public BasicItemList extractBasicItemList(List elts) {
+	public BasicItemList extractBasicItemList(List<? extends ModelElement> elts) {
 		l = new BasicItemList();
 		if (elts != null) {
 			BasicItemListGrouperAux aux = new BasicItemListGrouperAux();

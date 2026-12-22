@@ -3,7 +3,6 @@ package jsesh.appli.actions.edit;
 import java.awt.event.ActionEvent;
 
 import jhd.applicationframework.app.Application;
-import jhd.applicationframework.app.View;
 import jhd.applicationframework.app.action.AbstractViewAction;
 import jhd.applicationframework.app.action.edit.SelectAllAction;
 import jhd.applicationframework.util.ResourceBundleUtil;
@@ -11,9 +10,9 @@ import jhd.applicationframework.util.ResourceBundleUtil;
 import jsesh.appli.documentview.JSeshView;
 
 @SuppressWarnings("serial")
-public class JSeshSelectAllAction extends AbstractViewAction {
+public class JSeshSelectAllAction extends AbstractViewAction<JSeshView> {
 
-	public JSeshSelectAllAction(Application app, View view) {
+	public JSeshSelectAllAction(Application<JSeshView> app, JSeshView view) {
 		super(app, view);
 		ResourceBundleUtil labels = ResourceBundleUtil
 				.getBundle("jhd.applicationframework.app.Labels");

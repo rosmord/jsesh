@@ -48,10 +48,7 @@ public class TextEditorApplicationController implements PropertyHolder,
 		macEmptyWindow = new MacEmptyWindow(applicationName);
 		JMenuBar menuBar = buildMenuBar(this);
 		macEmptyWindow.setJMenuBar(menuBar);
-		
-		// To improve : 
-		JTextBasicPalette palette= new JTextBasicPalette(this);
-		
+			
 	}
 
 	/**
@@ -167,8 +164,6 @@ public class TextEditorApplicationController implements PropertyHolder,
 
 	}
 
-	public void insertText(String string) {
-		// TODO Auto-generated method stub
-		
+	public void insertText(String string) {		
 	}
 }

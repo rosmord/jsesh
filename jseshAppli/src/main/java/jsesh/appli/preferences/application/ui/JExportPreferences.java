@@ -62,9 +62,9 @@ public class JExportPreferences {
     private ExportPreferences exportPreferences = new ExportPreferences();
 
     private JPanel panel;
-    private JComboBox exportModeCB;
-    private JComboBox unitCB;
-    private JComboBox graphicFormatCB;
+    private JComboBox<RTFExportGranularity> exportModeCB;
+    private JComboBox<LengthUnit> unitCB;
+    private JComboBox<RTFExportGraphicFormat> graphicFormatCB;
     private JFormattedTextField quadratHeightLargeField;
     private JFormattedTextField quadratHeightSmallField;
     private JFormattedTextField quadratHeightFileField;
@@ -92,7 +92,7 @@ public class JExportPreferences {
                 )) {
             unitMediator.managedTextField(f);
         }
-        exportModeCB.setModel(new DefaultComboBoxModel(
+        exportModeCB.setModel(new DefaultComboBoxModel<>(
                 RTFExportGranularity.GRANULARITIES));
         exportModeCB.setSelectedItem(RTFExportGranularity.GROUPED_CADRATS);
         setExportPreferences(exportPreferences);
@@ -124,10 +124,10 @@ public class JExportPreferences {
 
     private void init() {
         panel = new JPanel();
-        exportModeCB = new JComboBox();
-        unitCB = new JComboBox();
-        graphicFormatCB = new JComboBox();
-        graphicFormatCB.setModel(new DefaultComboBoxModel(
+        exportModeCB = new JComboBox<>();
+        unitCB = new JComboBox<>();
+        graphicFormatCB = new JComboBox<>();
+        graphicFormatCB.setModel(new DefaultComboBoxModel<>(
                 RTFExportGraphicFormat.GRAPHIC_FORMATS));
 
         respectTextLayoutCB = new JCheckBox(

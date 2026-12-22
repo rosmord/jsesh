@@ -28,11 +28,11 @@ import jhd.applicationframework.app.osx.ApplicationHelper;
  * @author Werner Randelshofer, changes by S. Rosmorduc
  */
 @SuppressWarnings("serial")
-public abstract class AbstractOpenDocumentAction extends
-		AbstractApplicationAction {
+public abstract class AbstractOpenDocumentAction<V extends View> extends
+		AbstractApplicationAction<V> {
 
 	/** Creates a new instance. */
-	public AbstractOpenDocumentAction(Application app) {
+	public AbstractOpenDocumentAction(Application<V> app) {
 		super(app);
 	}
 
@@ -40,13 +40,13 @@ public abstract class AbstractOpenDocumentAction extends
 	 * perform the actual document opening.
 	 */
 	public void actionPerformed(ActionEvent e) {
-		final Application app = getApplication();
-		final View view = ApplicationHelper.findEmptyView(app);
+		final Application<V> app = getApplication();
+		final V view = ApplicationHelper.findEmptyView(app);
 		URI uri = getDocumentURI();
 
 		if (uri != null) {
 			app.show(view);
-			new ViewOpenerForDocument(app).openViewFromURI(view, uri);
+			new ViewOpenerForDocument<V>(app).openViewFromURI(view, uri);
 		}
 	}
 

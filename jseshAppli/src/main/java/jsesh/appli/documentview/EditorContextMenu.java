@@ -18,7 +18,6 @@ import javax.swing.JMenu;
 import javax.swing.JPopupMenu;
 
 import jhd.applicationframework.app.Application;
-import jhd.applicationframework.app.View;
 import jhd.applicationframework.app.action.edit.CopyAction;
 import jhd.applicationframework.app.action.edit.CutAction;
 import jhd.applicationframework.app.action.edit.PasteAction;
@@ -60,10 +59,10 @@ import jsesh.ui.editor.actions.sign.EditorSignSizeAction;
 /// *Pictures* tab of the *Document Resources* window).
 public final class EditorContextMenu implements ContextMenuProvider {
 
-    private final Application app;
-    private final View view;
+    private final Application<JSeshView> app;
+    private final JSeshView view;
 
-    public EditorContextMenu(Application app, View view) {
+    public EditorContextMenu(Application<JSeshView> app, JSeshView view) {
         this.app = app;
         this.view = view;
     }

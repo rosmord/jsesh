@@ -5,7 +5,6 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
-import java.awt.event.MouseMotionListener;
 
 import javax.swing.JButton;
 import javax.swing.JLabel;
@@ -16,11 +15,10 @@ import javax.swing.JTextField;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
 
-import net.miginfocom.swing.MigLayout;
-
 import jsesh.ui.widgets.shapedisplayer.ShapeDisplayer;
 import jsesh.utils.resources.ResourcesManager;
 import jsesh.utils.swing.OrientationUtils;
+import net.miginfocom.swing.MigLayout;
 
 public class ExternalSignImporterUI {
 
@@ -257,8 +255,7 @@ public class ExternalSignImporterUI {
 		return mainPanel;
 	}
 
-	private class ResizerListener extends MouseAdapter implements
-			MouseMotionListener {
+	private class ResizerListener extends MouseAdapter {
 
 
 		public void mouseClicked(MouseEvent e) {

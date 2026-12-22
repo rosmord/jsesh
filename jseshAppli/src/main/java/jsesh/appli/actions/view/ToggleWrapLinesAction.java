@@ -12,7 +12,6 @@ import java.awt.event.ActionEvent;
 import javax.swing.Action;
 
 import jhd.applicationframework.app.Application;
-import jhd.applicationframework.app.View;
 import jhd.applicationframework.app.action.AbstractViewAction;
 
 import jsesh.appli.actions.BundleHelper;
@@ -25,11 +24,11 @@ import jsesh.appli.documentview.JSeshView;
 /// window starts unwrapped, as wrapping works badly with wide zones (columns).
 /// Meant for a `JCheckBoxMenuItem`.
 @SuppressWarnings("serial")
-public class ToggleWrapLinesAction extends AbstractViewAction {
+public class ToggleWrapLinesAction extends AbstractViewAction<JSeshView> {
 
     public static final String ID = "view.toggleWrapLines";
 
-    public ToggleWrapLinesAction(Application app, View view) {
+    public ToggleWrapLinesAction(Application<JSeshView> app, JSeshView view) {
         super(app, view);
         BundleHelper.getInstance().configureActionWithID(this, ID);
         boolean wrap = false;

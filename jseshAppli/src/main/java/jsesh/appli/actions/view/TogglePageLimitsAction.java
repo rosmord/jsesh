@@ -12,7 +12,6 @@ import java.awt.event.ActionEvent;
 import javax.swing.Action;
 
 import jhd.applicationframework.app.Application;
-import jhd.applicationframework.app.View;
 import jhd.applicationframework.app.action.AbstractViewAction;
 
 import jsesh.appli.actions.BundleHelper;
@@ -24,11 +23,11 @@ import jsesh.appli.documentview.JSeshView;
 /// The setting belongs to the window and is not saved; printing and exports never
 /// show the limits. Meant for a `JCheckBoxMenuItem`.
 @SuppressWarnings("serial")
-public class TogglePageLimitsAction extends AbstractViewAction {
+public class TogglePageLimitsAction extends AbstractViewAction<JSeshView> {
 
     public static final String ID = "view.togglePageLimits";
 
-    public TogglePageLimitsAction(Application app, View view) {
+    public TogglePageLimitsAction(Application<JSeshView> app, JSeshView view) {
         super(app, view);
         BundleHelper.getInstance().configureActionWithID(this, ID);
         // The limits are shown by default.

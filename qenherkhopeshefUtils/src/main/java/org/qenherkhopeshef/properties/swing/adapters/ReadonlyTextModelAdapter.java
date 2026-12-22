@@ -59,55 +59,55 @@ public class ReadonlyTextModelAdapter<T> implements Document {
 
 	@Override
 	public void remove(int offs, int len) throws BadLocationException {
-		// TODO Auto-generated method stub
+		
 		
 	}
 
 	@Override
 	public void insertString(int offset, String str, AttributeSet a) throws BadLocationException {
-		// TODO Auto-generated method stub
+		
 		
 	}
 
 	@Override
 	public String getText(int offset, int length) throws BadLocationException {
-		// TODO Auto-generated method stub
+		
 		return null;
 	}
 
 	@Override
 	public void getText(int offset, int length, Segment txt) throws BadLocationException {
-		// TODO Auto-generated method stub
+		
 		
 	}
 
 	@Override
 	public Position getStartPosition() {
-		// TODO Auto-generated method stub
+		
 		return null;
 	}
 
 	@Override
 	public Position getEndPosition() {
-		// TODO Auto-generated method stub
+		
 		return null;
 	}
 
 	@Override
 	public Position createPosition(int offs) throws BadLocationException {
-		// TODO Auto-generated method stub
+		
 		return null;
 	}
 
 	@Override
 	public Element[] getRootElements() {
-		// TODO Auto-generated method stub
+		
 		return null;
 	}
 
 	@Override
 	public Element getDefaultRootElement() {
-		// TODO Auto-generated method stub
+		
 		return null;
 	}
 

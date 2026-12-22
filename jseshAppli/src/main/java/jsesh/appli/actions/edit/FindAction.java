@@ -42,6 +42,7 @@ import jhd.applicationframework.app.Application;
 
 import jsesh.document.MdCSearchQuery;
 import jsesh.appli.actions.BundleHelper;
+import jsesh.appli.documentview.JSeshView;
 import jsesh.appli.utils.AbstractCoreApplicationAction;
 import jsesh.search.clientApi.SearchTarget;
 import jsesh.search.ui.JWildcardPanel;
@@ -61,7 +62,7 @@ public final class FindAction extends AbstractCoreApplicationAction {
     private final JWildcardPanel searchPanel;
     private final SearchTarget searchAdapter = new MyTarget();
 
-    public FindAction(Application app) {
+    public FindAction(Application<JSeshView> app) {
         super(app);
         searchPanel = appCore().createSearchPanel(searchAdapter);
         frame = new JFrame();

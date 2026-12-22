@@ -4,6 +4,7 @@
  */
 package jsesh.appli.actions.edit;
 
+import jsesh.appli.documentview.JSeshView;
 import java.awt.event.ActionEvent;
 
 import jsesh.appli.JSeshApplicationModel;
@@ -11,7 +12,6 @@ import jsesh.appli.actions.BundleHelper;
 import jsesh.appli.constants.ExportType;
 
 import jhd.applicationframework.app.Application;
-import jhd.applicationframework.app.View;
 import jhd.applicationframework.app.action.AbstractViewAction;
 
 /**
@@ -21,7 +21,7 @@ import jhd.applicationframework.app.action.AbstractViewAction;
  * 
  */
 @SuppressWarnings("serial")
-public class SelectCopyPasteConfigurationAction extends AbstractViewAction {
+public class SelectCopyPasteConfigurationAction extends AbstractViewAction<JSeshView> {
 
 	private static ExportType [] selectableTypes = {
 		ExportType.SMALL, ExportType.LARGE, ExportType.WYSIWYG
@@ -34,7 +34,7 @@ public class SelectCopyPasteConfigurationAction extends AbstractViewAction {
 	 */
 	public static final String partialID = "edit.selectConfiguration_";
 
-	public SelectCopyPasteConfigurationAction(Application app, View view,
+	public SelectCopyPasteConfigurationAction(Application<JSeshView> app, JSeshView view,
 			ExportType exportType) {
 		super(app, view);
 		this.exportType = exportType;
@@ -60,7 +60,7 @@ public class SelectCopyPasteConfigurationAction extends AbstractViewAction {
 	private static String buildActionName(ExportType exportType) {
 		return partialID + exportType.toString();		
 	}
-	public static SelectCopyPasteConfigurationAction[] buildActions(Application app, View view) {
+	public static SelectCopyPasteConfigurationAction[] buildActions(Application<JSeshView> app, JSeshView view) {
 		SelectCopyPasteConfigurationAction actions[] = new SelectCopyPasteConfigurationAction[selectableTypes.length];
 		for (int i= 0; i < selectableTypes.length; i++)
 			actions[i]= new SelectCopyPasteConfigurationAction(app, view, selectableTypes[i]);

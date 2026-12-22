@@ -28,17 +28,17 @@ public class WindowRepository {
 			WindowListener, WindowStateListener {
 
 		public void windowGainedFocus(WindowEvent e) {
-			// TODO Auto-generated method stub
+			
 
 		}
 
 		public void windowLostFocus(WindowEvent e) {
-			// TODO Auto-generated method stub
+			
 
 		}
 
 		public void windowActivated(WindowEvent e) {
-			// TODO Auto-generated method stub
+			
 
 		}
 
@@ -52,27 +52,27 @@ public class WindowRepository {
 		}
 
 		public void windowClosing(WindowEvent e) {
-			// TODO Auto-generated method stub
+			
 
 		}
 
 		public void windowDeactivated(WindowEvent e) {
-			// TODO Auto-generated method stub
+			
 
 		}
 
 		public void windowDeiconified(WindowEvent e) {
-			// TODO Auto-generated method stub
+			
 
 		}
 
 		public void windowIconified(WindowEvent e) {
-			// TODO Auto-generated method stub
+			
 
 		}
 
 		public void windowOpened(WindowEvent e) {
-			// TODO Auto-generated method stub
+			
 		}
 
 		// called when the window's state changes by virtue of being iconified,
@@ -80,7 +80,7 @@ public class WindowRepository {
 		// is invoked, and the WindowEvent is passed to it.
 		
 		public void windowStateChanged(WindowEvent e) {
-			// TODO Auto-generated method stub
+			
 
 		}
 

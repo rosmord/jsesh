@@ -33,6 +33,7 @@ knowledge of the CeCILL license and that you accept its terms.
  */
 package jsesh.appli.actions.application;
 
+import jsesh.appli.documentview.JSeshView;
 import java.awt.event.ActionEvent;
 
 import jsesh.appli.JSeshApplicationModel;
@@ -41,9 +42,9 @@ import jhd.applicationframework.app.Application;
 import jhd.applicationframework.app.action.app.AbstractPreferencesAction;
 
 @SuppressWarnings("serial")
-public class JSeshApplicationPreferenceAction extends AbstractPreferencesAction {
+public class JSeshApplicationPreferenceAction extends AbstractPreferencesAction<JSeshView> {
 
-	public JSeshApplicationPreferenceAction(Application app) {
+	public JSeshApplicationPreferenceAction(Application<JSeshView> app) {
 		super(app);
 	}
 

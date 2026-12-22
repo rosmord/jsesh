@@ -7,13 +7,13 @@
  */
 package jsesh.appli.actions.file;
 
+import jsesh.appli.documentview.JSeshView;
 import java.awt.event.ActionEvent;
 import java.util.Optional;
 
 import javax.swing.Action;
 
 import jhd.applicationframework.app.Application;
-import jhd.applicationframework.app.View;
 
 import jsesh.appli.actions.JSeshApplicationActionsID;
 import jsesh.resources.JSeshMessages;
@@ -62,7 +62,7 @@ public enum ExportFormat {
     /// @param app  the application.
     /// @param view the view.
     /// @param source the source of the event, for the action.
-    public void export(Application app, View view, Object source) {
+    public void export(Application<JSeshView> app, JSeshView view, Object source) {
         Action action = app.getActionMap(view).get(actionID);
         if (action != null && action.isEnabled()) {
             action.actionPerformed(new ActionEvent(source, ActionEvent.ACTION_PERFORMED, actionID));

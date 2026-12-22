@@ -39,7 +39,7 @@ public class JPDFOptionPanel extends ExportOptionPanel {
 
     JCheckBox encapsulatedBox;
 
-    JComboBox formatField;
+    JComboBox<String> formatField;
 
     JButton browseButton;
 
@@ -75,8 +75,8 @@ public class JPDFOptionPanel extends ExportOptionPanel {
                 .setToolTipText("height of a typical line of hieroglyphs");
 
         // Page dimensions
-        formatField = new JComboBox(exportPreferences.getPageFormats()
-                .keySet().toArray());
+        formatField = new JComboBox<>(exportPreferences.getPageFormats()
+                .keySet().toArray(new String[0]));
         formatField.setSelectedItem(exportPreferences.getPageSize());
 
         showPageNumberBox = new JCheckBox("Show page numbers",

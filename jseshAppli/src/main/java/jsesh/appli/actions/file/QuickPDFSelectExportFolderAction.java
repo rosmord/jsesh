@@ -7,6 +7,7 @@
  */
 package jsesh.appli.actions.file;
 
+import jsesh.appli.documentview.JSeshView;
 import java.awt.event.ActionEvent;
 import java.io.File;
 
@@ -22,10 +23,10 @@ import org.qenherkhopeshef.swingUtils.portableFileDialog.PortableFileDialog;
 import org.qenherkhopeshef.swingUtils.portableFileDialog.PortableFileDialogFactory;
 
 @SuppressWarnings("serial")
-public class QuickPDFSelectExportFolderAction extends AbstractApplicationAction {
+public class QuickPDFSelectExportFolderAction extends AbstractApplicationAction<JSeshView> {
 	public static final String ID = "file.selectQuickPDFExportFolder";
 
-	public QuickPDFSelectExportFolderAction(Application app) {
+	public QuickPDFSelectExportFolderAction(Application<JSeshView> app) {
 		super(app);
 		BundleHelper.getInstance().configureActionWithID(this, ID);
 	}

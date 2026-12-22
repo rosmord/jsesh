@@ -71,7 +71,7 @@ public final class ExpressionCompiler {
             CharacterClassifier classifier,
             NondeterministicFiniteAutomaton.Builder<Integer, T> builder) {
         return switch (expression) {
-            case Expression.Epsilon ignored -> epsilonFragment(builder);
+            case Expression.Epsilon _ -> epsilonFragment(builder);
             case CharacterSet set -> characterSetFragment(set, classifier, builder);
             case Expression.Sequence sequence -> sequenceFragment(sequence.parts(), classifier, builder);
             case Expression.Union union -> unionFragment(union.alternatives(), classifier, builder);

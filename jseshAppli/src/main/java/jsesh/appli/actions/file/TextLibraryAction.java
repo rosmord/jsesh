@@ -11,13 +11,12 @@ import java.awt.event.ActionEvent;
 import java.lang.System.Logger.Level;
 
 import jhd.applicationframework.app.Application;
-import jhd.applicationframework.app.View;
 import jhd.applicationframework.app.osx.ApplicationHelper;
-
 import jsesh.appli.actions.BundleHelper;
 import jsesh.appli.actions.generic.TextLibraryURI;
 import jsesh.appli.actions.generic.ViewOpenerForDocument;
 import jsesh.appli.dialogs.TextLibraryFrame;
+import jsesh.appli.documentview.JSeshView;
 import jsesh.appli.utils.AbstractCoreApplicationAction;
 import jsesh.jseshtexts.JSeshTextLibrary;
 
@@ -29,7 +28,7 @@ public class TextLibraryAction extends AbstractCoreApplicationAction {
 
     private TextLibraryFrame frame;
 
-    public TextLibraryAction(Application app) {
+    public TextLibraryAction(Application<JSeshView> app) {
         super(app);
         BundleHelper.getInstance().configureActionWithID(this, ID);
     }
@@ -47,10 +46,10 @@ public class TextLibraryAction extends AbstractCoreApplicationAction {
     }
 
     private void open(JSeshTextLibrary.Entry entry) {
-        Application app = getApplication();
-        View view = ApplicationHelper.findEmptyView(app);
+        Application<JSeshView> app = getApplication();
+        JSeshView view = ApplicationHelper.findEmptyView(app);
         LOGGER.log(Level.DEBUG, () -> "Opening " + entry.path() + " in view " + view);
         app.show(view);
-        new ViewOpenerForDocument(app).openViewFromURI(view, TextLibraryURI.forLibraryPath(entry.path()));
+        new ViewOpenerForDocument<>(app).openViewFromURI(view, TextLibraryURI.forLibraryPath(entry.path()));
     }
 }

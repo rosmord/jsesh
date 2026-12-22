@@ -3,7 +3,6 @@ package jsesh.appli.actions.edit;
 import java.awt.event.ActionEvent;
 
 import jhd.applicationframework.app.Application;
-import jhd.applicationframework.app.View;
 import jhd.applicationframework.app.action.AbstractViewAction;
 import jhd.applicationframework.app.action.edit.ClearSelectionAction;
 import jhd.applicationframework.util.ResourceBundleUtil;
@@ -18,9 +17,9 @@ import jsesh.appli.documentview.JSeshView;
  * @author Serge Rosmorduc (serge.rosmorduc@qenherkhopeshef.org)
  *
  */
-public class JSeshClearSelectionAction extends AbstractViewAction {
+public class JSeshClearSelectionAction extends AbstractViewAction<JSeshView> {
 
-	public JSeshClearSelectionAction(Application app, View view) {
+	public JSeshClearSelectionAction(Application<JSeshView> app, JSeshView view) {
 		super(app, view);
 		ResourceBundleUtil labels = ResourceBundleUtil
 				.getBundle("jhd.applicationframework.app.Labels");

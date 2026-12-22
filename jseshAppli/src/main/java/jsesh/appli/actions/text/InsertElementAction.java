@@ -3,7 +3,6 @@ package jsesh.appli.actions.text;
 import java.awt.event.ActionEvent;
 
 import jhd.applicationframework.app.Application;
-import jhd.applicationframework.app.View;
 import jhd.applicationframework.app.action.AbstractViewAction;
 
 import jsesh.ui.editor.JMDCEditor;
@@ -24,7 +23,7 @@ import jsesh.model.ModelElement;
  * @author S. Rosmorduc
  */
 @SuppressWarnings("serial")
-public class InsertElementAction extends AbstractViewAction {
+public class InsertElementAction extends AbstractViewAction<JSeshView> {
 
     private ModelElement element;
 
@@ -38,7 +37,7 @@ public class InsertElementAction extends AbstractViewAction {
      * (which can be more than the element).
      * @param iconFactory 
      */
-    public InsertElementAction(Application app, View view, ModelElement element, String mdcTextForIcon, MDCIconFactory iconFactory) {
+    public InsertElementAction(Application<JSeshView> app, JSeshView view, ModelElement element, String mdcTextForIcon, MDCIconFactory iconFactory) {
         super(app, view);
         this.element = element.deepCopy();
         putValue(SMALL_ICON, iconFactory.buildImage(mdcTextForIcon));
@@ -50,7 +49,7 @@ public class InsertElementAction extends AbstractViewAction {
     /// @param view the view.
     /// @param id the action id, used to configure the action (the label must not need an MdC icon).
     /// @param element a prototype of the element to add.
-    public InsertElementAction(Application app, View view, String id, ModelElement element) {
+    public InsertElementAction(Application<JSeshView> app, JSeshView view, String id, ModelElement element) {
         super(app, view);
         this.element = element.deepCopy();
         BundleHelper.getInstance().configureActionWithID(this, id);
@@ -65,7 +64,7 @@ public class InsertElementAction extends AbstractViewAction {
      * @param glyphCode see {@link SymbolCodes}
      * @param mdcTextForIcon the mdc for the icon to display.
      */
-    public InsertElementAction(Application app, View view, int glyphCode, String mdcTextForIcon, MDCIconFactory iconFactory) {
+    public InsertElementAction(Application<JSeshView> app, JSeshView view, int glyphCode, String mdcTextForIcon, MDCIconFactory iconFactory) {
         this(app, view, new Hieroglyph(glyphCode), LexicalSymbolsUtils.getCodeForLexicalItem(glyphCode), iconFactory);
     }
 
@@ -78,7 +77,7 @@ public class InsertElementAction extends AbstractViewAction {
      * @param glyphCode see {@link SymbolCodes}
      * @param iconFactory 
      */
-    public InsertElementAction(Application app, View view, String id, int glyphCode, MDCIconFactory iconFactory) {
+    public InsertElementAction(Application<JSeshView> app, JSeshView view, String id, int glyphCode, MDCIconFactory iconFactory) {
         this(app, view, new Hieroglyph(glyphCode), LexicalSymbolsUtils.getCodeForLexicalItem(glyphCode), iconFactory);
         BundleHelper.getInstance().configure(this, id, iconFactory);
     }
@@ -93,7 +92,7 @@ public class InsertElementAction extends AbstractViewAction {
      * @param iconFactory 
      * @return an action for inserting this element.
      */
-    public static InsertElementAction buildInsertElementActionWithIcon(Application app, View view, String id, int symbolCode, MDCIconFactory iconFactory) {
+    public static InsertElementAction buildInsertElementActionWithIcon(Application<JSeshView> app, JSeshView view, String id, int symbolCode, MDCIconFactory iconFactory) {
         InsertElementAction action = new InsertElementAction(app, view, id, symbolCode, iconFactory);
         action.putValue(SMALL_ICON, iconFactory.buildImage(symbolCode));
         return action;
@@ -108,7 +107,7 @@ public class InsertElementAction extends AbstractViewAction {
      * @param iconFactory 
      * @return 
      */
-    public static InsertElementAction buildInsertElementActionWithIcon(Application app, View view, String mdc, MDCIconFactory iconFactory) {
+    public static InsertElementAction buildInsertElementActionWithIcon(Application<JSeshView> app, JSeshView view, String mdc, MDCIconFactory iconFactory) {
         ModelElement elt = new Hieroglyph(mdc);
         InsertElementAction action = new InsertElementAction(app, view, elt, mdc, iconFactory);
         return action;

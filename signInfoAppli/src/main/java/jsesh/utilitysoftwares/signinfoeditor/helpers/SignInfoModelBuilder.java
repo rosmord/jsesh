@@ -51,8 +51,6 @@ public class SignInfoModelBuilder implements SignDescriptionBuilder {
 	}
 
 	public void addPhantom(String currentSign, String baseSign, String existsIn) {
-		// TODO Auto-generated method stub
-
 	}
 
 	public void addSignDescription(String currentSign, String text,
@@ -129,7 +127,6 @@ public class SignInfoModelBuilder implements SignDescriptionBuilder {
 	}
 
     public SignInfoModel buildEmptyModel() {
-        // TODO Auto-generated method stub
         throw new UnsupportedOperationException("Unimplemented method 'buildEmptyModel'");
     }
 }

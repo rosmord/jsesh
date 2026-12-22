@@ -30,7 +30,7 @@ import jsesh.jseshtemplates.JSeshTemplateLibrary;
 public class NewFromTemplateAction extends AbstractCoreApplicationAction {
     public static final String ID = "file.newFromTemplate";
 
-    public NewFromTemplateAction(Application app) {
+    public NewFromTemplateAction(Application<JSeshView> app) {
         super(app);
         BundleHelper.getInstance().configureActionWithID(this, ID);
     }
@@ -55,7 +55,7 @@ public class NewFromTemplateAction extends AbstractCoreApplicationAction {
         }
         int untitledId = view.getMultipleOpenId();
         app.show(view);
-        new ViewOpenerForDocument(app).openViewFromURI(view, TemplateURI.forTemplatePath(template.path()));
+        new ViewOpenerForDocument<>(app).openViewFromURI(view, TemplateURI.forTemplatePath(template.path()));
         // Opening numbers the view according to its URI, but this one will be untitled.
         view.setMultipleOpenId(untitledId);
     }

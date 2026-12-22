@@ -91,7 +91,6 @@ public class ShapeDisplayer extends JComponent {
 	}
 
 	public boolean inResizeArea(int x, int y) {
-		// TODO Auto-generated method stub
 		return false;
 	}
 

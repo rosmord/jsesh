@@ -1,5 +1,6 @@
 package jsesh.appli.actions.windows;
 
+import jsesh.appli.documentview.JSeshView;
 import java.awt.event.ActionEvent;
 
 import jhd.applicationframework.app.Application;
@@ -14,7 +15,7 @@ public class ToggleGlossaryEditorAction extends AbstractCoreApplicationAction {
 
 	public static final String ID = "windows.toggleGlossaryEditor";
 
-	public ToggleGlossaryEditorAction(Application app) {
+	public ToggleGlossaryEditorAction(Application<JSeshView> app) {
 		super(app);
 		BundleHelper.getInstance().configureActionWithIcon(this, appCore().getMdcIconFactory());
 		// Link this action to the state of the glossary editor.

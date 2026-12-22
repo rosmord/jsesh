@@ -87,7 +87,7 @@ public class FontSelectorComponentGroup {
     /**
      * The combo box for font size.
      */
-    private final JComboBox fontSizeBox;
+    private final JComboBox<String> fontSizeBox;
 
     /**
      * Create a font selector helper.
@@ -102,7 +102,7 @@ public class FontSelectorComponentGroup {
         fontNameDisplayField.setEditable(false);
         fontSelectButton = new JButton(
                 JSeshMessages.getString("fontPreferences.browseFonts.text"));
-        fontSizeBox = new JComboBox();
+        fontSizeBox = new JComboBox<>();
         animate();
         setFont(new Font("Serif", Font.PLAIN, 12));
     }
@@ -112,7 +112,7 @@ public class FontSelectorComponentGroup {
      */
     private void animate() {
         //fontSizeBox.setEditable(true);
-        DefaultComboBoxModel comboBoxModel = new DefaultComboBoxModel(
+        DefaultComboBoxModel<String> comboBoxModel = new DefaultComboBoxModel<>(
                 new String[]{"7", "8", "9", "10", "11", "12", "13", "14",
                     "15", "16", "18", "20", "22", "24", "32", "48"});
         fontSizeBox.setModel(comboBoxModel);

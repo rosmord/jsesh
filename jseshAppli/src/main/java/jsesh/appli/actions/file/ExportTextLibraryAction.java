@@ -8,6 +8,7 @@
 
 package jsesh.appli.actions.file;
 
+import jsesh.appli.documentview.JSeshView;
 import java.awt.event.ActionEvent;
 import java.io.File;
 
@@ -32,7 +33,7 @@ import jsesh.resources.JSeshMessages;
 public class ExportTextLibraryAction extends AbstractCoreApplicationAction{
 	public static final String ID = "file.exportTextLibrary";
 
-	public ExportTextLibraryAction(Application app) {
+	public ExportTextLibraryAction(Application<JSeshView> app) {
 		super(app);
 		BundleHelper.getInstance().configureActionWithID(this, ID);
 	}

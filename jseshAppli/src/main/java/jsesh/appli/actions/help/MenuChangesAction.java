@@ -7,6 +7,7 @@
  */
 package jsesh.appli.actions.help;
 
+import jsesh.appli.documentview.JSeshView;
 import java.awt.event.ActionEvent;
 
 import javax.swing.Action;
@@ -16,7 +17,6 @@ import javax.swing.KeyStroke;
 import javax.swing.SwingUtilities;
 
 import jhd.applicationframework.app.Application;
-import jhd.applicationframework.app.View;
 import jhd.applicationframework.app.action.AbstractApplicationAction;
 
 import jsesh.appli.actions.BundleHelper;
@@ -32,18 +32,18 @@ import jsesh.resources.JSeshMessages;
 /// The current places are read from the menus of the active document window,
 /// so the page needs one.
 @SuppressWarnings("serial")
-public class MenuChangesAction extends AbstractApplicationAction {
+public class MenuChangesAction extends AbstractApplicationAction<JSeshView> {
 
     public static final String ID = "help.menuChanges";
 
-    public MenuChangesAction(Application app) {
+    public MenuChangesAction(Application<JSeshView> app) {
         super(app);
         BundleHelper.getInstance().configureActionWithID(this, ID);
     }
 
     @Override
     public void actionPerformed(ActionEvent event) {
-        View view = getApplication().getActiveView();
+        JSeshView view = getApplication().getActiveView();
         if (view == null) {
             JOptionPane.showMessageDialog(getApplication().getComponent(),
                     JSeshMessages.getString("menuChanges.noDocument"),

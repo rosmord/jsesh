@@ -728,8 +728,7 @@ public class MdCModelWriter {
 		 * @see jsesh.model.ModelElementVisitor#visitOptionList(jsesh.model.OptionsMap)
 		 */
 		public void visitOptionList(OptionsMap list) {
-			// TODO Auto-generated method stub
-
+			// DO NOTHING
 		}
 
 		public void visitInsert(Insert insert) {

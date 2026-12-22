@@ -8,6 +8,7 @@ import java.util.List;
 
 import jsesh.model.BasicItemList;
 import jsesh.model.InnerGroup;
+import jsesh.model.ModelElement;
 import jsesh.model.SubCadrat;
 
 /**
@@ -28,7 +29,7 @@ public class InnerGroupBuilder {
 	 * @param list
 	 * @return
 	 */
-	public void buildHorizontalElement(List<InnerGroup> list) {
+	public void buildHorizontalElement(List<? extends ModelElement> list) {
 		innerGroup = null;
 
 		// First, try the case where the list contains an innergroup and nothing else (except the cadrat, etc... needed for this group).

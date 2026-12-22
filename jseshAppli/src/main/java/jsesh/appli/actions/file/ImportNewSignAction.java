@@ -7,6 +7,7 @@
  */
 package jsesh.appli.actions.file;
 
+import jsesh.appli.documentview.JSeshView;
 import java.awt.event.ActionEvent;
 import java.io.File;
 
@@ -30,7 +31,7 @@ import jsesh.ui.widgets.signimportdialog.ExternalSignImporter;
 public class ImportNewSignAction extends AbstractCoreApplicationAction {
 	public static final String ID = "file.importNewSign";
 
-	public ImportNewSignAction(Application app) {
+	public ImportNewSignAction(Application<JSeshView> app) {
 		super(app);
 		BundleHelper.getInstance().configureActionWithID(this, ID);
 	}

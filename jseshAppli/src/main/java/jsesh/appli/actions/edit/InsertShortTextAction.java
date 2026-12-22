@@ -8,15 +8,14 @@ import jsesh.appli.actions.BundleHelper;
 import jsesh.appli.documentview.JSeshView;
 
 import jhd.applicationframework.app.Application;
-import jhd.applicationframework.app.View;
 import jhd.applicationframework.app.action.AbstractViewAction;
 
 @SuppressWarnings("serial")
-public class InsertShortTextAction extends AbstractViewAction {
+public class InsertShortTextAction extends AbstractViewAction<JSeshView> {
 
     public static final String ID = "edit.insertShortText";
 
-    public InsertShortTextAction(Application app, View view) {
+    public InsertShortTextAction(Application<JSeshView> app, JSeshView view) {
         super(app, view);
         BundleHelper.getInstance().configureActionWithID(this, ID);
     }

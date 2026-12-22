@@ -16,15 +16,15 @@ import java.net.URI;
 /**
  * Worker Representing the long operation of loading a document in an existing view.
  */
-public class ViewOpenerWorker extends Worker<Object> {
+public class ViewOpenerWorker<V extends View> extends Worker<Object> {
 
     private static final System.Logger LOGGER = System.getLogger(ViewOpenerWorker.class.getName());
 
     private final URI uri;
-    private final View view;
-    private final Application app;
+    private final V view;
+    private final Application<V> app;
 
-    public ViewOpenerWorker(URI uri, View view, Application app) {
+    public ViewOpenerWorker(URI uri, V view, Application<V> app) {
         this.uri = uri;
         this.view = view;
         this.app = app;

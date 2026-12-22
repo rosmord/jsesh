@@ -30,9 +30,9 @@ class ViewActionEnabledTest {
     /// application is still disabled.
     @Test
     void theActionComesBackWhenTheViewIsEnabledBeforeTheApplication() {
-        Application app = new QenherOSXLikeApplication();
+        Application<View> app = new QenherOSXLikeApplication<>();
         View view = new EmptyView();
-        AbstractViewAction action = new DummyAction(app, view);
+        AbstractViewAction<View> action = new DummyAction(app, view);
 
         app.setEnabled(false);
         view.setEnabled(false);
@@ -44,9 +44,9 @@ class ViewActionEnabledTest {
 
     @Test
     void theActionStaysDisabledWhileTheViewIs() {
-        Application app = new QenherOSXLikeApplication();
+        Application<View> app = new QenherOSXLikeApplication<>();
         View view = new EmptyView();
-        AbstractViewAction action = new DummyAction(app, view);
+        AbstractViewAction<View> action = new DummyAction(app, view);
 
         view.setEnabled(false);
         app.setEnabled(false);
@@ -55,8 +55,8 @@ class ViewActionEnabledTest {
     }
 
     @SuppressWarnings("serial")
-    private static final class DummyAction extends AbstractViewAction {
-        DummyAction(Application app, View view) {
+    private static final class DummyAction extends AbstractViewAction<View> {
+        DummyAction(Application<View> app, View view) {
             super(app, view);
         }
 
