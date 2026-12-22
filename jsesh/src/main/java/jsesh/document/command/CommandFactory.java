@@ -60,14 +60,11 @@ public class CommandFactory {
 	 * @param newTopItems the items to insert
 	 * @param pos1 the start position for replacement
 	 * @param pos2 the end element for replacement
-	 * @param clean is the original text clean (i.e. not modified).
 	 * @return
 	 */
 	public MDCCommand buildReplaceCommand(HieroglyphicText topItemList,
-			List<TopItem> newTopItems, MDCPosition pos1, MDCPosition pos2,
-			boolean clean) {
-		return buildReplaceCommand(topItemList, TextScope.ROOT, newTopItems, pos1.getIndex(), pos2.getIndex(),
-				clean);
+			List<TopItem> newTopItems, MDCPosition pos1, MDCPosition pos2) {
+		return buildReplaceCommand(topItemList, TextScope.ROOT, newTopItems, pos1.getIndex(), pos2.getIndex());
 	}
 
 	/// Builds the replacement of the items between two gaps of a scope.
@@ -77,24 +74,23 @@ public class CommandFactory {
 	/// @param newItems the items to insert.
 	/// @param gap1 one limit of the items to replace.
 	/// @param gap2 the other limit (the order of `gap1` and `gap2` is not important).
-	/// @param clean is the original text clean (i.e. not modified)?
 	/// @return the command.
 	/// @throws IllegalArgumentException if the scope can't hold one of the new
 	///         items (see [ItemSequence#accepts(TopItem)]).
 	public MDCCommand buildReplaceCommand(HieroglyphicText text, TextScope scope, List<TopItem> newItems, int gap1,
-			int gap2, boolean clean) {
+			int gap2) {
 		checkAccepted(text, scope, newItems);
 		int start = Math.min(gap1, gap2);
 		int end = Math.max(gap1, gap2);
-		CompositeCommand command = new CompositeCommand(clean);
-		command.addCommand(new RemoveCommand(text, scope, start, end, false));
-		command.addCommand(new InsertCommand(text, scope, newItems, start, false, false));
+		CompositeCommand command = new CompositeCommand();
+		command.addCommand(new RemoveCommand(text, scope, start, end));
+		command.addCommand(new InsertCommand(text, scope, newItems, start, false));
 		return command;
 	}
 
 	public MDCCommand buildInsertCommand(HieroglyphicText model,
-			List<TopItem> newCadrats, MDCPosition position, boolean firstCommand) {
-		return buildInsertCommand(model, TextScope.ROOT, newCadrats, position.getIndex(), firstCommand);
+			List<TopItem> newCadrats, MDCPosition position) {
+		return buildInsertCommand(model, TextScope.ROOT, newCadrats, position.getIndex());
 	}
 
 	/// Builds the insertion of items in a scope.
@@ -103,35 +99,32 @@ public class CommandFactory {
 	/// @param scope the sequence of the text which will receive the items.
 	/// @param newItems the items to insert.
 	/// @param index the gap where they will be inserted.
-	/// @param firstCommand is this command the first one on a fresh text?
 	/// @return the command.
 	/// @throws IllegalArgumentException if the scope can't hold one of the new
 	///         items (see [ItemSequence#accepts(TopItem)]).
-	public MDCCommand buildInsertCommand(HieroglyphicText text, TextScope scope, List<TopItem> newItems, int index,
-			boolean firstCommand) {
+	public MDCCommand buildInsertCommand(HieroglyphicText text, TextScope scope, List<TopItem> newItems, int index) {
 		checkAccepted(text, scope, newItems);
-		return new InsertCommand(text, scope, newItems, index, firstCommand, false);
+		return new InsertCommand(text, scope, newItems, index, false);
 	}
 
 	/// Builds the insertion of text typed by the user; successive typing
 	/// insertions are merged in the undo history, word by word.
 	public MDCCommand buildTypingCommand(HieroglyphicText model,
-			List<TopItem> newItems, MDCPosition position, boolean firstCommand) {
-		return buildTypingCommand(model, TextScope.ROOT, newItems, position.getIndex(), firstCommand);
+			List<TopItem> newItems, MDCPosition position) {
+		return buildTypingCommand(model, TextScope.ROOT, newItems, position.getIndex());
 	}
 
-	/// Same as [#buildTypingCommand(HieroglyphicText, List, MDCPosition, boolean)],
+	/// Same as [#buildTypingCommand(HieroglyphicText, List, MDCPosition)],
 	/// in a scope.
-	public MDCCommand buildTypingCommand(HieroglyphicText text, TextScope scope, List<TopItem> newItems, int index,
-			boolean firstCommand) {
+	public MDCCommand buildTypingCommand(HieroglyphicText text, TextScope scope, List<TopItem> newItems, int index) {
 		checkAccepted(text, scope, newItems);
-		return new InsertCommand(text, scope, newItems, index, firstCommand, true);
+		return new InsertCommand(text, scope, newItems, index, true);
 	}
 
 	public MDCCommand buildRemoveCommand(HieroglyphicText model, MDCPosition pos1,
-			MDCPosition pos2, boolean clean) {
+			MDCPosition pos2) {
 		MDCRange range = MDCRange.ofUnordered(pos1, pos2);
-		return buildRemoveCommand(model, TextScope.ROOT, range.start().getIndex(), range.end().getIndex(), clean);
+		return buildRemoveCommand(model, TextScope.ROOT, range.start().getIndex(), range.end().getIndex());
 	}
 
 	/// Builds the removal of the items between two gaps of a scope.
@@ -140,11 +133,9 @@ public class CommandFactory {
 	/// @param scope the sequence of the text which holds the items.
 	/// @param gap1 one limit.
 	/// @param gap2 the other limit (the order of `gap1` and `gap2` is not important).
-	/// @param clean is the original text clean (i.e. not modified)?
 	/// @return the command.
-	public MDCCommand buildRemoveCommand(HieroglyphicText text, TextScope scope, int gap1, int gap2,
-			boolean clean) {
-		return new RemoveCommand(text, scope, Math.min(gap1, gap2), Math.max(gap1, gap2), clean);
+	public MDCCommand buildRemoveCommand(HieroglyphicText text, TextScope scope, int gap1, int gap2) {
+		return new RemoveCommand(text, scope, Math.min(gap1, gap2), Math.max(gap1, gap2));
 	}
 
 	private static void checkAccepted(HieroglyphicText text, TextScope scope, List<TopItem> items) {

@@ -367,8 +367,7 @@ public class HieroglyphicTextModel implements ObservableEventPublisher<TextEvent
 		prepareReplacement(TextScope.ROOT, position.getPreviousPosition(1).getIndex(), position.getIndex(),
 				newElements);
 		MDCCommand command = new CommandFactory().buildReplaceCommand(text,
-				newElements, position.getPreviousPosition(1), position,
-				isFirstCommand());
+				newElements, position.getPreviousPosition(1), position);
 		undoManager.doCommand(command);
 	}
 
@@ -381,7 +380,7 @@ public class HieroglyphicTextModel implements ObservableEventPublisher<TextEvent
 	public void insertElementsAt(MDCPosition position, List<TopItem> elements) {
 		signIds.prepareInsertion(elements);
 		MDCCommand command = new CommandFactory().buildInsertCommand(text,
-				elements, position, isFirstCommand());
+				elements, position);
 		undoManager.doCommand(command);
 	}
 
@@ -396,7 +395,7 @@ public class HieroglyphicTextModel implements ObservableEventPublisher<TextEvent
 							   List<TopItem> newElements) {
 		prepareReplacement(TextScope.ROOT, pos1.getIndex(), pos2.getIndex(), newElements);
 		MDCCommand command = new CommandFactory().buildReplaceCommand(
-				getHieroglyphicText(), newElements, pos1, pos2, isClean());
+				getHieroglyphicText(), newElements, pos1, pos2);
 		undoManager.doCommand(command);
 	}
 
@@ -420,20 +419,12 @@ public class HieroglyphicTextModel implements ObservableEventPublisher<TextEvent
 	public void insertTypedElementsAt(MDCPosition position, List<TopItem> elements) {
 		signIds.prepareInsertion(elements);
 		MDCCommand command = new CommandFactory().buildTypingCommand(text,
-				elements, position, isFirstCommand());
+				elements, position);
 		undoManager.doCommand(command);
 	}
 
 	public void insertElementAt(MDCPosition position, TopItem item) {
 		insertElementsAt(position, Collections.singletonList(item));
-	}
-
-	// I Don't know if I will use this "first command" stuff.
-	// Meanwhile, I have moved the responsability to make the choice to this
-	// method.
-	private boolean isFirstCommand() {
-		// TODO Auto-generated method stub
-		return false;
 	}
 
 	/// Returns a *copy* of the items between two positions. There are no
@@ -449,7 +440,7 @@ public class HieroglyphicTextModel implements ObservableEventPublisher<TextEvent
 
 	public void removeElements(MDCPosition minPosition, MDCPosition maxPosition) {
 		MDCCommand command = new CommandFactory().buildRemoveCommand(text,
-				minPosition, maxPosition, isClean());
+				minPosition, maxPosition);
 		undoManager.doCommand(command);
 	}
 
@@ -463,8 +454,7 @@ public class HieroglyphicTextModel implements ObservableEventPublisher<TextEvent
 	///         (a line break in a cartouche, for instance).
 	public void insertElementsAt(TextScope scope, int index, List<TopItem> elements) {
 		signIds.prepareInsertion(elements);
-		undoManager.doCommand(new CommandFactory().buildInsertCommand(text, scope, elements, index,
-				isFirstCommand()));
+		undoManager.doCommand(new CommandFactory().buildInsertCommand(text, scope, elements, index));
 	}
 
 	/// Same as [#insertTypedElementsAt(MDCPosition, List)], in a scope.
@@ -475,8 +465,7 @@ public class HieroglyphicTextModel implements ObservableEventPublisher<TextEvent
 	/// @throws IllegalArgumentException if the scope can't hold one of the items.
 	public void insertTypedElementsAt(TextScope scope, int index, List<TopItem> elements) {
 		signIds.prepareInsertion(elements);
-		undoManager.doCommand(new CommandFactory().buildTypingCommand(text, scope, elements, index,
-				isFirstCommand()));
+		undoManager.doCommand(new CommandFactory().buildTypingCommand(text, scope, elements, index));
 	}
 
 	/// Replaces the items between two gaps of a scope.
@@ -488,8 +477,7 @@ public class HieroglyphicTextModel implements ObservableEventPublisher<TextEvent
 	/// @throws IllegalArgumentException if the scope can't hold one of the items.
 	public void replaceElement(TextScope scope, int gap1, int gap2, List<TopItem> newElements) {
 		prepareReplacement(scope, gap1, gap2, newElements);
-		undoManager.doCommand(new CommandFactory().buildReplaceCommand(text, scope, newElements, gap1, gap2,
-				isClean()));
+		undoManager.doCommand(new CommandFactory().buildReplaceCommand(text, scope, newElements, gap1, gap2));
 	}
 
 	/// Removes the items between two gaps of a scope.
@@ -498,7 +486,7 @@ public class HieroglyphicTextModel implements ObservableEventPublisher<TextEvent
 	/// @param gap1 one limit.
 	/// @param gap2 the other limit (the order is not important).
 	public void removeElements(TextScope scope, int gap1, int gap2) {
-		undoManager.doCommand(new CommandFactory().buildRemoveCommand(text, scope, gap1, gap2, isClean()));
+		undoManager.doCommand(new CommandFactory().buildRemoveCommand(text, scope, gap1, gap2));
 	}
 
 	/// Gives their ids to the items which are about to replace the items between

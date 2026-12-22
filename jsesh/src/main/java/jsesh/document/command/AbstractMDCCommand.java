@@ -40,17 +40,10 @@ package jsesh.document.command;
  */
 abstract class AbstractMDCCommand implements MDCCommand {
 	/**
-	 * Was this command applied on a "clean" text ?
-	 */
-	private boolean firstCommand;
-	
-	/**
 	 * Create a command.
-	 * @param firstCommand was the command applied to a "clean" text ?
 	 */
-	protected AbstractMDCCommand(boolean firstCommand) {
+	protected AbstractMDCCommand() {
 		super();
-		this.firstCommand = firstCommand;
 	}
 
 	/* (non-Javadoc)
@@ -63,11 +56,4 @@ abstract class AbstractMDCCommand implements MDCCommand {
 	 */
 	abstract public void undoCommand();
 	
-	/* (non-Javadoc)
-	 * @see jsesh.document.command.MyCommand#isFirstCommand()
-	 */
-	
-	public boolean isFirstCommand() {
-		return firstCommand;
-	}
 }

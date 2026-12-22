@@ -39,13 +39,6 @@ public interface MDCCommand {
 
 	abstract public void undoCommand();
 
-	/**
-	 * Was this command applied on a clean text?
-	 * @return
-	 */
-
-	public abstract boolean isFirstCommand();
-
 	/// Tries to merge a command which has just been done into this one, so
 	/// that both are undone in one step (used to undo typed text word by word
 	/// rather than letter by letter).

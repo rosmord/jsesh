@@ -43,10 +43,9 @@ class  CompositeCommand extends AbstractMDCCommand {
 	
 	/**
 	 * Create an empty composite command.
-	 * @param firstCommand was the command applied to a clean text ?
 	 */
-	public CompositeCommand(boolean firstCommand) {
-		super(firstCommand);
+	public CompositeCommand() {
+		super();
 	}
 	
 	public void addCommand(MDCCommand c) {commands.add(c);}

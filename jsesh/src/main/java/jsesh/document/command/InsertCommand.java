@@ -65,12 +65,11 @@ class InsertCommand extends AbstractMDCCommand {
 	/// @param scope the sequence of the text where the items will be inserted.
 	/// @param newCadrats the items to add.
 	/// @param index the gap of the scope where they will be inserted.
-	/// @param firstCommand is this command the first one on a fresh text?
 	/// @param typing true if the elements are text typed by the user:
 	/// successive typing insertions are then undone one word at a time.
-	InsertCommand(HieroglyphicText text, TextScope scope, List<TopItem> newCadrats, int index, boolean firstCommand,
+	InsertCommand(HieroglyphicText text, TextScope scope, List<TopItem> newCadrats, int index,
 			boolean typing) {
-		super(firstCommand);
+		super();
 		this.text = text;
 		this.scope = scope;
 		this.newCadrats = new ArrayList<>(newCadrats);

@@ -60,9 +60,8 @@ class RemoveCommand extends AbstractMDCCommand {
 	/// @param scope the sequence of the text which holds the items.
 	/// @param start the first gap.
 	/// @param end the last gap (`start <= end`).
-	/// @param firstCommand is this command the first one on a fresh text?
-	RemoveCommand(HieroglyphicText text, TextScope scope, int start, int end, boolean firstCommand) {
-		super(firstCommand);
+	RemoveCommand(HieroglyphicText text, TextScope scope, int start, int end) {
+		super();
 		this.text = text;
 		this.scope = scope;
 		this.start = start;
