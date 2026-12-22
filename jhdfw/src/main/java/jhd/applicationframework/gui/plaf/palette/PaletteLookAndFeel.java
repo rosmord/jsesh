@@ -373,7 +373,7 @@ public class PaletteLookAndFeel extends BasicLookAndFeel {
      * one can not be found.
      */
     
-    static Object getUIOfType(ComponentUI ui, Class klass) {
+    static Object getUIOfType(ComponentUI ui, Class<?> klass) {
         if (klass.isInstance(ui)) {
             return ui;
         }

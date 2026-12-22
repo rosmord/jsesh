@@ -162,7 +162,7 @@ public class FontCollectionNode implements MutableTreeNode, Comparable<FontColle
     }
 
     
-    public Enumeration children() {
+    public Enumeration<FontFamilyNode> children() {
         return Collections.enumeration(children);
     }
 

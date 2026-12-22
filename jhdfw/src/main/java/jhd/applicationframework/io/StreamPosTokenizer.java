@@ -569,7 +569,7 @@ public class StreamPosTokenizer
         startpos = readpos - 1;
         
         // rlw hexadecimal
-        hex: if (((ctype & CT_DIGIT) != 0) &&
+        if (((ctype & CT_DIGIT) != 0) &&
                 c == '0' && isParseHexNumbers) {
             c = read();
             if (c == 'x') {
@@ -614,7 +614,7 @@ public class StreamPosTokenizer
                 if (c != '.' && (c < '0' || c > '9')) {
                     peekc = c;
                     // rlw
-                    if (('-' & CT_ALPHA) != 0) {
+                    if ((ct['-'] & CT_ALPHA) != 0) {
                         unread(c);
                         c = '-';
                         break digit;
@@ -629,7 +629,7 @@ public class StreamPosTokenizer
                 if (c != '.' && (c < '0' || c > '9')) {
                     peekc = c;
                     // rlw
-                    if (('+' & CT_ALPHA) != 0) {
+                    if ((ct['+'] & CT_ALPHA) != 0) {
                         unread(c);
                         c = '+';
                         break digit;
@@ -670,7 +670,7 @@ public class StreamPosTokenizer
             // rlw
             endpos = (c == -1) ? readpos - 1 : readpos - 2;
             if (digits == 0) {
-                if (('.' & CT_ALPHA) != 0) {
+                if ((ct['.'] & CT_ALPHA) != 0) {
                     unread(c);
                     if (neg) {
                         unread('.');

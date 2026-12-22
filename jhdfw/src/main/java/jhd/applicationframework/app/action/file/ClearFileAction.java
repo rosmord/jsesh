@@ -48,9 +48,9 @@ public class ClearFileAction<V extends View> extends AbstractSaveUnsavedChangesA
     
      public void doIt(final V view) {
         view.setEnabled(false);
-        view.execute(new Worker() {
+        view.execute(new Worker<Void>() {
             
-            public Object construct() {
+            public Void construct() {
                 view.clear();
                 return null;
             }

@@ -41,10 +41,6 @@ public abstract class Polygon2D implements Shape, Cloneable {
 	public int npoints;
 
 	/*
-	 * JDK 1.1 serialVersionUID
-	 */
-	private static final long serialVersionUID = -6460061437900069969L;
-	/*
 	 * Default length for xpoints and ypoints.
 	 */
 	private static final int MIN_LENGTH = 4;
@@ -529,7 +525,6 @@ public abstract class Polygon2D implements Shape, Cloneable {
 
 
 		public Rectangle getBounds() {
-			Polygon x;
 			throw new UnsupportedOperationException("Not supported yet.");
 		}
 
@@ -855,7 +850,6 @@ public abstract class Polygon2D implements Shape, Cloneable {
 
 
 		public Rectangle getBounds() {
-			Polygon x;
 			throw new UnsupportedOperationException("Not supported yet.");
 		}
 

@@ -38,7 +38,7 @@ import java.util.Collection;
  * @version $Id: BezierPath.java 728 2011-01-09 16:14:14Z rawcoder $
  */
 public class BezierPath extends ArrayList<BezierPath.Node>
-        implements Shape, Serializable, Cloneable {
+        implements Shape {
 
     /** Constant for having only control point C0 in effect. C0 is the point
      * through whitch the curve passes. */
@@ -1242,7 +1242,6 @@ public class BezierPath extends ArrayList<BezierPath.Node>
     public void setWindingRule(int newValue) {
         if (newValue != windingRule) {
             invalidatePath();
-            int oldValue = windingRule;
             this.windingRule = newValue;
         }
     }

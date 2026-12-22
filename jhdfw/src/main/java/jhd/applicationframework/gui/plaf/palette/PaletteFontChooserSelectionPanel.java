@@ -30,9 +30,9 @@ private ResourceBundleUtil labels;
     public PaletteFontChooserSelectionPanel() {
          labels = ResourceBundleUtil.getBundle("jhd.applicationframework.gui.Labels");
         initComponents();
-        collectionList.setModel(new DefaultListModel());
-        familyList.setModel(new DefaultListModel());
-        faceList.setModel(new DefaultListModel());
+        collectionList.setModel(new DefaultListModel<>());
+        familyList.setModel(new DefaultListModel<>());
+        faceList.setModel(new DefaultListModel<>());
         
         // Customization of Quaqua Look and Feel: Set small scroll bars
         collectionsScrollPane.putClientProperty("JComponent.sizeVariant", "small");
@@ -51,13 +51,13 @@ private ResourceBundleUtil labels;
         setBackground(new Color(0xededed));
     }
     
-    public JList getCollectionList() {
+    public JList<Object> getCollectionList() {
         return collectionList;
     }
-    public JList getFamilyList() {
+    public JList<Object> getFamilyList() {
         return familyList;
     }
-    public JList getFaceList() {
+    public JList<Object> getFaceList() {
         return faceList;
     }
 
@@ -73,15 +73,15 @@ private ResourceBundleUtil labels;
 
         collectionsPanel = new javax.swing.JPanel();
         collectionsScrollPane = new javax.swing.JScrollPane();
-        collectionList = new javax.swing.JList();
+        collectionList = new javax.swing.JList<>();
         collectionsLabel = new javax.swing.JLabel();
         familiesPanel = new javax.swing.JPanel();
         familiesScrollPane = new javax.swing.JScrollPane();
-        familyList = new javax.swing.JList();
+        familyList = new javax.swing.JList<>();
         familyLabel = new javax.swing.JLabel();
         facesPanel = new javax.swing.JPanel();
         facesScrollPane = new javax.swing.JScrollPane();
-        faceList = new javax.swing.JList();
+        faceList = new javax.swing.JList<>();
         faceLabel = new javax.swing.JLabel();
 
         setBorder(javax.swing.BorderFactory.createEmptyBorder(3, 3, 3, 3));
@@ -153,18 +153,18 @@ private ResourceBundleUtil labels;
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JList collectionList;
+    private javax.swing.JList<Object> collectionList;
     private javax.swing.JLabel collectionsLabel;
     private javax.swing.JPanel collectionsPanel;
     private javax.swing.JScrollPane collectionsScrollPane;
     private javax.swing.JLabel faceLabel;
-    private javax.swing.JList faceList;
+    private javax.swing.JList<Object> faceList;
     private javax.swing.JPanel facesPanel;
     private javax.swing.JScrollPane facesScrollPane;
     private javax.swing.JPanel familiesPanel;
     private javax.swing.JScrollPane familiesScrollPane;
     private javax.swing.JLabel familyLabel;
-    private javax.swing.JList familyList;
+    private javax.swing.JList<Object> familyList;
     // End of variables declaration//GEN-END:variables
 
 }

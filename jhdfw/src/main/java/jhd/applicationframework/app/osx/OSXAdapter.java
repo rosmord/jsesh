@@ -68,15 +68,11 @@
  */
 package jhd.applicationframework.app.osx;
 
-import javax.swing.*;
-import java.awt.*;
+import java.awt.Desktop;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-import java.io.File;
-import java.lang.reflect.InvocationHandler;
-import java.lang.reflect.InvocationTargetException;
-import java.lang.reflect.Method;
-import java.lang.reflect.Proxy;
+
+import javax.swing.JOptionPane;
 
 /**
  * Rewrite of OSXAdapter to use java.awt.desktop - will lead to a Windows port later.

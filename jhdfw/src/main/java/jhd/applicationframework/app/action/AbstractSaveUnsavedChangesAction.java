@@ -184,16 +184,16 @@ public abstract class AbstractSaveUnsavedChangesAction<V extends View> extends A
     }
 
     protected void saveViewToURI(final V v, final URI uri, final URIChooser chooser) {
-        v.execute(new Worker() {
+        v.execute(new Worker<Void>() {
 
             @Override
-            protected Object construct() throws IOException {
+            protected Void construct() throws IOException {
                 v.write(uri, chooser);
                 return null;
             }
 
             @Override
-            protected void done(Object value) {
+            protected void done(Void value) {
                 v.setURI(uri);
                 v.markChangesAsSaved();
                 doIt(v);

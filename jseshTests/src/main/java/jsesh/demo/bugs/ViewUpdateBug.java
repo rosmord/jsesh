@@ -12,7 +12,6 @@
 package jsesh.demo.bugs;
 
 import java.awt.FlowLayout;
-import java.lang.System.Logger;
 import java.lang.System.Logger.Level;
 import javax.swing.JButton;
 import javax.swing.JFrame;

@@ -30,10 +30,7 @@ public class DoubleStroke implements Stroke {
 
     private BasicStroke outlineStroke;
     private double innerWidth;
-    private double outlineWidth;
     private double miterLimit;
-    private float[] dashes;
-    private float dashPhase;
 
     public DoubleStroke(double innerWidth, double outlineWidth) {
         this(innerWidth, outlineWidth, BasicStroke.CAP_SQUARE, BasicStroke.JOIN_BEVEL, 10f, null, 0f);
@@ -41,7 +38,6 @@ public class DoubleStroke implements Stroke {
 
     public DoubleStroke(double innerWidth, double outlineWidth, int cap, int join, double miterLimit,  float[] dashes, float dashPhase) {
         this.innerWidth = innerWidth;
-        this.outlineWidth = outlineWidth;
         this.miterLimit = miterLimit;
         // outlineStroke = new BasicStroke(outlineWidth, cap, join, miterLimit, dashes, dashPhase);
         outlineStroke = new BasicStroke((float) outlineWidth, cap, BasicStroke.JOIN_BEVEL, (float) miterLimit, dashes, dashPhase);
@@ -249,10 +245,6 @@ public class DoubleStroke implements Stroke {
                 left.lineTo(currentCorners[6], currentCorners[7]);
             }
         }
-    }
-
-    private double[] computeThickLine(double[] seg, int offset, double corners[]) {
-        return computeThickLine(seg[0 + offset], seg[1 + offset], seg[2 + offset], seg[3 + offset], innerWidth, corners);
     }
 
     private double[] computeThickLine(double x1, double y1, double x2, double y2, double thickness, double corners[]) {

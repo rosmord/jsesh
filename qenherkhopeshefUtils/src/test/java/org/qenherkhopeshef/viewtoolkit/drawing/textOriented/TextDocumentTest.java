@@ -1,15 +1,14 @@
 package org.qenherkhopeshef.viewtoolkit.drawing.textOriented;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertSame;
 
 import java.util.ArrayList;
 import java.util.List;
 
 import org.junit.jupiter.api.Test;
 import org.qenherkhopeshef.viewtoolkit.drawing.element.SpacerElement;
-import org.qenherkhopeshef.viewtoolkit.drawing.textOriented.TextDocument;
-import org.qenherkhopeshef.viewtoolkit.drawing.textOriented.TextDocumentEvent;
-import org.qenherkhopeshef.viewtoolkit.drawing.textOriented.TextPosition;
 
 public class TextDocumentTest {
 

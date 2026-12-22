@@ -8,7 +8,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 import org.junit.jupiter.api.Test;
-import org.qenherkhopeshef.viewtoolkit.drawing.GridDrawing;
 import org.qenherkhopeshef.viewtoolkit.drawing.element.GraphicalElement;
 import org.qenherkhopeshef.viewtoolkit.drawing.element.PolylineElement;
 import org.qenherkhopeshef.viewtoolkit.drawing.element.SpacerElement;

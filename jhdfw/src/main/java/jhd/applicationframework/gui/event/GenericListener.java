@@ -71,7 +71,7 @@ public abstract class GenericListener {
      * This version looks up the listener and target Methods, so you don't have to.
      */
     public static Object create(
-            Class listenerInterface,
+            Class<?> listenerInterface,
             String listenerMethodName,
             Object target,
             String targetMethodName) {
@@ -83,7 +83,7 @@ public abstract class GenericListener {
 
         // Nothing found? Search a target method with no parameters
         if (targetMethod == null) {
-            targetMethod = getTargetMethod(target, targetMethodName, new Class[0]);
+            targetMethod = getTargetMethod(target, targetMethodName, new Class<?>[0]);
         }
 
         // Still nothing found? We give up.
@@ -133,9 +133,9 @@ public abstract class GenericListener {
             }
         };
 
-        Class cls = listenerMethod.getDeclaringClass();
+        Class<?> cls = listenerMethod.getDeclaringClass();
         ClassLoader cl = cls.getClassLoader();
-        return Proxy.newProxyInstance(cl, new Class[]{cls}, handler);
+        return Proxy.newProxyInstance(cl, new Class<?>[]{cls}, handler);
     }
 
     /**
@@ -178,7 +178,7 @@ public abstract class GenericListener {
         private final static Byte byte_0 = (byte) 0;
 
         
-        private final static Object nullValueOf(Class rt) {
+        private final static Object nullValueOf(Class<?> rt) {
             if (!rt.isPrimitive()) {
                 return null;
             } else if (rt == void.class) {
@@ -195,7 +195,7 @@ public abstract class GenericListener {
     }
 
     /* Helper methods for "EZ" version of create(): */
-    private static Method getListenerMethod(Class listenerInterface,
+    private static Method getListenerMethod(Class<?> listenerInterface,
             String listenerMethodName) {
         // given the arguments to create(), find out which listener is desired:
         Method[] m = listenerInterface.getMethods();
@@ -218,7 +218,7 @@ public abstract class GenericListener {
     
     private static Method getTargetMethod(Object target,
             String targetMethodName,
-            Class[] parameterTypes) {
+            Class<?>[] parameterTypes) {
         Method[] m = target.getClass().getMethods();
         Method result = null;
         eachMethod:
@@ -226,7 +226,7 @@ public abstract class GenericListener {
             if (!targetMethodName.equals(m[i].getName())) {
                 continue eachMethod;
             }
-            Class[] p = m[i].getParameterTypes();
+            Class<?>[] p = m[i].getParameterTypes();
             if (p.length != parameterTypes.length) {
                 continue eachMethod;
             }
@@ -258,19 +258,19 @@ public abstract class GenericListener {
 
     
     private static Method raiseToPublicClass(Method m) {
-        Class c = m.getDeclaringClass();
+        Class<?> c = m.getDeclaringClass();
         if (Modifier.isPublic(m.getModifiers())
                 && Modifier.isPublic(c.getModifiers())) {
             return m; // yes!
         }        // search for a public version which m overrides
-        Class sc = c.getSuperclass();
+        Class<?> sc = c.getSuperclass();
         if (sc != null) {
             Method sm = raiseToPublicClass(m, sc);
             if (sm != null) {
                 return sm;
             }
         }
-        Class[] ints = c.getInterfaces();
+        Class<?>[] ints = c.getInterfaces();
         for (int i = 0; i < ints.length; i++) {
             Method im = raiseToPublicClass(m, ints[i]);
             if (im != null) {
@@ -283,7 +283,7 @@ public abstract class GenericListener {
 
     @SuppressWarnings("unchecked")
     
-    private static Method raiseToPublicClass(Method m, Class c) {
+    private static Method raiseToPublicClass(Method m, Class<?> c) {
         try {
             Method sm = c.getMethod(m.getName(), m.getParameterTypes());
             return raiseToPublicClass(sm);

@@ -42,7 +42,6 @@ import jhd.applicationframework.gui.Worker;
 import jhd.applicationframework.net.URIUtil;
 import jhd.applicationframework.util.ResourceBundleUtil;
 import jhd.applicationframework.util.prefs.PreferencesUtil;
-import jhd.applicationframework.app.osx.QenherOSXApplication;
 
 /**
  * Presents an {@code URIChooser} and loads the selected URI into an empty view.
@@ -137,9 +136,9 @@ public class OpenFileAction<V extends View> extends AbstractApplicationAction<V>
         view.setEnabled(false);
 
         // Open the file
-        view.execute(new Worker() {
+        view.execute(new Worker<Void>() {
 
-            public Object construct() throws IOException {
+            public Void construct() throws IOException {
                 boolean exists = true;
                 try {
                     exists = new File(uri).exists();
@@ -154,7 +153,7 @@ public class OpenFileAction<V extends View> extends AbstractApplicationAction<V>
                 }
             }
 
-            protected void done(Object value) {
+            protected void done(Void value) {
                 final Application<V> app = getApplication();
                 view.setURI(uri);
                 view.setEnabled(true);

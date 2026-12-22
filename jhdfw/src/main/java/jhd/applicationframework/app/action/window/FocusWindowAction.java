@@ -20,7 +20,6 @@ import java.net.URI;
 
 import javax.swing.AbstractAction;
 import javax.swing.Action;
-import javax.swing.JFrame;
 import javax.swing.JInternalFrame;
 import javax.swing.SwingUtilities;
 
@@ -104,11 +103,6 @@ public class FocusWindowAction extends AbstractAction {
         }
         return title;
 
-    }
-
-    private JFrame getFrame() {
-        return (JFrame) SwingUtilities.getWindowAncestor(
-                view.getComponent());
     }
 
     private Component getRootPaneContainer() {

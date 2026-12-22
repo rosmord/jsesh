@@ -84,7 +84,7 @@ public class ResourceBundleUtil implements Serializable {
     /** The locale. */
     private Locale locale;
     /** The base class */
-    private Class baseClass = getClass();
+    private Class<?> baseClass = getClass();
     /**
      * The base name of the resource bundle.
      */
@@ -289,7 +289,7 @@ public class ResourceBundleUtil implements Serializable {
      *          if the property is missing.
      */
     
-    public ImageIcon getIconProperty(String key, Class baseClass) {
+    public ImageIcon getIconProperty(String key, Class<?> baseClass) {
         try {
             String rsrcName = getStringRecursive(key + ".icon");
 
@@ -442,11 +442,11 @@ public class ResourceBundleUtil implements Serializable {
         return getBundle(baseName, LocaleUtil.getDefault());
     }
 
-    public void setBaseClass(Class baseClass) {
+    public void setBaseClass(Class<?> baseClass) {
         this.baseClass = baseClass;
     }
 
-    public Class getBaseClass() {
+    public Class<?> getBaseClass() {
         return baseClass;
     }
 
@@ -454,7 +454,7 @@ public class ResourceBundleUtil implements Serializable {
         configureAction(action, argument, getBaseClass());
     }
 
-    public void configureAction(Action action, String argument, Class baseClass) {
+    public void configureAction(Action action, String argument, Class<?> baseClass) {
         action.putValue(Action.NAME, getTextProperty(argument));
         String shortDescription = getToolTipTextProperty(argument);
         if (shortDescription != null && shortDescription.length() > 0) {
@@ -469,7 +469,7 @@ public class ResourceBundleUtil implements Serializable {
         configureButton(button, argument, getBaseClass());
     }
 
-    public void configureButton(AbstractButton button, String argument, Class baseClass) {
+    public void configureButton(AbstractButton button, String argument, Class<?> baseClass) {
         button.setText(getTextProperty(argument));
         //button.setACCELERATOR_KEY, getAcceleratorProperty(argument));
         //action.putValue(Action.MNEMONIC_KEY, new Integer(getMnemonicProperty(argument)));
@@ -481,7 +481,7 @@ public class ResourceBundleUtil implements Serializable {
         configureToolBarButton(button, argument, getBaseClass());
     }
 
-    public void configureToolBarButton(AbstractButton button, String argument, Class baseClass) {
+    public void configureToolBarButton(AbstractButton button, String argument, Class<?> baseClass) {
         Icon icon = getIconProperty(argument, baseClass);
         if (icon != null) {
             button.setIcon(getIconProperty(argument, baseClass));

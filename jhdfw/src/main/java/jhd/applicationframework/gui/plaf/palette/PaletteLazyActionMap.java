@@ -47,7 +47,7 @@ public class PaletteLazyActionMap extends ActionMapUIResource {
      * @param defaultsKey Key to use to defaults table to check for
      *        existing map and what resulting Map will be registered on.
      */
-    static void installLazyActionMap(JComponent c, Class loaderClass,
+    static void installLazyActionMap(JComponent c, Class<?> loaderClass,
                                      String defaultsKey) {
         ActionMap map = (ActionMap)UIManager.get(defaultsKey);
         if (map == null) {
@@ -69,7 +69,7 @@ public class PaletteLazyActionMap extends ActionMapUIResource {
      * @param defaultsKey Key to use to defaults table to check for
      *        existing map and what resulting Map will be registered on.
      */
-    static ActionMap getActionMap(Class loaderClass,
+    static ActionMap getActionMap(Class<?> loaderClass,
                                   String defaultsKey) {
         ActionMap map = (ActionMap)UIManager.get(defaultsKey);
         if (map == null) {
@@ -80,7 +80,7 @@ public class PaletteLazyActionMap extends ActionMapUIResource {
     }
 
 
-    private PaletteLazyActionMap(Class loader) {
+    private PaletteLazyActionMap(Class<?> loader) {
         this.loader = loader;
     }
 
@@ -142,10 +142,10 @@ public class PaletteLazyActionMap extends ActionMapUIResource {
             Object ldr = loader;
 
             loader = null;
-            Class klass = (Class)ldr;
+            Class<?> klass = (Class<?>)ldr;
             try {
                 Method method = klass.getDeclaredMethod("loadActionMap",
-                                      new Class[] { PaletteLazyActionMap.class  });
+                                      new Class<?>[] { PaletteLazyActionMap.class  });
                 method.invoke(klass, new Object[] { this });
             } catch (NoSuchMethodException nsme) {
                 assert false : "LazyActionMap unable to load actions " +

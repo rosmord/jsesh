@@ -41,7 +41,7 @@ public class PropertyChangeEdit extends AbstractUndoableEdit {
      */
     private Object newValue;
     /** The type of the property. */
-    private Class type;
+    private Class<?> type;
     private String presentationName;
 
     /** Creates a new PropertyChangeEdit. */

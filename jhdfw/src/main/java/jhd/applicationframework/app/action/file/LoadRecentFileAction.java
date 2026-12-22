@@ -108,10 +108,10 @@ public class LoadRecentFileAction<V extends View> extends AbstractSaveUnsavedCha
         view.setMultipleOpenId(multipleOpenId);
 
         // Open the file
-        view.execute(new Worker() {
+        view.execute(new Worker<Void>() {
 
             
-            protected Object construct() throws IOException {
+            protected Void construct() throws IOException {
                 boolean exists = true;
                 try {
                     File f = new File(uri);
@@ -129,7 +129,7 @@ public class LoadRecentFileAction<V extends View> extends AbstractSaveUnsavedCha
             }
 
             
-            protected void done(Object value) {
+            protected void done(Void value) {
                 final Application<V> app = getApplication();
                 view.setURI(uri);
                 view.setEnabled(true);

@@ -21,7 +21,6 @@ import java.awt.Point;
 import java.awt.color.ColorSpace;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
-import java.awt.event.MouseMotionListener;
 
 import javax.swing.JPanel;
 import javax.swing.event.ChangeEvent;
@@ -49,7 +48,6 @@ public class JColorWheel extends JPanel {
         COMPLEX;
     }
     private Type type = Type.POLAR;
-    private ColorSpace sys;
     protected Insets wheelInsets;
      protected Image colorWheelImage;
     protected AbstractColorWheelImageProducer colorWheelProducer;
@@ -61,7 +59,7 @@ public class JColorWheel extends JPanel {
     /** Vertical color component index. */
     protected int verticalIndex = 2;
 
-    private class MouseHandler extends MouseAdapter implements MouseMotionListener {
+    private class MouseHandler extends MouseAdapter {
 
         
         public void mouseDragged(MouseEvent e) {
@@ -106,7 +104,6 @@ public class JColorWheel extends JPanel {
     }
 
     public JColorWheel(ColorSpace sys) {
-        this.sys = sys;
         wheelInsets = new Insets(0, 0, 0, 0);
         model = new DefaultColorSliderModel(sys);
         initComponents();

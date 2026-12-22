@@ -195,8 +195,8 @@ public class PaletteFontChooserUI extends FontChooserUI {
 
     private void updateCollectionList() {
         isUpdating++;
-        JList list = selectionPanel.getCollectionList();
-        DefaultListModel lm = (DefaultListModel) list.getModel();
+        JList<Object> list = selectionPanel.getCollectionList();
+        DefaultListModel<Object> lm = (DefaultListModel<Object>) list.getModel();
         lm.removeAllElements();
         FontChooserModel model = fontChooser.getModel();
         Object parent = model.getRoot();
@@ -217,7 +217,7 @@ public class PaletteFontChooserUI extends FontChooserUI {
 
     private void updateFamilyList() {
         isUpdating++;
-        JList list = selectionPanel.getFamilyList();
+        JList<Object> list = selectionPanel.getFamilyList();
         FontChooserModel model = fontChooser.getModel();
         FontCollectionNode newParent = null;
         TreePath path = fontChooser.getSelectionPath();
@@ -226,7 +226,7 @@ public class PaletteFontChooserUI extends FontChooserUI {
         }
 
         if (newParent != familyListParent) {
-            DefaultListModel lm = (DefaultListModel) list.getModel();
+            DefaultListModel<Object> lm = (DefaultListModel<Object>) list.getModel();
             lm.removeAllElements();
             familyListParent = newParent;
             if (familyListParent != null) {
@@ -248,7 +248,7 @@ public class PaletteFontChooserUI extends FontChooserUI {
 
     private void updateFaceList() {
         isUpdating++;
-        JList list = selectionPanel.getFaceList();
+        JList<Object> list = selectionPanel.getFaceList();
         FontChooserModel model = fontChooser.getModel();
         FontFamilyNode newParent = null;
         TreePath path = fontChooser.getSelectionPath();
@@ -257,7 +257,7 @@ public class PaletteFontChooserUI extends FontChooserUI {
         }
 
         if (newParent != faceListParent) {
-            DefaultListModel lm = (DefaultListModel) list.getModel();
+            DefaultListModel<Object> lm = (DefaultListModel<Object>) list.getModel();
             lm.removeAllElements();
             faceListParent = newParent;
             if (faceListParent != null) {
@@ -284,7 +284,7 @@ public class PaletteFontChooserUI extends FontChooserUI {
     }
 
     private void doCollectionChanged() {
-        JList list = selectionPanel.getCollectionList();
+        JList<Object> list = selectionPanel.getCollectionList();
 
         TreePath path = fontChooser.getSelectionPath();
         FontCollectionNode oldCollection = (path != null && path.getPathCount() > 1) ? (FontCollectionNode) path.getPathComponent(1) : null;
@@ -344,7 +344,7 @@ public class PaletteFontChooserUI extends FontChooserUI {
     }
 
     private void doFamilyChanged() {
-        JList list = selectionPanel.getFamilyList();
+        JList<Object> list = selectionPanel.getFamilyList();
 
         TreePath path = fontChooser.getSelectionPath();
         FontCollectionNode oldCollection = (path != null && path.getPathCount() > 1) ? (FontCollectionNode) path.getPathComponent(1) : null;
@@ -379,7 +379,7 @@ public class PaletteFontChooserUI extends FontChooserUI {
     }
 
     private void doFaceChanged() {
-        JList list = selectionPanel.getFaceList();
+        JList<Object> list = selectionPanel.getFaceList();
 
         TreePath path = fontChooser.getSelectionPath();
         FontCollectionNode oldCollection = (path != null && path.getPathCount() > 1) ? (FontCollectionNode) path.getPathComponent(1) : null;

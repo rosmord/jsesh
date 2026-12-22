@@ -51,7 +51,6 @@ public class DefaultColorSliderModel extends AbstractColorSlidersModel {
 
     
     public void setColorSpace(ColorSpace newValue) {
-        ColorSpace oldValue = colorSpace;
         colorSpace = newValue;
         componentModels = new DefaultBoundedRangeModel[colorSpace.getNumComponents()];
 

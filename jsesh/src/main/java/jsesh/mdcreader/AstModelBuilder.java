@@ -307,7 +307,7 @@ class AstModelBuilder implements AstVisitor {
             }
             result.append(option.name());
             switch (option.value()) {
-                case AstOptionValue.Flag f -> {
+                case AstOptionValue.Flag _ -> {
                 }
                 case AstOptionValue.Text t -> result.append('=').append(t.value());
                 case AstOptionValue.Int i -> result.append('=').append(i.value());

@@ -2,19 +2,14 @@ package jsesh.appli.actions.text;
 
 import javax.swing.JOptionPane;
 
-import jhd.applicationframework.app.AbstractView;
 import jhd.applicationframework.app.Application;
-import jhd.applicationframework.app.View;
-import jhd.applicationframework.app.action.AbstractViewAction;
-
-import jsesh.ui.editor.JMDCEditor;
-import jsesh.ui.editor.actionsUtils.EditorAction;
 import jsesh.appli.actions.BundleHelper;
 import jsesh.appli.documentview.JSeshView;
 import jsesh.appli.utils.AbstractCoreViewAction;
 import jsesh.model.AbsoluteGroup;
 import jsesh.render.context.JSeshRenderContext;
 import jsesh.render.context.JSeshTechRenderContext;
+import jsesh.ui.editor.JMDCEditor;
 import jsesh.ui.widgets.groupEditor.GroupEditorDialog;
 
 /**

@@ -104,10 +104,10 @@ public class ExportFileAction<V extends View> extends AbstractViewAction<V> {
 
     protected void exportView(final V view, final URI uri,
              final URIChooser chooser) {
-        view.execute(new Worker() {
+        view.execute(new Worker<Void>() {
 
             
-            protected Object construct() throws IOException {
+            protected Void construct() throws IOException {
                 view.write(uri,chooser);
                 return null;
             }

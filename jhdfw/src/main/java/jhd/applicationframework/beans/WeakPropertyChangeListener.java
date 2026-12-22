@@ -77,7 +77,7 @@ public class WeakPropertyChangeListener implements PropertyChangeListener {
         // Remove ourselves from the source
         Object src = event.getSource();
         try {
-            src.getClass().getMethod("removePropertyChangeListener", new Class[] {PropertyChangeListener.class}).invoke(src, this);
+            src.getClass().getMethod("removePropertyChangeListener", new Class<?>[] {PropertyChangeListener.class}).invoke(src, this);
         } catch (Exception ex) {
             InternalError ie = new InternalError("Could not remove WeakPropertyChangeListener from "+src+".");
             ie.initCause(ex);

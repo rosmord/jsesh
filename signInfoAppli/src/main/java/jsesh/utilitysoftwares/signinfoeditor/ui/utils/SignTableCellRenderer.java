@@ -33,7 +33,6 @@ knowledge of the CeCILL license and that you accept its terms.
  */
 package jsesh.utilitysoftwares.signinfoeditor.ui.utils;
 
-import java.awt.Component;
 
 import javax.swing.table.DefaultTableCellRenderer;
 

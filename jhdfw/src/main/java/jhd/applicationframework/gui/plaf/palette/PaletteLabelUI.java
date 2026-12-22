@@ -39,11 +39,7 @@ public class PaletteLabelUI extends BasicLabelUI {
      * implementation.  Re-using rectangles rather than allocating
      * them in each getPreferredSize call sped up the method substantially.
      */
-    private static Rectangle iconR = new Rectangle();
-    private static Rectangle textR = new Rectangle();
-    private static Rectangle viewR = new Rectangle();
-    private static Insets viewInsets = new Insets(0, 0, 0, 0);
-
+   
     /**
      * Preferred spacing between labels and other components.
      * Pixels from colon and associated controls (RadioButton,

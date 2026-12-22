@@ -31,7 +31,7 @@ public abstract class AbstractApplicationModel<V extends View> extends AbstractB
     protected String name;
     protected String version;
     protected String copyright;
-    protected Class viewClass;
+    protected Class<? extends V> viewClass;
     protected String viewClassName;
     public final static String NAME_PROPERTY = "name";
     public final static String VERSION_PROPERTY = "version";
@@ -88,17 +88,18 @@ public abstract class AbstractApplicationModel<V extends View> extends AbstractB
     /**
      * Use this method only, if setViewClassName() does not suit you.
      */
-    public void setViewClass(Class newValue) {
-        Class oldValue = viewClass;
+    public void setViewClass(Class<? extends V> newValue) {
+        Class<? extends V> oldValue = viewClass;
         viewClass = newValue;
         firePropertyChange(VIEW_CLASS_PROPERTY, oldValue, newValue);
     }
 
-    public Class getViewClass() {
+    @SuppressWarnings("unchecked")
+    public Class<? extends V> getViewClass() {
         if (viewClass == null) {
             if (viewClassName != null) {
                 try {
-                    viewClass = Class.forName(viewClassName);
+                    viewClass = (Class<? extends V>) Class.forName(viewClassName);
                 } catch (Exception e) {
                     InternalError error = new InternalError("unable to get view class");
                     error.initCause(e);
@@ -110,10 +111,9 @@ public abstract class AbstractApplicationModel<V extends View> extends AbstractB
     }
 
     
-    @SuppressWarnings("unchecked")
     public V createView() {
         try {
-            return (V) getViewClass().getDeclaredConstructor().newInstance();
+            return getViewClass().getDeclaredConstructor().newInstance();
         } catch (Exception e) {
             InternalError error = new InternalError("unable to create view");
             error.initCause(e);

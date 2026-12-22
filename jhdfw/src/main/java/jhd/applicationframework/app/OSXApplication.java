@@ -472,7 +472,6 @@ public class OSXApplication<V extends View> extends AbstractApplication<V> {
     
     public JMenu createWindowMenu(V view) {
         JMenu m;
-        JMenuItem mi;
 
         m = new JMenu();
         JMenu windowMenu = m;
@@ -526,8 +525,6 @@ public class OSXApplication<V extends View> extends AbstractApplication<V> {
     public JMenu createEditMenu(V view) {
 
         JMenu m;
-        JMenuItem mi;
-        Action a;
         m = new JMenu();
         labels.configureMenu(m, "edit");
         MenuBuilder<V> mb = model.getMenuBuilder();
@@ -632,7 +629,6 @@ public class OSXApplication<V extends View> extends AbstractApplication<V> {
 
             
             protected void done(LinkedList<JFrame> result) {
-                @SuppressWarnings("unchecked")
                 LinkedList<JFrame> palettes = (LinkedList<JFrame>) result;
                 if (palettes != null) {
                     /*for (JFrame p : palettes) {
@@ -825,18 +821,6 @@ public class OSXApplication<V extends View> extends AbstractApplication<V> {
         
         public void windowGainedFocus(WindowEvent e) {
             setActiveView(view);
-        }
-    }
-
-    private static class QuitHandler {
-
-        /** This method is invoked, when the user has selected the Quit menu item.
-         *
-         * @return Returns true if the application has no unsaved changes and
-         * can be closed.
-         */
-        public boolean handleQuit() {
-            return false;
         }
     }
 }

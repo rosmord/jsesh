@@ -3,23 +3,22 @@ package jsesh.demo;
 import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
 import java.awt.HeadlessException;
-import java.lang.System.Logger;
 import java.lang.System.Logger.Level;
 
 import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.SwingUtilities;
 
-import jsesh.render.style.JSeshStyle;
-import jsesh.ui.editor.JMDCField;
 import jsesh.glyphs.fonts.HieroglyphShapeRepository;
 import jsesh.glyphs.fonts.PredefinedFonts;
-import jsesh.parser.MDCSyntaxError;
 import jsesh.model.AbsoluteGroup;
 import jsesh.model.HieroglyphicText;
+import jsesh.parser.MDCSyntaxError;
 import jsesh.render.context.JSeshRenderContext;
 import jsesh.render.context.JSeshTechRenderContext;
+import jsesh.render.style.JSeshStyle;
 import jsesh.render.view.AbsoluteGroupBuilder;
+import jsesh.ui.editor.JMDCField;
 import jsesh.ui.widgets.groupEditor.GroupEditorDialog;
 
 /**

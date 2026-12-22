@@ -15,7 +15,6 @@ import java.io.File;
 import java.io.IOException;
 
 import javax.swing.Action;
-import javax.swing.JFileChooser;
 import javax.swing.JOptionPane;
 import javax.swing.UIManager;
 
@@ -47,9 +46,7 @@ import jhd.applicationframework.util.ResourceBundleUtil;
  */
 public class PrintApplicationFileAction<V extends View> extends PrintFileAction<V> {
 
-    public final static String ID = "application.printFile";
-    private JFileChooser fileChooser;
-    private int entries;
+    public final static String ID = "application.printFile";    
 
     /** Creates a new instance. */
     public PrintApplicationFileAction(Application<V> app) {
@@ -67,17 +64,16 @@ public class PrintApplicationFileAction<V extends View> extends PrintFileAction<
         final PrintableView p = (PrintableView) v;
         p.setEnabled(false);
         app.add(v);
-//            app.show(v);
-        p.execute(new Worker() {
+        p.execute(new Worker<Void>() {
 
             
-            public Object construct() throws IOException {
+            public Void construct() throws IOException {
                 p.read(new File(filename).toURI(), null);
                 return null;
             }
 
             
-            protected void done(Object value) {
+            protected void done(Void value) {
                 p.setURI(new File(filename).toURI());
                 p.setEnabled(false);
                 if (System.getProperty("apple.awt.graphics.UseQuartz", "false").equals("true")) {

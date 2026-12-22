@@ -36,6 +36,7 @@ public class PaletteListUI extends BasicListUI {
         return new PaletteListUI();
     }
     
+    @SuppressWarnings("unchecked")
     protected void installDefaults()
     {
         super.installDefaults();
@@ -47,7 +48,7 @@ public class PaletteListUI extends BasicListUI {
         PaletteLookAndFeel.installProperty(list, "opaque", Boolean.TRUE);
 PaletteLookAndFeel plaf = PaletteLookAndFeel.getInstance();
         if (list.getCellRenderer() == null) {
-            list.setCellRenderer((ListCellRenderer)(plaf.get("List.cellRenderer")));
+            list.setCellRenderer((ListCellRenderer<Object>)(plaf.get("List.cellRenderer")));
         }
 
         Color sbg = list.getSelectionBackground();

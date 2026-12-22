@@ -177,10 +177,10 @@ public class PrintFileAction<V extends View> extends AbstractViewAction<V> {
                 pageAttr);
 
         getActiveView().setEnabled(false);
-        new Worker() {
+        new Worker<Void>() {
 
             
-            protected Object construct() throws PrinterException {
+            protected Void construct() throws PrinterException {
 
                 // Compute page format from settings of the print job
                 Paper paper = new Paper();

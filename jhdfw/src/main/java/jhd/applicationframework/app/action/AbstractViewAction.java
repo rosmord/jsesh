@@ -35,7 +35,6 @@ import jhd.applicationframework.beans.WeakPropertyChangeListener;
  * (minor changes to compile with jdk 1.5, S. Rosmorduc).
  * @version $Id$
  */
-@SuppressWarnings("serial")
 public abstract class AbstractViewAction<V extends View> extends AbstractAction {
 
     private static final System.Logger LOGGER = System.getLogger(AbstractViewAction.class.getName());
@@ -55,7 +54,7 @@ public abstract class AbstractViewAction<V extends View> extends AbstractAction 
 
         public void propertyChange(PropertyChangeEvent evt) {
             if (evt.getPropertyName() == Application.ACTIVE_VIEW_PROPERTY) { // Strings get interned
-                updateView((V) evt.getOldValue(), (V) evt.getNewValue());
+                updateView(toView(evt.getOldValue()), toView(evt.getNewValue()));
             } else if (ENABLED_PROPERTY.equals(evt.getPropertyName())) {
                 // The combined state depends on the application too: without
                 // this, a view enabled while the application is disabled
@@ -85,6 +84,27 @@ public abstract class AbstractViewAction<V extends View> extends AbstractAction 
         if (view != null) {
             view.addPropertyChangeListener(viewListener);
         }
+    }
+
+    /**
+     * Converts the value of an active-view property change to a view of type V.
+     * <p>
+     * Because of type erasure, only the bound ({@link View}) can be checked at
+     * runtime. A value which is not a {@code View} is a programming error, and
+     * is reported explicitly instead of failing later with an obscure
+     * {@link ClassCastException}.
+     *
+     * @param value the old or new value of the property (may be null).
+     * @return the value as a V, or null.
+     * @throws IllegalStateException if the value is not a View.
+     */
+    @SuppressWarnings("unchecked")
+    private V toView(Object value) {
+        if (value != null && !(value instanceof View)) {
+            throw new IllegalStateException("Property " + Application.ACTIVE_VIEW_PROPERTY
+                    + " should hold a View, but holds " + value.getClass().getName());
+        }
+        return (V) value;
     }
 
     /**

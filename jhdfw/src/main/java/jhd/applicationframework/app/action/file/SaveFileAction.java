@@ -12,7 +12,6 @@ package jhd.applicationframework.app.action.file;
 
 import java.awt.Component;
 import java.awt.event.ActionEvent;
-import java.io.File;
 import java.io.IOException;
 import java.net.URI;
 
@@ -145,14 +144,14 @@ public class SaveFileAction<V extends View> extends AbstractViewAction<V> {
 
     protected void saveViewToURI(final V view, final URI file,
             final URIChooser chooser) {
-        view.execute(new Worker() {
+        view.execute(new Worker<Void>() {
 
-            protected Object construct() throws IOException {
+            protected Void construct() throws IOException {
                 view.write(file, chooser);
                 return null;
             }
 
-            protected void done(Object value) {
+            protected void done(Void value) {
                 view.setURI(file);
                 view.markChangesAsSaved();
                 int multiOpenId = 1;

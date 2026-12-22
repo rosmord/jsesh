@@ -67,7 +67,7 @@ public class ColorListCellRenderer extends DefaultListCellRenderer {
 
     
     public Component getListCellRendererComponent(
-            JList list,
+            JList<?> list,
             Object value,
             int index,
             boolean isSelected,

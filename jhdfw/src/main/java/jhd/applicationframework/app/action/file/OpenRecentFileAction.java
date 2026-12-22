@@ -166,9 +166,9 @@ public class OpenRecentFileAction<V extends View> extends AbstractApplicationAct
 		view.setEnabled(false);
 
 		// Open the file
-		view.execute(new Worker() {
+		view.execute(new Worker<Void>() {
 
-			protected Object construct() throws IOException {
+			protected Void construct() throws IOException {
 				// Safety net: the file may have disappeared since the check
 				// in actionPerformed.
 				if (!fileExists()) {
@@ -178,7 +178,7 @@ public class OpenRecentFileAction<V extends View> extends AbstractApplicationAct
 				return null;
 			}
 
-			protected void done(Object value) {
+			protected void done(Void value) {
 				view.setURI(uri);
 				Frame w = (Frame) SwingUtilities.getWindowAncestor(view
 						.getComponent());

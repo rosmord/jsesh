@@ -33,8 +33,8 @@ public class JavaNumberFormatter extends DefaultFormatter {
      * Specifies whether the formatter allows null values.
      */
     private boolean allowsNullValue = false;
-    private Comparable min;
-    private Comparable max;
+    private Comparable<Object> min;
+    private Comparable<Object> max;
      private String unit;
     private DecimalFormat decimalFormat;
     private DecimalFormat scientificFormat;
@@ -99,11 +99,12 @@ public class JavaNumberFormatter extends DefaultFormatter {
      * @param minimum Minimum legal value that can be input
      * @see #setValueClass
      */
-    public void setMinimum(Comparable minimum) {
+    @SuppressWarnings("unchecked")
+    public void setMinimum(Comparable<?> minimum) {
         if (getValueClass() == null && minimum != null) {
             setValueClass(minimum.getClass());
         }
-        min = minimum;
+        min = (Comparable<Object>) minimum;
     }
 
     /**
@@ -111,7 +112,7 @@ public class JavaNumberFormatter extends DefaultFormatter {
      *
      * @return Minimum legal value that can be input
      */
-    public Comparable getMinimum() {
+    public Comparable<?> getMinimum() {
         return min;
     }
 
@@ -124,11 +125,12 @@ public class JavaNumberFormatter extends DefaultFormatter {
      * @param max Maximum legal value that can be input
      * @see #setValueClass
      */
-    public void setMaximum(Comparable max) {
+    @SuppressWarnings("unchecked")
+    public void setMaximum(Comparable<?> max) {
         if (getValueClass() == null && max != null) {
             setValueClass(max.getClass());
         }
-        this.max = max;
+        this.max = (Comparable<Object>) max;
     }
 
     /**
@@ -136,7 +138,7 @@ public class JavaNumberFormatter extends DefaultFormatter {
      *
      * @return Maximum legal value that can be input
      */
-    public Comparable getMaximum() {
+    public Comparable<?> getMaximum() {
         return max;
     }
 
@@ -275,7 +277,7 @@ public class JavaNumberFormatter extends DefaultFormatter {
             }
         }
 
-        Class valueClass = getValueClass();
+        Class<?> valueClass = getValueClass();
         Object value;
         if (valueClass != null) {
             try {

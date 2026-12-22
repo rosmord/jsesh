@@ -157,14 +157,9 @@ public class ColorSliderUI extends BasicSliderUI {
     
     public void paintThumb(Graphics g) {
         Rectangle knobBounds = thumbRect;
-        int w = knobBounds.width;
-        int h = knobBounds.height;
-
+       
         getThumbIcon().paintIcon(slider, g, knobBounds.x, knobBounds.y);
-        /*
-        g.setColor(Color.green);
-        ((Graphics2D) g).draw(knobBounds);
-         */
+    
     }
 
     
@@ -202,11 +197,6 @@ public class ColorSliderUI extends BasicSliderUI {
     
     public void paintTicks(Graphics g) {
         Rectangle tickBounds = tickRect;
-        int i;
-        int maj, min, max;
-        int w = tickBounds.width;
-        int h = tickBounds.height;
-        int centerEffect, tickHeight;
         /*
         g.setColor(slider.getBackground());
         g.fillRect(tickBounds.x, tickBounds.y, tickBounds.width, tickBounds.height);

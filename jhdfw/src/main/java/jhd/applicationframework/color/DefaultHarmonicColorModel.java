@@ -17,7 +17,6 @@ import java.beans.PropertyChangeSupport;
 import java.util.ArrayList;
 
 import javax.swing.AbstractListModel;
-import javax.swing.DefaultListModel;
 
 /**
  * DefaultHarmonicColorModel.
@@ -25,14 +24,13 @@ import javax.swing.DefaultListModel;
  * @author Werner Randelshofer
  * @version $Id: DefaultHarmonicColorModel.java 717 2010-11-21 12:30:57Z rawcoder $
  */
-public class DefaultHarmonicColorModel extends AbstractListModel implements HarmonicColorModel, Cloneable {
+public class DefaultHarmonicColorModel extends AbstractListModel<Color> implements HarmonicColorModel, Cloneable {
 
     protected PropertyChangeSupport propertySupport = new PropertyChangeSupport(this);
     private ArrayList<Color> colors;
     private ColorSliderModel sliderModel;
     private int base;
     private ArrayList<HarmonicRule> rules;
-    private float customHueConstraint = 30f / 360f;
     private int adjusting;
 
     public DefaultHarmonicColorModel() {
@@ -43,8 +41,6 @@ public class DefaultHarmonicColorModel extends AbstractListModel implements Harm
 
         base = 0;
         add(Color.RED);
-
-        DefaultListModel x;
     }
 
     
@@ -139,7 +135,7 @@ public class DefaultHarmonicColorModel extends AbstractListModel implements Harm
     }
 
     
-    public Object getElementAt(int index) {
+    public Color getElementAt(int index) {
         return get(index);
     }
 

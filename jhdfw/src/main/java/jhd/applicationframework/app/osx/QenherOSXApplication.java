@@ -39,7 +39,6 @@ import javax.swing.JMenuItem;
 import javax.swing.JPopupMenu;
 import javax.swing.JToolBar;
 import javax.swing.SwingUtilities;
-import javax.swing.UIManager;
 
 import jhd.applicationframework.app.AbstractApplication;
 import jhd.applicationframework.app.ApplicationModel;
@@ -660,7 +659,6 @@ public class QenherOSXApplication<V extends View> extends AbstractApplication<V>
 
             @Override
             protected void done(LinkedList<JFrame> result) {
-                @SuppressWarnings("unchecked")
                 LinkedList<JFrame> palettes = (LinkedList<JFrame>) result;
                 if (palettes != null) {
                     /*
@@ -872,20 +870,6 @@ public class QenherOSXApplication<V extends View> extends AbstractApplication<V>
         @Override
         public void windowGainedFocus(WindowEvent e) {
             setActiveView(view);
-        }
-    }
-
-    private static class QuitHandler {
-
-        /**
-         * This method is invoked, when the user has selected the Quit menu
-         * item.
-         *
-         * @return Returns true if the application has no unsaved changes and
-         * can be closed.
-         */
-        public boolean handleQuit() {
-            return false;
         }
     }
 }

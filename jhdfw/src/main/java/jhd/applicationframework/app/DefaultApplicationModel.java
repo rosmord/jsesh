@@ -30,7 +30,6 @@ import jhd.applicationframework.app.action.file.NewFileAction;
 import jhd.applicationframework.app.action.file.OpenFileAction;
 import jhd.applicationframework.app.action.file.SaveFileAction;
 import jhd.applicationframework.app.action.file.SaveFileAsAction;
-import jhd.applicationframework.app.View;
 
 /**
  * An {@link ApplicationModel} which creates a default set of {@code Action}s

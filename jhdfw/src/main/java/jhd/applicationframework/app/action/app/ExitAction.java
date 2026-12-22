@@ -32,7 +32,6 @@ import jhd.applicationframework.gui.event.SheetEvent;
 import jhd.applicationframework.gui.event.SheetListener;
 import jhd.applicationframework.net.URIUtil;
 import jhd.applicationframework.util.ResourceBundleUtil;
-import jhd.applicationframework.app.osx.Nullable;
 
 /**
  * Exits the application after letting the user review all unsaved views.
@@ -282,16 +281,16 @@ public class ExitAction<V extends View> extends AbstractApplicationAction<V> {
 
     protected void saveToFile(final URI uri,  final URIChooser chooser) {
         final V v = unsavedView;
-        v.execute(new Worker() {
+        v.execute(new Worker<Void>() {
 
             
-            protected Object construct() throws IOException {
+            protected Void construct() throws IOException {
                 v.write(uri, chooser);
                 return null;
             }
 
             
-            protected void done(Object value) {
+            protected void done(Void value) {
                 v.setURI(uri);
                 doExit();
             }
@@ -319,16 +318,16 @@ public class ExitAction<V extends View> extends AbstractApplicationAction<V> {
 
     protected void saveToFileAndReviewNext(final URI uri,  final URIChooser chooser) {
         final V v = unsavedView;
-        v.execute(new Worker() {
+        v.execute(new Worker<Void>() {
 
             
-            protected Object construct() throws IOException {
+            protected Void construct() throws IOException {
                 v.write(uri, chooser);
                 return null;
             }
 
             
-            protected void done(Object value) {
+            protected void done(Void value) {
                 v.setURI(uri);
                 getApplication().dispose(unsavedView);
                 reviewNext();

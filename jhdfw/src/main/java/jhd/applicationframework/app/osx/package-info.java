@@ -16,10 +16,3 @@ Provides classes which are used by {@link jhd.applicationframework.app.OSXApplic
 */
 @DefaultAnnotation(NonNull.class)
 package jhd.applicationframework.app.osx;
-
-
-import jhd.applicationframework.app.osx.NonNull;
-import jhd.applicationframework.app.osx.DefaultAnnotation;
-
-
-

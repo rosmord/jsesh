@@ -124,7 +124,7 @@ public class PaletteSwatchesChooser extends AbstractColorChooserPanel {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        jList = new javax.swing.JList();
+        jList = new javax.swing.JList<>();
 
         setBorder(javax.swing.BorderFactory.createEmptyBorder(4, 6, 6, 6));
         setLayout(new java.awt.GridBagLayout());
@@ -134,13 +134,13 @@ public class PaletteSwatchesChooser extends AbstractColorChooserPanel {
         add(jList, new java.awt.GridBagConstraints());
     }// </editor-fold>//GEN-END:initComponents
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JList jList;
+    private javax.swing.JList<Object> jList;
     // End of variables declaration//GEN-END:variables
 
     
     public void updateChooser() {
         if (updateRecursion++ == 0) {
-            ListModel m = jList.getModel();
+            ListModel<Object> m = jList.getModel();
             Color mc = getColorFromModel();
             if (mc != null) {
                 int ma = mc.getAlpha();

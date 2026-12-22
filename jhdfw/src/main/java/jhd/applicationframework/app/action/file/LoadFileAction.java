@@ -107,16 +107,16 @@ public class LoadFileAction<V extends View> extends AbstractSaveUnsavedChangesAc
         view.setEnabled(false);
 
         // Open the file
-        view.execute(new Worker() {
+        view.execute(new Worker<Void>() {
 
             
-            protected Object construct() throws IOException {
+            protected Void construct() throws IOException {
                 view.read(uri, chooser);
                 return null;
             }
 
             
-            protected void done(Object value) {
+            protected void done(Void value) {
                 view.setURI(uri);
                 view.setEnabled(true);
                 getApplication().addRecentURI(uri);

@@ -31,11 +31,11 @@ import jhd.applicationframework.app.action.ActionUtil;
 @SuppressWarnings("serial")
 public class QenherTogglePaletteAction extends AbstractAction {
     private Window palette;
-    private Application app;
+    private Application<?> app;
     private WindowListener windowHandler;
     
     /** Creates a new instance. */
-    public QenherTogglePaletteAction(Application app, Window palette, String label) {
+    public QenherTogglePaletteAction(Application<?> app, Window palette, String label) {
         super(label);
         this.app = app;
         

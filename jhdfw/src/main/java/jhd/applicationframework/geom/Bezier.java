@@ -265,7 +265,6 @@ public class Bezier {
         double squaredDistance = minDistance * minDistance;
 
         int previousCorner = -1;
-        double previousCornerAngle = 0;
 
         for (int i = 1, n = digitizedPoints.size(); i < n - 1; i++) {
             Point2D.Double p = digitizedPoints.get(i);
@@ -306,7 +305,6 @@ public class Bezier {
                     cornerIndices.add(i);
                 }
                 previousCorner = i;
-                previousCornerAngle = angle;
             }
         }
         return cornerIndices;
@@ -743,18 +741,6 @@ public class Bezier {
     }
 
     /**
-     * Scales the input vector by the specified factor and returns it.
-     * <p>
-     * This method alters the value of the input point!
-     */
-    private static Point2D.Double v2ScaleIII(Point2D.Double v, double s) {
-        Point2D.Double result = new Point2D.Double();
-        result.x = v.x * s;
-        result.y = v.y * s;
-        return result;
-    }
-
-    /**
      * Returns length of input vector.
      */
     private static double v2Length(Point2D.Double a) {
@@ -780,29 +766,12 @@ public class Bezier {
     }
 
     /**
-     * Return vector sum = a+b.
-     */
-    private static Point2D.Double v2AddII(Point2D.Double a, Point2D.Double b) {
-        Point2D.Double c = new Point2D.Double();
-        c.x = a.x + b.x;
-        c.y = a.y + b.y;
-        return c;
-    }
-
-    /**
      * Negates the input vector and returns it.
      */
     private static Point2D.Double v2Negate(Point2D.Double v) {
         v.x = -v.x;
         v.y = -v.y;
         return v;
-    }
-
-    /**
-     * Return the dot product of vectors a and b.
-     */
-    private static double v2Dot(Point2D.Double a, Point2D.Double b) {
-        return (a.x * b.x) + (a.y * b.y);
     }
 
     /**
@@ -830,28 +799,5 @@ public class Bezier {
         c.x = a.x - b.x;
         c.y = a.y - b.y;
         return (c);
-    }
-
-    /**
-     *  B0, B1, B2, B3 :
-     *	Bezier multipliers
-     */
-    private static double b0(double u) {
-        double tmp = 1.0 - u;
-        return (tmp * tmp * tmp);
-    }
-
-    private static double b1(double u) {
-        double tmp = 1.0 - u;
-        return (3 * u * (tmp * tmp));
-    }
-
-    private static double b2(double u) {
-        double tmp = 1.0 - u;
-        return (3 * u * u * tmp);
-    }
-
-    private static double b3(double u) {
-        return (u * u * u);
     }
 }

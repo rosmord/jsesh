@@ -30,8 +30,7 @@ public class OSXClipboard extends AWTClipboard {
         Transferable t = super.getContents(requestor);
 
             try {
-                Class c = Class.forName("ch.randelshofer.quaqua.osx.OSXClipboardTransferable");
-                @SuppressWarnings("unchecked")
+                Class<?> c = Class.forName("ch.randelshofer.quaqua.osx.OSXClipboardTransferable");
                 boolean isAvailable = (Boolean) c.getMethod("isNativeCodeAvailable").invoke(null);
                 if (isAvailable) {
                    CompositeTransferable ct = new CompositeTransferable();

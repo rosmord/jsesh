@@ -28,7 +28,7 @@ import jhd.applicationframework.app.action.ActionUtil;
  */
 public class ToggleViewPropertyAction<V extends View> extends AbstractViewAction<V> {
     final private String propertyName;
-    private Class[] parameterClass;
+    private Class<?>[] parameterClass;
     private Object selectedPropertyValue;
     private Object deselectedPropertyValue;
     final private String setterName;
@@ -47,14 +47,14 @@ public class ToggleViewPropertyAction<V extends View> extends AbstractViewAction
     public ToggleViewPropertyAction(Application<V> app,  V view, String propertyName) {
         this(app, view, propertyName, Boolean.TYPE, true, false);
     }
-    public ToggleViewPropertyAction(Application<V> app,  V view, String propertyName, Class propertyClass,
+    public ToggleViewPropertyAction(Application<V> app,  V view, String propertyName, Class<?> propertyClass,
             Object selectedPropertyValue, Object deselectedPropertyValue) {
         super(app, view);
         if (propertyName==null) {
             throw new IllegalArgumentException("Parameter propertyName must not be null");
         }
         this.propertyName = propertyName;
-        this.parameterClass = new Class[] { propertyClass };
+        this.parameterClass = new Class<?>[] { propertyClass };
         this.selectedPropertyValue = selectedPropertyValue;
         this.deselectedPropertyValue = deselectedPropertyValue;
         setterName = "set"

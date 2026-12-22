@@ -17,7 +17,6 @@ import java.io.IOException;
 import java.net.URI;
 
 import javax.swing.Action;
-import javax.swing.JFileChooser;
 import javax.swing.JOptionPane;
 import javax.swing.SwingUtilities;
 import javax.swing.UIManager;
@@ -55,8 +54,7 @@ import jhd.applicationframework.util.ResourceBundleUtil;
 public class OpenApplicationFileAction<V extends View> extends AbstractApplicationAction<V> {
 
     public final static String ID = "application.openFile";
-    private JFileChooser fileChooser;
-    private int entries;
+    
 
     /** Creates a new instance. */
     public OpenApplicationFileAction(Application<V> app) {
@@ -118,11 +116,11 @@ public class OpenApplicationFileAction<V extends View> extends AbstractApplicati
         view.setEnabled(false);
 
         // Open the file
-        view.execute(new Worker() {
+        view.execute(new Worker<Void>() {
 
             
             @Override
-            protected Object construct() throws IOException {
+            protected Void construct() throws IOException {
                 boolean exists = true;
                 try {
                     File f = new File(uri);
@@ -140,7 +138,7 @@ public class OpenApplicationFileAction<V extends View> extends AbstractApplicati
             }
 
             
-            protected void done(Object value) {
+            protected void done(Void value) {
                 view.setURI(uri);
                 Frame w = (Frame) SwingUtilities.getWindowAncestor(view.getComponent());
                 if (w != null) {

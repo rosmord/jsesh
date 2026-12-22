@@ -1,25 +1,34 @@
 package jsesh.glyphs.signsource;
 
+import java.awt.BasicStroke;
+import java.awt.geom.Area;
+import java.awt.geom.GeneralPath;
+import java.awt.geom.Point2D;
+import java.awt.geom.Rectangle2D;
+import java.io.File;
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.StringReader;
+import java.net.URL;
+import java.util.ArrayList;
+import java.util.Stack;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+
+import javax.xml.parsers.FactoryConfigurationError;
+
+import org.xml.sax.Attributes;
+import org.xml.sax.InputSource;
+import org.xml.sax.SAXException;
+import org.xml.sax.XMLReader;
+import org.xml.sax.helpers.DefaultHandler;
+
 import jsesh.glyphs.shape.HorizontalGravity;
 import jsesh.glyphs.shape.LigatureZone;
 import jsesh.glyphs.shape.ShapeChar;
 import jsesh.glyphs.shape.VerticalGravity;
 import jsesh.signcodes.GardinerCode;
 import jsesh.utils.io.SecureXml;
-
-import java.awt.BasicStroke;
-import java.awt.geom.*;
-import java.io.*;
-import java.net.URL;
-import java.util.*;
-import java.util.regex.*;
-
-import javax.xml.XMLConstants;
-import javax.xml.parsers.*;
-
-
-import org.xml.sax.*;
-import org.xml.sax.helpers.DefaultHandler;
 
 /**
  * Simple SVG importer for characters in JSesh.

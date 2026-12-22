@@ -1,13 +1,10 @@
 package org.qenherkhopeshef.viewtoolkit.drawing.element;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import org.junit.jupiter.api.Test;
-import org.qenherkhopeshef.viewtoolkit.drawing.element.CompositeAxis;
-import org.qenherkhopeshef.viewtoolkit.drawing.element.CompositeElement;
-import org.qenherkhopeshef.viewtoolkit.drawing.element.Margin;
-import org.qenherkhopeshef.viewtoolkit.drawing.element.SpacerElement;
-import org.qenherkhopeshef.viewtoolkit.drawing.element.TextElement;
 import org.qenherkhopeshef.viewtoolkit.drawing.element.layout.CompositeLayout;
 import org.qenherkhopeshef.viewtoolkit.drawing.element.layout.VerticalCompositeLayout;
 

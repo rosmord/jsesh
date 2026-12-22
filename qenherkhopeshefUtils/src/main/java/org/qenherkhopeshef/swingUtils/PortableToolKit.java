@@ -5,8 +5,6 @@ import java.awt.GraphicsEnvironment;
 import java.awt.Toolkit;
 import java.awt.datatransfer.Clipboard;
 import java.awt.event.InputEvent;
-import java.util.Locale;
-
 import org.qenherkhopeshef.utils.PlatformDetection;
 
 ///

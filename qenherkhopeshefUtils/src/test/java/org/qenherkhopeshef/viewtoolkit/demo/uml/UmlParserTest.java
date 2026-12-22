@@ -1,15 +1,13 @@
 package org.qenherkhopeshef.viewtoolkit.demo.uml;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.HashMap;
 import java.util.Map;
 
 import org.junit.jupiter.api.Test;
-import org.qenherkhopeshef.viewtoolkit.demo.uml.ClassBoxElement;
-import org.qenherkhopeshef.viewtoolkit.demo.uml.UmlDiagramPresenter;
-import org.qenherkhopeshef.viewtoolkit.demo.uml.UmlModel;
-import org.qenherkhopeshef.viewtoolkit.demo.uml.UmlParser;
 import org.qenherkhopeshef.viewtoolkit.demo.uml.UmlModel.ClassKind;
 import org.qenherkhopeshef.viewtoolkit.demo.uml.UmlModel.UmlClass;
 import org.qenherkhopeshef.viewtoolkit.demo.uml.UmlModel.UmlRelation;

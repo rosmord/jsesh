@@ -23,7 +23,7 @@ import javax.swing.ListModel;
  * @author Werner Randelshofer
  * @version $Id: HarmonicColorModel.java 717 2010-11-21 12:30:57Z rawcoder $
  */
-public interface HarmonicColorModel extends ListModel {
+public interface HarmonicColorModel extends ListModel<Color> {
     public final static String COLOR_SPACE_PROPERTY = "colorSpace";
     
     public void setBase(int newValue);

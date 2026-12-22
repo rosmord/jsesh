@@ -17,10 +17,9 @@ import javax.swing.AbstractAction;
 import javax.swing.Action;
 
 import jhd.applicationframework.app.Application;
-import jhd.applicationframework.app.View;
 import jhd.applicationframework.app.Disposable;
+import jhd.applicationframework.app.View;
 import jhd.applicationframework.beans.WeakPropertyChangeListener;
-import jhd.applicationframework.app.osx.Nullable;
 
 /**
  * This abstract class can be extended to implement an {@code Action} that acts

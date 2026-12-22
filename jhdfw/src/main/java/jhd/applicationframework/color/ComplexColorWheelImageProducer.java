@@ -101,8 +101,6 @@ public class ComplexColorWheelImageProducer extends AbstractColorWheelImageProdu
         int cy = side / 2;
         int xOffset = (w - side) / 2;
         int yOffset = (h - side) / 2 * w;
-        float extentX = side - 1;
-        float extentY = extentX;
 
         for (int x = 0; x < side; x++) {
             float kx = (x - cx)/radius;

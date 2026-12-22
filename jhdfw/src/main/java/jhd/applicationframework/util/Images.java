@@ -41,7 +41,7 @@ public class Images {
     private Images() {
     }
 
-    public static Image createImage(Class baseClass, String resourceName) {
+    public static Image createImage(Class<?> baseClass, String resourceName) {
         URL resource = baseClass.getResource(resourceName);
         if (resource == null) {
             throw new InternalError("Ressource \"" + resourceName + "\" not found for class " + baseClass);

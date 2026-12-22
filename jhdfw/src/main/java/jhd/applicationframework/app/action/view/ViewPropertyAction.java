@@ -28,7 +28,7 @@ import jhd.applicationframework.app.action.ActionUtil;
  */
 public class ViewPropertyAction<V extends View> extends AbstractViewAction<V> {
     private String propertyName;
-    private Class[] parameterClass;
+    private Class<?>[] parameterClass;
     private Object propertyValue;
     private String setterName;
     private String getterName;
@@ -46,10 +46,10 @@ public class ViewPropertyAction<V extends View> extends AbstractViewAction<V> {
     public ViewPropertyAction(Application<V> app,  V view, String propertyName, Object propertyValue) {
         this(app, view, propertyName, propertyValue.getClass(), propertyValue);
     }
-    public ViewPropertyAction(Application<V> app,  V view, String propertyName, Class propertyClass, Object propertyValue) {
+    public ViewPropertyAction(Application<V> app,  V view, String propertyName, Class<?> propertyClass, Object propertyValue) {
         super(app, view);
         this.propertyName = propertyName;
-        this.parameterClass = new Class[] { propertyClass };
+        this.parameterClass = new Class<?>[] { propertyClass };
         this.propertyValue = propertyValue;
         setterName = "set"+Character.toUpperCase(propertyName.charAt(0))  // locale insensitive
         + propertyName.substring(1);

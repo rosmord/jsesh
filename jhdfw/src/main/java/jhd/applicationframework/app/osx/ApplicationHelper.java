@@ -5,14 +5,14 @@ import jhd.applicationframework.app.View;
 
 public class ApplicationHelper {
 
-	static public View findEmptyView(final Application app) {
-		View emptyView = app.getActiveView();
+	static public <V extends View> V findEmptyView(final Application<V> app) {
+		V emptyView = app.getActiveView();
 		if (emptyView == null || emptyView.getURI() != null
 				|| emptyView.hasUnsavedChanges() || !emptyView.isEnabled()) {
 			emptyView = null;
 		}
 	
-		final View view;
+		final V view;
 		//boolean disposeView;
 		if (emptyView == null) {
 			view = app.createView();

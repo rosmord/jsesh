@@ -24,9 +24,9 @@ import jhd.applicationframework.app.AbstractApplication;
  */
 public class QenherOSXDesktopAdapter {
 
-    private AbstractApplication application;
+    private AbstractApplication<?> application;
 
-    public QenherOSXDesktopAdapter(AbstractApplication application) {
+    public QenherOSXDesktopAdapter(AbstractApplication<?> application) {
         this.application = application;
     }
 

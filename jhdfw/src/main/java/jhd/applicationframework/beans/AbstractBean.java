@@ -13,8 +13,6 @@ package jhd.applicationframework.beans;
 import java.beans.PropertyChangeListener;
 import java.beans.PropertyChangeSupport;
 
-import jhd.applicationframework.app.osx.Nullable;
-
 /**
  * This abstract class can be extended to implement a JavaBean.
  * <p>

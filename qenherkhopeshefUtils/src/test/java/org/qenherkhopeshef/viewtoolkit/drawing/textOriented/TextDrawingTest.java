@@ -1,6 +1,8 @@
 package org.qenherkhopeshef.viewtoolkit.drawing.textOriented;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.awt.geom.Point2D;
 import java.awt.geom.Rectangle2D;
@@ -9,11 +11,6 @@ import java.util.Collection;
 import org.junit.jupiter.api.Test;
 import org.qenherkhopeshef.viewtoolkit.drawing.element.GraphicalElement;
 import org.qenherkhopeshef.viewtoolkit.drawing.element.SpacerElement;
-import org.qenherkhopeshef.viewtoolkit.drawing.textOriented.Paragraph;
-import org.qenherkhopeshef.viewtoolkit.drawing.textOriented.ParagraphElement;
-import org.qenherkhopeshef.viewtoolkit.drawing.textOriented.TextDocument;
-import org.qenherkhopeshef.viewtoolkit.drawing.textOriented.TextDrawing;
-import org.qenherkhopeshef.viewtoolkit.drawing.textOriented.TextPosition;
 
 public class TextDrawingTest {
 

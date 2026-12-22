@@ -57,7 +57,7 @@ implements UIResource {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        slidersComboBox = new javax.swing.JComboBox();
+        slidersComboBox = new javax.swing.JComboBox<>();
         slidersHolder = new javax.swing.JPanel();
 
         setBorder(javax.swing.BorderFactory.createEmptyBorder(4, 6, 6, 6));
@@ -80,7 +80,7 @@ implements UIResource {
         slidersHolder.add(new PaletteRGBChooser(),""+laf.getString("ColorChooser.rgbSliders"));
         slidersHolder.add(new PaletteCMYKChooser(),""+laf.getString("ColorChooser.cmykSliders"));
         slidersHolder.add(new PaletteHSBChooser(),""+laf.getString("ColorChooser.hsbSliders"));
-        DefaultComboBoxModel cbm = new DefaultComboBoxModel();
+        DefaultComboBoxModel<String> cbm = new DefaultComboBoxModel<>();
         cbm.addElement(laf.getString("ColorChooser.rgbSliders"));
         cbm.addElement(laf.getString("ColorChooser.cmykSliders"));
         cbm.addElement(laf.getString("ColorChooser.hsbSliders"));
@@ -143,7 +143,7 @@ implements UIResource {
     }
     
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JComboBox slidersComboBox;
+    private javax.swing.JComboBox<String> slidersComboBox;
     private javax.swing.JPanel slidersHolder;
     // End of variables declaration//GEN-END:variables
     

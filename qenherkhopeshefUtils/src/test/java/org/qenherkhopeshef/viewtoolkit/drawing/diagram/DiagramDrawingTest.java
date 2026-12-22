@@ -1,13 +1,12 @@
 package org.qenherkhopeshef.viewtoolkit.drawing.diagram;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.awt.geom.Point2D;
 import java.awt.geom.Rectangle2D;
 
 import org.junit.jupiter.api.Test;
-import org.qenherkhopeshef.viewtoolkit.drawing.diagram.ConnectorElement;
-import org.qenherkhopeshef.viewtoolkit.drawing.diagram.DiagramDrawing;
 import org.qenherkhopeshef.viewtoolkit.drawing.element.SpacerElement;
 
 public class DiagramDrawingTest {
