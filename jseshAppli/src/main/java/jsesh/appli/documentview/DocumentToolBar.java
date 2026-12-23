@@ -66,6 +66,13 @@ public final class DocumentToolBar {
     /// has the same size from one icon to the other.
     private static final float SVG_SCALE = 30f / 1800f;
 
+    /// The size, in pixels, of the icons drawn on a 24-unit grid (Material
+    /// icons, dark grey), which can't use [#SVG_SCALE].
+    private static final int MATERIAL_ICON_SIZE = 24;
+
+    /// The grey of the Material icons.
+    private static final Color MATERIAL_INK = new Color(0x1f1f1f);
+
     private final ActionMap map;
     private final BundleHelper bundle = BundleHelper.getInstance();
 
@@ -95,8 +102,10 @@ public final class DocumentToolBar {
         DocumentToolBar bar = new DocumentToolBar(map);
         add(freeZoneToolBar, bar.shortToggle(ToggleFreeMoveModeAction.ID, "freemove", "toolbar.short.freeMove"));
         freeZoneToolBar.addSeparator();
-        add(freeZoneToolBar, bar.svgButton(RotateZoneAction.LEFT_ID, "rotateleft", "toolbar.short.rotateLeft"));
-        add(freeZoneToolBar, bar.svgButton(RotateZoneAction.RIGHT_ID, "rotateright", "toolbar.short.rotateRight"));
+        add(freeZoneToolBar, bar.svgButton(RotateZoneAction.LEFT_ID, "rotateleft", MATERIAL_ICON_SIZE,
+                "toolbar.short.rotateLeft"));
+        add(freeZoneToolBar, bar.svgButton(RotateZoneAction.RIGHT_ID, "rotateright", MATERIAL_ICON_SIZE,
+                "toolbar.short.rotateRight"));
         freeZoneToolBar.addSeparator();
         add(freeZoneToolBar, bar.svgButton(NewZoneAction.ID, "newzone", "toolbar.short.newFreeZone"));
         add(freeZoneToolBar, bar.iconButton(InsertPictureAction.ID, "toolbar.short.picture"));
@@ -260,8 +269,16 @@ public final class DocumentToolBar {
     /// @param svg the name of the icon, as for [#svgIcon(String)].
     /// @return null if the action doesn't exist.
     private AbstractButton svgButton(String id, String svg, String shortKey) {
+        return svgButton(id, svg, 0, shortKey);
+    }
+
+    /// As [#svgButton(String, String, String)], for an icon with its own size.
+    ///
+    /// @param size the width and height of the icon in pixels, or 0 to scale it
+    ///             as the other icons ([#SVG_SCALE]).
+    private AbstractButton svgButton(String id, String svg, int size, String shortKey) {
         AbstractButton b = iconButton(id, shortKey);
-        Icon icon = svgIcon(svg);
+        Icon icon = svgIcon(svg, size);
         if (b != null && icon != null) {
             b.setText(null);
             b.setIcon(icon);
@@ -275,17 +292,25 @@ public final class DocumentToolBar {
     ///            extension.
     /// @return null if the picture is missing.
     private static Icon svgIcon(String svg) {
+        return svgIcon(svg, 0);
+    }
+
+    /// As [#svgIcon(String)], with a given size.
+    ///
+    /// @param size the width and height in pixels, or 0 to scale the icon as the
+    ///             other icons ([#SVG_SCALE]).
+    private static Icon svgIcon(String svg, int size) {
         URL url = DocumentToolBar.class.getResource("/jsesh/appli/icons/" + svg + ".svg");
         if (url == null) {
             return null;
         }
         // FlatLaf greys the icon by itself when the button is disabled.
-        FlatSVGIcon icon = new FlatSVGIcon(url).derive(SVG_SCALE);
+        FlatSVGIcon icon = size > 0 ? new FlatSVGIcon(url).derive(size, size) : new FlatSVGIcon(url).derive(SVG_SCALE);
         if (ThemeColors.isDarkTheme()) {
             // Only the black parts need to change. FlatLaf adapts the
             // colors of its own icon palette (grey, green...) by itself.
             icon.setColorFilter(new FlatSVGIcon.ColorFilter(
-                    color -> Color.BLACK.equals(color) ? ThemeColors.inkColor() : color));
+                    color -> Color.BLACK.equals(color) || MATERIAL_INK.equals(color) ? ThemeColors.inkColor() : color));
         }
         return icon;
     }
