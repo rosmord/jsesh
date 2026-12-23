@@ -592,6 +592,7 @@ A *free zone*, `%zone[layout=free]`, doesn't lay out its content in lines or col
 
 - `x` is the distance from the start edge of the free zone (the left edge, or the right edge in a `dir=rl` free zone), `y` from its top edge. Both are lengths, in percent of a quadrat; an unset one is 0. As the lexer only reads integers, positions can't be negative.
 - `x` and `y` are read on the zones and pictures of a free zone only. Elsewhere, they are ignored and not written.
+- A zone of a free zone can be turned by `rotation=N`: `N` degrees, clockwise, around the centre of the zone (frame included). It is brought between 0 and 359 (`rotation=-90` is `rotation=270`); 0, the default, isn't written. The `x` and `y` of a turned zone are those of the box around the turned zone. `rotation` is read on the zones of a free zone only; elsewhere, it is ignored and not written. Pictures can't be turned. Example: `%zone[layout=free](%zone[x=200,y=100,rotation=30,frame](i-w-!-A1))`.
 - Without `width` or `height`, the free zone is as large as the bounding box of its items (from the origin).
 - The **pictures are drawn behind the zones** of the free zone, whatever their order in the text. Two pictures are drawn in the order of the text. A free zone inside a free zone does the same for its own items.
 - A free zone has no orientation of its own: `layout=free` replaces `lines`/`columns`. Its zones inherit the orientation of its parent, unless they set one. `fill` is ignored on a free zone, and inside it.

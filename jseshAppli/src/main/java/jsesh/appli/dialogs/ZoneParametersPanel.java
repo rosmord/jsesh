@@ -99,6 +99,8 @@ public class ZoneParametersPanel extends JPanel {
     private final OptionalLength y = new OptionalLength(0, 0, 10);
     /// The shift is signed, and 0 means none: no check box is needed.
     private final JSpinner shift = new JSpinner(new SpinnerNumberModel(0, -100000, 100000, 10));
+    /// The rotation in a free zone, in degrees, clockwise; 0 means none.
+    private final JSpinner rotation = new JSpinner(new SpinnerNumberModel(0, 0, 359, 5));
     /// Is the zone in a free zone (so that its position is shown)?
     private final boolean inFreeZone;
 
@@ -111,7 +113,8 @@ public class ZoneParametersPanel extends JPanel {
 
     /// @param parameters the settings shown first.
     /// @param inFreeZone is the zone in a free zone? Its position, `x` and
-    ///        `y`, is then shown; otherwise, it is kept as it is.
+    ///        `y`, and its rotation are then shown; otherwise, they are kept
+    ///        as they are.
     public ZoneParametersPanel(ZoneParameters parameters, boolean inFreeZone) {
         super(new MigLayout("insets 0"));
         this.inFreeZone = inFreeZone;
@@ -136,6 +139,7 @@ public class ZoneParametersPanel extends JPanel {
         if (inFreeZone) {
             addRow(zoneSection, "zone.x", x.panel());
             addRow(zoneSection, "zone.y", y.panel());
+            addRow(zoneSection, "zone.rotation", rotation);
         } else {
             addRow(zoneSection, "zone.shift", shift);
         }
@@ -208,6 +212,7 @@ public class ZoneParametersPanel extends JPanel {
         x.set(p.x());
         y.set(p.y());
         shift.setValue(p.shift());
+        rotation.setValue(p.rotation());
     }
 
     /// @return the settings chosen by the user.
@@ -225,6 +230,6 @@ public class ZoneParametersPanel extends JPanel {
         }
         return new ZoneParameters(settings, scale.get(), width.get(), height.get(), tabGap.get(),
                 separator.get(), frame.isSelected(), fill.isSelected(), free.isSelected(), x.get(), y.get(),
-                (Integer) shift.getValue());
+                (Integer) shift.getValue(), (Integer) rotation.getValue());
     }
 }

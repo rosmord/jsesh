@@ -71,6 +71,8 @@ public class MdCModelWriterFreeZoneTest {
             "A1-%picture[ref=pic1,width=300]-A2",
             "%zone[layout=free,dir=rl](%zone(A1))",
             "%zone[layout=free]()",
+            "%zone[layout=free](%zone[x=200,y=100,rotation=30,frame](i-w-!-A1))",
+            "%zone[layout=free](%zone[layout=free,rotation=90](%picture[ref=pic1]))",
             // The example of manuel-de-codage.md §10.5, on several lines.
             "%zone[layout=free,width=2000,height=1200,frame](\n  %picture[ref=pic1,x=0,y=0,width=2000]\n"
                     + "  -%zone[x=150,y=300](i-w-!-A1)\n  -%zone[x=900,y=100,layout=columns](ra:Z1)\n)",
@@ -90,6 +92,26 @@ public class MdCModelWriterFreeZoneTest {
         assertFalse(written.contains("x="), written);
         assertFalse(written.contains("y="), written);
         assertTrue(written.contains("%picture[ref=pic1,width=300]"), written);
+    }
+
+    @Test
+    public void theRotationIsBetween0And359() throws MDCSyntaxError {
+        Zone free = (Zone) parse("%zone[layout=free](%zone[rotation=-90](A1)-%zone[rotation=360](A1))")
+                .getTopItemAt(0);
+        assertEquals(270, ((Zone) free.getContent().getItemAt(0)).getParameters().rotation());
+        assertEquals(0, ((Zone) free.getContent().getItemAt(1)).getParameters().rotation());
+        String written = write(parse("%zone[layout=free](%zone[rotation=-90](A1)-%zone[rotation=360](A1))"));
+        assertTrue(written.contains("rotation=270"), written);
+        assertEquals(1, written.split("rotation=", -1).length - 1, written);
+    }
+
+    @Test
+    public void theRotationIsOnlyWrittenInAFreeZone() throws MDCSyntaxError {
+        HieroglyphicText text = parse("%zone[rotation=45](A1)");
+        // Kept in the model, like x and y, but meaningless here: not written.
+        assertEquals(45, ((Zone) text.getTopItemAt(0)).getParameters().rotation());
+        String written = write(text);
+        assertFalse(written.contains("rotation"), written);
     }
 
     @Test

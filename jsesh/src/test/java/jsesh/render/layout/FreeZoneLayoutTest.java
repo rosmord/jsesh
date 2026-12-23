@@ -138,6 +138,55 @@ public class FreeZoneLayoutTest {
     }
 
     @Test
+    public void aTurnedZoneOccupiesTheBoxAroundIt() throws MDCSyntaxError {
+        MDCView content = content(layout("%zone[layout=free](%zone[x=100,y=50,rotation=90](A1-B1-C1))"));
+        MDCView zone = content.getSubView(0);
+        // The view keeps its own size; it occupies the turned one.
+        assertEquals(90, zone.getRotation(), EPSILON);
+        assertEquals(zone.getHeight(), zone.getOuterWidth(), EPSILON);
+        assertEquals(zone.getWidth(), zone.getOuterHeight(), EPSILON);
+        // x and y are those of the box around the turned zone.
+        Rectangle2D box = content.getSubViewBounds(0);
+        assertEquals(100 * PERCENT, box.getX(), EPSILON);
+        assertEquals(50 * PERCENT, box.getY(), EPSILON);
+        assertEquals(zone.getHeight(), box.getWidth(), EPSILON);
+        // The free zone contains the turned zone.
+        assertEquals(100 * PERCENT + zone.getHeight(), content.getWidth(), EPSILON);
+        assertEquals(50 * PERCENT + zone.getWidth(), content.getHeight(), EPSILON);
+    }
+
+    @Test
+    public void theBoxOfAZoneTurnedBy45DegreesIsLarger() throws MDCSyntaxError {
+        MDCView zone = content(layout("%zone[layout=free](%zone[rotation=45](A1-B1-C1))")).getSubView(0);
+        double side = (zone.getWidth() + zone.getHeight()) / Math.sqrt(2);
+        assertEquals(side, zone.getOuterWidth(), EPSILON);
+        assertEquals(side, zone.getOuterHeight(), EPSILON);
+    }
+
+    @Test
+    public void aZoneOutsideAFreeZoneIsNotTurned() throws MDCSyntaxError {
+        MDCView zone = layout("%zone[rotation=90](A1-B1-C1)").getSubView(0);
+        assertEquals(0, zone.getRotation(), EPSILON);
+        assertEquals(zone.getWidth(), zone.getOuterWidth(), EPSILON);
+    }
+
+    @Test
+    public void aTurnedZoneIsDrawnTurned() throws MDCSyntaxError, IOException {
+        // pic1 is 200 × 100: turned by 90°, it is 100 wide and 200 high.
+        MDCView text = layout(
+                "%zone[layout=free](%zone[layout=free,x=0,y=0,rotation=90](%picture[ref=pic1]))");
+        BufferedImage image = draw(text, "freeZoneTurned");
+        MDCView content = content(text);
+        double left = STYLE.geometry().leftMargin() + text.getSubView(0).getPosition().x;
+        double top = STYLE.geometry().topMargin() + text.getSubView(0).getPosition().y;
+        Rectangle2D box = content.getSubViewBounds(0);
+        assertEquals(100, box.getWidth(), EPSILON);
+        assertEquals(200, box.getHeight(), EPSILON);
+        // Red low in the box, where the unturned picture (100 high) isn't.
+        assertEquals(0xFF0000, image.getRGB((int) (left + 50), (int) (top + 180)) & 0xFFFFFF);
+    }
+
+    @Test
     public void thePicturesAreDrawnBehindTheZones() throws MDCSyntaxError, IOException {
         // The zone comes first in the text, but the picture must not hide it.
         MDCView text = layout("%zone[layout=free](%zone[x=50,y=50](A1)-%picture[ref=pic1,x=0,y=0,width=600])");

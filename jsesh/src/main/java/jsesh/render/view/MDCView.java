@@ -91,6 +91,11 @@ public class MDCView implements ViewBox {
 	 */
 	private double angle;
 
+	/// The rotation of this view in its parent, in degrees, clockwise (see
+	/// [#setRotation(double)]). Unlike [#angle], it turns the view itself, not
+	/// its content.
+	private double rotation;
+
 	/**
 	 * This view's displacement relative to the reference point.
 	 */
@@ -380,7 +385,7 @@ public class MDCView implements ViewBox {
 			MDCView subView = it.next();
 			Rectangle2D subViewArea = new Rectangle2D.Double(
 					subView.getPosition().x, subView.getPosition().y,
-					subView.getWidth(), subView.getHeight());
+					subView.getOuterWidth(), subView.getOuterHeight());
 			if (area == null)
 				area = subViewArea;
 			else
@@ -624,14 +629,82 @@ public class MDCView implements ViewBox {
 	}
 
 	/// The area occupied by a subview, in the system used to draw the
-	/// subviews of this view (see [#layoutToDrawing(Rectangle2D)]).
+	/// subviews of this view (see [#layoutToDrawing(Rectangle2D)]). For a
+	/// turned subview, it is the box around the turned view (see
+	/// [#getRotationTransform()]).
 	///
 	/// @param i the index of the subview.
 	/// @return the bounds of the subview.
 	public Rectangle2D getSubViewBounds(int i) {
 		MDCView sub = getSubView(i);
 		return layoutToDrawing(new Rectangle2D.Double(sub.getPosition().x, sub.getPosition().y,
-				sub.getWidth(), sub.getHeight()));
+				sub.getOuterWidth(), sub.getOuterHeight()));
+	}
+
+	/// The rotation of the view in its parent, in degrees, clockwise.
+	///
+	/// @return the rotation, 0 for none.
+	public double getRotation() {
+		return rotation;
+	}
+
+	/// Turns the view in its parent (used for the zones of a free zone).
+	///
+	/// The width and height of the view stay its own, unturned ones: they are
+	/// what its content and its drawing see. In its parent, the view is
+	/// drawn turned around its centre, and occupies the box around the turned
+	/// view ([#getOuterWidth()], [#getOuterHeight()]); its position is the one
+	/// of that box.
+	///
+	/// This is not [#setAngle(double)], which turns the content of the view
+	/// around its origin, without changing the place it takes.
+	///
+	/// @param rotation the rotation, in degrees, clockwise; 0 for none.
+	public void setRotation(double rotation) {
+		this.rotation = rotation;
+	}
+
+	/// @return true if the view is turned in its parent.
+	public boolean isRotated() {
+		return rotation % 360 != 0;
+	}
+
+	/// The width the view occupies in its parent: its width, or, for a turned
+	/// view, the width of the box around it.
+	public double getOuterWidth() {
+		return isRotated() ? outerBox().getWidth() : width;
+	}
+
+	/// The height the view occupies in its parent: its height, or, for a
+	/// turned view, the height of the box around it.
+	public double getOuterHeight() {
+		return isRotated() ? outerBox().getHeight() : height;
+	}
+
+	/// The box around the view, turned around its centre.
+	private Rectangle2D outerBox() {
+		AffineTransform turn = AffineTransform.getRotateInstance(Math.toRadians(rotation), width / 2, height / 2);
+		return turn.createTransformedShape(new Rectangle2D.Double(0, 0, width, height)).getBounds2D();
+	}
+
+	/// The transformation from the system of the view, unturned, with its
+	/// top-left corner at the origin, to the one of the box it occupies in its
+	/// parent (see [#setRotation(double)]): a turn around the centre of the
+	/// view, then a translation which brings the top-left corner of the box
+	/// to the origin.
+	///
+	/// It is applied, when drawing or locating, between the translation to
+	/// the place of the view in its parent and [#getAffineTransform()].
+	///
+	/// @return the transformation; the identity if the view isn't turned.
+	public AffineTransform getRotationTransform() {
+		if (!isRotated()) {
+			return new AffineTransform();
+		}
+		Rectangle2D box = outerBox();
+		AffineTransform result = AffineTransform.getTranslateInstance(-box.getMinX(), -box.getMinY());
+		result.rotate(Math.toRadians(rotation), width / 2, height / 2);
+		return result;
 	}
 
 	/// Converts an area from the layout system to the drawing system of this
@@ -788,6 +861,7 @@ public class MDCView implements ViewBox {
 		xScale = 1.0;
 		yScale = 1.0;
 		angle = 0.0;
+		rotation = 0.0;
 		height = 0.0;
 		width = 0.0;
 		xStretchable = false;
@@ -1099,6 +1173,10 @@ public class MDCView implements ViewBox {
 		b.append(xScale);
 		b.append(" r :");
 		b.append(angle);
+		if (rotation != 0) {
+			b.append(" rotation: ");
+			b.append(rotation);
+		}
 		if (deltaBaseX != 0) {
 			b.append(" deltax: ");
 			b.append(deltaBaseX);

@@ -1362,7 +1362,8 @@ public class Layout {
 
 		/// Places the items of a free zone (zones and pictures) at their own
 		/// position, `x` and `y`, in percent of a quadrat. The content is as
-		/// large as the bounding box of the items, from the origin.
+		/// large as the bounding box of the items, from the origin. The
+		/// position of a turned zone is the one of the box around it.
 		///
 		/// As everywhere, the layout places the items from the left; in a
 		/// right-to-left free zone, the drawing mirrors them, so that `x` is
@@ -1385,8 +1386,9 @@ public class Layout {
 				}
 				v.resetPos();
 				v.getPosition().setLocation(x, y);
-				width = Math.max(width, x + v.getWidth());
-				height = Math.max(height, y + v.getHeight());
+				// A turned zone occupies the box around it (see visitZone).
+				width = Math.max(width, x + v.getOuterWidth());
+				height = Math.max(height, y + v.getOuterHeight());
 			}
 			currentView.setWidth(width);
 			currentView.setHeight(height);
@@ -1420,6 +1422,10 @@ public class Layout {
 		///
 		/// The content is laid out at full size, in the zone's own quadrats; a
 		/// zone with a `scale` then scales its view (signs, gaps, lines and all).
+		///
+		/// A zone of a free zone may be turned (see [ZoneParameters#rotation()]):
+		/// its view keeps its own size, and is turned in its parent (see
+		/// [MDCView#setRotation(double)]).
 		@Override
 		public void visitZone(Zone zone) {
 			JSeshStyle jseshStyle = renderContext.jseshStyle();
@@ -1463,8 +1469,11 @@ public class Layout {
 			} else if (forced == null) {
 				currentView.setNaturalLength(horizontalParent ? currentView.getWidth() : currentView.getHeight());
 			}
-			// In a free zone, the zone is placed by its x and y only.
-			double shift = ZoneContent.isInFreeZone(zone) ? 0 : p.shift() * unit;
+			// In a free zone, the zone is placed by its x and y only, and may
+			// be turned (around its centre, frame included).
+			boolean inFreeZone = ZoneContent.isInFreeZone(zone);
+			currentView.setRotation(inFreeZone ? p.rotation() : 0);
+			double shift = inFreeZone ? 0 : p.shift() * unit;
 			if (currentTextOrientation.isHorizontal()) {
 				currentView.setDeltaBaseX(0);
 				currentView.setDeltaBaseY(shift - padding);

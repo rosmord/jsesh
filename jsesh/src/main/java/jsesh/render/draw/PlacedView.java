@@ -94,6 +94,7 @@ final class PlacedView {
         Rectangle2D bounds = view.getSubViewBounds(i);
         AffineTransform subToRoot = new AffineTransform(toRoot);
         subToRoot.translate(bounds.getMinX(), bounds.getMinY());
+        subToRoot.concatenate(sub.getRotationTransform());
         subToRoot.concatenate(sub.getAffineTransform());
         int[] subPath = Arrays.copyOf(path, path.length + 1);
         subPath[path.length] = i;
@@ -115,7 +116,8 @@ final class PlacedView {
     }
 
     /// The area occupied by a subview, in the local system
-    /// (see [MDCView#getSubViewBounds(int)]).
+    /// (see [MDCView#getSubViewBounds(int)]): for a turned subview, the box
+    /// around it.
     Rectangle2D childBounds(int i) {
         return view.getSubViewBounds(i);
     }

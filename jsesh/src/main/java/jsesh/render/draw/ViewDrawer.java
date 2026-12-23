@@ -4,6 +4,7 @@ import java.awt.BasicStroke;
 import java.awt.Color;
 import java.awt.Graphics2D;
 import java.awt.Rectangle;
+import java.awt.geom.AffineTransform;
 import java.awt.geom.Line2D;
 import java.awt.geom.Rectangle2D;
 import java.util.Map;
@@ -517,6 +518,13 @@ public class ViewDrawer {
                 double subvx = subvBounds.getMinX();
                 double subvy = subvBounds.getMinY();
                 g.translate(subvx, subvy);
+                // A turned subview (a zone of a free zone) is drawn in the
+                // box it occupies. Same transformation in PlacedView.child.
+                AffineTransform beforeRotation = null;
+                if (subv.isRotated()) {
+                    beforeRotation = g.getTransform();
+                    g.transform(subv.getRotationTransform());
+                }
                 prepareUnderline(renderContext, v, i, depth);
                 // Draw the subview.
                 boolean wasDrawn = drawView(g, renderContext, subv, depth + 1);
@@ -524,6 +532,9 @@ public class ViewDrawer {
                 // If the subview was selected, outline it.
                 if (wasDrawn && v.getModel() instanceof HieroglyphicText) {
                     drawSelection(g, renderContext, i, subv);
+                }
+                if (beforeRotation != null) {
+                    g.setTransform(beforeRotation);
                 }
                 g.translate(-subvx, -subvy);
             }

@@ -11,6 +11,7 @@ import java.awt.Shape;
 import java.awt.geom.AffineTransform;
 import java.awt.geom.NoninvertibleTransformException;
 import java.awt.geom.Point2D;
+import java.awt.geom.Rectangle2D;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
@@ -133,7 +134,9 @@ public final class FreeItemLocator {
                 }
             }
             if (free) {
-                Shape outline = container.toRootTransform().createTransformedShape(container.childBounds(i));
+                // The outline of the item itself: turned, for a turned zone.
+                Shape outline = c.toRootTransform().createTransformedShape(new Rectangle2D.Double(0, 0,
+                        c.view().getInternalWidth(), c.view().getInternalHeight()));
                 return Optional.of(new FreeItem(MDCPosition.of(c.path()), c.model() instanceof Picture, outline,
                         container.toRootTransform(),
                         container.view().getDirection() == TextDirection.RIGHT_TO_LEFT));

@@ -543,6 +543,17 @@ of its parent, from its normal place (downwards in lines, towards the next colum
 columns), in percent of the parent's quadrat. The line grows to contain the zone. Unlike
 `x`/`y`, which are positions in a [free zone](#free-zone), it is relative, and ignored there.
 
+### Zone rotation
+
+`%zone[rotation=N]` (`ZoneParameters.rotation`): a zone of a [free zone](#free-zone) turned
+by N degrees, clockwise, around its centre, frame included (0 to 359). Its `x`/`y` are those
+of the box around the turned zone. In the views, it is the *rotation* of the zone's view
+(`MDCView.setRotation`): the view keeps its own, unturned, width and height, and occupies
+in its parent the box around it (`getOuterWidth`/`getOuterHeight`, used by
+`getSubViewBounds`); `getRotationTransform` maps the view into that box, for drawing and
+locating. Not to be confused with `MDCView.angle`, which turns the *content* of a view
+around its origin without changing its place, nor with the `\R` rotation of a sign.
+
 ### Fill zone
 
 A zone with `%zone[fill=yes]` (`ZoneParameters.fill`, `fills(parentHorizontal)`): it

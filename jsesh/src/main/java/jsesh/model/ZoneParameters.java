@@ -70,9 +70,13 @@ import jsesh.model.constants.TextOrientation;
 ///        way. 0 for none. The line grows to contain the shifted zone. Like
 ///        `x` and `y`, it is in the quadrats of the parent (`scale` doesn't
 ///        apply). Ignored in a free zone.
+/// @param rotation the rotation of the zone, if its parent is a free zone, in
+///        degrees, clockwise, from 0 to 359; 0 for none. The zone turns around
+///        its centre; its position, `x` and `y`, is then the one of the box
+///        around the turned zone. Ignored elsewhere.
 public record ZoneParameters(TextLayoutSettings settings, int scale,
         int width, int height, int tabGap, int separator, boolean frame, boolean fill,
-        boolean free, int x, int y, int shift)
+        boolean free, int x, int y, int shift, int rotation)
         implements Serializable {
 
     /// The value of an unset length.
@@ -80,7 +84,7 @@ public record ZoneParameters(TextLayoutSettings settings, int scale,
 
     /// Everything inherited, natural size, no frame.
     public static final ZoneParameters DEFAULT = new ZoneParameters(TextLayoutSettings.INHERIT_ALL,
-            UNSET, UNSET, UNSET, UNSET, UNSET, false, false, false, UNSET, UNSET, 0);
+            UNSET, UNSET, UNSET, UNSET, UNSET, false, false, false, UNSET, UNSET, 0, 0);
 
     /// An empty free zone (`%zone[layout=free]`), of natural size.
     public static final ZoneParameters FREE = DEFAULT.withFree(true);
@@ -97,16 +101,18 @@ public record ZoneParameters(TextLayoutSettings settings, int scale,
             .thenComparing(ZoneParameters::free)
             .thenComparingInt(ZoneParameters::x)
             .thenComparingInt(ZoneParameters::y)
-            .thenComparingInt(ZoneParameters::shift);
+            .thenComparingInt(ZoneParameters::shift)
+            .thenComparingInt(ZoneParameters::rotation);
 
     /// A zone which is not free, and has no position.
     public ZoneParameters(TextLayoutSettings settings, int scale,
             int width, int height, int tabGap, int separator, boolean frame, boolean fill) {
-        this(settings, scale, width, height, tabGap, separator, frame, fill, false, UNSET, UNSET, 0);
+        this(settings, scale, width, height, tabGap, separator, frame, fill, false, UNSET, UNSET, 0, 0);
     }
 
     /// Normalises the lengths: a scale, a size or a separator of 0 or less, or
     /// a negative gap or position, is [#UNSET]; a scale of 100 is [#UNSET] too.
+    /// The rotation is brought between 0 and 359 (-90 is 270, 360 is 0).
     public ZoneParameters {
         settings = settings == null ? TextLayoutSettings.INHERIT_ALL : settings;
         scale = scale > 0 && scale != 100 ? scale : UNSET;
@@ -116,6 +122,7 @@ public record ZoneParameters(TextLayoutSettings settings, int scale,
         separator = separator > 0 ? separator : UNSET;
         x = x >= 0 ? x : UNSET;
         y = y >= 0 ? y : UNSET;
+        rotation = Math.floorMod(rotation, 360);
     }
 
     /// @return the orientation of the zone, or null if inherited.
@@ -134,7 +141,7 @@ public record ZoneParameters(TextLayoutSettings settings, int scale,
     }
 
     public ZoneParameters withSettings(TextLayoutSettings settings) {
-        return new ZoneParameters(settings, scale, width, height, tabGap, separator, frame, fill, free, x, y, shift);
+        return new ZoneParameters(settings, scale, width, height, tabGap, separator, frame, fill, free, x, y, shift, rotation);
     }
 
     /// @param setting a shared layout setting.
@@ -153,48 +160,55 @@ public record ZoneParameters(TextLayoutSettings settings, int scale,
     }
 
     public ZoneParameters withScale(int scale) {
-        return new ZoneParameters(settings, scale, width, height, tabGap, separator, frame, fill, free, x, y, shift);
+        return new ZoneParameters(settings, scale, width, height, tabGap, separator, frame, fill, free, x, y, shift, rotation);
     }
 
     public ZoneParameters withWidth(int width) {
-        return new ZoneParameters(settings, scale, width, height, tabGap, separator, frame, fill, free, x, y, shift);
+        return new ZoneParameters(settings, scale, width, height, tabGap, separator, frame, fill, free, x, y, shift, rotation);
     }
 
     public ZoneParameters withHeight(int height) {
-        return new ZoneParameters(settings, scale, width, height, tabGap, separator, frame, fill, free, x, y, shift);
+        return new ZoneParameters(settings, scale, width, height, tabGap, separator, frame, fill, free, x, y, shift, rotation);
     }
 
     public ZoneParameters withTabGap(int tabGap) {
-        return new ZoneParameters(settings, scale, width, height, tabGap, separator, frame, fill, free, x, y, shift);
+        return new ZoneParameters(settings, scale, width, height, tabGap, separator, frame, fill, free, x, y, shift, rotation);
     }
 
     public ZoneParameters withSeparator(int separator) {
-        return new ZoneParameters(settings, scale, width, height, tabGap, separator, frame, fill, free, x, y, shift);
+        return new ZoneParameters(settings, scale, width, height, tabGap, separator, frame, fill, free, x, y, shift, rotation);
     }
 
     public ZoneParameters withFrame(boolean frame) {
-        return new ZoneParameters(settings, scale, width, height, tabGap, separator, frame, fill, free, x, y, shift);
+        return new ZoneParameters(settings, scale, width, height, tabGap, separator, frame, fill, free, x, y, shift, rotation);
     }
 
     public ZoneParameters withFill(boolean fill) {
-        return new ZoneParameters(settings, scale, width, height, tabGap, separator, frame, fill, free, x, y, shift);
+        return new ZoneParameters(settings, scale, width, height, tabGap, separator, frame, fill, free, x, y, shift, rotation);
     }
 
     public ZoneParameters withFree(boolean free) {
-        return new ZoneParameters(settings, scale, width, height, tabGap, separator, frame, fill, free, x, y, shift);
+        return new ZoneParameters(settings, scale, width, height, tabGap, separator, frame, fill, free, x, y, shift, rotation);
     }
 
     /// @param x the new x position (see [#x()]).
     /// @param y the new y position (see [#y()]).
     /// @return a copy at this position in a free zone.
     public ZoneParameters withPosition(int x, int y) {
-        return new ZoneParameters(settings, scale, width, height, tabGap, separator, frame, fill, free, x, y, shift);
+        return new ZoneParameters(settings, scale, width, height, tabGap, separator, frame, fill, free, x, y, shift, rotation);
     }
 
     /// @param shift the new shift (see [#shift()]).
     /// @return a copy with this shift.
     public ZoneParameters withShift(int shift) {
-        return new ZoneParameters(settings, scale, width, height, tabGap, separator, frame, fill, free, x, y, shift);
+        return new ZoneParameters(settings, scale, width, height, tabGap, separator, frame, fill, free, x, y, shift, rotation);
+    }
+
+    /// @param rotation the new rotation, in degrees, clockwise (see
+    ///        [#rotation()]).
+    /// @return a copy with this rotation.
+    public ZoneParameters withRotation(int rotation) {
+        return new ZoneParameters(settings, scale, width, height, tabGap, separator, frame, fill, free, x, y, shift, rotation);
     }
 
     /// @return the x position, 0 if unset.
@@ -227,7 +241,7 @@ public record ZoneParameters(TextLayoutSettings settings, int scale,
     ///
     /// @param inFreeZone is the zone placed in a free zone (see
     ///        [ZoneContent#isInFreeZone(TopItem)])? Its position, `x` and
-    ///        `y`, is only written there.
+    ///        `y`, and its rotation are only written there.
     /// @return the options, comma-separated.
     public String toMdcOptions(boolean inFreeZone) {
         List<String> options = new ArrayList<>();
@@ -260,6 +274,9 @@ public record ZoneParameters(TextLayoutSettings settings, int scale,
         if (inFreeZone) {
             addLengthOption(options, "x", x());
             addLengthOption(options, "y", y());
+            if (rotation() != 0) {
+                options.add("rotation=" + rotation());
+            }
         }
         return String.join(",", options);
     }
