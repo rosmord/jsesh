@@ -12,6 +12,8 @@
 
 import type { TextDirection, TextOrientation } from "../model/constants.js";
 import { SubCadrat, type ModelElement } from "../model/model.js";
+// path.ts imports Rect from here: the matrix functions are only used at run time.
+import { concatenate, rotation, translation, type Matrix } from "./path.js";
 
 
 export interface Point {
@@ -94,6 +96,9 @@ export type ViewSide = "TOP" | "BOTTOM" | "START" | "END";
 
 export class MDCView {
   private _angle = 0;
+  /// The rotation of this view in its parent, in degrees, clockwise (see [rotation]). Unlike
+  /// [angle], it turns the view itself, not its content.
+  private _rotation = 0;
   deltaBaseX = 0;
   deltaBaseY = 0;
   xStretchable = false;
@@ -173,6 +178,70 @@ export class MDCView {
 
   set angle(a: number) {
     this._angle = a;
+  }
+
+  /// The rotation of the view in its parent, in degrees, clockwise; 0 for none (used for the
+  /// zones of a free zone; port of `MDCView.setRotation`).
+  ///
+  /// The width and height of the view stay its own, unturned ones: they are what its content and
+  /// its drawing see. In its parent, the view is drawn turned around its centre, and occupies the
+  /// box around the turned view ([outerWidth], [outerHeight]); its position is the one of that
+  /// box.
+  get rotation(): number {
+    return this._rotation;
+  }
+
+  set rotation(r: number) {
+    this._rotation = r;
+  }
+
+  /// Is the view turned in its parent?
+  get isRotated(): boolean {
+    return this._rotation % 360 !== 0;
+  }
+
+  /// The width the view occupies in its parent: its width, or, for a turned view, the width of
+  /// the box around it.
+  get outerWidth(): number {
+    return this.isRotated ? this.outerBox().width : this._width;
+  }
+
+  /// The height the view occupies in its parent (see [outerWidth]).
+  get outerHeight(): number {
+    return this.isRotated ? this.outerBox().height : this._height;
+  }
+
+  /// The box around the view, turned around its centre.
+  private outerBox(): Rect {
+    const m = this.turn();
+    const corners = [
+      [0, 0],
+      [this._width, 0],
+      [0, this._height],
+      [this._width, this._height],
+    ].map(([x, y]) => ({ x: m[0] * x! + m[2] * y! + m[4], y: m[1] * x! + m[3] * y! + m[5] }));
+    const xs = corners.map((c) => c.x);
+    const ys = corners.map((c) => c.y);
+    const minX = Math.min(...xs);
+    const minY = Math.min(...ys);
+    return new Rect(minX, minY, Math.max(...xs) - minX, Math.max(...ys) - minY);
+  }
+
+  /// The turn around the centre of the view, as a matrix.
+  private turn(): Matrix {
+    const cx = this._width / 2;
+    const cy = this._height / 2;
+    return concatenate(translation(cx, cy), concatenate(rotation(this._rotation), translation(-cx, -cy)));
+  }
+
+  /// The transformation from the system of the view, unturned, with its top-left corner at the
+  /// origin, to the one of the box it occupies in its parent: a turn around the centre of the
+  /// view, then a translation which brings the top-left corner of the box to the origin (port of
+  /// `MDCView.getRotationTransform`). The identity if the view isn't turned.
+  get rotationTransform(): Matrix {
+    if (!this.isRotated) return [1, 0, 0, 1, 0, 0];
+    const box = this.outerBox();
+    return concatenate(translation(-box.minX, -box.minY), this.turn());
   }
 
   get parent(): MDCView | null {
@@ -315,7 +384,7 @@ export class MDCView {
     if (this.subViews.length === 0) return;
     let area: Rect | null = null;
     for (const sub of this.subViews) {
-      const r = new Rect(sub.position.x, sub.position.y, sub.width, sub.height);
+      const r = new Rect(sub.position.x, sub.position.y, sub.outerWidth, sub.outerHeight);
       if (area === null) area = r;
       else area.add(r);
     }
@@ -357,10 +426,11 @@ export class MDCView {
   }
 
   /// The area of a subview, in the system used to draw the subviews of this
-  /// view (see [layoutToDrawing]).
+  /// view (see [layoutToDrawing]). For a turned subview, it is the box around
+  /// the turned view (see [rotationTransform]).
   getSubViewBounds(i: number): Rect {
     const sub = this.getSubView(i);
-    return this.layoutToDrawing(new Rect(sub.position.x, sub.position.y, sub.width, sub.height));
+    return this.layoutToDrawing(new Rect(sub.position.x, sub.position.y, sub.outerWidth, sub.outerHeight));
   }
 
   /// Converts an area from the layout system to the drawing system of this
@@ -386,6 +456,7 @@ export class MDCView {
     this._xScale = 1;
     this._yScale = 1;
     this._angle = 0;
+    this._rotation = 0;
     this.xStretchable = false;
     this.yStretchable = false;
   }

@@ -1775,10 +1775,15 @@ export interface ZoneParameters {
   /// towards the next column in columns; 0 for none. In the quadrats of the parent. Ignored in
   /// a free zone.
   readonly shift: number;
+  /// The rotation of the zone, if its parent is a free zone, in degrees, clockwise, from 0 to
+  /// 359; 0 for none. The zone turns around its centre; its position, `x` and `y`, is then the
+  /// one of the box around the turned zone. Ignored elsewhere.
+  readonly rotation: number;
 }
 
 /// Builds zone parameters, normalising the lengths: a scale, a size or a
-/// separator of 0 or less, or a negative gap, is [ZONE_UNSET]; so is a scale of 100.
+/// separator of 0 or less, or a negative gap, is [ZONE_UNSET]; so is a scale of 100. The
+/// rotation is brought between 0 and 359 (-90 is 270, 360 is 0).
 export function zoneParameters(p: Partial<ZoneParameters> = {}): ZoneParameters {
   const positive = (n: number | undefined) => (n !== undefined && n > 0 ? n : ZONE_UNSET);
   const nonNegative = (n: number | undefined) => (n !== undefined && n >= 0 ? n : ZONE_UNSET);
@@ -1795,6 +1800,7 @@ export function zoneParameters(p: Partial<ZoneParameters> = {}): ZoneParameters 
     x: nonNegative(p.x),
     y: nonNegative(p.y),
     shift: p.shift ?? 0,
+    rotation: (((p.rotation ?? 0) % 360) + 360) % 360,
   };
 }
 
@@ -1811,7 +1817,7 @@ export function zoneFills(p: ZoneParameters, parentHorizontal: boolean): boolean
 /// set (port of `ZoneParameters.toMdcOptions`).
 ///
 /// @param inFreeZone is the zone placed in a free zone (see [isInFreeZone])?
-/// Its position, `x` and `y`, is only written there.
+/// Its position, `x` and `y`, and its rotation are only written there.
 export function zoneMdcOptions(p: ZoneParameters, inFreeZone: boolean): string {
   const options: string[] = [];
   if (p.free) options.push("layout=free");
@@ -1835,6 +1841,7 @@ export function zoneMdcOptions(p: ZoneParameters, inFreeZone: boolean): string {
   if (inFreeZone) {
     if (p.x !== ZONE_UNSET) options.push("x=" + p.x);
     if (p.y !== ZONE_UNSET) options.push("y=" + p.y);
+    if (p.rotation !== 0) options.push("rotation=" + p.rotation);
   }
   return options.join(",");
 }

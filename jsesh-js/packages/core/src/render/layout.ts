@@ -1101,7 +1101,8 @@ class LayoutAux extends ModelElementAdapter {
   /// Places the items of a free zone (zones and pictures) at their own position, `x` and `y`, in
   /// percent of a quadrat. The content is as large as the bounding box of the items, from the
   /// origin. The drawing mirrors right-to-left free zones, so that `x` is the distance from the
-  /// right edge (port of `Layout.layoutFreeItems`).
+  /// right edge (port of `Layout.layoutFreeItems`). The position of a turned zone is the one of
+  /// the box around it.
   private layoutFreeItems(content: ZoneContent): void {
     const v = this.l.v;
     const unit = zoneLengthUnit(this.l.s);
@@ -1119,8 +1120,9 @@ class LayoutAux extends ModelElementAdapter {
       }
       sub.resetPos();
       sub.position = { x, y };
-      width = Math.max(width, x + sub.width);
-      height = Math.max(height, y + sub.height);
+      // A turned zone occupies the box around it (see visitZone).
+      width = Math.max(width, x + sub.outerWidth);
+      height = Math.max(height, y + sub.outerHeight);
     }
     v.width = width;
     v.height = height;
@@ -1146,7 +1148,8 @@ class LayoutAux extends ModelElementAdapter {
 
   /// A zone is its content, of natural or fixed size, plus the frame's
   /// padding. It is aligned so that its content starts where the quadrats of
-  /// the line (or column) start.
+  /// the line (or column) start. A zone of a free zone may be turned: its view keeps its own
+  /// size, and is turned in its parent (see [MDCView.rotation]).
   override visitZone(zone: Zone): void {
     const style = this.l.s;
     const p = zone.parameters;
@@ -1185,8 +1188,11 @@ class LayoutAux extends ModelElementAdapter {
     v.height = height + 2 * padding;
     if (!zoneFills(p, horizontalParent)) v.naturalLength = NaN;
     else if (forced === undefined) v.naturalLength = horizontalParent ? v.width : v.height;
-    // In a free zone, the zone is placed by its x and y only.
-    const shift = isInFreeZone(zone) ? 0 : p.shift * unit;
+    // In a free zone, the zone is placed by its x and y only, and may be turned (around its
+    // centre, frame included).
+    const inFreeZone = isInFreeZone(zone);
+    v.rotation = inFreeZone ? p.rotation : 0;
+    const shift = inFreeZone ? 0 : p.shift * unit;
     if (this.l.orientation === "HORIZONTAL") {
       v.deltaBaseX = 0;
       v.deltaBaseY = shift - padding;

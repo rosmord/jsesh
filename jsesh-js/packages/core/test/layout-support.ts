@@ -50,6 +50,8 @@ export interface JavaView {
   dx?: number;
   dy?: number;
   rtl?: boolean;
+  /// The rotation of a turned view, in degrees.
+  rot?: number;
   c?: JavaView[];
 }
 
@@ -113,6 +115,7 @@ export function compareViews(actual: MDCView, expected: JavaView, path = "", tol
     ["sy", actual.yScale, expected.sy ?? 1],
     ["dx", actual.deltaBaseX, expected.dx ?? 0],
     ["dy", actual.deltaBaseY, expected.dy ?? 0],
+    ["rot", actual.rotation, expected.rot ?? 0],
   ];
   for (const [name, a, e] of values) {
     if (Math.abs(a - e) > tolerance * Math.max(1, Math.abs(e))) return `${here}: ${name} = ${a}, Java: ${e}`;

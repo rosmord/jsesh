@@ -386,7 +386,7 @@ function wrapForFreeZone(items: TopItem[]): TopItem[] {
 }
 
 /// The settings of a zone; `layout=free` makes a free zone, and `x`, `y` are
-/// its position in a parent free zone.
+/// its position in a parent free zone, and `rotation` its rotation there.
 function zoneParametersOf(options: AstOptionList): ZoneParameters {
   const settings: Record<string, unknown> = {};
   let fill = false;
@@ -417,6 +417,7 @@ function zoneParametersOf(options: AstOptionList): ZoneParameters {
     x: length("x"),
     y: length("y"),
     shift: optionInt(options, "shift", 0),
+    rotation: optionInt(options, "rotation", 0),
   });
 }
 

@@ -36,7 +36,7 @@ import {
 } from "../model/model.js";
 import { drawCartouche } from "./cartouches.js";
 import { HieroglyphDrawer, type SignShape } from "./glyphs.js";
-import { parsePath, pathBounds, rotation, transformPath } from "./path.js";
+import { concatenate, parsePath, pathBounds, rotation, scaling, transformPath, translation, type Matrix } from "./path.js";
 import { zoneStyle } from "./layout.js";
 import { cssFont, fontForScript, isPaginated, percentUnit, philologyWidth, smallTextFont, type FontDescription, type JSeshStyle } from "./style.js";
 import { escapeXml, filledPath, num, PathBuilder, strokedPath } from "./svg-writer.js";
@@ -122,13 +122,13 @@ export function drawSvg(view: MDCView, context: DrawContext, options: SvgOptions
   );
 }
 
-/// A transform from the current system to the page: scale, then translation.
-interface PageTransform {
-  sx: number;
-  sy: number;
-  tx: number;
-  ty: number;
-}
+/// A transform from the current system to the page (port of `PageCoordinateSystem`): scales and
+/// translations, plus the rotations of the turned zones of free zones.
+type PageTransform = Matrix;
+
+/// An area shaded with lines, in page coordinates: a rectangle, or, in a turned zone, the
+/// four corners of the turned rectangle.
+type HatchedArea = Rect | [number, number][];
 
 class SvgViewDrawer {
   /// The style of the views being drawn: inside a zone, the zone's (see `drawView`).
@@ -140,7 +140,7 @@ class SvgViewDrawer {
   /// The underline of the next view drawn (see `underlineFor`).
   private pendingUnderline: { left: number; right: number } | undefined;
   /// Areas shaded with lines, in page coordinates (drawn at the end).
-  private readonly hatched: Rect[] = [];
+  private readonly hatched: HatchedArea[] = [];
   /// The shapes used, each defined once: id for each code.
   private readonly shapeIds = new Map<string, string>();
   private shapeDefs = "";
@@ -160,7 +160,7 @@ class SvgViewDrawer {
   }
 
   draw(view: MDCView): string {
-    return this.drawView(view, 0, { sx: 1, sy: 1, tx: 0, ty: 0 });
+    return this.drawView(view, 0, [1, 0, 0, 1, 0, 0]);
   }
 
   /// A reference to the shape of a sign, defined in `defs` (its `fill`
@@ -195,7 +195,14 @@ class SvgViewDrawer {
   hatching(): string {
     if (this.hatched.length === 0) return "";
     const d = new PathBuilder();
-    for (const r of this.hatched) d.rect(r.x, r.y, r.width, r.height);
+    for (const r of this.hatched) {
+      if (r instanceof Rect) {
+        d.rect(r.x, r.y, r.width, r.height);
+      } else {
+        r.forEach(([x, y], i) => (i === 0 ? d.moveTo(x, y) : d.lineTo(x, y)));
+        d.closePath();
+      }
+    }
     return `<path d="${d}" fill="url(#${this.prefix}-hatching)"/>`;
   }
 
@@ -232,18 +239,16 @@ class SvgViewDrawer {
     let result = element.draw(false);
     // The subviews, in the view's inner system.
     let inner = "";
-    const innerPage = { sx: page.sx * v.xScale, sy: page.sy * v.yScale, tx: page.tx, ty: page.ty };
+    const innerPage = concatenate(page, scaling(v.xScale, v.yScale));
     for (const i of drawingOrder(v)) {
       const b = v.getSubViewBounds(i);
-      const subPage = {
-        sx: innerPage.sx,
-        sy: innerPage.sy,
-        tx: innerPage.tx + b.x * innerPage.sx,
-        ty: innerPage.ty + b.y * innerPage.sy,
-      };
+      const subView = v.getSubView(i);
+      // A turned subview (a zone of a free zone) is drawn in the box it occupies.
+      const turn = subView.rotationTransform;
+      const subPage = concatenate(concatenate(innerPage, translation(b.x, b.y)), turn);
       this.pendingUnderline = this.underlineFor(v, i, depth);
-      const sub = this.drawView(v.getSubView(i), depth + 1, subPage);
-      if (sub !== "") inner += group(translate(b.x, b.y), sub);
+      const sub = this.drawView(subView, depth + 1, subPage);
+      if (sub !== "") inner += group(`${translate(b.x, b.y)} ${matrix(turn)}`.trim(), sub);
     }
     if (inner !== "") result += group(scale(v.xScale, v.yScale), inner);
     result += element.draw(true);
@@ -290,13 +295,19 @@ class SvgViewDrawer {
     return this.drawingState;
   }
 
-  hatch(r: Rect): void {
+  hatch(r: HatchedArea): void {
     this.hatched.push(r);
   }
 }
 
 function translate(x: number, y: number): string {
   return x === 0 && y === 0 ? "" : `translate(${num(x)} ${num(y)})`;
+}
+
+/// An SVG `matrix(...)` transform; empty for the identity.
+function matrix(m: Matrix): string {
+  if (m[0] === 1 && m[1] === 0 && m[2] === 0 && m[3] === 1 && m[4] === 0 && m[5] === 0) return "";
+  return `matrix(${m.map(num).join(" ")})`;
 }
 
 function scale(sx: number, sy: number): string {
@@ -710,7 +721,20 @@ class ElementDrawer extends ModelElementAdapter {
     } else {
       // Lines in page coordinates, so that they join from one sign to the next.
       const p = this.page;
-      for (const r of areas) this.d.hatch(new Rect(p.tx + r.x * p.sx, p.ty + r.y * p.sy, r.width * p.sx, r.height * p.sy));
+      for (const r of areas) {
+        if (p[1] === 0 && p[2] === 0) {
+          this.d.hatch(new Rect(p[4] + r.x * p[0], p[5] + r.y * p[3], r.width * p[0], r.height * p[3]));
+        } else {
+          // In a turned zone: the turned rectangle.
+          const corners: [number, number][] = [
+            [r.x, r.y],
+            [r.x + r.width, r.y],
+            [r.x + r.width, r.y + r.height],
+            [r.x, r.y + r.height],
+          ];
+          this.d.hatch(corners.map(([x, y]) => [p[0] * x + p[2] * y + p[4], p[1] * x + p[3] * y + p[5]]));
+        }
+      }
     }
   }
 }

@@ -123,6 +123,9 @@ final class LayoutExporter {
         if (v.getDirection() == TextDirection.RIGHT_TO_LEFT) {
             result.put("rtl", true);
         }
+        if (v.isRotated()) {
+            result.put("rot", v.getRotation());
+        }
         recordMeasures(v);
         if (v.getNumberOfSubviews() > 0) {
             List<Object> children = new ArrayList<>();

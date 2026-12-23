@@ -381,5 +381,10 @@ final class ParserCases {
         "%zone[x=100,y=200](A1)-%picture[ref=pic1,x=10,y=20,width=300]-A2",
         "A1-%picture-%picture[ref=pic9,width=250,height=100]-A2",
         "%zone[layout=free]()",
+        // Turned zones in free zones (the rotation is ignored elsewhere).
+        "%zone[layout=free](%zone[x=100,y=50,rotation=30,frame](A1-B1)-%zone[x=600,y=0,rotation=90,layout=columns](ra:Z1))",
+        "%zone[layout=free,dir=rl,width=2000](%zone[x=100,rotation=-45](A1-!-B1))",
+        "%zone[layout=free](%zone[layout=free,rotation=135,frame](%zone[x=50,y=50,rotation=20](A1)))",
+        "%zone[rotation=45](A1)-A2",
     };
 }
