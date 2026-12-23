@@ -375,7 +375,7 @@ repository doesn't keep it alive. The exporters find the signs through the
 render context (`EmbeddedSignShapeRepository.find`) and write the ones used in
 the MdC they embed. Changes to the list are observable, but not undoable.
 
-**Copy and paste.** They go through `editor.clipboard()` (`EditorClipboard`: `copy()`, `copy(DataFlavor[])`, `copyAsUnicode()`, `cut()`, `paste()`, and `setTransferableBroker(...)` to choose the formats copied). `copy()` puts on the clipboard a `ListOfTopItems`
+**Copy and paste.** They go through `editor.clipboard()` (`EditorClipboard`: `copy()`, `copy(DataFlavor[])`, `copyAsUnicode()`, `copyAsSimpleMdC()` (basic MdC only, see `SimpleMdCConverter`), `cut()`, `paste()`, and `setTransferableBroker(...)` to choose the formats copied). `copy()` puts on the clipboard a `ListOfTopItems`
 when the selection uses no embedded sign, and otherwise a `JSeshFragment`
 (`jsesh.ui.clipboard`: the items and the signs they use,
 `JSeshPasteFlavors.JSeshFragmentFlavor`), instead of the `ListOfTopItems`.

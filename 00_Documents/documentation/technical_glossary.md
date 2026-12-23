@@ -27,7 +27,7 @@ is *not* when there is a trap. Entries are alphabetical inside each section.
   width, wrap to component width, pagination, line alignment, logical line, justification,
   wrap in zone
 - [Text and model](#text-and-model): quadrat, hbox, inner group, ligature, insert,
-  overwrite (overlay), stack, Unicode export, absolute group, philology, kerning, cartouche loop kerning, absolute tab, tab (tab stop, tab cell, tab
+  overwrite (overlay), simple MdC, stack, Unicode export, absolute group, philology, kerning, cartouche loop kerning, absolute tab, tab (tab stop, tab cell, tab
   column), running annotation, margin note, text block, retrograde writing, quadrat direction, zone, free zone, picture, layout settings, unit, document header, scope, position, range,
   mark, caret granularity, alphabetic text, superscript, sign id, ignored sign
 - [Parsing and writing MdC](#parsing-and-writing-mdc): MdC, literal AST, model builder, lexer
@@ -317,6 +317,18 @@ what Unicode calls an **overlay** (`OVERLAY MIDDLE`, U+13436): signs stacked at 
 centres. [`%stack(g1,g2)`](#stack) is the generic version, for groups. Unlike an [insert](#insert),
 an overlay places no sign into the free space of the other. See
 [Unicode export](#unicode-export) for the order of the signs.
+
+### Simple MdC
+
+*Copy as > Simple Manuel de Codage Text* (`jsesh.io.mdc.SimpleMdCConverter`). A fallback format
+for software which doesn't know the recent extensions of JSesh's MdC. It keeps quadrats made
+of signs (`*`, `:`), sub-quadrats and ligatures (`&`) of two or three signs. Anything else
+(longer ligatures, stack, overwrite, absolute group, insertions and `&&&` ligatures of more than three signs) becomes a sequence of
+one-sign quadrats; an insertion or a complex ligature of two or three signs becomes a ligature (`a&b`, in reading order); zones are replaced by their content; tabs, rules, pictures and kerning are
+dropped. No sign is lost, but the layout is approximate. An embedded sign (`sign1`) is written
+with its "variant of" Gardiner code if it has one, else with its own code (so it won't render
+elsewhere). *Not* the same as the normalised MdC of `MdCModelWriter#setNormalized`, which only
+rewrites sign codes.
 
 ### Stack
 

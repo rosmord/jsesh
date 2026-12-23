@@ -21,6 +21,8 @@ import java.util.Optional;
 import org.qenherkhopeshef.swingUtils.PortableToolKit;
 
 import jsesh.document.embeddedsigns.EmbeddedSignImport;
+import jsesh.document.embeddedsigns.EmbeddedSignList;
+import jsesh.io.mdc.SimpleMdCConverter;
 import jsesh.document.embeddedsigns.EmbeddedSignShapeRepository;
 import jsesh.document.pictures.EmbeddedPictureImport;
 import jsesh.model.HieroglyphicText;
@@ -63,6 +65,16 @@ public final class EditorClipboard {
         MDCModelTransferable transferable = transferableBroker
                 .buildTransferable(top, editor.getRenderContext(), dataFlavors);
         setContents(transferable);
+    }
+
+    /// Copies the selection as simple MdC: only the basic constructs of the
+    /// Manuel de Codage, with no sign lost (see [SimpleMdCConverter]).
+    public void copyAsSimpleMdC() {
+        HieroglyphicText top = editor.getWorkflow().getSelectionAsHieroglyphicText();
+        EmbeddedSignList signs = EmbeddedSignShapeRepository
+                .find(editor.getRenderContext().hieroglyphShapeRepository())
+                .orElseGet(EmbeddedSignList::new);
+        setContents(new StringSelection(new SimpleMdCConverter(signs).toSimpleMdC(top)));
     }
 
     /// Copies the selection as plain Unicode text.

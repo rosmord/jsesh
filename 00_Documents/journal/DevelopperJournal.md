@@ -24,6 +24,10 @@ This file, which contains the fonts, is currently a jar file, containing the svg
 
 ## Daily log
 
+## 2026-12-23
+
+- **Copy as simple MdC.** New *Copy as > Simple Manuel de Codage Text* (`EditorClipboard#copyAsSimpleMdC`, `CopyAsSimpleMdCAction`, `ActionsID.COPY_AS_SIMPLE_MDC`). `jsesh.io.mdc.SimpleMdCConverter` first rewrites a copy of the text with basic constructs only (ligatures of at most 3 signs, other complex quadrats turned into one-sign quadrats, zones replaced by their content, tabs/rules/pictures dropped, embedded signs replaced by their Gardiner equivalent when declared), then writes it with `MdCModelWriter`. Not tried in the running app. No JS port (clipboard feature).
+
 ## 2026-12-20
 
 - The Mac application did not run correctly, because the commit 0d44959a (2026/12/7) (« added an EventDispatchWatchdog to understand possible problems in the UI ») had introduced a dependency on the module `java.lang.management`. It now has been added to the embedded JRE.

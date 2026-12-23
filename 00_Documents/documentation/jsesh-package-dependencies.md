@@ -92,7 +92,7 @@ flowchart TD
     doc -->|1| shared
     doc -->|1| mdc
     io -->|63| model
-    io -->|16| doc
+    io -->|18| doc
     io -->|6| utils
     io -->|5| shared
     io -->|4| parser
@@ -138,14 +138,14 @@ flowchart TD
     export -->|3| widgets
     export -->|2| glyphs
     editor -->|163| model
-    editor -->|49| doc
+    editor -->|50| doc
     editor -->|36| render
     editor -->|9| shared
     editor -->|9| glyphs
     editor -->|7| clip
     editor -->|6| utils
     editor -->|4| parser
-    editor -->|4| io
+    editor -->|5| io
     editor -->|4| defaults
     editor -->|1| widgets
     editor -->|1| export
@@ -257,7 +257,7 @@ flowchart TD
     doc -->|1| shared
     doc -->|1| mdc
     io -->|63| model
-    io -->|16| doc
+    io -->|18| doc
     io -->|6| utils
     io -->|5| shared
     io -->|4| parser
@@ -391,7 +391,7 @@ flowchart TD
     mdc -->|44| parser
     doc -->|11| glyphs
     doc -->|1| mdc
-    io -->|16| doc
+    io -->|18| doc
     render -->|6| doc
     gloss -->|2| glyphs
     gloss -->|1| mdc

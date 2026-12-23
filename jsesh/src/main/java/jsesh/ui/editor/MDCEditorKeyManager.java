@@ -56,6 +56,7 @@ import jsesh.ui.editor.actions.AppDefaultFactory;
 import jsesh.ui.editor.actions.text.SetTabAlignmentAction;
 import jsesh.ui.editor.actions.edit.CopyAction;
 import jsesh.ui.editor.actions.edit.CopyAsAction;
+import jsesh.ui.editor.actions.edit.CopyAsSimpleMdCAction;
 import jsesh.ui.editor.actions.edit.CopyAsUnicodeAction;
 import jsesh.ui.editor.actions.edit.CopyAsUnicodeWithFormatControls;
 import jsesh.ui.editor.actions.edit.CutAction;
@@ -232,6 +233,7 @@ class MDCEditorKeyManager {
                     DataFlavor.stringFlavor));
             addAction(ActionsID.COPY_AS_HTML, new CopyAsAction(editor,
                     JSeshPasteFlavors.HTMLFlavor));
+            addAction(ActionsID.COPY_AS_SIMPLE_MDC, new CopyAsSimpleMdCAction(editor));
             addAction(ActionsID.COPY_AS_UNICODE, new CopyAsUnicodeAction(editor));
             addAction(ActionsID.COPY_AS_UNICODE_WITH_FORMAT_CONTROLS,
                     new CopyAsUnicodeWithFormatControls(editor));
