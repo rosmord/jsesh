@@ -16,12 +16,14 @@ import jhd.applicationframework.app.action.AbstractViewAction;
 
 import jsesh.appli.actions.BundleHelper;
 import jsesh.appli.documentview.JSeshView;
+import jsesh.ui.editor.EditorDisplayOptions;
 
 /// Shows or hides the limits of the zones (`%zone(...)`) of a document window, which
 /// are otherwise invisible.
 ///
 /// The setting belongs to the window and is not saved; printing and exports never
-/// show the limits. Meant for a `JCheckBoxMenuItem`.
+/// show the limits. Meant for a `JCheckBoxMenuItem`, which follows the editor's
+/// option (other commands, as *New zone*, may turn the limits on).
 @SuppressWarnings("serial")
 public class ToggleZoneLimitsAction extends AbstractViewAction<JSeshView> {
 
@@ -31,6 +33,15 @@ public class ToggleZoneLimitsAction extends AbstractViewAction<JSeshView> {
         super(app, view);
         BundleHelper.getInstance().configureActionWithID(this, ID);
         putValue(Action.SELECTED_KEY, false);
+        if (view.getEditor() != null) {
+            EditorDisplayOptions options = view.getEditor().getDisplayOptions();
+            putValue(Action.SELECTED_KEY, options.isShowZoneLimits());
+            options.addPropertyChangeListener(e -> {
+                if (EditorDisplayOptions.SHOW_ZONE_LIMITS_PROPERTY.equals(e.getPropertyName())) {
+                    putValue(Action.SELECTED_KEY, e.getNewValue());
+                }
+            });
+        }
     }
 
     @Override

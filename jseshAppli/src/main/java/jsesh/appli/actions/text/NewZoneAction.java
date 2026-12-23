@@ -23,6 +23,8 @@ import jsesh.ui.editor.JMDCEditor;
 /// (placed in the free zone, which can then be moved and rotated); elsewhere,
 /// it is a free placement zone (`%zone[layout=free]`): a free zone is never put
 /// directly in a free zone.
+///
+/// It also turns on the display of the limits of zones, if it wasn't.
 @SuppressWarnings("serial")
 public class NewZoneAction extends AbstractCoreViewAction {
 
@@ -42,6 +44,9 @@ public class NewZoneAction extends AbstractCoreViewAction {
             } else {
                 editor.getWorkflow().zones().addFree();
             }
+            // The limits of the zones are the best way to see what was made.
+            // The user can turn them off (View ▸ Show Marks).
+            editor.getDisplayOptions().setShowZoneLimits(true);
             editor.requestFocusInWindow();
         });
     }
