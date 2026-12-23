@@ -122,7 +122,11 @@ import jsesh.appli.actions.text.ReplacePictureAction;
 import jsesh.appli.actions.text.ToggleCartoucheFillAction;
 import jsesh.appli.actions.text.SetCartoucheHwtSquareAction;
 import jsesh.appli.actions.text.ToggleCartoucheKernAction;
+import jsesh.appli.actions.view.ToggleFreeMoveModeAction;
+import jsesh.appli.actions.view.ToggleFreeZoneToolbarAction;
 import jsesh.appli.actions.view.ToggleToolbarAction;
+import jsesh.appli.actions.text.NewZoneAction;
+import jsesh.appli.actions.text.RotateZoneAction;
 import jsesh.appli.actions.view.ZoomAction;
 import jsesh.appli.actions.windows.ToggleGlossaryEditorAction;
 import jsesh.appli.actions.windows.ToggleGlyphPaletteAction;
@@ -245,7 +249,20 @@ public class JSeshApplicationModel extends DefaultApplicationModel<JSeshView> im
         JSeshViewComponent<?> component = jSeshView.getViewComponent();
         ActionMap viewActions = a.getActionMap(v);
         DocumentToolBar.install(component.getEditingToolBar(), component.getLayoutToolBar(), viewActions, jSeshView.getEditor());
+        DocumentToolBar.installFreeZoneTools(component.getFreeZoneToolBar(), viewActions);
         component.setToolBarVisible(jseshApplicationCore.isToolBarVisible());
+        component.setFreeZoneToolBarVisible(jseshApplicationCore.isFreeZoneToolBarVisible());
+        for (String id : new String[] { RotateZoneAction.LEFT_ID, RotateZoneAction.RIGHT_ID }) {
+            if (viewActions.get(id) instanceof RotateZoneAction rotate) {
+                rotate.follow(jSeshView.getEditor());
+            }
+        }
+        if (viewActions.get(ToggleFreeMoveModeAction.ID) instanceof ToggleFreeMoveModeAction move) {
+            move.follow(jSeshView.getEditor());
+        }
+        if (viewActions.get(ToggleFreeZoneToolbarAction.ID) instanceof ToggleFreeZoneToolbarAction toggleFree) {
+            toggleFree.updateState();
+        }
         if (viewActions.get(ToggleToolbarAction.ID) instanceof ToggleToolbarAction toggle) {
             toggle.updateState();
         }
@@ -375,6 +392,11 @@ public class JSeshApplicationModel extends DefaultApplicationModel<JSeshView> im
             map.put(DocumentResourcesAction.ID, new DocumentResourcesAction(a, v));
             map.put(FindCommandAction.ID, new FindCommandAction(a, v));
             map.put(ToggleToolbarAction.ID, new ToggleToolbarAction(a, v));
+            map.put(ToggleFreeZoneToolbarAction.ID, new ToggleFreeZoneToolbarAction(a, v));
+            map.put(ToggleFreeMoveModeAction.ID, new ToggleFreeMoveModeAction(a, v));
+            map.put(RotateZoneAction.LEFT_ID, new RotateZoneAction(a, v, false));
+            map.put(RotateZoneAction.RIGHT_ID, new RotateZoneAction(a, v, true));
+            map.put(NewZoneAction.ID, new NewZoneAction(a, v));
             map.put(ZoomAction.ZOOM_IN_ID, ZoomAction.zoomIn(a, v));
             map.put(ZoomAction.ZOOM_OUT_ID, ZoomAction.zoomOut(a, v));
             map.put(ZoomAction.ACTUAL_SIZE_ID, ZoomAction.actualSize(a, v));

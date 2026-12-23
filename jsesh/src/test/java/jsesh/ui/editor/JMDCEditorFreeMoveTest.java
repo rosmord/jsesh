@@ -131,6 +131,35 @@ class JMDCEditorFreeMoveTest {
     }
 
     @Test
+    void inFreeMoveModeAZoneMovesWithoutAlt() {
+        editor.setMDCText(TEXT);
+        editor.setFreeMoveMode(true);
+        Point from = mouseIn(0.5, 0.5, 0, 0, 1);
+        drag(from, new Point(from.x + 40, from.y), 0);
+        assertTrue(code().contains("%zone[x=" + (600 + percent(40)) + ",y=300](A1)"), code());
+    }
+
+    @Test
+    void inFreeMoveModeDraggingElsewhereDoesNotSelect() {
+        editor.setMDCText("A1-B1-%zone[layout=free](%picture[ref=pic1,x=0,y=0,width=1000])");
+        editor.setFreeMoveMode(true);
+        Point from = new Point(5, 5);
+        drag(from, new Point(from.x + 200, from.y), 0);
+        assertFalse(editor.getWorkflow().getCaret().hasSelection(), "no selection in free move mode");
+    }
+
+    @Test
+    void theFreeMoveModeIsAProperty() {
+        boolean[] seen = new boolean[1];
+        editor.addPropertyChangeListener(JMDCEditor.FREE_MOVE_MODE_PROPERTY, e -> seen[0] = (Boolean) e.getNewValue());
+        editor.setFreeMoveMode(true);
+        assertTrue(seen[0]);
+        assertTrue(editor.isFreeMoveMode());
+        editor.setFreeMoveMode(false);
+        assertFalse(seen[0]);
+    }
+
+    @Test
     void escapeCancelsTheMove() {
         editor.setMDCText(TEXT);
         Point from = mouseIn(0.2, 0.2, 0, 0, 0);

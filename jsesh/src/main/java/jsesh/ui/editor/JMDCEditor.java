@@ -936,6 +936,34 @@ public class JMDCEditor extends JPanel implements Scrollable {
         firePropertyChange(ARROW_KEY_POLICY_PROPERTY, old, policy);
     }
 
+    /// Name of the property fired when [#setFreeMoveMode(boolean)] changes
+    /// the mode.
+    public static final String FREE_MOVE_MODE_PROPERTY = "freeMoveMode";
+
+    /// Is the free move mode on? In this mode, dragging a zone or a picture of
+    /// a free zone moves it (no need for Alt), and dragging elsewhere doesn't
+    /// select text.
+    private boolean freeMoveMode;
+
+    /// @return true if the free move mode is on.
+    public boolean isFreeMoveMode() {
+        return freeMoveMode;
+    }
+
+    /// Turns the free move mode on or off (see [#isFreeMoveMode()]). Fires
+    /// [#FREE_MOVE_MODE_PROPERTY] if the mode changes.
+    ///
+    /// @param freeMoveMode the new mode.
+    public void setFreeMoveMode(boolean freeMoveMode) {
+        boolean old = this.freeMoveMode;
+        this.freeMoveMode = freeMoveMode;
+        if (old != freeMoveMode) {
+            // null: back to the cursor of the parent.
+            setCursor(freeMoveMode ? java.awt.Cursor.getPredefinedCursor(java.awt.Cursor.MOVE_CURSOR) : null);
+            firePropertyChange(FREE_MOVE_MODE_PROPERTY, old, freeMoveMode);
+        }
+    }
+
     public void invalidateView() {
         documentView = recomputeDocumentView();
         revalidate();

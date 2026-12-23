@@ -45,6 +45,17 @@ class DocumentToolBarTest {
     }
 
     @Test
+    void theFreeZonePartHasNoFocusableButtons() {
+        JMDCEditor editor = new JMDCEditor();
+        JToolBar freeZones = new JToolBar();
+        // Without the application actions, only the actions of the editor exist:
+        // the part must simply not fail.
+        DocumentToolBar.installFreeZoneTools(freeZones, editor.getActionMap());
+        assertTrue(Arrays.stream(freeZones.getComponents())
+                .noneMatch(c -> c instanceof AbstractButton b && b.isFocusable()));
+    }
+
+    @Test
     void theInputModeButtonsFollowTheEditor() {
         JMDCEditor editor = new JMDCEditor();
         JToolBar editing = new JToolBar();

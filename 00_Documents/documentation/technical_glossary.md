@@ -1051,3 +1051,12 @@ The line lies `underlinegap` below the quadrat (layout setting, `GeometrySpecifi
 without break: `ViewDrawer.prepareUnderline` (and `underlineFor` in the JS port) extends the
 line over the gap to the next red quadrat, and the element drawer draws it
 (`ElementDrawer.setUnderline`). Only horizontal lines are handled (not yet columns).
+
+### Free move mode and free zones toolbar
+
+*Free move mode* (`JMDCEditor.isFreeMoveMode`, property `FREE_MOVE_MODE_PROPERTY`; not saved): dragging a
+zone or a picture of a [free zone](#free-zone) moves it with the mouse, without Alt (which still works
+everywhere); dragging elsewhere doesn't select text, a simple click still places the cursor. The
+*free zones toolbar* is the third part of the document toolbar (`DocumentToolBar.installFreeZoneTools`,
+hidden by default, *View ▸ Free Zones Toolbar*): the mode toggle, the rotation of the current zone by
+15° steps (`RotateZoneAction`), and the creation of a free zone or a picture.

@@ -70,7 +70,7 @@ final class MDCEditorMouseAndFocusController extends MouseInputAdapter implement
 	private static final int MOVE_THRESHOLD = 3;
 
 	/// The item of a free zone the mouse may move: the picture pressed on, or
-	/// any item pressed on with Alt (Option). Null otherwise.
+	/// any item pressed on with Alt (Option) or in free move mode. Null otherwise.
 	private FreeItem freeItem;
 
 	/// Where the mouse was pressed on [#freeItem], in pixels.
@@ -137,6 +137,10 @@ final class MDCEditorMouseAndFocusController extends MouseInputAdapter implement
 			dragFreeItem(e.getPoint());
 			return;
 		}
+		if (editor.isFreeMoveMode()) {
+			// In move mode, dragging never selects text.
+			return;
+		}
 		if (!dragging) {
 			editor.getWorkflow().moves().setMarkToCursor();
 		}
@@ -179,8 +183,9 @@ final class MDCEditorMouseAndFocusController extends MouseInputAdapter implement
 			this.editor.moveCursorToMouse(p);
 			getWorkflow().moves().clearSelection();
 			editor.requestFocusInWindow();
-			// A picture of a free zone (or, with Alt, any of its items) may be moved.
-			freeItem = editor.freeItemAt(p).filter(item -> item.picture() || e.isAltDown()).orElse(null);
+			// A picture of a free zone (or, with Alt or in move mode, any of its items) may be moved.
+			freeItem = editor.freeItemAt(p)
+					.filter(item -> item.picture() || e.isAltDown() || editor.isFreeMoveMode()).orElse(null);
 			pressPoint = p;
 			moving = false;
 			moveCancelled = false;

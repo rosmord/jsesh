@@ -88,6 +88,7 @@ public class JSeshApplicationCore {
     private static final String QUICK_PDF_EXPORT_DIRECTORY = "quickPdfExportDirectory";
     private static final String LAST_EXPORT_FORMAT = "lastExportFormat";
     private static final String TOOLBAR_VISIBLE = "toolBarVisible";
+    private static final String FREE_ZONE_TOOLBAR_VISIBLE = "freeZoneToolBarVisible";
 
     /**
      * Folder for exporting small pdf pictures (useful for press release).
@@ -119,6 +120,9 @@ public class JSeshApplicationCore {
 
     /// See [#isToolBarVisible()].
     private boolean toolBarVisible = true;
+
+    /// See [#isFreeZoneToolBarVisible()].
+    private boolean freeZoneToolBarVisible = false;
 
     /**
      * Style for dialogs and widgets.
@@ -259,6 +263,7 @@ public class JSeshApplicationCore {
         clipboardPreferences = MDCClipboardPreferences.getFromPreferences(preferences);
         lastExportFormat = preferences.get(LAST_EXPORT_FORMAT, "");
         toolBarVisible = preferences.getBoolean(TOOLBAR_VISIBLE, true);
+        freeZoneToolBarVisible = preferences.getBoolean(FREE_ZONE_TOOLBAR_VISIBLE, false);
     }
 
     /**
@@ -277,6 +282,7 @@ public class JSeshApplicationCore {
         clipboardPreferences.saveToPrefs(preferences);
         preferences.put(LAST_EXPORT_FORMAT, lastExportFormat);
         preferences.putBoolean(TOOLBAR_VISIBLE, toolBarVisible);
+        preferences.putBoolean(FREE_ZONE_TOOLBAR_VISIBLE, freeZoneToolBarVisible);
         try {
             preferences.flush();
         } catch (BackingStoreException e) {
@@ -561,6 +567,16 @@ public class JSeshApplicationCore {
 
     public void setToolBarVisible(boolean visible) {
         this.toolBarVisible = visible;
+    }
+
+    /// Is the free zone part of the toolbar (free move mode, rotation,
+    /// creation of free zones) shown in new document windows? (hidden at first).
+    public boolean isFreeZoneToolBarVisible() {
+        return freeZoneToolBarVisible;
+    }
+
+    public void setFreeZoneToolBarVisible(boolean visible) {
+        this.freeZoneToolBarVisible = visible;
     }
 
     /// The name of the format of the last export done with the Export dialog

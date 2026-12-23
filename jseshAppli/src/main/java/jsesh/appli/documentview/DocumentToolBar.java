@@ -32,6 +32,10 @@ import jsesh.utils.swing.ThemeColors;
 
 import jsesh.appli.actions.BundleHelper;
 import jsesh.appli.actions.edit.InsertNextLineNumberAction;
+import jsesh.appli.actions.text.NewZoneAction;
+import jsesh.appli.actions.text.InsertPictureAction;
+import jsesh.appli.actions.text.RotateZoneAction;
+import jsesh.appli.actions.view.ToggleFreeMoveModeAction;
 import jsesh.appli.actions.view.ZoomAction;
 import jsesh.appli.actions.windows.ToggleGlyphPaletteAction;
 import jsesh.appli.commands.FindCommandDialog;
@@ -79,6 +83,40 @@ public final class DocumentToolBar {
     /// @param editor         the editor (for the input mode).
     public static void install(JToolBar editingToolBar, JToolBar layoutToolBar, ActionMap map, JMDCEditor editor) {
         new DocumentToolBar(map).fill(editingToolBar, layoutToolBar, editor);
+    }
+
+    /// Adds the commands for free placement zones to their part of the toolbar:
+    /// the free move mode, the rotation of the current zone, and the creation
+    /// of a free zone or a picture.
+    ///
+    /// @param freeZoneToolBar the part of the toolbar, empty.
+    /// @param map             the action map of the view.
+    public static void installFreeZoneTools(JToolBar freeZoneToolBar, ActionMap map) {
+        DocumentToolBar bar = new DocumentToolBar(map);
+        add(freeZoneToolBar, bar.shortToggle(ToggleFreeMoveModeAction.ID, "freemove", "toolbar.short.freeMove"));
+        freeZoneToolBar.addSeparator();
+        add(freeZoneToolBar, bar.svgButton(RotateZoneAction.LEFT_ID, "rotateleft", "toolbar.short.rotateLeft"));
+        add(freeZoneToolBar, bar.svgButton(RotateZoneAction.RIGHT_ID, "rotateright", "toolbar.short.rotateRight"));
+        freeZoneToolBar.addSeparator();
+        add(freeZoneToolBar, bar.svgButton(NewZoneAction.ID, "newzone", "toolbar.short.newFreeZone"));
+        add(freeZoneToolBar, bar.iconButton(InsertPictureAction.ID, "toolbar.short.picture"));
+    }
+
+    /// A toggle button for an action, with an SVG icon (or a short text if the
+    /// picture is missing).
+    private AbstractButton shortToggle(String id, String svg, String shortKey) {
+        Action action = map.get(id);
+        if (action == null) {
+            return null;
+        }
+        JToggleButton b = new JToggleButton(action);
+        dress(b, action, shortKey);
+        Icon icon = svgIcon(svg);
+        if (icon != null) {
+            b.setText(null);
+            b.setIcon(icon);
+        }
+        return b;
     }
 
     private void fill(JToolBar editingToolBar, JToolBar layoutToolBar, JMDCEditor editor) {

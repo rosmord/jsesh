@@ -89,6 +89,11 @@ public final class JSeshViewComponent<ZOOMINFO> extends JPanel {
     /// mode, grouping). Empty here; filled by [DocumentToolBar].
     private final JToolBar editingToolBar = new JToolBar(SwingConstants.HORIZONTAL);
 
+    /// The part of the toolbar for free placement zones (free move mode,
+    /// rotation, creation), between the two others. Hidden unless asked for
+    /// (*View ▸ Free Zones Toolbar*). Filled by [DocumentToolBar].
+    private final JToolBar freeZoneToolBar = new JToolBar(SwingConstants.HORIZONTAL);
+
     /// The second part of the toolbar, from the line alignment on. It goes
     /// under [#editingToolBar] when the window is narrow.
     private final JToolBar layoutToolBar = new JToolBar(SwingConstants.HORIZONTAL);
@@ -172,6 +177,8 @@ public final class JSeshViewComponent<ZOOMINFO> extends JPanel {
         BundleHelper bundle = BundleHelper.getInstance();
         editingToolBar.setFloatable(false);
         layoutToolBar.setFloatable(false);
+        freeZoneToolBar.setFloatable(false);
+        freeZoneToolBar.setVisible(false);
 
         lineAlignmentComboBox.setFocusable(false);
         lineAlignmentComboBox.setRenderer(new DefaultListCellRenderer() {
@@ -195,6 +202,7 @@ public final class JSeshViewComponent<ZOOMINFO> extends JPanel {
         layoutToolBar.add(Box.createHorizontalGlue());
         JPanel panel = new JPanel(new FoldingToolBarLayout());
         panel.add(editingToolBar);
+        panel.add(freeZoneToolBar);
         panel.add(layoutToolBar);
         return panel;
     }
@@ -259,6 +267,23 @@ public final class JSeshViewComponent<ZOOMINFO> extends JPanel {
     /// [#getEditingToolBar()] when the window is narrow.
     public JToolBar getLayoutToolBar() {
         return layoutToolBar;
+    }
+
+    /// The part of the toolbar for free placement zones, empty until
+    /// [DocumentToolBar] fills it.
+    public JToolBar getFreeZoneToolBar() {
+        return freeZoneToolBar;
+    }
+
+    /// Shows or hides the free zone part of the toolbar (it is only seen if
+    /// the toolbar itself is).
+    public void setFreeZoneToolBarVisible(boolean visible) {
+        freeZoneToolBar.setVisible(visible);
+        topPanel.revalidate();
+    }
+
+    public boolean isFreeZoneToolBarVisible() {
+        return freeZoneToolBar.isVisible();
     }
 
     /// Shows or hides the toolbar.

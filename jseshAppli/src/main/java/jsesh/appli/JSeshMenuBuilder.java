@@ -92,6 +92,7 @@ import jsesh.appli.actions.view.ToggleKerningMarksAction;
 import jsesh.appli.actions.view.ToggleLineBreakMarksAction;
 import jsesh.appli.actions.view.TogglePageLimitsAction;
 import jsesh.appli.actions.view.ToggleTabsAction;
+import jsesh.appli.actions.view.ToggleFreeZoneToolbarAction;
 import jsesh.appli.actions.view.ToggleToolbarAction;
 import jsesh.appli.actions.view.ToggleWrapLinesAction;
 import jsesh.appli.actions.view.ToggleZoneLimitsAction;
@@ -157,6 +158,10 @@ public class JSeshMenuBuilder extends DefaultMenuBuilder<JSeshView> {
                         Action toolBar = map.get(ToggleToolbarAction.ID);
                         if (toolBar != null) {
                                 m.add(new JCheckBoxMenuItem(toolBar));
+                        }
+                        Action freeZoneToolBar = map.get(ToggleFreeZoneToolbarAction.ID);
+                        if (freeZoneToolBar != null) {
+                                m.add(new JCheckBoxMenuItem(freeZoneToolBar));
                         }
                         m.addSeparator();
                         // What is shown of the text.
