@@ -50,6 +50,8 @@ public class InsertZoneWithOptionsAction extends AbstractCoreViewAction {
         dialog.dispose();
         if (choice == JOptionPane.OK_OPTION) {
             editor.getWorkflow().zones().add(panel.getParameters());
+            // Show the limits of the zones, to see what was made.
+            editor.getDisplayOptions().setShowZoneLimits(true);
         }
     }
 }

@@ -36,6 +36,7 @@ import jsesh.appli.actions.text.NewZoneAction;
 import jsesh.appli.actions.text.InsertPictureAction;
 import jsesh.appli.actions.text.RotateZoneAction;
 import jsesh.appli.actions.view.ToggleFreeMoveModeAction;
+import jsesh.appli.actions.view.ToggleZoneLimitsAction;
 import jsesh.appli.actions.view.ZoomAction;
 import jsesh.appli.actions.windows.ToggleGlyphPaletteAction;
 import jsesh.appli.commands.FindCommandDialog;
@@ -101,6 +102,15 @@ public final class DocumentToolBar {
     public static void installFreeZoneTools(JToolBar freeZoneToolBar, ActionMap map) {
         DocumentToolBar bar = new DocumentToolBar(map);
         add(freeZoneToolBar, bar.shortToggle(ToggleFreeMoveModeAction.ID, "freemove", "toolbar.short.freeMove"));
+        AbstractButton visibility = bar.shortToggle(ToggleZoneLimitsAction.ID, "visibility_off", MATERIAL_ICON_SIZE,
+                "toolbar.short.zoneLimits");
+        if (visibility != null) {
+            // Selected: the zones are shown ("eye"); otherwise, crossed-out eye.
+            Icon on = svgIcon("visibility", MATERIAL_ICON_SIZE);
+            if (on != null) {
+                visibility.setSelectedIcon(on);
+            }
+        }
         freeZoneToolBar.addSeparator();
         add(freeZoneToolBar, bar.svgButton(RotateZoneAction.LEFT_ID, "rotateleft", MATERIAL_ICON_SIZE,
                 "toolbar.short.rotateLeft"));
@@ -109,18 +119,25 @@ public final class DocumentToolBar {
         freeZoneToolBar.addSeparator();
         add(freeZoneToolBar, bar.svgButton(NewZoneAction.ID, "newzone", "toolbar.short.newFreeZone"));
         add(freeZoneToolBar, bar.iconButton(InsertPictureAction.ID, "toolbar.short.picture"));
+        freeZoneToolBar.addSeparator();
+        add(freeZoneToolBar, visibility);
     }
 
     /// A toggle button for an action, with an SVG icon (or a short text if the
     /// picture is missing).
     private AbstractButton shortToggle(String id, String svg, String shortKey) {
+        return shortToggle(id, svg, 0, shortKey);
+    }
+
+    /// As [#shortToggle(String, String, String)], for an icon with its own size.
+    private AbstractButton shortToggle(String id, String svg, int size, String shortKey) {
         Action action = map.get(id);
         if (action == null) {
             return null;
         }
         JToggleButton b = new JToggleButton(action);
         dress(b, action, shortKey);
-        Icon icon = svgIcon(svg);
+        Icon icon = svgIcon(svg, size);
         if (icon != null) {
             b.setText(null);
             b.setIcon(icon);

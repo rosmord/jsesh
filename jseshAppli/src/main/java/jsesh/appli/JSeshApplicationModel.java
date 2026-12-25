@@ -123,6 +123,7 @@ import jsesh.appli.actions.text.ToggleCartoucheFillAction;
 import jsesh.appli.actions.text.SetCartoucheHwtSquareAction;
 import jsesh.appli.actions.text.ToggleCartoucheKernAction;
 import jsesh.appli.actions.view.ToggleFreeMoveModeAction;
+import jsesh.appli.actions.view.ToggleZoneLimitsAction;
 import jsesh.appli.actions.view.ToggleFreeZoneToolbarAction;
 import jsesh.appli.actions.view.ToggleToolbarAction;
 import jsesh.appli.actions.text.NewZoneAction;
@@ -250,6 +251,9 @@ public class JSeshApplicationModel extends DefaultApplicationModel<JSeshView> im
         ActionMap viewActions = a.getActionMap(v);
         DocumentToolBar.install(component.getEditingToolBar(), component.getLayoutToolBar(), viewActions, jSeshView.getEditor());
         DocumentToolBar.installFreeZoneTools(component.getFreeZoneToolBar(), viewActions);
+        if (viewActions.get(ToggleZoneLimitsAction.ID) instanceof ToggleZoneLimitsAction limits) {
+            limits.follow(jSeshView.getEditor());
+        }
         component.setToolBarVisible(jseshApplicationCore.isToolBarVisible());
         component.setFreeZoneToolBarVisible(jseshApplicationCore.isFreeZoneToolBarVisible());
         for (String id : new String[] { RotateZoneAction.LEFT_ID, RotateZoneAction.RIGHT_ID }) {
@@ -394,6 +398,7 @@ public class JSeshApplicationModel extends DefaultApplicationModel<JSeshView> im
             map.put(ToggleToolbarAction.ID, new ToggleToolbarAction(a, v));
             map.put(ToggleFreeZoneToolbarAction.ID, new ToggleFreeZoneToolbarAction(a, v));
             map.put(ToggleFreeMoveModeAction.ID, new ToggleFreeMoveModeAction(a, v));
+            map.put(ToggleZoneLimitsAction.ID, new ToggleZoneLimitsAction(a, v));
             map.put(RotateZoneAction.LEFT_ID, new RotateZoneAction(a, v, false));
             map.put(RotateZoneAction.RIGHT_ID, new RotateZoneAction(a, v, true));
             map.put(NewZoneAction.ID, new NewZoneAction(a, v));

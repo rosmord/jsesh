@@ -269,7 +269,11 @@ class MDCEditorKeyManager {
             addAction(ActionsID.CHOOSE_POSSIBILITY, new ChoosePossibilityAction(editor));
             addAction(ActionsID.GROUP_AS_INSERTION, new GroupAsInsertionAction(editor));
             addEditingAction(ActionsID.GROUP_AS_STACK, w -> w.groups().groupAsStack());
-            addEditingAction(ActionsID.INSERT_ZONE, w -> w.zones().add());
+            addEditingAction(ActionsID.INSERT_ZONE, w -> {
+                w.zones().add();
+                // Show the limits of the zones, to see what was made.
+                editor.getDisplayOptions().setShowZoneLimits(true);
+            });
             addEditingAction(ActionsID.UNWRAP_ZONE, w -> w.zones().unwrap());
             addEditingAction(ActionsID.SELECT_CURRENT_ZONE, w -> w.zones().selectCurrent());
             addEditingAction(ActionsID.MOVE_TO_PARENT_ZONE, w -> w.zones().moveToParent());

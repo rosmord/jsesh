@@ -33,14 +33,16 @@ public class ToggleFreeZoneToolbarAction extends AbstractCoreViewAction {
 
     /// Makes the check box of the menu follow the window.
     public void updateState() {
-        if (getActiveView() instanceof JSeshView view && view.getViewComponent() != null) {
+        JSeshView view = getActiveView();
+        if (view != null && view.getViewComponent() != null) {
             putValue(Action.SELECTED_KEY, view.getViewComponent().isFreeZoneToolBarVisible());
         }
     }
 
     @Override
     public void actionPerformed(ActionEvent e) {
-        if (getActiveView() instanceof JSeshView view) {
+        JSeshView view = getActiveView();
+        if (view != null) {
             boolean visible = !view.getViewComponent().isFreeZoneToolBarVisible();
             view.getViewComponent().setFreeZoneToolBarVisible(visible);
             appCore().setFreeZoneToolBarVisible(visible);

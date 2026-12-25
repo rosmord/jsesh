@@ -50,34 +50,25 @@ public final class DocumentResourcesDialog {
     /// @param parent        the component the window is centred on.
     /// @param signsPanel    the list of the text-specific signs.
     /// @param picturesPanel the list of the pictures.
-    /// @param importNewSign imports a sign in the user's font folder, or null.
     /// @param numberSigns   gives an id to each sign.
     /// @param removeSignIds removes the sign ids (the window asks first).
     /// @param numbered      tells if the document gives ids to its signs.
     public DocumentResourcesDialog(Component parent, EmbeddedSignsPanel signsPanel, PicturesPanel picturesPanel,
-            Action importNewSign, Runnable numberSigns, Runnable removeSignIds, BooleanSupplier numbered) {
+            Runnable numberSigns, Runnable removeSignIds, BooleanSupplier numbered) {
         this.parent = parent;
         this.numbered = numbered;
         tabs.addTab(JSeshMessages.getString("documentResources.tab.signs"),
-                buildSignsTab(signsPanel, importNewSign));
+                buildSignsTab(signsPanel));
         picturesPanel.setBorder(BorderFactory.createEmptyBorder(8, 8, 8, 8));
         tabs.addTab(JSeshMessages.getString("documentResources.tab.pictures"), picturesPanel);
         tabs.addTab(JSeshMessages.getString("documentResources.tab.signIds"),
                 buildSignIdsTab(numberSigns, removeSignIds));
     }
 
-    private Component buildSignsTab(EmbeddedSignsPanel signsPanel, Action importNewSign) {
+    private Component buildSignsTab(EmbeddedSignsPanel signsPanel) {
         JPanel panel = new JPanel(new BorderLayout(4, 8));
         panel.setBorder(BorderFactory.createEmptyBorder(8, 8, 8, 8));
         panel.add(signsPanel, BorderLayout.CENTER);
-        if (importNewSign != null) {
-            JPanel importPanel = new JPanel(new MigLayout("insets 0", "[grow, fill]", ""));
-            importPanel.add(new JSeparator(), "wrap");
-            importPanel.add(new JLabel(JSeshMessages.getString("documentResources.importNewSign.explanation")),
-                    "split 2");
-            importPanel.add(new JButton(importNewSign), "growx 0");
-            panel.add(importPanel, BorderLayout.SOUTH);
-        }
         return panel;
     }
 

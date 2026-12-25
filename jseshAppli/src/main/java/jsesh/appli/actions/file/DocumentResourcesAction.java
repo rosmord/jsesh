@@ -63,7 +63,6 @@ public class DocumentResourcesAction extends AbstractCoreViewAction {
                     },
                     directory);
             dialog[0] = new DocumentResourcesDialog(v.getViewComponent(), signsPanel, picturesPanel,
-                    getApplication().getActionMap(getActiveView()).get(ImportNewSignAction.ID),
                     textModel::numberSigns, textModel::removeSignIds,
                     () -> textModel.getSignIds().isNumbered());
             dialog[0].show();

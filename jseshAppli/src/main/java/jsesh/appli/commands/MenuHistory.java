@@ -35,7 +35,6 @@ import jsesh.appli.actions.file.ExportAsRTFAction;
 import jsesh.appli.actions.file.ExportDialogAction;
 import jsesh.appli.actions.file.ExportEmbeddedSignsAction;
 import jsesh.appli.actions.file.ExportPicturesAction;
-import jsesh.appli.actions.file.ImportNewSignAction;
 import jsesh.appli.actions.file.QuickPDFExportAction;
 import jsesh.appli.actions.file.QuickPDFSelectExportFolderAction;
 import jsesh.appli.actions.text.AddEmbeddedSignAction;
@@ -137,7 +136,6 @@ public final class MenuHistory {
             { AddEmbeddedSignAction.ID, RESOURCES },
             { ExportEmbeddedSignsAction.ID, RESOURCES },
             { ExportPicturesAction.ID, RESOURCES },
-            { ImportNewSignAction.ID, RESOURCES },
             { NumberSignsAction.ID, RESOURCES },
             { RemoveSignIdsAction.ID, RESOURCES },
     };
@@ -162,7 +160,6 @@ public final class MenuHistory {
         m.add(target("applyModel", SETTINGS, "documentSettings.tab.model"));
         m.add(target("embeddedSigns", RESOURCES, "documentResources.tab.signs"));
         m.add(target("addEmbeddedSign", RESOURCES, "documentResources.tab.signs", AddEmbeddedSignAction.ID));
-        m.add(target("importNewSign", RESOURCES, "documentResources.tab.signs", ImportNewSignAction.ID));
         m.add(target("signIds", RESOURCES, "documentResources.tab.signIds", NumberSignsAction.ID,
                 RemoveSignIdsAction.ID));
         // Edit.

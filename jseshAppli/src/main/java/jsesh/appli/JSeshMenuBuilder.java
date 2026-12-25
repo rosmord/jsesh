@@ -69,6 +69,7 @@ import jsesh.appli.actions.file.DocumentSettingsAction;
 import jsesh.appli.actions.file.ExportAgainAction;
 import jsesh.appli.actions.file.ExportDialogAction;
 import jsesh.appli.actions.file.ExportTextLibraryAction;
+import jsesh.appli.actions.file.ImportNewSignAction;
 import jsesh.appli.actions.file.ImportPDFAction;
 import jsesh.appli.actions.file.ImportRTFAction;
 import jsesh.appli.actions.file.NewFromTemplateAction;
@@ -423,6 +424,14 @@ public class JSeshMenuBuilder extends DefaultMenuBuilder<JSeshView> {
                 if (libraryMenu.getItemCount() > 0) {
                         fileMenu.addSeparator();
                         fileMenu.add(libraryMenu);
+                }
+
+                // The user's own sign folder: nothing to do with the document.
+                JMenu signLibraryMenu = bundle.configure(new JMenu(), "file.signLibraryMenu");
+                addToMenu(signLibraryMenu, app, jSeshView, ImportNewSignAction.ID);
+                if (signLibraryMenu.getItemCount() > 0) {
+                        fileMenu.addSeparator();
+                        fileMenu.add(signLibraryMenu);
                 }
         }
 
