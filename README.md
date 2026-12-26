@@ -280,7 +280,7 @@ Once your modified code runs, you can send me a **pull request**. I will then ch
 
 The folder [00_Documents](00_Documents) contains documentation about the code and its architecture.
 
-## Note about github distribution (for personnal use mainly)
+## Note about github distribution (for personal use mainly)
 
 To get the number of downloads for version 7.2.0 :
 
