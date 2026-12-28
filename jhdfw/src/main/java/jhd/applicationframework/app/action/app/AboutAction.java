@@ -45,7 +45,7 @@ public class AboutAction<V extends View> extends AbstractApplicationAction<V> {
     /** Creates a new instance. */
     public AboutAction(Application<V> app) {
         super(app);
-        ResourceBundleUtil labels = ResourceBundleUtil.getBundle("jhd.applicationframework.app.Labels");
+        ResourceBundleUtil labels = ResourceBundleUtil.getBundle("jhd.applicationframework.Labels");
         labels.configureAction(this, ID);
     }
 

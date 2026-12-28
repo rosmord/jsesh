@@ -66,7 +66,7 @@ public class ClearSelectionAction extends AbstractSelectionAction {
      */
     public ClearSelectionAction( JComponent target) {
         super(target);
-        ResourceBundleUtil labels = ResourceBundleUtil.getBundle("jhd.applicationframework.app.Labels");
+        ResourceBundleUtil labels = ResourceBundleUtil.getBundle("jhd.applicationframework.Labels");
         labels.configureAction(this, ID);
     }
 

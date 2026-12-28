@@ -38,7 +38,7 @@ public class LoadDirectoryAction<V extends View> extends LoadFileAction<V> {
     /** Creates a new instance. */
     public LoadDirectoryAction(Application<V> app,  V view) {
         super(app, view);
-        ResourceBundleUtil labels = ResourceBundleUtil.getBundle("jhd.applicationframework.app.Labels");
+        ResourceBundleUtil labels = ResourceBundleUtil.getBundle("jhd.applicationframework.Labels");
         labels.configureAction(this, ID);
     }
     

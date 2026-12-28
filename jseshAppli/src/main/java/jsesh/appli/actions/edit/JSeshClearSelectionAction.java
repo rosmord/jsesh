@@ -22,7 +22,7 @@ public class JSeshClearSelectionAction extends AbstractViewAction<JSeshView> {
 	public JSeshClearSelectionAction(Application<JSeshView> app, JSeshView view) {
 		super(app, view);
 		ResourceBundleUtil labels = ResourceBundleUtil
-				.getBundle("jhd.applicationframework.app.Labels");
+				.getBundle("jhd.applicationframework.Labels");
 		labels.configureAction(this, ClearSelectionAction.ID);
 		// The JHotDraw default shortcut (shift-command-A) is used by
 		// "edit.toggleInnerCursor" in the editor.

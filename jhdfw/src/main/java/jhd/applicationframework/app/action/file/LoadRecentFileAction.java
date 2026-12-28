@@ -123,7 +123,7 @@ public class LoadRecentFileAction<V extends View> extends AbstractSaveUnsavedCha
                     view.read(uri, null);
                     return null;
                 } else {
-                    ResourceBundleUtil labels = ResourceBundleUtil.getBundle("jhd.applicationframework.app.Labels");
+                    ResourceBundleUtil labels = ResourceBundleUtil.getBundle("jhd.applicationframework.Labels");
                     throw new IOException(labels.getFormatted("file.load.fileDoesNotExist.message", URIUtil.getName(uri)));
                 }
             }
@@ -147,7 +147,7 @@ public class LoadRecentFileAction<V extends View> extends AbstractSaveUnsavedCha
             
             protected void failed(Throwable error) {
                 error.printStackTrace();
-                ResourceBundleUtil labels = ResourceBundleUtil.getBundle("jhd.applicationframework.app.Labels");
+                ResourceBundleUtil labels = ResourceBundleUtil.getBundle("jhd.applicationframework.Labels");
 
                 JSheet.showMessageSheet(view.getComponent(),
                         "<html>" + UIManager.getString("OptionPane.css")

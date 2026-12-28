@@ -58,7 +58,7 @@ public class ExportFileAction<V extends View> extends AbstractViewAction<V> {
     /** Creates a new instance. */
     public ExportFileAction(Application<V> app,  V view) {
         super(app, view);
-        ResourceBundleUtil labels = ResourceBundleUtil.getBundle("jhd.applicationframework.app.Labels");
+        ResourceBundleUtil labels = ResourceBundleUtil.getBundle("jhd.applicationframework.Labels");
         labels.configureAction(this, ID);
     }
 
@@ -68,7 +68,7 @@ public class ExportFileAction<V extends View> extends AbstractViewAction<V> {
     public void actionPerformed(ActionEvent evt) {
         final V view = getActiveView();
         if (view.isEnabled()) {
-            ResourceBundleUtil labels = ResourceBundleUtil.getBundle("jhd.applicationframework.app.Labels");
+            ResourceBundleUtil labels = ResourceBundleUtil.getBundle("jhd.applicationframework.Labels");
 
             oldFocusOwner = SwingUtilities.getWindowAncestor(view.getComponent()).getFocusOwner();
             view.setEnabled(false);

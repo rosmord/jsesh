@@ -37,7 +37,7 @@ public class MinimizeWindowAction<V extends View> extends AbstractViewAction<V> 
 	public MinimizeWindowAction(Application<V> app, V view) {
 		super(app, view);
 		ResourceBundleUtil labels = ResourceBundleUtil
-				.getBundle("jhd.applicationframework.app.Labels");
+				.getBundle("jhd.applicationframework.Labels");
 		labels.configureAction(this, ID);
 	}
 

@@ -69,7 +69,7 @@ public abstract class AbstractSaveUnsavedChangesAction<V extends View> extends A
             return;
         }
         if (v.isEnabled()) {
-            final ResourceBundleUtil labels = ResourceBundleUtil.getBundle("jhd.applicationframework.app.Labels");
+            final ResourceBundleUtil labels = ResourceBundleUtil.getBundle("jhd.applicationframework.Labels");
             Window wAncestor = SwingUtilities.getWindowAncestor(v.getComponent());
             oldFocusOwner = (wAncestor == null) ? null : wAncestor.getFocusOwner();
             v.setEnabled(false);
@@ -202,7 +202,7 @@ public abstract class AbstractSaveUnsavedChangesAction<V extends View> extends A
             @Override
             protected void failed(Throwable value) {
                 String message = (value.getMessage() != null) ? value.getMessage() : value.toString();
-                ResourceBundleUtil labels = ResourceBundleUtil.getBundle("jhd.applicationframework.app.Labels");
+                ResourceBundleUtil labels = ResourceBundleUtil.getBundle("jhd.applicationframework.Labels");
                 JSheet.showMessageSheet(v.getComponent(),
                         "<html>" + UIManager.getString("OptionPane.css")
                         + "<b>" + labels.getFormatted("file.save.couldntSave.message", URIUtil.getName(uri)) + "</b><p>"

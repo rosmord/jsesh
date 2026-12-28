@@ -67,7 +67,7 @@ public class SaveFileAction<V extends View> extends AbstractViewAction<V> {
     public SaveFileAction(Application<V> app, V view, boolean saveAs) {
         super(app, view);
         this.saveAs = saveAs;
-        ResourceBundleUtil labels = ResourceBundleUtil.getBundle("jhd.applicationframework.app.Labels");
+        ResourceBundleUtil labels = ResourceBundleUtil.getBundle("jhd.applicationframework.Labels");
         labels.configureAction(this, ID);
     }
 
@@ -167,7 +167,7 @@ public class SaveFileAction<V extends View> extends AbstractViewAction<V> {
             protected void failed(Throwable value) {
                 LOGGER.log(System.Logger.Level.ERROR, "Could not save to " + file, value);
                 String message = value.getMessage() != null ? value.getMessage() : value.toString();
-                ResourceBundleUtil labels = ResourceBundleUtil.getBundle("jhd.applicationframework.app.Labels");
+                ResourceBundleUtil labels = ResourceBundleUtil.getBundle("jhd.applicationframework.Labels");
                 JSheet.showMessageSheet(view.getComponent(),
                         "<html>" + UIManager.getString("OptionPane.css")
                         + "<b>" + labels.getFormatted("file.save.couldntSave.message", URIUtil.getName(file)) + "</b><p>"

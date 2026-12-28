@@ -42,7 +42,7 @@ public class FocusWindowAction extends AbstractAction {
     /** Creates a new instance. */
     public FocusWindowAction( View view) {
         this.view = view;
-        ResourceBundleUtil labels = ResourceBundleUtil.getBundle("jhd.applicationframework.app.Labels");
+        ResourceBundleUtil labels = ResourceBundleUtil.getBundle("jhd.applicationframework.Labels");
         labels.configureAction(this, ID);
         //setEnabled(false);
         setEnabled(view != null);
@@ -86,7 +86,7 @@ public class FocusWindowAction extends AbstractAction {
     }
 
     private String getTitle() {
-        ResourceBundleUtil labels = ResourceBundleUtil.getBundle("jhd.applicationframework.app.Labels");
+        ResourceBundleUtil labels = ResourceBundleUtil.getBundle("jhd.applicationframework.Labels");
         String title = labels.getString("unnamedFile");
         if (view != null) {
             URI uri = view.getURI();

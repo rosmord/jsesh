@@ -216,9 +216,9 @@ public class PaletteLookAndFeel extends BasicLookAndFeel {
         // Since this does not seem to work in sandboxed environments, we check
         // whether we succeeded and - in case of failure - put the values in
         // by ourselves.
-        table.addResourceBundle("jhd.applicationframework.gui.Labels");
+        table.addResourceBundle("jhd.applicationframework.Labels");
         if (table.getString("ColorChooser.rgbSliders") == null) {
-            ResourceBundle rb = ResourceBundle.getBundle("jhd.applicationframework.gui.Labels");
+            ResourceBundle rb = ResourceBundle.getBundle("jhd.applicationframework.Labels");
             for (Enumeration<String> keys = rb.getKeys(); keys.hasMoreElements();) {
                 String key = keys.nextElement();
                 table.put(key, rb.getObject(key));

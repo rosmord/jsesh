@@ -61,7 +61,7 @@ public class LoadFileAction<V extends View> extends AbstractSaveUnsavedChangesAc
     /** Creates a new instance. */
     public LoadFileAction(Application<V> app,  V view) {
         super(app, view);
-        ResourceBundleUtil labels = ResourceBundleUtil.getBundle("jhd.applicationframework.app.Labels");
+        ResourceBundleUtil labels = ResourceBundleUtil.getBundle("jhd.applicationframework.Labels");
         labels.configureAction(this, ID);
     }
 
@@ -124,7 +124,7 @@ public class LoadFileAction<V extends View> extends AbstractSaveUnsavedChangesAc
 
             
             protected void failed(Throwable value) {
-                ResourceBundleUtil labels = ResourceBundleUtil.getBundle("jhd.applicationframework.app.Labels");
+                ResourceBundleUtil labels = ResourceBundleUtil.getBundle("jhd.applicationframework.Labels");
                 JSheet.showMessageSheet(view.getComponent(),
                         "<html>" + UIManager.getString("OptionPane.css") +
                         "<b>" + labels.getFormatted("file.load.couldntLoad.message", URIUtil.getName(uri)) + "</b><p>" +

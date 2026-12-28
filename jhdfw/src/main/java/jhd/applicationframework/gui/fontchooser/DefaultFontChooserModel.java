@@ -70,7 +70,7 @@ public class DefaultFontChooserModel extends AbstractFontChooserModel {
      */
     @SuppressWarnings("unchecked")
     public void setFonts(Font[] fonts) {
-        ResourceBundleUtil labels = ResourceBundleUtil.getBundle("jhd.applicationframework.gui.Labels");
+        ResourceBundleUtil labels = ResourceBundleUtil.getBundle("jhd.applicationframework.Labels");
 
         // collect families and sort them alphabetically
         ArrayList<FontFamilyNode> families = new ArrayList<FontFamilyNode>();

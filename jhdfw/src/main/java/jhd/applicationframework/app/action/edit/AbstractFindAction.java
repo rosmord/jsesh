@@ -37,7 +37,7 @@ public abstract class AbstractFindAction<V extends View> extends AbstractViewAct
     /** Creates a new instance. */
     public AbstractFindAction(Application<V> app,  V view) {
         super(app, view);
-        ResourceBundleUtil labels = ResourceBundleUtil.getBundle("jhd.applicationframework.app.Labels");
+        ResourceBundleUtil labels = ResourceBundleUtil.getBundle("jhd.applicationframework.Labels");
         labels.configureAction(this, ID);
     }    
 }

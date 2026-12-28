@@ -28,7 +28,7 @@ public class PaletteFontChooserSelectionPanel extends javax.swing.JPanel {
 private ResourceBundleUtil labels;
     /** Creates new form FontChooserPanel */
     public PaletteFontChooserSelectionPanel() {
-         labels = ResourceBundleUtil.getBundle("jhd.applicationframework.gui.Labels");
+         labels = ResourceBundleUtil.getBundle("jhd.applicationframework.Labels");
         initComponents();
         collectionList.setModel(new DefaultListModel<>());
         familyList.setModel(new DefaultListModel<>());

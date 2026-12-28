@@ -42,7 +42,7 @@ public class ClearFileAction<V extends View> extends AbstractSaveUnsavedChangesA
     /** Creates a new instance. */
     public ClearFileAction(Application<V> app,  V view) {
         super(app, view);
-        ResourceBundleUtil labels = ResourceBundleUtil.getBundle("jhd.applicationframework.app.Labels");
+        ResourceBundleUtil labels = ResourceBundleUtil.getBundle("jhd.applicationframework.Labels");
         labels.configureAction(this, "file.clear");
     }
     

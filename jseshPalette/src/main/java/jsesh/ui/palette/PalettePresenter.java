@@ -1,5 +1,7 @@
 package jsesh.ui.palette;
 
+import javax.swing.DefaultListCellRenderer;
+import java.awt.Component;
 import java.awt.Rectangle;
 import java.awt.Toolkit;
 import java.awt.event.ActionEvent;
@@ -328,18 +330,47 @@ public class PalettePresenter {
         }
     }
 
+    /// A family computed by the palette. Its code is an internal key, so only
+    /// its (translated) name is displayed.
+    private static HieroglyphFamily pseudoFamily(String code, String labelKey) {
+        return new HieroglyphFamily(code, JSeshMessages.getString(labelKey)) {
+            @Override
+            public String toString() {
+                return getDescription();
+            }
+        };
+    }
+
+    /// Displays the two pseudo-tags [#ALL] and [#OTHERS] in the user's language.
+    private static class TagRenderer extends DefaultListCellRenderer {
+
+        private static final long serialVersionUID = 1L;
+
+        @Override
+        public Component getListCellRendererComponent(JList<?> list, Object value, int index,
+                boolean isSelected, boolean cellHasFocus) {
+            Object label = value;
+            if (ALL.equals(value)) {
+                label = JSeshMessages.getString("palette.tag.all");
+            } else if (OTHERS.equals(value)) {
+                label = JSeshMessages.getString("palette.tag.others");
+            }
+            return super.getListCellRendererComponent(list, label, index, isSelected, cellHasFocus);
+        }
+    }
+
     // Link the graphic component to its logic.
     private void preparePalette() {
         // Sign families
         DefaultComboBoxModel<ListItem<HieroglyphFamily>> familyCBModel = new DefaultComboBoxModel<>();
         List<HieroglyphFamily> families = hieroglyphsDatabase.getFamilies();
-        familyCBModel.addElement(new LabelListItem<>("Select a sign family"));
+        familyCBModel.addElement(new LabelListItem<>(JSeshMessages.getString("palette.family.select")));
         familyCBModel.addElement(
-                new DataListItem<>(new HieroglyphFamily(LAST_USED, "Latest signs")));
+                new DataListItem<>(new HieroglyphFamily(LAST_USED, JSeshMessages.getString("palette.family.latest"))));
         familyCBModel
                 .addElement(
                         new DataListItem<>(
-                                new HieroglyphFamily(USER_PALETTE, "User Palette")));
+                                new HieroglyphFamily(USER_PALETTE, JSeshMessages.getString("palette.family.user"))));
 
         for (int i = 0; i < families.size(); i++) {
             familyCBModel.addElement(
@@ -347,13 +378,10 @@ public class PalettePresenter {
                             families.get(i)));
         }
         HieroglyphFamily[] lastFamilies = {
-                new HieroglyphFamily(ALL_FAMILIES, "All Signs"),
-                new HieroglyphFamily(TALL_NARROW_SIGNS,
-                        "Tall Narrow Signs"),
-                new HieroglyphFamily(LOW_BROAD_SIGNS,
-                        "Low Broad Signs"),
-                new HieroglyphFamily(LOW_NARROW_SIGNS,
-                        "Low Narrow Signs")
+                pseudoFamily(ALL_FAMILIES, "palette.family.all"),
+                pseudoFamily(TALL_NARROW_SIGNS, "palette.family.tallNarrow"),
+                pseudoFamily(LOW_BROAD_SIGNS, "palette.family.lowBroad"),
+                pseudoFamily(LOW_NARROW_SIGNS, "palette.family.lowNarrow")
         };
 
         for (HieroglyphFamily f : lastFamilies) {
@@ -409,6 +437,7 @@ public class PalettePresenter {
         };
 
         // Control for tags
+        simplePalette.getTagChooserCB().setRenderer(new TagRenderer());
         simplePalette.getTagChooserCB().addActionListener(e -> {
             selectTag();
         });
@@ -885,7 +914,7 @@ public class PalettePresenter {
         subSignListModel
                 .addElement(
                         new LabelListItem<>(
-                                "filter signs containing"));
+                                JSeshMessages.getString("palette.filterContaining")));
 
         for (String oldSign : selectedSignCodes) {
             if (!oldSign.equals("")) {

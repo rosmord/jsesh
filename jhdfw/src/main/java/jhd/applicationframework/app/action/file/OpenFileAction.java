@@ -73,7 +73,7 @@ public class OpenFileAction<V extends View> extends AbstractApplicationAction<V>
      */
     public OpenFileAction(Application<V> app) {
         super(app);
-        ResourceBundleUtil labels = ResourceBundleUtil.getBundle("jhd.applicationframework.app.Labels");
+        ResourceBundleUtil labels = ResourceBundleUtil.getBundle("jhd.applicationframework.Labels");
         labels.configureAction(this, ID);
     }
 
@@ -148,7 +148,7 @@ public class OpenFileAction<V extends View> extends AbstractApplicationAction<V>
                     view.read(uri, chooser);
                     return null;
                 } else {
-                    ResourceBundleUtil labels = ResourceBundleUtil.getBundle("jhd.applicationframework.app.Labels");
+                    ResourceBundleUtil labels = ResourceBundleUtil.getBundle("jhd.applicationframework.Labels");
                     throw new IOException(labels.getFormatted("file.open.fileDoesNotExist.message", URIUtil.getName(uri)));
                 }
             }
@@ -177,7 +177,7 @@ public class OpenFileAction<V extends View> extends AbstractApplicationAction<V>
                 view.setEnabled(true);
                 app.setEnabled(true);
                 String message = value.getMessage() != null ? value.getMessage() : value.toString();
-                ResourceBundleUtil labels = ResourceBundleUtil.getBundle("jhd.applicationframework.app.Labels");
+                ResourceBundleUtil labels = ResourceBundleUtil.getBundle("jhd.applicationframework.Labels");
                 JSheet.showMessageSheet(view.getComponent(),
                         "<html>" + UIManager.getString("OptionPane.css")
                         + "<b>" + labels.getFormatted("file.open.couldntOpen.message", URIUtil.getName(uri)) + "</b><p>"

@@ -43,7 +43,7 @@ public class OpenDirectoryAction<V extends View> extends OpenFileAction<V> {
     /** Creates a new instance. */
     public OpenDirectoryAction(Application<V> app) {
         super(app);
-        ResourceBundleUtil labels = ResourceBundleUtil.getBundle("jhd.applicationframework.app.Labels");
+        ResourceBundleUtil labels = ResourceBundleUtil.getBundle("jhd.applicationframework.Labels");
         labels.configureAction(this, ID);
     }
     

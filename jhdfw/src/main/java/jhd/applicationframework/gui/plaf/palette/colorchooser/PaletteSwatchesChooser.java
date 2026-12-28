@@ -78,7 +78,7 @@ public class PaletteSwatchesChooser extends AbstractColorChooserPanel {
     static {
         HSBColorSpace hsbCS = HSBColorSpace.getInstance();
         LinkedList<ColorIcon> m = new LinkedList<ColorIcon>();
-        ResourceBundleUtil labels = ResourceBundleUtil.getBundle("jhd.applicationframework.gui.Labels");
+        ResourceBundleUtil labels = ResourceBundleUtil.getBundle("jhd.applicationframework.Labels");
         m.add(new ColorIcon(new Color(0, true), labels.getToolTipTextProperty("ColorChooser.colorSwatch.noColor")));
 
         for (int s = 2; s <= 8; s += 2) {

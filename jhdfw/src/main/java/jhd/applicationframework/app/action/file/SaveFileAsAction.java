@@ -35,7 +35,7 @@ public class SaveFileAsAction<V extends View> extends SaveFileAction<V> {
     /** Creates a new instance. */
     public SaveFileAsAction(Application<V> app,  V view) {
         super(app, view, true);
-        ResourceBundleUtil labels = ResourceBundleUtil.getBundle("jhd.applicationframework.app.Labels");
+        ResourceBundleUtil labels = ResourceBundleUtil.getBundle("jhd.applicationframework.Labels");
         labels.configureAction(this, ID);
     }
 }

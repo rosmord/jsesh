@@ -7,6 +7,7 @@ import java.util.prefs.Preferences;
 
 import javax.swing.JFrame;
 
+import jsesh.resources.JSeshMessages;
 import jsesh.utils.preferences.JSeshPreferencesRoot;
 
 /**
@@ -25,7 +26,7 @@ public class HieroglyphicPaletteDialog extends JFrame {
 	private PalettePresenter presenter;
 
 	public HieroglyphicPaletteDialog(PalettePresenter presenter) {
-		super("Hieroglyphic Palette");
+		super(JSeshMessages.getString("palette.title"));
 		this.presenter = presenter;
 		getContentPane().add(presenter.getSimplePalette());
 		setAlwaysOnTop(false);

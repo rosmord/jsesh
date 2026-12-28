@@ -42,7 +42,7 @@ public class ViewOpenerWorker<V extends View> extends Worker<Object> {
             return null;
         } else {
             ResourceBundleUtil labels = ResourceBundleUtil
-                    .getBundle("jhd.applicationframework.app.Labels");
+                    .getBundle("jhd.applicationframework.Labels");
             throw new IOException(labels.getFormatted(
                     "file.open.fileDoesNotExist.message",
                     URIUtil.getName(uri)));
@@ -83,7 +83,7 @@ public class ViewOpenerWorker<V extends View> extends Worker<Object> {
         app.setEnabled(true);
         String message = value.getMessage() != null ? value.getMessage() : value.toString();
         ResourceBundleUtil labels = ResourceBundleUtil
-                .getBundle("jhd.applicationframework.app.Labels");
+                .getBundle("jhd.applicationframework.Labels");
         JSheet.showMessageSheet(
                 view.getComponent(),
                 "<html>"

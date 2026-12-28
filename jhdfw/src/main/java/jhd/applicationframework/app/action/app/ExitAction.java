@@ -56,7 +56,7 @@ public class ExitAction<V extends View> extends AbstractApplicationAction<V> {
     /** Creates a new instance. */
     public ExitAction(Application<V> app) {
         super(app);
-        ResourceBundleUtil labels = ResourceBundleUtil.getBundle("jhd.applicationframework.app.Labels");
+        ResourceBundleUtil labels = ResourceBundleUtil.getBundle("jhd.applicationframework.Labels");
         labels.configureAction(this, ID);
     }
 
@@ -83,7 +83,7 @@ public class ExitAction<V extends View> extends AbstractApplicationAction<V> {
                 return;
             }
 
-            final ResourceBundleUtil labels = ResourceBundleUtil.getBundle("jhd.applicationframework.app.Labels");
+            final ResourceBundleUtil labels = ResourceBundleUtil.getBundle("jhd.applicationframework.Labels");
             switch (unsavedViewsCount) {
                 case 0: {
                     doExit();
@@ -195,7 +195,7 @@ public class ExitAction<V extends View> extends AbstractApplicationAction<V> {
 
     protected void reviewChanges() {
         if (unsavedView.isEnabled()) {
-            final ResourceBundleUtil labels = ResourceBundleUtil.getBundle("jhd.applicationframework.app.Labels");
+            final ResourceBundleUtil labels = ResourceBundleUtil.getBundle("jhd.applicationframework.Labels");
             oldFocusOwner = SwingUtilities.getWindowAncestor(unsavedView.getComponent()).getFocusOwner();
             unsavedView.setEnabled(false);
             URI unsavedURI = unsavedView.getURI();
@@ -297,7 +297,7 @@ public class ExitAction<V extends View> extends AbstractApplicationAction<V> {
 
             
             protected void failed(Throwable error) {
-                ResourceBundleUtil labels = ResourceBundleUtil.getBundle("jhd.applicationframework.app.Labels");
+                ResourceBundleUtil labels = ResourceBundleUtil.getBundle("jhd.applicationframework.Labels");
                 JSheet.showMessageSheet(v.getComponent(),
                         "<html>" + UIManager.getString("OptionPane.css")
                         + "<b>" + labels.format("file.save.couldntSave.message", URIUtil.getName(uri)) + "</b><p>"
@@ -335,7 +335,7 @@ public class ExitAction<V extends View> extends AbstractApplicationAction<V> {
 
             
             protected void failed(Throwable error) {
-                ResourceBundleUtil labels = ResourceBundleUtil.getBundle("jhd.applicationframework.app.Labels");
+                ResourceBundleUtil labels = ResourceBundleUtil.getBundle("jhd.applicationframework.Labels");
                 JSheet.showMessageSheet(v.getComponent(),
                         "<html>" + UIManager.getString("OptionPane.css")
                         + "<b>" + labels.format("file.save.couldntSave.message", uri) + "</b><p>"

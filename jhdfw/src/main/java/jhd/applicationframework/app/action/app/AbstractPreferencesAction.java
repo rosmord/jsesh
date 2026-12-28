@@ -35,7 +35,7 @@ public abstract class AbstractPreferencesAction<V extends View> extends Abstract
     /** Creates a new instance. */
     public AbstractPreferencesAction(Application<V> app) {
         super(app);
-        ResourceBundleUtil labels = ResourceBundleUtil.getBundle("jhd.applicationframework.app.Labels");
+        ResourceBundleUtil labels = ResourceBundleUtil.getBundle("jhd.applicationframework.Labels");
         labels.configureAction(this, ID);
     }
 }

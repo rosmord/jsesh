@@ -11,7 +11,6 @@
  * 
  * ported to miglayout.
  * 
- * TODO: internationalize the labels.
  * @author Serge Rosmorduc
  */
 
@@ -116,19 +115,19 @@ public class JHieroglyphicPalette extends JPanel {
         smallSignSizeLabel = new JLabel();
         largeSignSizeLabel = new JLabel();
 
-        showAllCheckBox.setText("Show all");
-        showAllCheckBox.setToolTipText("Display all signs in the category, including variants");
+        showAllCheckBox.setText(JSeshMessages.getString("palette.showAll"));
+        showAllCheckBox.setToolTipText(JSeshMessages.getString("palette.showAll.tooltip"));
 
-        jLabel1.setText("Search");
+        jLabel1.setText(JSeshMessages.getString("palette.search"));
 
         translitterationFilterField.setColumns(5);
-        translitterationFilterField.setToolTipText("Filter for translitteration\n");
+        translitterationFilterField.setToolTipText(JSeshMessages.getString("palette.search.tooltip"));
 
-        tagChooserCB.setToolTipText("Allows to select a sub-category of a hieroglyph family.");
+        tagChooserCB.setToolTipText(JSeshMessages.getString("palette.subFamily.tooltip"));
 
-        jLabel2.setText("Family");
-        jLabel3.setText("Sub-Family");
-        jLabel4.setText("Sub-Sub-Family");
+        jLabel2.setText(JSeshMessages.getString("palette.family"));
+        jLabel3.setText(JSeshMessages.getString("palette.subFamily"));
+        jLabel4.setText(JSeshMessages.getString("palette.subSubFamily"));
 
         signTable.setLayoutOrientation(JList.HORIZONTAL_WRAP);
         signTable.setVisibleRowCount(-1);

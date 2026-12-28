@@ -42,7 +42,7 @@ import jhd.applicationframework.util.ResourceBundleUtil;
 public class RedoAction<V extends View> extends AbstractViewAction<V> {
 
     public final static String ID = "edit.redo";
-    private ResourceBundleUtil labels = ResourceBundleUtil.getBundle("jhd.applicationframework.app.Labels");
+    private ResourceBundleUtil labels = ResourceBundleUtil.getBundle("jhd.applicationframework.Labels");
     private PropertyChangeListener redoActionPropertyListener = new PropertyChangeListener() {
 
         

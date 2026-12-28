@@ -129,7 +129,7 @@ public class UndoRedoManager extends UndoManager {//javax.swing.undo.UndoManager
     
     public static ResourceBundleUtil getLabels() {
         if (labels == null) {
-            labels = ResourceBundleUtil.getBundle("jhd.applicationframework.undo.Labels");
+            labels = ResourceBundleUtil.getBundle("jhd.applicationframework.Labels");
         }
         return labels;
     }
@@ -142,7 +142,7 @@ public class UndoRedoManager extends UndoManager {//javax.swing.undo.UndoManager
     }
     
     public void setLocale(Locale l) {
-        labels = ResourceBundleUtil.getBundle("jhd.applicationframework.undo.Labels", l);
+        labels = ResourceBundleUtil.getBundle("jhd.applicationframework.Labels", l);
     }
     
     /**

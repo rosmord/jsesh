@@ -381,7 +381,7 @@ public abstract class AbstractApplication<V extends View> extends AbstractBean i
     }
 
     protected void initLabels() {
-        labels = ResourceBundleUtil.getBundle("jhd.applicationframework.app.Labels");
+        labels = ResourceBundleUtil.getBundle("jhd.applicationframework.Labels");
     }
 
     

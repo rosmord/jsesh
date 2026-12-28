@@ -38,7 +38,7 @@ public abstract class AbstractFindNextAction<V extends View> extends AbstractVie
      */
     public AbstractFindNextAction(Application<V> app,  V view) {
         super(app, view);
-        ResourceBundleUtil labels = ResourceBundleUtil.getBundle("jhd.applicationframework.app.Labels");
+        ResourceBundleUtil labels = ResourceBundleUtil.getBundle("jhd.applicationframework.Labels");
         labels.configureAction(this, ID);
     }    
 }

@@ -41,7 +41,7 @@ import jhd.applicationframework.util.ResourceBundleUtil;
 public class UndoAction<V extends View> extends AbstractViewAction<V> {
 
     public final static String ID = "edit.undo";
-    private ResourceBundleUtil labels = ResourceBundleUtil.getBundle("jhd.applicationframework.app.Labels");
+    private ResourceBundleUtil labels = ResourceBundleUtil.getBundle("jhd.applicationframework.Labels");
     private PropertyChangeListener redoActionPropertyListener = new PropertyChangeListener() {
 
         

@@ -87,7 +87,7 @@ public class PrintApplicationFileAction<V extends View> extends PrintFileAction<
 
             
             protected void failed(Throwable value) {
-                ResourceBundleUtil labels = ResourceBundleUtil.getBundle("jhd.applicationframework.app.Labels");
+                ResourceBundleUtil labels = ResourceBundleUtil.getBundle("jhd.applicationframework.Labels");
                 app.dispose(v);
                 JOptionPane.showMessageDialog(
                         null,

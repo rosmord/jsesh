@@ -132,7 +132,7 @@ public class OpenApplicationFileAction<V extends View> extends AbstractApplicati
                     view.read(uri, null);
                     return null;
                 } else {
-                    ResourceBundleUtil labels = ResourceBundleUtil.getBundle("jhd.applicationframework.app.Labels");
+                    ResourceBundleUtil labels = ResourceBundleUtil.getBundle("jhd.applicationframework.Labels");
                     throw new IOException(labels.getFormatted("file.open.fileDoesNotExist.message", URIUtil.getName(uri)));
                 }
             }
@@ -154,7 +154,7 @@ public class OpenApplicationFileAction<V extends View> extends AbstractApplicati
                 value.printStackTrace();
                 String message = value.getMessage() != null ? value.getMessage() : value.toString();
 
-                ResourceBundleUtil labels = ResourceBundleUtil.getBundle("jhd.applicationframework.app.Labels");
+                ResourceBundleUtil labels = ResourceBundleUtil.getBundle("jhd.applicationframework.Labels");
                 JSheet.showMessageSheet(view.getComponent(),
                         "<html>" + UIManager.getString("OptionPane.css")
                         + "<b>" + labels.getFormatted("file.open.couldntOpen.message", URIUtil.getName(uri)) + "</b><p>"

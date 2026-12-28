@@ -103,7 +103,7 @@ public class OpenRecentFileAction<V extends View> extends AbstractApplicationAct
 
 	private String missingFileMessage() {
 		ResourceBundleUtil labels = ResourceBundleUtil
-				.getBundle("jhd.applicationframework.app.Labels");
+				.getBundle("jhd.applicationframework.Labels");
 		return labels.getFormatted("file.open.fileDoesNotExist.message",
 				URIUtil.getName(uri));
 	}
@@ -122,7 +122,7 @@ public class OpenRecentFileAction<V extends View> extends AbstractApplicationAct
 	private void showOpenError(Component parent, String message,
 			SheetListener listener) {
 		ResourceBundleUtil labels = ResourceBundleUtil
-				.getBundle("jhd.applicationframework.app.Labels");
+				.getBundle("jhd.applicationframework.Labels");
 		String text = "<html>"
 				+ UIManager.getString("OptionPane.css")
 				+ "<b>"

@@ -15,7 +15,7 @@ public class JSeshSelectAllAction extends AbstractViewAction<JSeshView> {
 	public JSeshSelectAllAction(Application<JSeshView> app, JSeshView view) {
 		super(app, view);
 		ResourceBundleUtil labels = ResourceBundleUtil
-				.getBundle("jhd.applicationframework.app.Labels");
+				.getBundle("jhd.applicationframework.Labels");
 		labels.configureAction(this, SelectAllAction.ID);
 	}
 

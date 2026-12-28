@@ -45,7 +45,7 @@ public class NewFileAction<V extends View> extends AbstractApplicationAction<V> 
     }
     public NewFileAction(Application<V> app, String id) {
         super(app);
-        ResourceBundleUtil labels = ResourceBundleUtil.getBundle("jhd.applicationframework.app.Labels");
+        ResourceBundleUtil labels = ResourceBundleUtil.getBundle("jhd.applicationframework.Labels");
         labels.configureAction(this, id);
     }
     
