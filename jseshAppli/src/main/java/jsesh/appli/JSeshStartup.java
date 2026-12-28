@@ -19,8 +19,11 @@ import jhd.applicationframework.app.osx.QenherOSXApplication;
 import jhd.applicationframework.app.osx.QenherOSXLikeApplication;
 import org.qenherkhopeshef.utils.PlatformDetection;
 
+import com.formdev.flatlaf.FlatDarculaLaf;
 import com.formdev.flatlaf.FlatDarkLaf;
+import com.formdev.flatlaf.FlatIntelliJLaf;
 import com.formdev.flatlaf.FlatLightLaf;
+import com.formdev.flatlaf.intellijthemes.FlatHighContrastIJTheme;
 import com.formdev.flatlaf.themes.FlatMacDarkLaf;
 import com.formdev.flatlaf.themes.FlatMacLightLaf;
 import com.formdev.flatlaf.util.UIScale;
@@ -86,18 +89,7 @@ public class JSeshStartup extends AppStartup<JSeshApplicationStartingData> {
             UIManager.put("OptionPane.css", "");
         }
 
-        boolean dark = ApplicationUIPreferences.getFromPreferences().getTheme() == UiTheme.DARK;
-        if (PlatformDetection.getPlatform() == PlatformDetection.MACOSX) {
-            if (dark) {
-                FlatMacDarkLaf.setup();
-            } else {
-                FlatMacLightLaf.setup();
-            }
-        } else if (dark) {
-            FlatDarkLaf.setup();
-        } else {
-            FlatLightLaf.setup();
-        }
+        installTheme(ApplicationUIPreferences.getFromPreferences().getTheme());
 
         // MigLayout sizes without unit are "logical pixels": make them follow an
         // explicit interface scale, as FlatLaf does for fonts and margins.
@@ -106,6 +98,34 @@ public class JSeshStartup extends AppStartup<JSeshApplicationStartingData> {
             float scale = UIScale.getUserScaleFactor();
             PlatformDefaults.setHorizontalScaleFactor(scale);
             PlatformDefaults.setVerticalScaleFactor(scale);
+        }
+    }
+
+    /// Installs the look and feel of a theme.
+    private static void installTheme(UiTheme theme) {
+        boolean mac = PlatformDetection.getPlatform() == PlatformDetection.MACOSX;
+        switch (theme) {
+            case LIGHT -> {
+                if (mac) {
+                    FlatMacLightLaf.setup();
+                } else {
+                    FlatLightLaf.setup();
+                }
+            }
+            case DARK -> {
+                if (mac) {
+                    FlatMacDarkLaf.setup();
+                } else {
+                    FlatDarkLaf.setup();
+                }
+            }
+            case FLATLAF_LIGHT -> FlatLightLaf.setup();
+            case FLATLAF_DARK -> FlatDarkLaf.setup();
+            case FLATLAF_INTELLIJ -> FlatIntelliJLaf.setup();
+            case FLATLAF_DARCULA -> FlatDarculaLaf.setup();
+            case FLATLAF_MAC_LIGHT -> FlatMacLightLaf.setup();
+            case FLATLAF_MAC_DARK -> FlatMacDarkLaf.setup();
+            case HIGH_CONTRAST -> FlatHighContrastIJTheme.setup();
         }
     }
 

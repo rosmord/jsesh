@@ -25,6 +25,8 @@ dependencies {
     implementation(libs.flatlaf)
     // For FlatSVGIcon (brings in JSVG).
     implementation(libs.flatlafExtras)
+    // For the "High contrast" theme.
+    implementation(libs.flatlafIntellijThemes)
 }
 
 application {
