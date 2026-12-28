@@ -12,7 +12,6 @@
 package jsesh.ui.widgets.groupEditor;
 
 import java.awt.BorderLayout;
-import java.awt.Color;
 import java.awt.Dimension;
 import javax.swing.BoxLayout;
 
@@ -47,7 +46,6 @@ public final class GroupEditorDialog extends JPanel {
     private final GroupEditor editor;
 
     public GroupEditorDialog(JSeshRenderContext renderContext) {
-        setBackground(Color.WHITE);
         editor = new GroupEditor(renderContext);
         next = new JButton("next");
         previous = new JButton("previous");

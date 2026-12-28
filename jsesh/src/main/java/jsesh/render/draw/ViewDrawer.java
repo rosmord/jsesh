@@ -38,8 +38,13 @@ import org.qenherkhopeshef.graphics.svg.SVGGroupHints;
  */
 public class ViewDrawer {
 
-    /// The colour used to highlight the selection.
-    private static final Color SELECTION_COLOR = new Color(0, 0, 255, 50);
+    /// The colour used to highlight the selection: the cursor colour, made
+    /// transparent (less so on a dark background, where it shows less).
+    private static Color selectionColor(JSeshStyle style) {
+        Color cursor = style.painting().cursorColor();
+        int alpha = DisplayColorsHelper.isDarkBackground(style.painting().backgroundColor()) ? 90 : 50;
+        return new Color(cursor.getRed(), cursor.getGreen(), cursor.getBlue(), alpha);
+    }
 
     /**
      * Should we clip the drawing to the visible area?
@@ -300,7 +305,7 @@ public class ViewDrawer {
                 // the values of dx and dy.
                 // h= h+ v.getNextViewPosition().getDy();
 
-                g.setColor(SELECTION_COLOR);
+                g.setColor(selectionColor(jseshStyles));
                 g.fill(new Rectangle2D.Double(0, 0, w, h));
             }
         }
@@ -597,7 +602,7 @@ public class ViewDrawer {
         }
         new TextGeometry(view, style)
                 .selection(scope, caret.getLocalMinPosition().getIndex(), caret.getLocalMaxPosition().getIndex())
-                .paint(g, SELECTION_COLOR);
+                .paint(g, selectionColor(style));
     }
 
     private void drawViewAndSelection(Graphics2D g2d, JSeshRenderContext renderContext,

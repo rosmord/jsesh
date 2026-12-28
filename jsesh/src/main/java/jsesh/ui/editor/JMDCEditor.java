@@ -42,6 +42,7 @@
 **/
 package jsesh.ui.editor;
 
+import jsesh.render.draw.DisplayColorsHelper;
 import java.awt.BasicStroke;
 import java.awt.Color;
 import java.awt.Dimension;
@@ -290,7 +291,7 @@ public class JMDCEditor extends JPanel implements Scrollable {
         workflow = new JMDCEditorWorkflow(data, hieroglyphToolkit.possibilityRepository());
         this.hieroglyphShapeRepository = hieroglyphToolkit.hieroglyphShapeRepository();
         this.setStyleReference(styleReference);
-        this.setBackground(Color.WHITE);
+        this.setBackground(DisplayColorsHelper.displayBackground());
         this.setScale(2.0);
 
         mdcIconFactory = iconFactory;
@@ -701,14 +702,15 @@ public class JMDCEditor extends JPanel implements Scrollable {
         if (pageLayout.hasPage() && pageLayout.page().isPaginated()) {
             // Page numbers and titles belong to the pages, not to the limits.
             PageSpecification page = pageLayout.page();
-            g2d.setColor(Color.BLACK);
+            g2d.setColor(DisplayColorsHelper.displayPainting(getJSeshStyle().painting()).blackColor());
             for (int i = 0; i < page.pageCount(getView().getHeight()); i++) {
                 PageDecorationDrawer.draw(g2d, getJSeshStyle(), i + 1, i * (double) page.pageStride());
             }
         }
 
-        buildViewDrawer().drawViewAndSelection(g2d, getRenderContext(), buildTechRenderContext(), getView(), getMDCCaret());
-        JSeshStyle cursorStyle = getRenderContext().jseshStyle();
+        JSeshRenderContext displayContext = DisplayColorsHelper.displayContext(getRenderContext());
+        buildViewDrawer().drawViewAndSelection(g2d, displayContext, buildTechRenderContext(), getView(), getMDCCaret());
+        JSeshStyle cursorStyle = displayContext.jseshStyle();
         new TextGeometry(getView(), cursorStyle).cursorAt(getMDCCaret())
                 .ifPresent(cursor -> cursor.paint(g2d, cursorStyle));
         if (freeMoveOutline != null) {

@@ -10,8 +10,8 @@ import javax.swing.UIManager;
 ///
 /// They only rely on the colors of the current look and feel, so they also work
 /// for an application which embeds the library with its own dark look and feel.
-/// The edited texts themselves are not concerned: their colors come from their
-/// style, and they remain black on white, like a sheet of paper.
+/// The colors of the hieroglyphic texts shown on screen are handled by
+/// `jsesh.render.draw.DisplayColorsHelper`.
 public final class ThemeColors {
 
     private ThemeColors() {

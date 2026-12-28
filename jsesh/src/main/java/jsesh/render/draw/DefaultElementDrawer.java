@@ -663,6 +663,13 @@ public class DefaultElementDrawer extends ElementDrawer {
                 }
             }
             if (svg.isPresent()) {
+                if (DisplayColorsHelper.isDarkBackground(getJSeshStyle().painting().backgroundColor())) {
+                    // Pictures have their own colors, often black: give them paper.
+                    Color color = pictureG.getColor();
+                    pictureG.setColor(Color.WHITE);
+                    pictureG.fill(new Rectangle2D.Double(0, 0, w, h));
+                    pictureG.setColor(color);
+                }
                 svg.get().draw(pictureG, w, h);
             } else {
                 pictureG.setColor(MISSING_PICTURE_COLOR);
@@ -932,7 +939,7 @@ public class DefaultElementDrawer extends ElementDrawer {
             // sets the coordinate space to page coordinates.
             getPageCoordinateSystem().moveBackToPageReferenceSystem(tempG);
 
-            new Shader().shadeArea(tempG, area);
+            new Shader().shadeArea(tempG, area, jseshStyle.painting().blackColor());
 
             tempG.dispose();
         }

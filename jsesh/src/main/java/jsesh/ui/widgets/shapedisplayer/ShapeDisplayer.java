@@ -1,5 +1,7 @@
 package jsesh.ui.widgets.shapedisplayer;
 
+import jsesh.render.style.PaintingSpecifications;
+import jsesh.render.draw.DisplayColorsHelper;
 import java.awt.BasicStroke;
 import java.awt.Color;
 import java.awt.Dimension;
@@ -37,22 +39,23 @@ public class ShapeDisplayer extends JComponent {
 		displayHeight= 24;
 		shapeScale= 1.0;
 		setPreferredSize(new Dimension(100,100));
-		setBackground(Color.WHITE);		
+		setBackground(DisplayColorsHelper.displayBackground());		
 	}
 	
 	protected void paintComponent(Graphics g) {
 		super.paintComponent(g);				
 		g.clearRect(0, 0, getWidth(), getHeight());
 		Graphics2D g2d= (Graphics2D) g;
+		PaintingSpecifications colors = DisplayColorsHelper.displayPainting(PaintingSpecifications.DEFAULT);
 		GraphicsUtils.antialias(g2d);
 		double s= getHeight()/ displayHeight ;
 		g2d.scale(s, s);
 		Stroke stroke = g2d.getStroke();
 		g2d.setStroke(new BasicStroke(0.25f, BasicStroke.CAP_ROUND,BasicStroke.JOIN_ROUND, 10f,new float[] {1.5f,1f},0f));		
-		g2d.setColor(Color.BLUE);
+		g2d.setColor(colors.cursorColor());
 		g2d.draw(new Line2D.Double(0,displayHeight-normalSignTop, getWidth()*s,displayHeight-normalSignTop));
 		g2d.setStroke(stroke);
-		g2d.setColor(Color.BLACK);		
+		g2d.setColor(colors.blackColor());		
 		if (shape != null) {
 			g2d.translate(0, displayHeight - shape.getBbox().getHeight()*shapeScale);
 			shape.draw(g2d, 0, 0, shapeScale, shapeScale, 0);			

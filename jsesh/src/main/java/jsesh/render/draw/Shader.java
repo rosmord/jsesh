@@ -17,8 +17,9 @@ public class Shader {
 	 * TODO : to avoid too many copies of the area, we might decide that the area will be modified
 	 * by the method.
 	 * @param area
+	 * @param color the color of the hatching.
 	 */
-	public void shadeArea(Graphics2D g, Area area) {
+	public void shadeArea(Graphics2D g, Area area, Color color) {
 		// Easy way: paint the area in grey...
 		// Complex way : intersect the area with line hatching...
 
@@ -66,7 +67,7 @@ public class Shader {
 		// The area is ready. Intersect it with the original area
 		area.intersect(shadingLines);
 		// Draw...
-		tempG.setColor(Color.BLACK);
+		tempG.setColor(color);
 		tempG.fill(area);
 
 		tempG.dispose();

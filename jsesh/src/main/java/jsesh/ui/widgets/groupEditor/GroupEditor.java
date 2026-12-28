@@ -7,6 +7,7 @@
  */
 package jsesh.ui.widgets.groupEditor;
 
+import jsesh.render.draw.DisplayColorsHelper;
 import java.awt.BasicStroke;
 import java.awt.Color;
 import java.awt.Dimension;
@@ -80,7 +81,7 @@ public final class GroupEditor extends JPanel {
     public GroupEditor(JSeshRenderContext jSeshRenderContext) {
         groupEditorDrawingPreferences = new GroupEditorDrawingPreferences();
         setRenderContext(jSeshRenderContext);
-        setBackground(Color.WHITE);
+        setBackground(DisplayColorsHelper.displayBackground());
         LowLevelControl control = new LowLevelControl();
         addMouseListener(control);
         addMouseMotionListener(control);
@@ -274,7 +275,8 @@ public final class GroupEditor extends JPanel {
                     if (group != null) {
                         // draw the signs
                         ViewDrawer drawer = new ViewDrawer();
-                        drawer.draw(g2d, jSeshRenderContext, techRenderContext, view);
+                        drawer.draw(g2d, DisplayColorsHelper.displayContext(jSeshRenderContext), techRenderContext,
+                                view);
                         // Draw the frame around the selected sign.
                         if (selected >= 0) {
                             // The view for this sign :

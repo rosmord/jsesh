@@ -10,6 +10,8 @@
  */
 package jsesh.ui.editor;
 
+import jsesh.render.context.JSeshRenderContext;
+import jsesh.render.draw.DisplayColorsHelper;
 import java.awt.Dimension;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
@@ -156,11 +158,12 @@ public class JMDCField extends JMDCEditor {
         }
         g2d.translate(-drawingHorizontalOrigin, 0);
         g2d.scale(getScale(), getScale());
+        JSeshRenderContext displayContext = DisplayColorsHelper.displayContext(getRenderContext());
         buildViewDrawer().drawViewAndSelection(g2d,
-            getRenderContext(),
+            displayContext,
             buildTechRenderContext(),
             getView(), getMDCCaret());
-        JSeshStyle cursorStyle = getRenderContext().jseshStyle();
+        JSeshStyle cursorStyle = displayContext.jseshStyle();
         new TextGeometry(getView(), cursorStyle).cursorAt(getMDCCaret())
                 .ifPresent(cursor -> cursor.paint(g2d, cursorStyle));
     }
