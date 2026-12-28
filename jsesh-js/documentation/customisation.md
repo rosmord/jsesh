@@ -388,7 +388,7 @@ The `subscribe` / `state` pair is the interface which React's `useSyncExternalSt
 
 To draw a sign in your cells, use `renderMdc(code, { cadratHeight: 24 })`, or `<jsesh-text>` with the code as content. Drawing thousands of cells at once is slow: render a cell when it scrolls into view (`<jsesh-palette>` does this with an `IntersectionObserver`).
 
-Where the user's choices are kept is a `PaletteStorage` (`load(key)` returning an array of codes, and `save(key, codes)`); the default keeps them in `localStorage`. `labels` translates the texts, as for the element (`PaletteLabels`, `DEFAULT_PALETTE_LABELS`).
+Where the user's choices are kept is a `PaletteStorage` (`load(key)` returning an array of codes, and `save(key, codes)`); the default keeps them in `localStorage`. `labels` translates the texts, as for the element (`PaletteLabels`, `DEFAULT_PALETTE_LABELS`). The controller doesn't look at the language of the page: for translated Gardiner families, give it `labels: { familyNames: familyNamesFor("fr") }`.
 
 ---
 

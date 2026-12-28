@@ -89,7 +89,9 @@ import jsesh.render.context.JSeshRenderContext;
 import com.formdev.flatlaf.util.UIScale;
 import jsesh.render.draw.MDCIconFactory;
 import jsesh.render.style.JSeshStyle;
+import jsesh.resources.JSeshMessages;
 import jsesh.sharedvocabulary.LineAlignment;
+import jsesh.ui.palette.HieroglyphFamilyHelper;
 import jsesh.ui.widgets.hieroglyphicMenu.HieroglyphicMenu;
 import jsesh.ui.widgets.hieroglyphicMenu.HieroglyphicMenuListener;
 
@@ -531,7 +533,7 @@ public final class JSeshViewCore {
      */
     private JPopupMenu buildHieroglyphicMenus() {
         HieroglyphicMenuMediator mediator = new HieroglyphicMenuMediator();
-        List<HieroglyphFamily> families = hieroglyphResources.database().getFamilies();
+        List<HieroglyphFamily> families = HieroglyphFamilyHelper.localizedFamilies(hieroglyphResources.database());
         HieroglyphIconBuilder pictureBuilder = new HieroglyphIconBuilder(hieroglyphResources.hieroglyphShapeRepository(), viewComponent);
 
         // The icon size is given at 100 %: follow the interface scale.
@@ -558,11 +560,11 @@ public final class JSeshViewCore {
         }
 
         HieroglyphicMenu[] others = new HieroglyphicMenu[] {
-                new HieroglyphicMenu("Tall Narrow Signs",
+                new HieroglyphicMenu(JSeshMessages.getString("palette.family.tallNarrow"),
                         HieroglyphicMenu.TALL_NARROW, 6, pictureBuilder, iconScale),
-                new HieroglyphicMenu("Low Broad Signs",
+                new HieroglyphicMenu(JSeshMessages.getString("palette.family.lowBroad"),
                         HieroglyphicMenu.LOW_BROAD, 6, pictureBuilder, iconScale),
-                new HieroglyphicMenu("Low Narrow Signs",
+                new HieroglyphicMenu(JSeshMessages.getString("palette.family.lowNarrow"),
                         HieroglyphicMenu.LOW_NARROW, 6, pictureBuilder, iconScale) };
         for (HieroglyphicMenu m : others) {
             hieroglyphs.add(m);

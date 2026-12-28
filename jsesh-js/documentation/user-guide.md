@@ -455,7 +455,7 @@ The palette shows a grid of signs, each drawn with the JSesh font, and a panel d
 
 | Control | What it does |
 |---|---|
-| **Family** list | The standard Gardiner families (`A. Man and his occupations`, `G. Birds`... as in Gardiner's list), plus *Latest signs* (those you chose recently), *User palette* (those you put in "my palette"), *All signs*, and three shape-based lists: *Tall narrow*, *Low broad* and *Low narrow* signs. |
+| **Family** list | The standard Gardiner families (`A. Man and his occupations`, `G. Birds`... as in Gardiner's list), plus *Latest signs* (those you chose recently), *User palette* (those you put in "my palette"), *All signs*, and three shape-based lists: *Tall narrow*, *Low broad* and *Low narrow* signs. The Gardiner families are named in the language of the page (see `labels` below). |
 | **Show all variants** | By default, a family shows its main signs; tick this box to also see the variants. |
 | **Tag** and **secondary tag** lists | Narrow a family down. Signs carry tags describing them (A1, for instance, is tagged `seated` and `holding nothing`); the first list shows the tags of the family, the second the other tags of the signs which remain. |
 | **Search** box | Type a *value* (`nfr`, `m`) or a *code* (`A1`, `G17`, or the start of a code) and press Enter. |
@@ -502,7 +502,7 @@ That is the whole interface: *put the element in the page; listen to `sign-chose
 | `jsesh-error` event | The sign database could not be loaded. |
 | `glyphs-url` attribute | Where the data is, for this palette only. |
 | `database` property | A `SignDatabase` you already have (from `loadSignDatabase`), instead of loading one. |
-| `labels` property | The texts of the palette, to translate them (see below). |
+| `labels` property | The texts of the palette, to translate them (see below). The names of the Gardiner families are already translated (Arabic, French, German, Italian, Portuguese, Spanish, Swedish): the palette follows the nearest `lang` attribute (`<html lang="fr">`), read when it is built. `labels.familyNames` (`{ A: "..." }`) replaces some of them. |
 | `storage` property | Where the latest signs and the user palette are kept (see below). |
 | `controller` property | The `PaletteController` behind the element, once the database is loaded. |
 | `choose(code?)` | Choose a sign (the selected one by default), as the *Choose* button does. |

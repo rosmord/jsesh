@@ -363,7 +363,9 @@ public class PalettePresenter {
     private void preparePalette() {
         // Sign families
         DefaultComboBoxModel<ListItem<HieroglyphFamily>> familyCBModel = new DefaultComboBoxModel<>();
-        List<HieroglyphFamily> families = hieroglyphsDatabase.getFamilies();
+        // The same objects must be used for the model and for the initial selection:
+        // families are compared by identity.
+        List<HieroglyphFamily> families = HieroglyphFamilyHelper.localizedFamilies(hieroglyphsDatabase);
         familyCBModel.addElement(new LabelListItem<>(JSeshMessages.getString("palette.family.select")));
         familyCBModel.addElement(
                 new DataListItem<>(new HieroglyphFamily(LAST_USED, JSeshMessages.getString("palette.family.latest"))));

@@ -164,7 +164,10 @@ export class PaletteController {
     return [
       { value: PseudoFamily.LAST_USED, label: l.lastUsed },
       { value: PseudoFamily.USER_PALETTE, label: l.userPalette },
-      ...this.database.getFamilies().map((f) => ({ value: f.code, label: `${f.code}. ${f.description}` })),
+      ...this.database.getFamilies().map((f) => ({
+        value: f.code,
+        label: `${f.code}. ${l.familyNames?.[f.code] ?? f.description}`,
+      })),
       { value: PseudoFamily.ALL, label: l.allSigns },
       { value: PseudoFamily.TALL_NARROW, label: l.tallNarrowSigns },
       { value: PseudoFamily.LOW_BROAD, label: l.lowBroadSigns },

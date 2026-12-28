@@ -5,7 +5,10 @@
 
 /// Every text of the palette, to translate or rephrase.
 export interface PaletteLabels {
-  // The "families" (the Gardiner families come from the sign database).
+  /// The names of the Gardiner families, by code (see `familyNamesFor`). The names
+  /// of the sign database, in English, are used for those which are missing.
+  familyNames?: Readonly<Record<string, string>>;
+  // The other "families".
   selectFamily: string;
   lastUsed: string;
   userPalette: string;

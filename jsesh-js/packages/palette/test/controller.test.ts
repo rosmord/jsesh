@@ -8,6 +8,7 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { SignDatabase } from "@jsesh/glyphs";
 import { LAST_USED_KEY, PaletteController, PseudoFamily, USER_PALETTE_KEY } from "../src/controller.js";
+import { familyNamesFor } from "../src/family-names.js";
 import { memoryPaletteStorage } from "../src/storage.js";
 
 const file = join(import.meta.dirname, "../../glyphs/data/sign-info.json");
@@ -32,6 +33,16 @@ describe.skipIf(!existsSync(file))("PaletteController", () => {
     expect(values[0]).toBe(PseudoFamily.LAST_USED);
     expect(values).toContain("A");
     expect(values).toContain(PseudoFamily.ALL);
+  });
+
+  it("names the families with the labels, or else with the names of the database", () => {
+    const label = (familyNames?: Record<string, string>) =>
+      new PaletteController(db, { storage: memoryPaletteStorage(), labels: { familyNames } }).familyOptions
+        .filter((o) => ["A", "G"].includes(o.value))
+        .map((o) => o.label);
+    expect(label()).toEqual(["A. Man and his occupations", "G. Birds"]);
+    expect(label({ G: "Oiseaux" })).toEqual(["A. Man and his occupations", "G. Oiseaux"]);
+    expect(label(familyNamesFor("fr"))).toEqual(["A. L'homme et ses occupations", "G. Oiseaux"]);
   });
 
   it("shows variants only on demand", () => {

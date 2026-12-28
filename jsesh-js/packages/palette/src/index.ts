@@ -26,6 +26,7 @@ export {
   type SignInfo,
   type VariantInfo,
 } from "./controller.js";
+export { familyNamesFor } from "./family-names.js";
 export { DEFAULT_PALETTE_LABELS, type PaletteLabels } from "./labels.js";
 export { localStoragePaletteStorage, memoryPaletteStorage, type PaletteStorage } from "./storage.js";
 

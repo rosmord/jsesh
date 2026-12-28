@@ -19,7 +19,8 @@
 ///
 /// The sign database is loaded from `glyphs-url` (or, by default, from the
 /// URL given to `configureJSesh`), unless the `database` property gives one.
-/// Set `labels` to translate the texts, and `storage` to keep the latest signs
+/// The Gardiner families are named in the language of the page (its `lang`
+/// attribute), if JSesh has a translation. Set `labels` to translate the other texts, and `storage` to keep the latest signs
 /// and the user palette elsewhere than in `localStorage`.
 ///
 /// Style: `--jsesh-palette-border`, `--jsesh-palette-background`,
@@ -38,6 +39,7 @@
 import { loadSignDatabase, type SignDatabase } from "@jsesh/glyphs";
 import { renderMdc, resolveGlyphsUrl } from "@jsesh/elements";
 import { PaletteController, type PaletteState } from "./controller.js";
+import { familyNamesFor } from "./family-names.js";
 import { DEFAULT_PALETTE_LABELS, type PaletteLabels } from "./labels.js";
 import type { PaletteStorage } from "./storage.js";
 
@@ -292,8 +294,19 @@ export class JSeshPaletteElement extends HTMLElement {
     }
   }
 
+  /// The language of the element: the nearest `lang` attribute, or that of the page.
+  private language(): string {
+    return this.closest("[lang]")?.getAttribute("lang") ?? document.documentElement.lang;
+  }
+
   private build(database: SignDatabase): void {
-    const controller = new PaletteController(database, { storage: this._storage, labels: this._labels });
+    const controller = new PaletteController(database, {
+      storage: this._storage,
+      labels: {
+        ...this._labels,
+        familyNames: { ...familyNamesFor(this.language()), ...this._labels.familyNames },
+      },
+    });
     this._controller = controller;
     this.root.innerHTML = `<style>${STYLE}</style><div class="palette" part="palette">${template(this._labels)}</div>`;
     this.ui = new Map();
