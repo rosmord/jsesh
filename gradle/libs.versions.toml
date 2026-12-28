@@ -18,6 +18,7 @@ miglayout = { module = "com.miglayout:miglayout", version.ref = "miglayout" }
 finitestate = { module = "org.qenherkhopeshef:finitestate", version.ref = "finitestate" }
 flatlaf = { module = "com.formdev:flatlaf", version.ref = "flatlaf" }
 flatlafExtras = { module = "com.formdev:flatlaf-extras", version.ref = "flatlaf" }
+flatlafIntellijThemes = { module = "com.formdev:flatlaf-intellij-themes", version.ref = "flatlaf" }
 jsvg = { module = "com.github.weisj:jsvg", version.ref = "jsvg" }
 mavenPluginApi ={ module = "org.apache.maven:maven-plugin-api", version.ref = "maven" }
 mavenCore = { module = "org.apache.maven:maven-core", version.ref = "maven" }

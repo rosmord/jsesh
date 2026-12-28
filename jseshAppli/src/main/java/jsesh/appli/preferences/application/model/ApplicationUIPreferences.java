@@ -113,12 +113,21 @@ public class ApplicationUIPreferences {
         // Ignore absurd values (hand-edited preferences...).
         applicationPreferences.setUiScale(storedScale >= 0.5f && storedScale <= 4f ? storedScale : 0f);
         // An unknown name (hand-edited preferences...) gives the light theme.
-        applicationPreferences.setTheme(
-                UiTheme.DARK.name().equals(preferences.get(UI_THEME, "")) ? UiTheme.DARK : UiTheme.LIGHT);
+        applicationPreferences.setTheme(themeNamed(preferences.get(UI_THEME, "")));
         String languageTag = preferences.get(LOCALE, "");
         applicationPreferences.setLocale(
                 languageTag.isEmpty() ? null : Locale.forLanguageTag(languageTag));
         return applicationPreferences;
+    }
+
+    /// The theme with this name, or the light theme if there is none.
+    private static UiTheme themeNamed(String name) {
+        for (UiTheme candidate : UiTheme.values()) {
+            if (candidate.name().equals(name)) {
+                return candidate;
+            }
+        }
+        return UiTheme.LIGHT;
     }
 
     /**
@@ -156,7 +165,7 @@ public class ApplicationUIPreferences {
     /// the window title bars in the same theme. It must be called before AWT is
     /// initialised.
     public static void applyStoredTheme() {
-        if (getFromPreferences().getTheme() == UiTheme.DARK
+        if (getFromPreferences().getTheme().isDark()
                 && System.getProperty("apple.awt.application.appearance") == null) {
             System.setProperty("apple.awt.application.appearance", "NSAppearanceNameDarkAqua");
         }
