@@ -12,6 +12,7 @@ import javax.swing.Icon;
 import javax.swing.ImageIcon;
 
 import jsesh.render.style.JSeshStyle;
+import jsesh.render.style.ShadingMode;
 import jsesh.glyphs.fonts.HieroglyphShapeRepository;
 import jsesh.parser.MDCSyntaxError;
 import jsesh.model.constants.LexicalSymbolsUtils;
@@ -46,7 +47,9 @@ public class MDCIconFactory {
             .geometry(
                 g -> g.topMargin(0)
                     .leftMargin(0)
-            )            
+            )
+            // Line hatching is more explicit than gray at icon size.
+            .painting(p -> p.shadingStyle(ShadingMode.LINE_HATCHING))
             .build();
         JSeshRenderContext ctx = new JSeshRenderContext(jseshStyle, hieroglyphShapeRepository);
         mdcDrawingFacade = MDCDrawingFacade.builder(ctx)
