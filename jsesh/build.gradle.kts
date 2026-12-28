@@ -42,10 +42,15 @@ tasks.processResources {
 }
 
 eclipse {
+    // Run when the IDE synchronises the project, so that the folder below exists.
+    synchronizationTasks(tasks.processResources)
     classpath {
         file.whenMerged (Action<Classpath> {
             val generatedResourcesDir = layout.buildDirectory.dir("resources/main").get().asFile
-            entries.add(SourceFolder(project.relativePath(generatedResourcesDir), null))
+            val generatedResources = SourceFolder(project.relativePath(generatedResourcesDir), null)
+            // The folder is missing after a "clean": this must not break the whole IDE build.
+            generatedResources.entryAttributes["optional"] = "true"
+            entries.add(generatedResources)
         })
     }
 }
