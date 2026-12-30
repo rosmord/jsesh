@@ -90,8 +90,10 @@ import jsesh.glyphs.fonts.HieroglyphShapeRepositoryChangedEvent;
 import jsesh.parser.MDCSyntaxError;
 import jsesh.model.constants.TextDirection;
 import jsesh.model.constants.TextOrientation;
+import jsesh.ui.editor.arrows.ArrowKeyMode;
 import jsesh.ui.editor.arrows.ArrowKeyPolicy;
 import jsesh.ui.editor.arrows.ArrowKeyPreferences;
+import jsesh.ui.editor.arrows.LogicalArrowKeyPolicy;
 import jsesh.model.MDCPosition;
 import jsesh.model.TextScope;
 import jsesh.model.operations.ModelOperation;
@@ -224,14 +226,22 @@ public class JMDCEditor extends JPanel implements Scrollable {
      */
     private final JMDCModelEditionListener mdcModelEditionListener;
 
-    /// How this editor interprets the arrow keys. Not part of the document, and
-    /// never changed automatically.
+    /// How this editor interprets the arrow keys. Not part of the document, but
+    /// a switchable logical policy takes its default mode from the document
+    /// layout, see [#followDocumentLayout()].
     private ArrowKeyPolicy arrowKeyPolicy = ArrowKeyPreferences.createPolicy();
+
+    /// The document direction and orientation the arrow keys were last adapted
+    /// to, or null before the first style is set.
+    private ArrowKeyMode documentLayout;
 
     /**
      * Listener for changes in the style reference.
      */
-    private PropertyChangeListener styleChangeListener = evt -> invalidateView();
+    private PropertyChangeListener styleChangeListener = evt -> {
+        followDocumentLayout();
+        invalidateView();
+    };
 
     private ObservableEventListener<HieroglyphShapeRepositoryChangedEvent> shapeRepositoryListener = evt -> invalidateView();
 
@@ -502,6 +512,7 @@ public class JMDCEditor extends JPanel implements Scrollable {
         if (isDisplayable()) {
             this.styleReference.addPropertyChangeListener(styleChangeListener);
         }
+        followDocumentLayout();
         invalidateView();
     }
 
@@ -523,6 +534,25 @@ public class JMDCEditor extends JPanel implements Scrollable {
      */
     public void setJSeshStyle(JSeshStyle style) {
         styleReference.setStyle(style);
+        // The style listener is only registered while the editor is displayable.
+        followDocumentLayout();
+    }
+
+    /// When the direction or the orientation of the document changes, a
+    /// switchable [LogicalArrowKeyPolicy] takes the matching mode as its new
+    /// default. The user can still choose another one afterwards, which is
+    /// kept until the document layout changes again. The other policies are left
+    /// alone: the visual one follows the screen anyway, and the fixed one is an
+    /// explicit setting.
+    private void followDocumentLayout() {
+        ArrowKeyMode layout = new ArrowKeyMode(getTextDirection(), getTextOrientation());
+        if (layout.equals(documentLayout)) {
+            return;
+        }
+        documentLayout = layout;
+        if (arrowKeyPolicy instanceof LogicalArrowKeyPolicy policy && policy.switchable()) {
+            setArrowKeyPolicy(policy.withMode(layout));
+        }
     }
 
     /**

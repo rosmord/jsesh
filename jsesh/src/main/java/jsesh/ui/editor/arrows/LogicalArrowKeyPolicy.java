@@ -19,8 +19,9 @@ import jsesh.ui.editor.JMDCEditorWorkflow;
 ///
 /// - [ArrowKeyPolicies#LOGICAL_FIXED]: the mode is a setting, chosen once;
 /// - [ArrowKeyPolicies#LOGICAL_SWITCHABLE]: the user can change the mode at any
-///   time (from a toolbar in the application). The mode is never changed
-///   automatically.
+///   time (from a toolbar in the application). The editor resets it to the
+///   layout of the document when the direction or orientation of the latter
+///   changes.
 ///
 /// Immutable: [#withMode(ArrowKeyMode)] gives a new policy.
 ///

@@ -12,9 +12,10 @@ import jsesh.model.constants.TextOrientation;
 
 /// How the four arrow keys are interpreted by an editor.
 ///
-/// The arrows are *logical*: they never depend on the text being edited. The
-/// user tells the editor how to read them, with two independent choices (one
-/// editor each, not stored in the document, never changed automatically):
+/// The arrows are *logical*: they never depend on the text under the cursor. The
+/// editor reads them according to two independent choices (one per editor, not
+/// stored in the document). With a switchable policy, both default to the layout
+/// of the document, and the user may change them:
 ///
 /// - the **direction**: with [TextDirection#LEFT_TO_RIGHT], Right goes forward in
 ///   the text; with [TextDirection#RIGHT_TO_LEFT], Left does;

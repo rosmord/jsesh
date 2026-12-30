@@ -18,6 +18,7 @@ import jsesh.appli.documentview.JSeshView;
 import jsesh.appli.preferences.document.ui.DocumentSettingsPresenter;
 import jsesh.appli.utils.AbstractCoreViewAction;
 import jsesh.render.style.JSeshStyle;
+import jsesh.ui.editor.arrows.ArrowKeyPolicy;
 
 /// Opens the *Document Settings* dialog: layout, pages, and the model for new
 /// documents. See [DocumentSettingsPresenter].
@@ -45,11 +46,14 @@ public class DocumentSettingsAction extends AbstractCoreViewAction {
 		// The style when the dialog was opened: Cancel goes back to it.
 		JSeshStyle original = view.core().getJSeshStyle();
 		presenter.loadPreferences(original);
+		// The preview may change the arrow keys mode, which Cancel restores too.
+		ArrowKeyPolicy originalArrows = view.core().getEditor().getArrowKeyPolicy();
 		int result = presenter.showDialog(view.core().getViewComponent(), view::setJSeshStyle);
 		if (result == JOptionPane.OK_OPTION) {
 			view.setJSeshStyle(presenter.updatePreferences());
 		} else if (view.core().getJSeshStyle() != original) {
 			view.setJSeshStyle(original);
+			view.core().getEditor().setArrowKeyPolicy(originalArrows);
 		}
 	}
 }

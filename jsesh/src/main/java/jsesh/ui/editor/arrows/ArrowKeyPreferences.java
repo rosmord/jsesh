@@ -14,7 +14,8 @@ import jsesh.utils.preferences.JSeshPreferencesRoot;
 
 /// Global user settings for the arrow keys, used when an editor is created:
 /// which [ArrowKeyPolicies] it uses, and, for the logical policies, the
-/// direction it starts with (left-to-right by default).
+/// direction it starts with (left-to-right by default; only used by the fixed
+/// policy, the switchable one follows the document).
 ///
 /// Changing them doesn't affect the editors already open.
 public final class ArrowKeyPreferences {
