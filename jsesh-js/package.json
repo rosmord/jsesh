@@ -12,6 +12,7 @@
   ],
   "scripts": {
     "build": "tsc -b && npm run build --workspaces --if-present",
+    "pretest": "npm run typecheck",
     "test": "vitest run",
     "test:watch": "vitest",
     "typecheck": "tsc -b",

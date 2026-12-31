@@ -228,7 +228,8 @@ The corpus is the set of `.gly` files in `jsesh-texts/src/main/assets/jsesh-text
 |---|---|
 | `npm run build` | `tsc -b` (type checks everything, project references), then each package's own `build` (Vite library build + `.d.ts`). |
 | `npm run typecheck` | `tsc -b` alone. |
-| `npm test`, `npm run test:watch` | Vitest, on the TypeScript sources. |
+| `npm test` | `typecheck` (the `pretest` script), then Vitest, on the TypeScript sources. Vitest itself doesn't check types. |
+| `npm run test:watch` | Vitest in watch mode, without the type check. |
 | `npm run dev` | Vite dev server for `examples/` (see [Examples](#examples)). |
 | `npm run build:examples` | Static build of the examples. |
 | `npm run bundle` | Builds `web-dist/bundle/jsesh.js`. |
