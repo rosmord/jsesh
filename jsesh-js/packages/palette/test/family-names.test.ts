@@ -20,12 +20,23 @@ describe("familyNamesFor", () => {
     for (const language of ["en", "xx", "", "constructor"]) expect(familyNamesFor(language)).toEqual({});
   });
 
-  it.skipIf(!existsSync(labels)).each(["ar", "de", "es", "fr", "it", "pt", "sv"])("has JSesh's names (%s)", (language) => {
-    const text = readFileSync(join(labels, `labels_${language}.properties`), "utf-8");
-    const expected = Object.fromEntries(
+  const javaNames = (suffix: string): Record<string, string> => {
+    const text = readFileSync(join(labels, `labels${suffix}.properties`), "utf-8");
+    return Object.fromEntries(
       [...text.matchAll(/^palette\.gardinerFamily\.(\w+)=(.*)$/gm)].map((m) => [m[1], m[2]]),
     );
-    expect(Object.keys(expected)).toHaveLength(29);
-    expect(familyNamesFor(language)).toEqual(expected);
+  };
+
+  it.skipIf(!existsSync(labels)).each(["ar", "de", "es", "fr", "it", "pt", "sv"])("has JSesh's names (%s)", (language) => {
+    const english = javaNames("");
+    const java = javaNames(`_${language}`);
+    const names = familyNamesFor(language);
+    expect(Object.keys(java)).toHaveLength(29);
+    expect(Object.keys(names).sort()).toEqual(Object.keys(java).sort());
+    for (const [family, name] of Object.entries(java)) {
+      // A label still in English is not translated yet: the web version may have its own.
+      if (name === english[family]) expect(names[family], family).toBeTruthy();
+      else expect(names[family], family).toBe(name);
+    }
   });
 });

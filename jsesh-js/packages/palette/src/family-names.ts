@@ -6,8 +6,9 @@
 /// The names of the Gardiner families in the languages of JSesh.
 ///
 /// Copied from the `palette.gardinerFamily.*` labels of the Java module
-/// `jseshLabels` (a test compares them). The English names are those of the
-/// sign database.
+/// `jseshLabels` (a test compares them). Where a Java label is still in English
+/// (not yet translated), the translation given here is specific to the web
+/// version. The English names are those of the sign database.
 
 const FAMILY_NAMES: Readonly<Record<string, Readonly<Record<string, string>>>> = {
   ar: {
@@ -36,7 +37,7 @@ const FAMILY_NAMES: Readonly<Record<string, Readonly<Record<string, string>>>> =
     X: "الخبز والكعك",
     Y: "الكتابة والألعاب والموسيقى",
     Z: "الشُّرَط",
-    Aa: "غير مصنفة (J)",
+    Aa: "غير مصنفة",
     Ff: "علامات هيراطيقية، Gardiner, JEA 15 (&)",
     NU: "أقاليم مصر العليا",
     NL: "أقاليم مصر السفلى",
@@ -67,7 +68,7 @@ const FAMILY_NAMES: Readonly<Record<string, Readonly<Record<string, string>>>> =
     X: "Brote und Kuchen",
     Y: "Schrift, Spiele, Musik",
     Z: "Striche",
-    Aa: "Nicht klassifiziert (J)",
+    Aa: "Nicht klassifiziert",
     Ff: "Hieratische Zeichen, Gardiner, JEA 15 (&)",
     NU: "Oberägyptische Gaue",
     NL: "Unterägyptische Gaue",
@@ -98,7 +99,7 @@ const FAMILY_NAMES: Readonly<Record<string, Readonly<Record<string, string>>>> =
     X: "Panes y pasteles",
     Y: "Escritura, juegos, música",
     Z: "Trazos",
-    Aa: "Sin clasificar (J)",
+    Aa: "Sin clasificar",
     Ff: "Signos hieráticos, Gardiner, JEA 15 (&)",
     NU: "Nomos del Alto Egipto",
     NL: "Nomos del Bajo Egipto",
@@ -129,7 +130,7 @@ const FAMILY_NAMES: Readonly<Record<string, Readonly<Record<string, string>>>> =
     X: "Pains et gâteaux",
     Y: "Écriture, jeux, musique",
     Z: "Traits",
-    Aa: "Signes non classés (J)",
+    Aa: "Signes non classés",
     Ff: "Signes hiératiques, Gardiner, JEA 15 (&)",
     NU: "Nomes de Haute-Égypte",
     NL: "Nomes de Basse-Égypte",
@@ -160,7 +161,7 @@ const FAMILY_NAMES: Readonly<Record<string, Readonly<Record<string, string>>>> =
     X: "Pani e dolci",
     Y: "Scrittura, giochi, musica",
     Z: "Tratti",
-    Aa: "Non classificati (J)",
+    Aa: "Non classificati",
     Ff: "Segni ieratici, Gardiner, JEA 15 (&)",
     NU: "Nomi dell'Alto Egitto",
     NL: "Nomi del Basso Egitto",
@@ -191,7 +192,7 @@ const FAMILY_NAMES: Readonly<Record<string, Readonly<Record<string, string>>>> =
     X: "Pães e bolos",
     Y: "Escrita, jogos, música",
     Z: "Traços",
-    Aa: "Não classificados (J)",
+    Aa: "Não classificados",
     Ff: "Sinais hieráticos, Gardiner, JEA 15 (&)",
     NU: "Nomos do Alto Egito",
     NL: "Nomos do Baixo Egito",
@@ -222,7 +223,7 @@ const FAMILY_NAMES: Readonly<Record<string, Readonly<Record<string, string>>>> =
     X: "Bröd och kakor",
     Y: "Skrift, spel, musik",
     Z: "Streck",
-    Aa: "Oklassificerade (J)",
+    Aa: "Oklassificerade",
     Ff: "Hieratiska tecken, Gardiner, JEA 15 (&)",
     NU: "Övre Egyptens nomer",
     NL: "Nedre Egyptens nomer",
